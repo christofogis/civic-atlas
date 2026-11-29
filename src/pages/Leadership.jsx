@@ -103,7 +103,7 @@ export default function Leadership() {
         "Fuente: registros de votaciones nominales del Secretario de la Cámara, pregunta “Election of the Speaker”, desde 2023. Los miembros votan diciendo un nombre; las posiciones y el resultado se muestran como los registró el Secretario. Se elige Presidente con la mayoría de los votos emitidos por una persona por su nombre; “Present” y “Not Voting” no cuentan. La línea de mayoría se calcula a partir de los conteos registrados.")}</>} /></h2>
       {!elections ? <p className="notice">{tr("Speaker elections aren't available right now.", "Las elecciones del Presidente no están disponibles en este momento.")}</p>
         : elections.length === 0 ? <p className="fine">{tr("No Speaker elections on record.", "No hay elecciones del Presidente registradas.")}</p>
-        : elections.map((e, i) => <SpeakerElection key={e.ballots[0].vote_id} election={e} open={i === 0} />)}
+        : <div className="folds">{elections.map((e, i) => <SpeakerElection key={e.ballots[0].vote_id} election={e} open={i === 0} />)}</div>}
 
       <h2 id="committee-leaders">{committeeCongress
         ? tr(`Committee leaders in the ${ordinal(committeeCongress)} Congress`, `Líderes de comités en el ${ordinal(committeeCongress)} Congreso`)
