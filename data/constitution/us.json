@@ -722,32 +722,27 @@
    },
    "text_hash": "7cec12957d6b746f",
    "simple": {
-    "en": "Clause 1 lists actions that no State may take. Without Congress's consent, no State may tax imports or exports, except what may be absolutely necessary for its inspection laws. Without Congress's consent, no State may charge tonnage duties, keep troops or warships in peacetime, or make agreements. Without Congress's consent, no State may engage in war unless actually invaded or in imminent danger.",
-    "es": "La Cláusula 1 enumera acciones que ningún Estado puede realizar. Sin el consentimiento del Congreso, ningún Estado puede gravar importaciones o exportaciones, salvo lo que pueda ser absolutamente necesario para sus leyes de inspección. Sin el consentimiento del Congreso, ningún Estado puede imponer derechos de tonelaje, mantener tropas o buques de guerra en tiempo de paz, ni hacer acuerdos. Sin el consentimiento del Congreso, ningún Estado puede entrar en guerra, salvo que sea realmente invadido o esté en un peligro inminente.",
+    "en": "Clause 1 bars each State from making treaties, coining money, and many other listed acts. Without Congress's consent, no State shall lay import or export duties, except those absolutely necessary for inspection laws. Clause 3 bars a State from keeping troops or warships in peacetime without Congress's consent.",
+    "es": "La Cláusula 1 prohíbe a cada Estado hacer tratados, acuñar moneda y muchos otros actos enumerados. Sin el consentimiento del Congreso, ningún Estado impondrá aranceles a las importaciones ni a las exportaciones, salvo los absolutamente necesarios para sus leyes de inspección. La Cláusula 3 prohíbe a un Estado mantener tropas o buques de guerra en tiempo de paz sin el consentimiento del Congreso.",
     "status": "held",
     "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01Juxwp53tzBvwSkQ6ABZTQS",
+    "batch_id": "msgbatch_01AHvc8BDKSrgMSCngVzs63p",
     "text_hash": "7cec12957d6b746f",
     "check_notes": [
-     "\"Clause 1 lists actions that no State may take. Without Congress's consent, no State may tax imports or exports...\" — Clause 1 does not contain the import/export tax, tonnage, troop, warship, agreement, or war rules. Those appear in Clauses 2 and 3, so attributing them to Clause 1 misstates the text. Clause 1 also lists treaties, letters of marque and reprisal, coining money, bills of credit, gold and silver tender, bills of attainder, ex post facto laws, impairing contracts, and titles of nobility, none of which the summary mentions.",
-     "\"or make agreements\" — The text says no State may \"enter into any Agreement or Compact with another State, or with a foreign Power\" without Congress's consent. The summary drops the limit to agreements with other States or foreign powers, so it suggests all agreements are barred.",
-     "\"engage in war unless actually invaded or in imminent danger\" — The text says \"in such imminent Danger as will not admit of delay.\" The summary omits the \"will not admit of delay\" condition, so the danger exception is stated more broadly than the text.",
-     "The Spanish summary repeats the same omissions and misattributions as the English: it places the Clause 2 and Clause 3 rules under Clause 1, says \"hacer acuerdos\" without the State-to-State or foreign-power limit, and omits \"no pueda admitir demora\" from the danger exception."
+     "Clause 3 bars a State from keeping troops or warships in peacetime without Congress's consent. — Clause 3 lists several items: duties of tonnage, keeping troops or warships in peacetime, entering agreements or compacts with another State or a foreign power, and engaging in war unless invaded or in imminent danger. The summary names only two of them as the clause's bar, while the Clause 1 summary says \"many other listed acts.\""
     ],
     "check_model": "claude-haiku-5-5"
    },
    "summary": {
-    "en": "This section bars States from certain actions, some only without Congress's consent.\n- No State shall make a treaty, alliance, or confederation; grant letters of marque and reprisal; coin money; emit bills of credit; make anything but gold and silver coin a tender in payment of debts; pass a bill of attainder, ex post facto law, or law impairing the obligation of contracts; or grant any title of nobility.\n- Without Congress's consent, no State shall lay imposts or duties on imports or exports, except what is absolutely necessary for executing its inspection laws. Net produce goes to the Treasury of the United States, and such laws are subject to Congress's revision and controul.\n- Without Congress's consent, no State shall lay a duty of tonnage, keep troops or ships of war in time of peace, enter into an agreement or compact with another State or a foreign power, or engage in war, unless actually invaded or in such imminent danger as will not admit of delay.",
-    "es": "Esta sección prohíbe a los Estados ciertas acciones, algunas solo sin el consentimiento del Congreso.\n- Ningún Estado celebrará tratado, alianza ni confederación; otorgará cartas de marca y represalia; acuñará moneda; emitirá letras de crédito; hará que algo distinto de moneda de oro y plata sea de curso legal para pagar deudas; aprobará una ley de proscripción, una ley ex post facto o una ley que menoscabe la obligación de los contratos; ni otorgará título de nobleza.\n- Sin el consentimiento del Congreso, ningún Estado impondrá aranceles ni derechos sobre importaciones o exportaciones, salvo lo absolutamente necesario para ejecutar sus leyes de inspección. El producto neto será para el Tesoro de los Estados Unidos, y dichas leyes estarán sujetas a la revisión y control del Congreso.\n- Sin el consentimiento del Congreso, ningún Estado impondrá un derecho de tonelaje, mantendrá tropas o navíos de guerra en tiempo de paz, celebrará un acuerdo o pacto con otro Estado o con una potencia extranjera, ni entrará en guerra, salvo que sea realmente invadido o esté en peligro tan inminente que no admita demora.",
-    "status": "held",
+    "en": "This section limits what the States may do. Clause 1 says no State shall enter any treaty, alliance, or confederation; grant letters of marque and reprisal; coin money; emit bills of credit; make anything but gold and silver coin a tender in payment of debts; pass any bill of attainder, ex post facto law, or law impairing the obligation of contracts; or grant any title of nobility. Clause 2 says no State shall, without the Consent of the Congress, lay imposts or duties on imports or exports, except what may be absolutely necessary for executing its inspection laws. The net produce of such duties goes to the Treasury of the United States, and all such laws are subject to the revision and control of the Congress. Clause 3 says no State shall, without the Consent of Congress, lay a duty of tonnage, keep troops or ships of war in time of peace, or enter any agreement or compact with another State or a foreign power. No State may engage in war unless actually invaded or in such imminent danger as will not admit of delay.",
+    "es": "Esta sección limita lo que los Estados pueden hacer. La cláusula 1 dice que ningún Estado celebrará tratado, alianza ni confederación; otorgará cartas de marca y represalia; acuñará moneda; emitirá billetes de crédito; hará que cualquier cosa que no sea moneda de oro y plata sea de curso legal para pagar deudas; aprobará ninguna ley de proscripción, ley ex post facto ni ley que menoscabe la obligación de los contratos; ni otorgará ningún título de nobleza. La cláusula 2 dice que ningún Estado, sin el Consentimiento del Congreso, impondrá derechos o aranceles sobre importaciones o exportaciones, salvo lo que pueda ser absolutamente necesario para ejecutar sus leyes de inspección. El producto neto de tales derechos irá al Tesoro de los Estados Unidos, y todas esas leyes estarán sujetas a la revisión y control del Congreso. La cláusula 3 dice que ningún Estado, sin el Consentimiento del Congreso, impondrá derecho de tonelaje, mantendrá tropas o buques de guerra en tiempo de paz, ni celebrará convenio o pacto con otro Estado o con una potencia extranjera. Ningún Estado podrá entrar en guerra, a menos que sea efectivamente invadido o esté en peligro inminente que no admita demora.",
+    "status": "passed",
     "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01WsYFt1UZcJs3pguz6GLTkR",
+    "batch_id": "msgbatch_012uH5z4dsZeS2CmwPxpejG2",
     "text_hash": "7cec12957d6b746f",
-    "check_notes": [
-     "emitirá letras de crédito — \"letras de crédito\" usually means letters of credit or bills of exchange, which is not the same as \"bills of credit\" (paper money issued by a government). The Spanish term does not match the English meaning."
-    ],
+    "check_notes": null,
     "check_model": "claude-haiku-5-5"
    }
   },
@@ -879,17 +874,18 @@
    },
    "text_hash": "377d19d4deb6a97e",
    "simple": {
-    "en": "The President may require written opinions from the main officer of each executive Department. With Senate advice and consent, he may make treaties if two thirds of Senators present concur. He appoints Ambassadors, Judges, and other listed officers, with Senate advice and consent. For some lower officers, Congress may by law let the President alone, courts, or Department Heads appoint.",
-    "es": "El Presidente puede exigir opiniones por escrito del funcionario principal de cada Departamento ejecutivo. Con consejo y consentimiento del Senado, puede celebrar tratados si concurren dos tercios de los Senadores presentes. Nombra a Embajadores, Jueces y otros funcionarios enumerados, con consejo y consentimiento del Senado. Para algunos funcionarios inferiores, el Congreso puede por ley dar el nombramiento solo al Presidente, a los Tribunales o a los Jefes de Departamento.",
+    "en": "He is Commander in Chief of the Army and Navy, and of the Militia when called. He has power to grant reprieves and pardons for offenses against the United States, except impeachment. With Senate advice and consent, he makes treaties and appoints ambassadors, judges, and other officers. Congress may by law let the President alone, the courts, or department heads appoint lower officers.",
+    "es": "Es Comandante en Jefe del Ejército y de la Armada, y de la Milicia cuando sea llamada. Tiene facultad para conceder indultos y perdones por delitos contra los Estados Unidos, excepto en casos de juicio político. Con el consejo y consentimiento del Senado, hace tratados y nombra embajadores, jueces y otros funcionarios. El Congreso puede, por ley, permitir que el Presidente solo, los tribunales o los jefes de departamento nombren a funcionarios inferiores.",
     "status": "held",
     "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01R4FjLzPnfrqEvw7qx5kdEH",
+    "batch_id": "msgbatch_01LCr8yvvHXfgC8TS2FJXEsi",
     "text_hash": "377d19d4deb6a97e",
     "check_notes": [
-     "\"The President may require written opinions from the main officer of each executive Department\" — The text limits these opinions to \"any Subject relating to the Duties of their respective Offices,\" a condition the summary leaves out.",
-     "\"He appoints Ambassadors, Judges, and other listed officers\" — The text says \"Judges of the supreme Court,\" not Judges in general, so the summary widens the group.",
-     "\"He appoints Ambassadors, Judges, and other listed officers\" — The text says the President \"shall nominate\" these officers and then appoint them with Senate advice and consent; the summary omits the nomination step."
+     "\"With Senate advice and consent, he makes treaties\" — The text says treaties require the Senate's advice and consent only if two thirds of the Senators present concur. The summary leaves out this condition.",
+     "\"appoints ambassadors, judges, and other officers\" — The text names only Judges of the supreme Court, not judges in general. The summary broadens this to all judges.",
+     "\"Con el consejo y consentimiento del Senado, hace tratados\" (Spanish) — The Spanish repeats the English omission: it leaves out the two-thirds requirement for treaties.",
+     "\"nombra embajadores, jueces y otros funcionarios\" (Spanish) — The Spanish repeats the English error: it says \"jueces\" (judges) where the text names only the jueces de la Corte Suprema."
     ],
     "check_model": "claude-haiku-5-5"
    },
@@ -971,31 +967,31 @@
    },
    "text_hash": "6582d8e9cac2fc28",
    "summary": {
-    "en": "This part states that the President, Vice President, and all civil Officers of the United States must be removed from Office upon Impeachment and Conviction for Treason, Bribery, or other high Crimes and Misdemeanors. It names these grounds for removal in the text's own words.",
-    "es": "Esta parte establece que el Presidente, el Vicepresidente y todos los Oficiales civiles de los Estados Unidos deberán ser destituidos de su cargo tras un Juicio Político y una Condena por Traición, Soborno u otros Delitos graves y Faltas mayores. Enumera estos motivos de destitución con las palabras del texto.",
+    "en": "It states that the President, Vice President, and all civil Officers of the United States must be removed from Office on Impeachment for, and Conviction of, Treason, Bribery, or other high Crimes and Misdemeanors.\n- It covers the President, the Vice President, and all civil Officers of the United States.\n- Removal requires an Impeachment and a Conviction.\n- The grounds listed are Treason, Bribery, and other high Crimes and Misdemeanors.",
+    "es": "Establece que el Presidente, el Vicepresidente y todos los funcionarios civiles de los Estados Unidos deben ser destituidos de su cargo tras un juicio político y una condena por traición, soborno u otros altos crímenes y delitos menores.\n- Abarca al Presidente, al Vicepresidente y a todos los funcionarios civiles de los Estados Unidos.\n- La destitución requiere un juicio político y una condena.\n- Los motivos enumerados son traición, soborno y otros altos crímenes y delitos menores.",
     "status": "held",
     "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01R4FjLzPnfrqEvw7qx5kdEH",
+    "batch_id": "msgbatch_01LCr8yvvHXfgC8TS2FJXEsi",
     "text_hash": "6582d8e9cac2fc28",
     "check_notes": [
-     "It names these grounds for removal in the text's own words. / Enumera estos motivos de destitución con las palabras del texto. — This is commentary on the wording of the text, not a statement of its content. The text does not describe its own phrasing."
+     "\"delitos menores\" (Spanish summary, \"altos crímenes y delitos menores\") — The text says \"high Crimes and Misdemeanors.\" \"Delitos menores\" means \"minor offenses,\" which the text does not say and which points the opposite way from \"high.\""
     ],
     "check_model": "claude-haiku-5-5"
    },
    "simple": {
-    "en": "The President, Vice President, and all civil Officers of the United States must be removed from Office. This happens on Impeachment and Conviction for Treason, Bribery, or other high Crimes and Misdemeanors. Treason and Bribery are two of the offenses listed.",
-    "es": "El Presidente, el Vicepresidente y todos los funcionarios civiles de los Estados Unidos deben ser destituidos de su cargo. Esto ocurre tras un Impeachment y una Condena por Traición, Soborno u otros high Crimes and Misdemeanors. La traición y el soborno son dos de los delitos enumerados.",
+    "en": "It applies to the President, Vice President, and all civil officers of the United States. They must be removed from office if charged with wrongdoing and found guilty. The charge must be treason, bribery, or other serious crimes and lesser offenses.",
+    "es": "Se aplica al Presidente, al Vicepresidente y a todos los funcionarios civiles de Estados Unidos. Deben ser destituidos del cargo si son acusados de mala conducta y declarados culpables. El cargo debe ser traición, soborno u otros crímenes graves y delitos menores.",
     "status": "held",
     "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01R4FjLzPnfrqEvw7qx5kdEH",
+    "batch_id": "msgbatch_01LCr8yvvHXfgC8TS2FJXEsi",
     "text_hash": "6582d8e9cac2fc28",
     "check_notes": [
-     "The President, Vice President, and all civil Officers of the United States must be removed from Office. — The text says they shall be removed only \"on Impeachment for, and Conviction of,\" the listed offenses. The first sentence omits this condition, so it is not true when read alone.",
-     "Impeachment — This legal term is left unexplained in the English. The Spanish also uses \"Impeachment\" unexplained (\"tras un Impeachment\").",
-     "other high Crimes and Misdemeanors — This legal phrase is left unexplained in both the English and the Spanish, which keeps the English term and does not explain it.",
-     "Esto ocurre tras un Impeachment y una Condena — \"tras\" (after) is a sequencing word, while the English \"on\" means upon; this is a minor wording shift, and the Spanish drops the English term's sense of \"on\" as a condition."
+     "\"if charged with wrongdoing and found guilty\" — The text says removal follows \"Impeachment for, and Conviction of\" specific offenses. It does not say removal follows any charge of wrongdoing, and it does not mention impeachment or conviction as formal processes.",
+     "\"The charge must be treason, bribery, or other serious crimes and lesser offenses.\" — The text says \"other high Crimes and Misdemeanors.\" Describing that term as \"serious crimes and lesser offenses\" is an interpretation the text does not state, and the legal term is left unexplained.",
+     "\"Deben ser destituidos del cargo si son acusados de mala conducta y declarados culpables.\" — The same problem as the English: \"mala conducta\" (misconduct) broadens the text's specific grounds, and the Spanish omits impeachment and conviction as the required process.",
+     "\"El cargo debe ser traición, soborno u otros crímenes graves y delitos menores.\" — The same problem as the English: it restates \"high Crimes and Misdemeanors\" as \"crímenes graves y delitos menores,\" which the text does not say."
     ],
     "check_model": "claude-haiku-5-5"
    }
@@ -2213,18 +2209,16 @@
    ],
    "text_hash": "fa4fd503d5f73431",
    "simple": {
-    "en": "Persons born or naturalized in the United States and subject to its jurisdiction are citizens. No State shall deprive any person of life, liberty, or property without due process. It replaces the earlier rule in Article I, Section 2, Clause 3 that counted three fifths of all other Persons. Later, Amendment XXVI, Section 1 changed the words \"being twenty-one years of age\" in Section 2.",
-    "es": "Las personas nacidas o naturalizadas en los Estados Unidos y sujetas a su jurisdicción son ciudadanas. Ningún Estado deberá privar a ninguna persona de la vida, la libertad o la propiedad sin el debido proceso legal. Reemplaza la regla anterior del Artículo I, Sección 2, Cláusula 3, que contaba tres quintos de todas las demás Personas. Después, la Enmienda XXVI, Sección 1, cambió las palabras \"tener veintiún años de edad\" en la Sección 2.",
+    "en": "People born or naturalized in the U.S. and subject to its jurisdiction are U.S. citizens. No State may abridge citizens' privileges or immunities, or deny equal protection of the laws. It replaces an earlier rule in Article I, Section 2, Clause 3 about counting persons. Amendment XXVI, Section 1 changed the words \"being twenty-one years of age\" in Section 2.",
+    "es": "Las personas nacidas o naturalizadas en Estados Unidos y sujetas a su jurisdicción son ciudadanos de Estados Unidos. Ningún Estado puede restringir los privilegios o inmunidades de los ciudadanos, ni negar la protección igualitaria de las leyes. Reemplaza una regla anterior del Artículo I, Sección 2, Cláusula 3, sobre el conteo de personas. La Enmienda XXVI, Sección 1, cambió las palabras «being twenty-one years of age» en la Sección 2.",
     "status": "held",
     "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01Juxwp53tzBvwSkQ6ABZTQS",
+    "batch_id": "msgbatch_012MpjwgWvoHdfqQst7H7pys",
     "text_hash": "fa4fd503d5f73431",
     "check_notes": [
-     "\"Ningún Estado deberá privar\" (Spanish summary) — The English text says \"No State shall deprive\" (a prohibition). \"Deberá\" means \"must\" or \"should,\" which reads as an obligation, so the Spanish changes the meaning.",
-     "\"son ciudadanas\" (Spanish summary) — The text says \"citizens of the United States,\" a general term for all citizens. \"Ciudadanas\" is the feminine form, which narrows the group to women and is not in the text.",
-     "\"due process\" (English and Spanish summaries) — This legal term is left unexplained in both summaries, so a general reader would not understand what it means.",
-     "\"It replaces the earlier rule in Article I, Section 2, Clause 3 that counted three fifths of all other Persons\" (English summary; repeated in the Spanish) — The text only says that Section 2 counts \"the whole number of persons in each State, excluding Indians not taxed.\" It does not say it replaces the three-fifths rule, so \"replaces\" goes beyond the wording of this part."
+     "It replaces an earlier rule in Article I, Section 2, Clause 3 about counting persons — The provided part description says this Amendment \"modified\" that earlier text, not that it replaced it. The text does not state that the earlier clause was replaced.",
+     "Reemplaza una regla anterior del Artículo I, Sección 2, Cláusula 3, sobre el conteo de personas — The Spanish repeats the same claim that the earlier clause was \"replaced\" (\"reemplaza\"), while the provided description says the part \"modified\" that text."
     ],
     "check_model": "claude-haiku-5-5"
    },
@@ -2882,19 +2876,14 @@
     "check_model": "claude-haiku-5-5"
    },
    "summary": {
-    "en": "This amendment says who serves as President when the President is removed, dies, resigns, or is unable to serve. It replaces the earlier Article II rule that powers \"shall devolve on the Vice President.\"\n- Section 1: If the President is removed, dies, or resigns, the Vice President shall become President.\n- Section 2: If the Vice President office is vacant, the President shall nominate a Vice President, confirmed by a majority of both Houses of Congress.\n- Section 3: If the President declares in writing an inability to act, the Vice President shall act as Acting President until the President declares otherwise in writing.\n- Section 4: If the Vice President and a majority of principal executive officers declare the President unable, the Vice President shall immediately act as Acting President.\n- Section 4 (second): After the President declares no inability exists, he shall resume his powers unless the Vice President and that majority declare otherwise within four days. Congress then decides by two-thirds vote of both Houses.",
-    "es": "Esta enmienda establece quién ejerce como Presidente cuando el Presidente es removido del cargo, fallece, renuncia o no puede desempeñarse. Reemplaza la regla anterior del Artículo II, según la cual los poderes \"recaerán en el Vicepresidente\".\n- Sección 1: Si el Presidente es removido del cargo, fallece o renuncia, el Vicepresidente deberá convertirse en Presidente.\n- Sección 2: Si el cargo de Vicepresidente está vacante, el Presidente deberá proponer un Vicepresidente, confirmado por mayoría de ambas cámaras del Congreso.\n- Sección 3: Si el Presidente declara por escrito que no puede actuar, el Vicepresidente deberá ejercer como Presidente Interino hasta que el Presidente declare lo contrario por escrito.\n- Sección 4: Si el Vicepresidente y una mayoría de los principales funcionarios de los departamentos ejecutivos declaran que el Presidente no puede, el Vicepresidente deberá asumir de inmediato como Presidente Interino.\n- Sección 4 (segunda): Después de que el Presidente declare que no existe incapacidad, deberá reanudar sus poderes, salvo que, dentro de cuatro días, el Vicepresidente y dicha mayoría declaren lo contrario. El Congreso decide entonces por voto de dos tercios de ambas cámaras.",
-    "status": "held",
-    "attempts": 2,
+    "en": "This amendment sets who acts as President when the President cannot serve. It replaces the Article II, Section 1, Clause 6 rule that the Same shall devolve on the Vice President.\n- If the President is removed, dies, or resigns, the Vice President becomes President.\n- If the Vice Presidency is vacant, the President nominates a Vice President, confirmed by a majority of both Houses.\n- The President may declare inability in writing to the President pro tempore of the Senate and the Speaker of the House; the Vice President then acts until a contrary written declaration.\n- If the Vice President and a majority of principal executive department officers (or other body Congress sets) declare the President unable, the Vice President immediately acts.\n- After a no-inability declaration, the President resumes duties unless those officers declare inability within four days. Congress then decides within 21 days, meeting within 48 hours if not in session; two-thirds of both Houses must find inability for the Vice President to continue.",
+    "es": "Esta enmienda establece quién actúa como Presidente cuando el Presidente no puede ejercer el cargo. Reemplaza la regla del Artículo II, Sección 1, Cláusula 6, que dice que lo mismo recaerá en el Vicepresidente.\n- Si el Presidente es removido, muere o renuncia, el Vicepresidente se convierte en Presidente.\n- Si la Vicepresidencia está vacante, el Presidente nomina a un Vicepresidente, confirmado por mayoría de ambas Cámaras.\n- El Presidente puede declarar por escrito su incapacidad al presidente pro tempore del Senado y al Presidente de la Cámara de Representantes; el Vicepresidente actúa entonces hasta que haya una declaración escrita en contrario.\n- Si el Vicepresidente y la mayoría de los principales funcionarios de los departamentos ejecutivos (u otro órgano que el Congreso determine por ley) declaran incapaz al Presidente, el Vicepresidente actúa de inmediato.\n- Tras una declaración de no existencia de incapacidad, el Presidente retoma sus funciones salvo que esos funcionarios declaren la incapacidad dentro de cuatro días. El Congreso decide entonces en un plazo de 21 días, reuniéndose dentro de 48 horas si no está en sesión; dos tercios de ambas Cámaras deben determinar la incapacidad para que el Vicepresidente continúe.",
+    "status": "passed",
+    "attempts": 1,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01WsYFt1UZcJs3pguz6GLTkR",
+    "batch_id": "msgbatch_016ynK4nQRrQK4naaSaPYtBe",
     "text_hash": "54ae544a2ad7b06c",
-    "check_notes": [
-     "\"a majority of principal executive officers\" (Section 4, English) — The text says the Vice President and a majority of either the principal officers of the executive departments or of \"such other body as Congress may by law provide.\" The summary omits the \"such other body\" alternative, which changes who can trigger Section 4.",
-     "\"una mayoría de los principales funcionarios de los departamentos ejecutivos\" (Sección 4, Spanish) — The text says the Vice President and a majority of either the principal officers of the executive departments or of \"such other body as Congress may by law provide.\" The Spanish omits the \"such other body\" alternative, the same as the English.",
-     "\"Congress then decides by two-thirds vote of both Houses\" (Section 4, second, English) — The text limits this to a 21-day window (or 21 days after Congress must assemble) and says that if Congress does not reach a two-thirds determination in that window, the President resumes his powers. The summary leaves out this condition and its outcome.",
-     "\"El Congreso decide entonces por voto de dos tercios de ambas cámaras\" (Sección 4, segunda, Spanish) — The text sets a 21-day limit for the two-thirds determination and says the President resumes his powers otherwise. The Spanish leaves out this condition and outcome, the same as the English."
-    ],
+    "check_notes": null,
     "check_model": "claude-haiku-5-5"
    }
   },
