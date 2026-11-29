@@ -131,7 +131,7 @@ async function main() {
   if (KINDS.has("bill")) for (const b of await bills()) add(billCard(b, { today }));
   if (KINDS.has("committee")) for (const c of await all("committees?select=committee_id,chamber,name,parent:parent_id(name)&order=committee_id")) add(committeeCard(c));
   if (KINDS.has("state")) for (const p of await all("state_people?active=is.true&select=id,name,state,party,active,state_roles(type,district,start_date,end_date)&order=id")) add(statePersonCard(p, { today }));
-  if (KINDS.has("ballot")) for (let y = 2024; y <= nextElectionYear(today) + 2; y += 2) add(ballotCard(y));
+  if (KINDS.has("ballot")) for (let y = 2024; y <= nextElectionYear(today) + 2; y += 2) add(ballotCard(y, today));
 
   for (const dir of new Set(jobs.map((j) => j.spec.path.split("/")[2]))) mkdirSync(new URL(`og/${dir}/`, OUT), { recursive: true });
   const { written, failed } = await draw(jobs);

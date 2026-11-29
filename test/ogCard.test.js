@@ -49,6 +49,8 @@ test("committee, state official (no photo) and On the ballot cards", () => {
   assert.equal(s.lines[0].en, "California State Senate, District 36");
   assert.match(s.alt.es, /^Tarjeta de Civic Atlas: .*partido R \(Republicano\)$/);
   assert.equal(ballotCard(2028).title, "On the ballot in 2028");
+  assert.equal(ballotCard(2028, today).lines[1].en, "With who holds each seat now");
+  assert.equal(ballotCard(2024, today).lines[1].en, "With who held each seat on election day");
   assert.equal(getLang(), "en");
 });
 
