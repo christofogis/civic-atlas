@@ -7,21 +7,7 @@
   "amendments": "https://www.archives.gov/founding-docs/amendments-11-27"
  },
  "retrieved": "2026-11-28",
- "batches": [
-  {
-   "id": "msgbatch_01BhhbRPkv1KzgN6XoWv7nTy",
-   "model": "claude-haiku-5-5",
-   "created_at": "2026-11-29T10:49:02.580Z",
-   "items": {
-    "r-summary-amend20": {
-     "kind": "r",
-     "part": "amend20",
-     "level": "summary",
-     "attempts": 2
-    }
-   }
-  }
- ],
+ "batches": [],
  "parts": [
   {
    "id": "preamble",
@@ -2601,17 +2587,16 @@
     "check_model": "claude-haiku-5-5"
    },
    "summary": {
-    "en": "This amendment sets when terms end and when Congress meets. It changes \"the first Monday in December\" in Article I, Section 4, Clause 2, and replaces Amendment XII's Vice-President rule.\n- Section 1: Presidential and vice-presidential terms end at noon January 20; congressional terms end at noon January 3.\n- Section 2: The Congress shall assemble at least once every year, beginning at noon on January 3, unless law sets another day.\n- Section 3: If the President elect dies before taking office, the Vice President elect becomes President. If no President qualifies in time, the Vice President elect acts as one.\n- Section 4: Congress may provide by law for certain deaths of persons from whom a choice may be made.\n- Section 5: Sections 1 and 2 take effect on October 15 following ratification.\n- Section 6: This article is inoperative unless ratified by three-fourths of the several States within seven years.",
-    "es": "Esta enmienda fija cuándo terminan los mandatos y cuándo se reúne el Congreso. Cambia \"the first Monday in December\" (\"el primer lunes de diciembre\") en el Artículo I, Sección 4, Cláusula 2, y reemplaza la regla del Vicepresidente en la Enmienda XII.\n- Sección 1: Los mandatos del Presidente y del Vicepresidente terminan al mediodía del 20 de enero; los del Congreso, al mediodía del 3 de enero.\n- Sección 2: El Congreso se reunirá al menos una vez cada año, comenzando al mediodía del 3 de enero, a menos que la ley fije otro día.\n- Sección 3: Si el Presidente electo muere antes de asumir, el Vicepresidente electo se convierte en Presidente. Si ningún Presidente califica a tiempo, el Vicepresidente electo actúa como tal.\n- Sección 4: El Congreso puede disponer por ley sobre ciertas muertes de personas entre las que se pueda hacer una elección.\n- Sección 5: Las Secciones 1 y 2 entran en vigor el 15 de octubre siguiente a la ratificación.\n- Sección 6: Este artículo no tendrá efecto a menos que sea ratificado por las legislaturas de tres cuartos de los Estados en un plazo de siete años.",
-    "status": "flagged",
-    "attempts": 1,
+    "en": "This amendment sets term end dates, yearly meetings, and succession rules.\n- Presidential and vice presidential terms end at noon on January 20; congressional terms end at noon on January 3, in the years they would otherwise have ended.\n- Congress must assemble at least once a year, beginning at noon on January 3, unless law sets another day.\n- If a President-elect dies before the term starts, the Vice President-elect becomes President. If no President is chosen or qualifies in time, the Vice President-elect acts until one qualifies. Congress may by law provide for cases where neither qualifies.\n- Congress may by law provide for deaths of persons the House or Senate may choose from, once that choice devolves on them.\n- Sections 1 and 2 take effect on October 15 after ratification.\n- The article is inoperative unless three-fourths of the several States ratify it within seven years from its submission.\n- It modifies 'the first Monday in December' in Article I, Section 4, Clause 2, and supersedes words in Amendment XII.",
+    "es": "Esta enmienda fija las fechas de fin de mandatos, la reunión anual del Congreso y las reglas de sucesión.\n- Los mandatos del Presidente y del Vicepresidente terminan al mediodía del 20 de enero; los de Senadores y Representantes, al mediodía del 3 de enero, en los años en que habrían terminado de otro modo.\n- El Congreso debe reunirse al menos una vez al año, comenzando al mediodía del 3 de enero, salvo que la ley fije otro día.\n- Si un Presidente electo muere antes del inicio de su mandato, el Vicepresidente electo se convierte en Presidente. Si no se elige o no toma posesión un Presidente a tiempo, el Vicepresidente electo actúa como Presidente hasta que uno tome posesión. El Congreso puede disponer por ley para los casos en que ninguno de los dos tome posesión.\n- El Congreso puede disponer por ley sobre la muerte de personas entre las que la Cámara de Representantes o el Senado pueden elegir, una vez que la elección les haya correspondido.\n- Las Secciones 1 y 2 entran en vigor el 15 de octubre posterior a la ratificación.\n- Este artículo no tendrá efecto salvo que las legislaturas de tres cuartos de los Estados lo ratifiquen dentro de siete años desde su presentación.\n- Modifica las palabras «the first Monday in December» del Artículo I, Sección 4, Cláusula 2, y sustituye palabras de la Enmienda XII.",
+    "status": "held",
+    "attempts": 2,
     "model": "claude-haiku-5-5",
-    "batch_id": "msgbatch_01Rkpz98KNS38DynhHMRdm5R",
+    "batch_id": "msgbatch_01BhhbRPkv1KzgN6XoWv7nTy",
     "text_hash": "c048cf5b553a82ad",
     "check_notes": [
-     "Section 3 (English and Spanish): \"If no President qualifies in time, the Vice President elect acts as one\" / \"Si ningún Presidente califica a tiempo, el Vicepresidente electo actúa como tal\" — The text says the Vice President elect acts \"until a President shall have qualified,\" a limit the summary leaves out. It also covers the case where a President \"shall not have been chosen\" before the term begins, not only the case of failing to qualify in time.",
-     "Section 6 (English and Spanish): \"within seven years\" / \"en un plazo de siete años\" — The text says \"within seven years from the date of its submission.\" The summary leaves out the starting point for the seven years.",
-     "Section 4 (English and Spanish): \"Congress may provide by law for certain deaths of persons from whom a choice may be made\" / \"El Congreso puede disponer por ley sobre ciertas muertes de personas entre las que se pueda hacer una elección\" — The text limits this to deaths of persons from whom the House (choosing a President) or the Senate (choosing a Vice President) may choose, and only \"whenever the right of choice shall have devolved upon them.\" The summary omits the House/Senate distinction and the devolution condition."
+     "\"three-fourths of the several States ratify it within seven years from its submission\" — The text says the article is inoperative unless it is ratified by the legislatures of three-fourths of the several States, within seven years from the date of its submission. The summary names the States as the ratifying body and leaves out the legislatures.",
+     "\"Este artículo no tendrá efecto salvo que las legislaturas de tres cuartos de los Estados lo ratifiquen\" — The Spanish names the legislatures, but the English summary does not, so the two versions differ on who does the ratifying."
     ],
     "check_model": "claude-haiku-5-5"
    }
