@@ -1343,7 +1343,6 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 }
 
 /* "House district lines change": old and new outlines, told apart by line style and a worded legend. */
-.new-district h3 { margin: 0 0 6px; }
 .new-district p { margin: 6px 0; }
 .new-district-map { margin: 10px 0 4px; max-width: 420px; }
 .new-district-map > svg { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }

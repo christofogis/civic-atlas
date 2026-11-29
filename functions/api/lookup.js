@@ -8,6 +8,7 @@
 // map. The point is not logged or put in saved or shared links.
 import { congressOn } from "../../lib/congress.js";
 import { districtsFromGeocodio } from "../../lib/geocodio.js";
+import { GEOCODIO_CD120 } from "../../lib/redistrict.js";
 import { isCheckRequest, verifyTurnstile } from "../../lib/turnstile.js";
 import { stateDistrictsFromGeocodio } from "../../lib/stateleg.js";
 import { boeFor, localFor, officialsFor } from "../../lib/officials.js";
@@ -43,7 +44,10 @@ export async function onRequestGet({ request, env }) {
   // Ask for the districts of the Congress in session by date (cd119, then cd120 from Jan 3,
   // 2027) rather than Geocodio's default, so the map can't switch ahead of or behind our data.
   const congressNow = congressOn(asOf ?? new Date());
-  const fields = `fields=cd${congressNow},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
+  // Option (a), off unless GEOCODIO_CD120: also ask for the next lines while they're ahead (one more
+  // billed lookup per request). Our map files have next lines only for the 120th.
+  const askNext = GEOCODIO_CD120 && congressNow === 119;
+  const fields = `fields=cd${congressNow}${askNext ? `,cd${congressNow + 1}` : ""},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
   // Five decimal places is about a meter: plenty for districts, and no more precise than needed.
   const geo = await fetch(byPoint
     ? `https://api.geocod.io/v2.1/reverse?q=${lat.toFixed(5)},${lng.toFixed(5)}&${fields}`
@@ -52,7 +56,7 @@ export async function onRequestGet({ request, env }) {
   if (!geo.ok) return json({ error: "The address service is unavailable. Try again shortly." }, 502);
 
   const geoJson = await geo.json();
-  const place = districtsFromGeocodio(geoJson);
+  const place = districtsFromGeocodio(geoJson, askNext ? congressNow : null);
   if (!place?.state) return json({ error: byPoint ? "That location couldn't be used." : "That address couldn't be found." }, 404);
   const load = env.ASSETS ? async (path) => (await env.ASSETS.fetch(new URL(path, request.url))).json() : null;
   const local = await localFor(geoJson, byPoint ? { lat, lng } : null, load);
@@ -61,6 +65,8 @@ export async function onRequestGet({ request, env }) {
 
   const approximate = place.districts.length > 1 || !["rooftop", "range_interpolation", "point"].includes(place.accuracy_type);
   const point = await pointForNewLines(place.state, congressNow, approximate, byPoint ? { lat, lng } : geoJson.results?.[0]?.location, load);
+  // With option (a), the next Congress's district(s) from Geocodio, in the same changed states only.
+  const nextDistricts = askNext && point ? districtsFromGeocodio(geoJson, congressNow + 1)?.districts ?? null : null;
 
   try {
     return json({ ...(await officialsFor({
@@ -68,7 +74,7 @@ export async function onRequestGet({ request, env }) {
       stateDistricts, local,
       asOf,
       approximate,
-    })), ...(point ? { point } : {}) });
+    })), ...(point ? { point } : {}), ...(nextDistricts?.length ? { next_districts: nextDistricts } : {}) });
   } catch {
     return json({ error: "Couldn't load officials right now. Try again shortly." }, 502);
   }

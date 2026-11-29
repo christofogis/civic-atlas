@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { feature } from "topojson-client";
-import { nextDistrict, metersToOutline, districtLabel, NEAR_LINE_M } from "../lib/redistrict.js";
+import { nextDistrict, metersToOutline, districtLabel, tigerFile, GEOCODIO_CD120, NEAR_LINE_M } from "../lib/redistrict.js";
+import { districtsFromGeocodio } from "../lib/geocodio.js";
 
 // Two districts side by side along longitude -118 (near Los Angeles): CA-45 west, CA-46 east.
 const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
@@ -63,4 +64,33 @@ test("works on the real 120th Congress file for California", () => {
   const r = nextDistrict({ ...base, districtsNow: [7], features: fc.features, point: { lat: 38.5767, lng: -121.4934 } });
   assert.ok(["known", "near_line"].includes(r.kind), JSON.stringify(r));
   if (r.kind === "known") assert.ok(r.next >= 1 && r.next <= 52);
+});
+
+test("option (a): Geocodio's next district decides, without a point or polygons", () => {
+  assert.equal(GEOCODIO_CD120, false); // off until Chris decides on the cost
+  assert.deepEqual(nextDistrict({ ...base, features: [], exactNext: [41] }), { kind: "known", state: "CA", now: 45, next: 41, same: false });
+  assert.equal(nextDistrict({ ...base, exactNext: [45] }).same, true);
+  // No near-line hedge: a point on the line still takes Geocodio's answer.
+  assert.equal(nextDistrict({ ...base, point: { lat: 33.9, lng: -118.0005 }, exactNext: [46] }).kind, "known");
+  assert.equal(nextDistrict({ ...base, exactNext: [41, 42] }).kind, "needs_address");
+  assert.equal(nextDistrict({ ...base, approximate: true, exactNext: [41] }).kind, "needs_address");
+  assert.equal(nextDistrict({ ...base, state: "NY", exactNext: [41] }), null);
+});
+
+test("the state's TIGER/Line file name and address", () => {
+  assert.deepEqual(tigerFile("CA"), { name: "tl_2026_06_cd120", url: "https://www2.census.gov/geo/tiger/TIGER2026/CD/tl_2026_06_cd120.zip" });
+  assert.equal(tigerFile("TX").name, "tl_2026_48_cd120");
+  assert.equal(tigerFile("ZZ"), null);
+});
+
+test("Geocodio's cd119 and cd120 in one response are told apart by Congress", () => {
+  const json = { results: [{ address_components: { state: "CA" }, accuracy_type: "rooftop", fields: { congressional_districts: [
+    { district_number: 45, congress_number: "119th", proportion: 1 },
+    { district_number: 41, congress_number: "120th", proportion: 1 },
+  ] } }] };
+  assert.deepEqual(districtsFromGeocodio(json, 119).districts, [45]);
+  assert.deepEqual(districtsFromGeocodio(json, 120).districts, [41]);
+  assert.equal(districtsFromGeocodio(json, 120).congress, 120);
+  // Without a Congress, unchanged behavior (one field requested).
+  assert.deepEqual(districtsFromGeocodio({ results: [{ address_components: { state: "CA" }, fields: { congressional_districts: [{ district_number: 45 }] } }] }).districts, [45]);
 });
