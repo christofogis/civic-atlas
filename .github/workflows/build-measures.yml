@@ -29,4 +29,4 @@ jobs:
           git config user.name "civic-atlas bot"
           git config user.email "christofogis@users.noreply.github.com"
           git add public/data/measures
-          git diff --cached --quiet || (git commit -m "Ballot measures rebuilt from official documents" && git push)
+          git diff --cached --quiet || (git commit -m "Ballot measures rebuilt from official documents" && git pull --rebase -q && git push)

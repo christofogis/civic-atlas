@@ -59,4 +59,4 @@ jobs:
           git config user.name "civic-atlas bot"
           git config user.email "christofogis@users.noreply.github.com"
           git add data/constitution/us.json
-          git diff --cached --quiet || (git commit -m "Constitution summaries written and checked (AI)" && git push)
+          git diff --cached --quiet || (git commit -m "Constitution summaries written and checked (AI)" && git pull --rebase -q && git push)
