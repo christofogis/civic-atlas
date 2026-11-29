@@ -47,7 +47,10 @@ export async function onRequestGet({ request, env }) {
   // Option (a), off unless GEOCODIO_CD120: also ask for the next lines while they're ahead (one more
   // billed lookup per request). Our map files have next lines only for the 120th.
   const askNext = GEOCODIO_CD120 && congressNow === 119;
-  const fields = `fields=cd${congressNow}${askNext ? `,cd${congressNow + 1}` : ""},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
+  // Geocodio returns one Congress's districts per call even when asked for two (checked live
+  // Nov 29, 2026: fields=cd119,cd120 came back with 119th districts only), so the next lines take a
+  // second call, made below only in a changed state with a precise point.
+  const fields = `fields=cd${congressNow},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
   // Five decimal places is about a meter: plenty for districts, and no more precise than needed.
   const geo = await fetch(byPoint
     ? `https://api.geocod.io/v2.1/reverse?q=${lat.toFixed(5)},${lng.toFixed(5)}&${fields}`
@@ -66,7 +69,16 @@ export async function onRequestGet({ request, env }) {
   const approximate = place.districts.length > 1 || !["rooftop", "range_interpolation", "point"].includes(place.accuracy_type);
   const point = await pointForNewLines(place.state, congressNow, approximate, byPoint ? { lat, lng } : geoJson.results?.[0]?.location, load);
   // With option (a), the next Congress's district(s) from Geocodio, in the same changed states only.
-  const nextDistricts = askNext && point ? districtsFromGeocodio(geoJson, congressNow + 1)?.districts ?? null : null;
+  // A reverse lookup at the same (unrounded) point, asking only for the next Congress's district:
+  // two more billed lookups (the point plus one field), and only in the nine changed states.
+  let nextDistricts = null;
+  if (askNext && point) {
+    const at = byPoint ? { lat, lng } : geoJson.results?.[0]?.location;
+    try {
+      const next = await fetch(`https://api.geocod.io/v2.1/reverse?q=${at.lat.toFixed(5)},${at.lng.toFixed(5)}&fields=cd${congressNow + 1}&limit=1&api_key=${env.GEOCODIO_API_KEY}`);
+      if (next.ok) nextDistricts = districtsFromGeocodio(await next.json(), congressNow + 1)?.districts ?? null;
+    } catch { nextDistricts = null; }   // the browser's polygon test answers instead
+  }
 
   try {
     return json({ ...(await officialsFor({
