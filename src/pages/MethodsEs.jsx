@@ -255,6 +255,30 @@ export default function MethodsEs() {
         glosarios de Congress.gov y del Senado en palabras sencillas.
       </p>
 
+      <h2 id="constitution">La página de la Constitución</h2>
+      <p>
+        La <Link to="/constitution">página de la Constitución</Link> muestra el texto completo, dividido en el
+        Preámbulo, cada sección de los Artículos I a VII y cada una de las 27 enmiendas. Las palabras son las
+        transcripciones de los Archivos Nacionales de la Constitución, la Carta de Derechos y las Enmiendas XI a XXVII,
+        en inglés y con su ortografía, mayúsculas y puntuación originales (como "defence" y "chuse"); las cláusulas se
+        numeran cuando una sección tiene más de un párrafo. Las fechas de ratificación son las que dan los Archivos
+        Nacionales. Cuando una enmienda posterior cambió palabras de una parte anterior, la página marca esas palabras
+        y nombra la enmienda tal como lo hacen los Archivos Nacionales, sin decir nada sobre lo que significa el cambio.
+      </p>
+      <p>
+        Cada parte tiene un resumen hecho por IA de lo que dicen sus palabras y una versión más sencilla ("Explícalo
+        fácil"), en inglés y en español, escritos una sola vez por Claude Haiku con las mismas instrucciones escritas para
+        todas las partes: quién debe, puede o no puede hacer qué, como lo dice el texto ("shall" sigue siendo
+        "debe"); los números y grupos del propio texto; todos los elementos de una lista o ninguno; y nada de
+        propósito, importancia, historia, interpretaciones de los tribunales, ejemplos actuales, analogías ni palabras
+        que juzguen. Para una enmienda que cambió texto anterior, el resumen puede decir qué cambió, usando solo las
+        palabras de ambas partes. Una segunda solicitud verifica cada uno contra el texto literal y enumera todo lo que el
+        texto no respalda; un resumen señalado se reescribe una vez y se verifica de nuevo, y si vuelve a fallar no se
+        muestra. Solo se muestran los resúmenes que pasan, y solo mientras el texto del que se escribieron no cambie.
+        Una parte sin resumen muestra su texto original abierto. Cómo han interpretado los tribunales cada parte se
+        deja a la Constitución Anotada (Biblioteca del Congreso), enlazada desde cada parte.
+      </p>
+
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
       <p>
         Las etapas en la parte superior de la página de un proyecto se construyen a partir de la lista oficial de acciones
@@ -323,6 +347,29 @@ export default function MethodsEs() {
         guardada en este dispositivo) también enlaza a las páginas de la Secretaría de Estado para inscribirse en línea,
         consultar el estado de la inscripción y preinscribirse. Se comprobó que esos enlaces respondían en noviembre de
         2026. Los enlaces propios de otros estados se agregarán solo desde fuentes oficiales.
+      </p>
+
+      <h2 id="my-ballot">Su boleta de 2028</h2>
+      <p>
+        Su boleta de 2028 muestra cada contienda y medida estatal en la que votará en 2028, por elección (en California, la
+        primaria del 7 de marzo y la general del 7 de noviembre), en el orden de las boletas de California: Presidente,
+        Senado de EE. UU., Cámara de EE. UU., Senado estatal, Asamblea, luego los cargos del condado y la ciudad, y luego las
+        medidas. Se arma con los números de distrito de la última búsqueda en este dispositivo; la dirección nunca se guarda
+        ni se envía a ningún lugar nuevo, y la dirección de la página no lleva nada personal. Qué escaños están en la boleta
+        sale de las mismas reglas que En la boleta: la fecha de fin del período de cada funcionario, el calendario de
+        períodos de la Constitución de California (los 80 escaños de la Asamblea; los distritos impares del Senado estatal
+        en los años presidenciales) y las fechas de los períodos del Condado de Orange y de las ciudades. Cada contienda
+        muestra quién ocupa el escaño ahora, nunca una lista de candidatos: los candidatos se conocen solo cuando cierra la
+        inscripción y la oficina electoral los certifica. Un escaño cuyo titular para esta boleta aún no asume (los miembros
+        de la Cámara elegidos en 2026 asumen el 3 de enero de 2027; los de la Asamblea, el 7 de diciembre de 2026) indica
+        cuándo se mostrará. California y otros ocho estados cambian sus distritos del Congreso para el 120.º Congreso, así
+        que una búsqueda hecha con los límites anteriores pide buscar de nuevo en lugar de adivinar el nuevo distrito. Las
+        fechas límite y de inscripción de candidatos se muestran solo cuando la Secretaría de Estado o el Registro de
+        Votantes del condado las publican; al 28 de noviembre de 2026 ninguno había publicado fechas de 2028, y la página
+        lo dice. Las reglas que muestra (la fecha límite de inscripción de 15 días, la inscripción el mismo día, el voto por
+        correo y la preinscripción a los 16 años) siguen las páginas de esas oficinas y las enlazan. Fuera de California, la
+        página muestra las contiendas federales con el mismo diseño y dice que las contiendas estatales y locales aún no
+        están cubiertas.
       </p>
 
       <h2 id="ca-results">Resultados electorales de California</h2>

@@ -255,6 +255,29 @@ export default function Methods() {
         the procedure only and follow the Congress.gov and Senate glossaries in plain words.
       </p>
 
+      <h2 id="constitution">The Constitution page</h2>
+      <p>
+        The <Link to="/constitution">Constitution page</Link> shows the full text, split into the Preamble, each
+        section of Articles I to VII and each of the 27 amendments. The words are the National Archives
+        transcriptions of the Constitution, the Bill of Rights and Amendments XI to XXVII, with their original
+        spelling, capitalization and punctuation (such as "defence" and "chuse"); clauses are numbered where a
+        section has more than one paragraph. Ratification dates are the ones the National Archives gives. Where a
+        later amendment changed words of an earlier part, the page marks those words and names the amendment
+        exactly as the National Archives marks them, and says nothing about what the change means.
+      </p>
+      <p>
+        Each part has an AI summary of what its words say and a simpler "Explain it simply" version, in English and
+        Spanish, written once by Claude Haiku with the same written instructions for every part: who must, may or may
+        not do what, as the text says it ("shall" stays "must"); the text's own numbers and groups; every item of a
+        list or none; and no purpose, importance, history, court readings, present-day examples, analogies or
+        judging words. For an amendment that changed earlier text, the summary may say what it changed, using only
+        the words of both parts. A second request checks each one against the verbatim text and lists anything the
+        text doesn't support; a flagged summary is rewritten once and checked again, and if it still fails it is not
+        shown. Only summaries that pass are shown, and only while the text they were written from is unchanged.
+        A part without one shows its original text open. How courts have interpreted each part is left to the
+        Constitution Annotated (Library of Congress), linked from every part.
+      </p>
+
       <h2 id="bill-stage">Where a bill stands</h2>
       <p>
         The track at the top of a bill page is built from the bill's official action list in GovInfo Bill Status. Each
@@ -318,6 +341,27 @@ export default function Methods() {
         (from a lookup saved on this device) it also links to the Secretary of State's online registration, registration
         status and pre-registration pages. Those links were checked to respond in November 2026. Other states' own links
         will be added only from official sources.
+      </p>
+
+      <h2 id="my-ballot">Your 2028 ballot</h2>
+      <p>
+        Your 2028 ballot lists every contest and statewide measure a visitor will vote on in 2028, grouped by election
+        (in California, the March 7 primary and the November 7 general), in the order California ballots list them:
+        President, U.S. Senate, U.S. House, state Senate, Assembly, then county and city offices, then measures. It is
+        built from the district numbers of the visitor's last lookup on this device; the address is never stored or sent
+        anywhere new, and nothing personal goes in the page's address. Which seats are up comes from the same rules as
+        On the ballot: each official's term end date, the California Constitution's term calendar (all 80 Assembly seats;
+        odd-numbered state Senate districts in presidential years), and the Orange County and city term dates on file.
+        Each contest shows who holds the seat now, never a list of candidates: candidates are known only once filing
+        closes and the election office certifies them. A seat whose holder for this ballot hasn't taken office yet (House
+        members elected in 2026 take office on January 3, 2027; Assembly members on December 7, 2026) says when it will be
+        shown. California and eight other states redraw congressional districts for the 120th Congress, so a lookup made
+        on the earlier lines asks the visitor to look up again rather than guessing the new district. Deadlines and filing
+        dates are shown only once the Secretary of State or the county Registrar publishes them; as of November 28, 2026
+        neither had published any 2028 dates, and the page says so. The rules it lists (the 15-day registration deadline,
+        same-day registration, vote by mail, pre-registration at 16) are quoted from those offices' pages and linked.
+        Outside California, the page shows the federal contests in the same layout and says that state and local contests
+        aren't covered yet.
       </p>
 
       <h2 id="ca-results">California election results</h2>
