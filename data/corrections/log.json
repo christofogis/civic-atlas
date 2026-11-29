@@ -2,6 +2,31 @@
   "about": "Public corrections log, shown at /corrections (newest first) and published as /data/corrections.json. One entry for each fix that changed a fact the site showed the public. 'shown' is what the site showed, 'now' what it shows after the fix, in plain words, without overstating. cause: code (our own code or AI text), upstream (a dataset we read, such as congress-legislators or Open States, differed from the official record) or source (the official record itself was wrong and was later corrected). Each entry links its commit(s) and the official source. Leadership corrections to congress-legislators are added automatically from data/corrections/leadership.json. Add an entry here in the same commit as the fix.",
   "entries": [
     {
+      "id": "constitution-summaries-order",
+      "date": "2026-11-28",
+      "area": "ai",
+      "shown": {
+        "en": "Of the first AI summaries on the Constitution page, 40 of 52 passed the automatic check and were shown from Nov 28, 2026; reading them found that the Second Amendment's summary put the right before the militia clause (the reverse of the text) and added remarks on its wording.",
+        "es": "De los primeros resúmenes con IA de la página de la Constitución, 40 de 52 pasaron la revisión automática y se mostraron desde el 28 de noviembre de 2026; al leerlos se encontró que el resumen de la Segunda Enmienda ponía el derecho antes de la cláusula sobre la milicia (al revés que el texto) y agregaba comentarios sobre su redacción."
+      },
+      "now": {
+        "en": "The rules for writing and checking these summaries now require following the text's order, naming every right, protection, prohibition and power a part states, and no remarks on wording; every part is being rewritten and checked again under these rules, and this entry will say when that is done.",
+        "es": "Las reglas para escribir y revisar estos resúmenes ahora exigen seguir el orden del texto, nombrar cada derecho, protección, prohibición y facultad que establece una parte, y no comentar la redacción; cada parte se está reescribiendo y revisando de nuevo con estas reglas, y esta entrada dirá cuándo termine."
+      },
+      "cause": "code",
+      "commits": [
+        "70a5515b36aa",
+        "1c5bfc5b8b66"
+      ],
+      "sources": [
+        {
+          "label": "Bill of Rights transcription (National Archives)",
+          "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+        }
+      ],
+      "page": "/constitution"
+    },
+    {
       "id": "state-photo-sources",
       "date": "2026-11-28",
       "area": "state",
@@ -14,8 +39,16 @@
         "es": "Solo se muestran fotos alojadas en un sitio del gobierno, y nadie tiene foto en una cámara donde la cobertura de fotos de los dos partidos difiere en más de 20 puntos."
       },
       "cause": "upstream",
-      "commits": ["2960e0d11c50", "52b57274ab10"],
-      "sources": [{ "label": "Open States people data", "url": "https://github.com/openstates/people" }]
+      "commits": [
+        "2960e0d11c50",
+        "52b57274ab10"
+      ],
+      "sources": [
+        {
+          "label": "Open States people data",
+          "url": "https://github.com/openstates/people"
+        }
+      ]
     },
     {
       "id": "ai-summaries-audit-2026-11",
@@ -30,10 +63,20 @@
         "es": "Los ocho se retiraron y se devolvieron para reescribirlos. Las reglas para escribir y revisar resúmenes ahora exigen nombrar todos los proyectos de esa lista o ninguno, y dar un título solo entre comillas, como título."
       },
       "cause": "code",
-      "commits": ["17d9562e5097", "b5f42c324fe7", "b19504eea098"],
+      "commits": [
+        "17d9562e5097",
+        "b5f42c324fe7",
+        "b19504eea098"
+      ],
       "sources": [
-        { "label": "H.Res. 951 (119th Congress), Congress.gov", "url": "https://www.congress.gov/bill/119th-congress/house-resolution/951" },
-        { "label": "H.R. 2913 (119th Congress), Congress.gov", "url": "https://www.congress.gov/bill/119th-congress/house-bill/2913" }
+        {
+          "label": "H.Res. 951 (119th Congress), Congress.gov",
+          "url": "https://www.congress.gov/bill/119th-congress/house-resolution/951"
+        },
+        {
+          "label": "H.R. 2913 (119th Congress), Congress.gov",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/2913"
+        }
       ]
     },
     {
@@ -49,8 +92,15 @@
         "es": "Cada votación nominal lleva la fecha del día en Washington en que se realizó."
       },
       "cause": "code",
-      "commits": ["2a68f3a417cb"],
-      "sources": [{ "label": "House roll call 25, 2023 (Clerk of the House)", "url": "https://clerk.house.gov/Votes/202325" }]
+      "commits": [
+        "2a68f3a417cb"
+      ],
+      "sources": [
+        {
+          "label": "House roll call 25, 2023 (Clerk of the House)",
+          "url": "https://clerk.house.gov/Votes/202325"
+        }
+      ]
     },
     {
       "id": "gaetz-119th-attendance",
@@ -65,8 +115,15 @@
         "es": "Las cifras de votación se muestran solo para un Congreso en el que el miembro sirvió. La votación misma sigue listada como se registró."
       },
       "cause": "code",
-      "commits": ["6d6a73237bfc"],
-      "sources": [{ "label": "House roll call 1, 2025 (Clerk of the House)", "url": "https://clerk.house.gov/Votes/20251" }],
+      "commits": [
+        "6d6a73237bfc"
+      ],
+      "sources": [
+        {
+          "label": "House roll call 1, 2025 (Clerk of the House)",
+          "url": "https://clerk.house.gov/Votes/20251"
+        }
+      ],
       "page": "/member/G000578"
     },
     {
@@ -82,10 +139,18 @@
         "es": "Ambas elecciones especiales aparecen en sus años."
       },
       "cause": "code",
-      "commits": ["4a76be1e77a6"],
+      "commits": [
+        "4a76be1e77a6"
+      ],
       "sources": [
-        { "label": "Pete Ricketts, Biographical Directory of the U.S. Congress", "url": "https://bioguide.congress.gov/search/bio/R000618" },
-        { "label": "Ashley Moody, Biographical Directory of the U.S. Congress", "url": "https://bioguide.congress.gov/search/bio/M001244" }
+        {
+          "label": "Pete Ricketts, Biographical Directory of the U.S. Congress",
+          "url": "https://bioguide.congress.gov/search/bio/R000618"
+        },
+        {
+          "label": "Ashley Moody, Biographical Directory of the U.S. Congress",
+          "url": "https://bioguide.congress.gov/search/bio/M001244"
+        }
       ],
       "page": "/on-the-ballot?year=2026"
     },
@@ -102,10 +167,18 @@
         "es": "Las páginas dicen que la votación para anular el veto fracasó y que el veto se mantiene."
       },
       "cause": "code",
-      "commits": ["090bfecc3a55"],
+      "commits": [
+        "090bfecc3a55"
+      ],
       "sources": [
-        { "label": "House roll call 8, 2026 (Clerk of the House)", "url": "https://clerk.house.gov/Votes/20268" },
-        { "label": "House roll call 9, 2026 (Clerk of the House)", "url": "https://clerk.house.gov/Votes/20269" }
+        {
+          "label": "House roll call 8, 2026 (Clerk of the House)",
+          "url": "https://clerk.house.gov/Votes/20268"
+        },
+        {
+          "label": "House roll call 9, 2026 (Clerk of the House)",
+          "url": "https://clerk.house.gov/Votes/20269"
+        }
       ],
       "page": "/bill/119/hr/504"
     },
@@ -122,8 +195,16 @@
         "es": "El total de cada comité en el ciclo viene del archivo masivo de la FEC de contribuciones de comités a candidatos."
       },
       "cause": "code",
-      "commits": ["e6c8b54e9191", "604da9eaa277"],
-      "sources": [{ "label": "FEC bulk data: contributions from committees to candidates", "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data" }],
+      "commits": [
+        "e6c8b54e9191",
+        "604da9eaa277"
+      ],
+      "sources": [
+        {
+          "label": "FEC bulk data: contributions from committees to candidates",
+          "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data"
+        }
+      ],
       "page": "/member/C001088"
     },
     {
@@ -139,10 +220,18 @@
         "es": "Cuando el nombre de un proyecto aparece junto a su número, el número se vincula solo si el nombre coincide con el título de ese proyecto. Los vínculos guardados se revisan a medida que se vuelve a leer cada informe."
       },
       "cause": "code",
-      "commits": ["3e9cc4d48fa5"],
+      "commits": [
+        "3e9cc4d48fa5"
+      ],
       "sources": [
-        { "label": "LDA.gov lobbying disclosures", "url": "https://lda.gov/" },
-        { "label": "Equality Act, H.R. 15 (118th Congress), Congress.gov", "url": "https://www.congress.gov/bill/118th-congress/house-bill/15" }
+        {
+          "label": "LDA.gov lobbying disclosures",
+          "url": "https://lda.gov/"
+        },
+        {
+          "label": "Equality Act, H.R. 15 (118th Congress), Congress.gov",
+          "url": "https://www.congress.gov/bill/118th-congress/house-bill/15"
+        }
       ]
     },
     {
@@ -158,8 +247,16 @@
         "es": "Los 18 asuntos suplementarios son asuntos propios, cada uno con las votaciones que las actas registran para él."
       },
       "cause": "code",
-      "commits": ["922823d1f691", "4619dac330ea"],
-      "sources": [{ "label": "Board of Supervisors minutes, Oct 27, 2026 (County of Orange)", "url": "https://ocagendaext.oc.gov/ExtDocViewer/89d6e8b9-5fe6-4874-92b0-2849cacde37a" }],
+      "commits": [
+        "922823d1f691",
+        "4619dac330ea"
+      ],
+      "sources": [
+        {
+          "label": "Board of Supervisors minutes, Oct 27, 2026 (County of Orange)",
+          "url": "https://ocagendaext.oc.gov/ExtDocViewer/89d6e8b9-5fe6-4874-92b0-2849cacde37a"
+        }
+      ],
       "page": "/local/ca-orange"
     },
     {
@@ -175,8 +272,15 @@
         "es": "Los períodos consecutivos en el mismo cargo se cuentan juntos: Gavin Newsom y Eleni Kounalakis desde el 7 de enero de 2019, Rob Bonta desde el 23 de abril de 2021 y Shirley Weber desde el 29 de enero de 2021."
       },
       "cause": "code",
-      "commits": ["19c2ec8fc226"],
-      "sources": [{ "label": "Open States: California executive officers", "url": "https://github.com/openstates/people/tree/main/data/ca/executive" }]
+      "commits": [
+        "19c2ec8fc226"
+      ],
+      "sources": [
+        {
+          "label": "Open States: California executive officers",
+          "url": "https://github.com/openstates/people/tree/main/data/ca/executive"
+        }
+      ]
     },
     {
       "id": "ca-vacant-seats",
@@ -191,10 +295,18 @@
         "es": "El escaño aparece con una nota de que no hay nadie listado y de que puede estar vacante o en espera de un nuevo miembro."
       },
       "cause": "code",
-      "commits": ["1194bb99725c"],
+      "commits": [
+        "1194bb99725c"
+      ],
       "sources": [
-        { "label": "California State Senate: senators", "url": "https://www.senate.ca.gov/senators" },
-        { "label": "California State Assembly: members", "url": "https://www.assembly.ca.gov/assemblymembers" }
+        {
+          "label": "California State Senate: senators",
+          "url": "https://www.senate.ca.gov/senators"
+        },
+        {
+          "label": "California State Assembly: members",
+          "url": "https://www.assembly.ca.gov/assemblymembers"
+        }
       ]
     },
     {
@@ -210,10 +322,18 @@
         "es": "Cada tramo se muestra con sus fechas, y las páginas de proyectos usan el partido que el patrocinador o copatrocinador tenía ese día."
       },
       "cause": "code",
-      "commits": ["90edee17daf1"],
+      "commits": [
+        "90edee17daf1"
+      ],
       "sources": [
-        { "label": "Kevin Kiley, Biographical Directory of the U.S. Congress", "url": "https://bioguide.congress.gov/search/bio/K000401" },
-        { "label": "Joe Manchin III, Biographical Directory of the U.S. Congress", "url": "https://bioguide.congress.gov/search/bio/M001183" }
+        {
+          "label": "Kevin Kiley, Biographical Directory of the U.S. Congress",
+          "url": "https://bioguide.congress.gov/search/bio/K000401"
+        },
+        {
+          "label": "Joe Manchin III, Biographical Directory of the U.S. Congress",
+          "url": "https://bioguide.congress.gov/search/bio/M001183"
+        }
       ],
       "page": "/member/K000401"
     },
@@ -230,8 +350,16 @@
         "es": "Se leen todas las elecciones de 2028 de las listas estatales, SB 895 aparece para el 7 de marzo de 2028 y cada medida muestra su elección."
       },
       "cause": "code",
-      "commits": ["4cac0aecb8d5", "fd3369b4fd37"],
-      "sources": [{ "label": "California Secretary of State: qualified statewide ballot measures", "url": "https://www.sos.ca.gov/elections/ballot-measures/qualified-ballot-measures" }],
+      "commits": [
+        "4cac0aecb8d5",
+        "fd3369b4fd37"
+      ],
+      "sources": [
+        {
+          "label": "California Secretary of State: qualified statewide ballot measures",
+          "url": "https://www.sos.ca.gov/elections/ballot-measures/qualified-ballot-measures"
+        }
+      ],
       "page": "/measures"
     },
     {
@@ -247,11 +375,25 @@
         "es": "Las cifras de dinero dicen \"en el ciclo electoral 2025–2026\"; la etiqueta de tamaño coincide con la de la FEC; esas entradas ya no aparecen como empleadores; los nombres se leen como se presentaron; y la página explica cómo se deciden los escaños de supervisor, con un enlace a los resultados del Registro de Votantes."
       },
       "cause": "code",
-      "commits": ["e6c8b54e9191", "82a2491ee10e", "686bf6474955", "1edf46a795aa"],
+      "commits": [
+        "e6c8b54e9191",
+        "82a2491ee10e",
+        "686bf6474955",
+        "1edf46a795aa"
+      ],
       "sources": [
-        { "label": "FEC: campaign finance data", "url": "https://www.fec.gov/data/" },
-        { "label": "Senate financial disclosures (eFD)", "url": "https://efdsearch.senate.gov/" },
-        { "label": "Orange County Registrar of Voters", "url": "https://www.ocvote.gov/" }
+        {
+          "label": "FEC: campaign finance data",
+          "url": "https://www.fec.gov/data/"
+        },
+        {
+          "label": "Senate financial disclosures (eFD)",
+          "url": "https://efdsearch.senate.gov/"
+        },
+        {
+          "label": "Orange County Registrar of Voters",
+          "url": "https://www.ocvote.gov/"
+        }
       ]
     },
     {
@@ -267,8 +409,15 @@
         "es": "Para una elección pasada, solo se listan las personas que ocupaban cada escaño el día de la elección."
       },
       "cause": "code",
-      "commits": ["4342671d5cc1"],
-      "sources": [{ "label": "U.S. Senate: senators by class", "url": "https://www.senate.gov/senators/index.htm" }],
+      "commits": [
+        "4342671d5cc1"
+      ],
+      "sources": [
+        {
+          "label": "U.S. Senate: senators by class",
+          "url": "https://www.senate.gov/senators/index.htm"
+        }
+      ],
       "page": "/on-the-ballot?year=2026"
     },
     {
@@ -284,8 +433,15 @@
         "es": "Muestra 435 escaños y cuántos están vacantes."
       },
       "cause": "code",
-      "commits": ["a52587a0a1c7"],
-      "sources": [{ "label": "Clerk of the House: House membership", "url": "https://clerk.house.gov/Members" }],
+      "commits": [
+        "a52587a0a1c7"
+      ],
+      "sources": [
+        {
+          "label": "Clerk of the House: House membership",
+          "url": "https://clerk.house.gov/Members"
+        }
+      ],
       "page": "/government"
     },
     {
@@ -301,8 +457,15 @@
         "es": "Los títulos cortos se leen del registro de la Biblioteca del Congreso para unos 30,000 proyectos."
       },
       "cause": "code",
-      "commits": ["7f489565a381"],
-      "sources": [{ "label": "GovInfo Bill Status bulk data", "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS" }],
+      "commits": [
+        "7f489565a381"
+      ],
+      "sources": [
+        {
+          "label": "GovInfo Bill Status bulk data",
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS"
+        }
+      ],
       "page": "/bills"
     },
     {
@@ -318,8 +481,16 @@
         "es": "Cada una está vinculada a su proyecto mediante el documento enmendado que figura en el registro del Senado."
       },
       "cause": "code",
-      "commits": ["e5d0b77a1476", "a81bfe70f6e5"],
-      "sources": [{ "label": "U.S. Senate roll call votes", "url": "https://www.senate.gov/legislative/votes_new.htm" }],
+      "commits": [
+        "e5d0b77a1476",
+        "a81bfe70f6e5"
+      ],
+      "sources": [
+        {
+          "label": "U.S. Senate roll call votes",
+          "url": "https://www.senate.gov/legislative/votes_new.htm"
+        }
+      ],
       "page": "/bill/119/hr/1"
     },
     {
@@ -335,10 +506,18 @@
         "es": "Se agregaron las 1,241 votaciones de la Cámara y las 691 del Senado del 118.º Congreso y se recalcularon las cifras."
       },
       "cause": "code",
-      "commits": ["4ab8967a82e5"],
+      "commits": [
+        "4ab8967a82e5"
+      ],
       "sources": [
-        { "label": "Clerk of the House: roll call votes", "url": "https://clerk.house.gov/Votes" },
-        { "label": "U.S. Senate roll call votes", "url": "https://www.senate.gov/legislative/votes_new.htm" }
+        {
+          "label": "Clerk of the House: roll call votes",
+          "url": "https://clerk.house.gov/Votes"
+        },
+        {
+          "label": "U.S. Senate roll call votes",
+          "url": "https://www.senate.gov/legislative/votes_new.htm"
+        }
       ],
       "page": "/member/S000033"
     }
