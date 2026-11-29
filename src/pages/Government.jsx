@@ -61,6 +61,8 @@ export default function Government() {
           "La Constitución divide el gobierno federal en tres poderes. El Congreso redacta las leyes, el Presidente las ejecuta y los tribunales deciden qué significan. Cada poder tiene facultades que limitan a los otros.")}
       </p>
 
+      <p className="fine"><Link to="/who-does-what">{tr("Who does what: federal, state, county and city offices compared", "Quién hace qué: los cargos federales, estatales, de condado y municipales comparados")}</Link></p>
+
       <div className="branches">
         <section className="branch" aria-labelledby="b-leg">
           <Capitol />
