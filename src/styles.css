@@ -113,7 +113,7 @@ h3.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .lede { font-size: 1.12rem; color: var(--muted); margin: 0 0 28px; max-width: var(--measure); font-weight: 400; }
 p, li { max-width: var(--measure); }
 td p, td li { max-width: none; }
-.fine { font-size: 0.78rem; line-height: 1.5; color: var(--faint); margin: 6px 0 0; }
+.fine { font-size: 0.75rem; line-height: 1.5; color: var(--faint); margin: 6px 0 0; }
 .fine a { color: var(--muted); }
 .fine-plain { font-size: 0.9rem; color: var(--muted); }
 .notice { margin-top: 16px; color: var(--muted); }
@@ -698,18 +698,18 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .ref sup { line-height: 0; }
 .ref-mark { border: 0; background: none; padding: 0 1px; font: inherit; font-size: 0.7rem; letter-spacing: 0; color: var(--accent, #0e5a4b); cursor: pointer; font-weight: 500; vertical-align: super; line-height: 0; }
 .ref-mark:hover, .ref-mark[aria-expanded="true"] { text-decoration: underline; }
-.ref-pop { position: absolute; z-index: 30; left: 50%; top: 1.4em; transform: translateX(-50%); width: min(22rem, 80vw); background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; box-shadow: 0 6px 20px var(--shadow); padding: 0.6rem 0.75rem; font-size: 0.85rem; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal; letter-spacing: normal; }
+.ref-pop { position: absolute; z-index: 30; left: 50%; top: 1.4em; transform: translateX(-50%); width: min(22rem, 80vw); background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; box-shadow: 0 6px 20px var(--shadow); padding: 0.6rem 0.75rem; font-size: 0.8rem; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal; letter-spacing: normal; }
 .ref-pop-n { font-weight: 600; }
-.ref-pop-all { display: block; margin-top: 0.4rem; font-size: 0.8rem; }
-.notes-list { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.82rem; color: var(--muted); }
-.notes-list h2 { font-size: 1rem; color: var(--text); }
+.ref-pop-all { display: block; margin-top: 0.4rem; font-size: 0.75rem; }
+.notes-list { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.75rem; color: var(--muted); }
+.notes-list h2 { font-size: 0.88rem; color: var(--text); }
 .notes-list ol { padding-left: 1.6rem; margin: 0.5rem 0; }
 .notes-list li { margin: 0.35rem 0; line-height: 1.5; }
 .notes-list li:target { background: var(--highlight); }
 .note-back { text-decoration: none; font-weight: 600; }
 @media print { .ref-pop { display: none; } }
 @media (max-width: 640px) {
-  .ref-pop { position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; top: auto; transform: none; width: auto; font-size: 0.9rem; }
+  .ref-pop { position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; top: auto; transform: none; width: auto; font-size: 0.82rem; }
 }
 
 /* Member page: topics that open in place, each labeled with a one-line summary */
@@ -1147,7 +1147,7 @@ button.term:hover, button.term[aria-expanded="true"] { text-decoration-color: va
 .office-facts > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 8px; }
 .office-facts dt { color: var(--faint); font-size: 0.78rem; padding-top: 1px; }
 .office-facts dd { margin: 0; }
-.office-sources { font-size: 0.78rem; color: var(--faint); }
+.office-sources { font-size: 0.75rem; color: var(--faint); }
 .office-sources a { color: var(--muted); }
 
 /* ---- Who does what (/who-does-what) ---------------------------------------------------------- */
