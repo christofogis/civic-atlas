@@ -48,6 +48,8 @@ const WORDS_ONLY = `Describe only what the words say:
 - Use the text's own numbers, ages, dates, and fractions. You may write a number as digits (25 for "twenty five").
 - When the text lists several items of the same kind (such as powers, rights, or offices), name them all or describe them all as one group; never single some out.
 - Modern words for old spellings are fine ("choose" for "chuse").
+- Keep the text's own order: within a sentence and across sentences, present things in the order the text gives them; never move a later phrase ahead of an earlier one.
+- Don't comment on the wording or on what the text does not say, and don't restate a word's meaning ("shall not, meaning ...").
 
 What to leave out:
 - No purpose, reason, intent, or importance, and no effect or impact. If the text itself states a purpose (as the Preamble does), you may report it as "It states that ...".
@@ -69,6 +71,7 @@ export const SUMMARY_SYSTEM = `You summarize one part of the Constitution of the
 What to write:
 - Start with one plain sentence that says what the part does as a whole.
 - If the part has several clauses or provisions, follow with at most eight short lines starting with "- ", one per clause or provision, in the order of the text.
+- Leave out no right, protection, prohibition, power, or requirement the text states; if a line covers several, name each of them (for example every guarantee in a section).
 - Keep the English to 140 words or fewer. Write at about an 8th-grade reading level, in short sentences.
 - If you must use a legal term, explain it in a few words taken from the text.
 
@@ -101,7 +104,10 @@ const CHECK_LIST = `List every problem you find. Look for:
 - history or background, including the ratification date, framers, events, or what came before or after (a factual statement of what an amendment changed in an earlier part, given in the user message, is allowed);
 - interpretation: how courts or anyone else have read or applied the text, what it protects or allows in practice, or what a term has come to mean;
 - modern examples, analogies, comparisons, metaphors, or hypotheticals;
-- words that judge or rate (such as important, fundamental, famous, key, significant, broad, strict, fair).`;
+- words that judge or rate (such as important, fundamental, famous, key, significant, broad, strict, fair);
+- order: presenting parts of the text in a different order than the text gives them;
+- commentary on the wording or on what the text does not say, or restating what a word means;
+- (full summaries only) omission: a right, protection, prohibition, power, or requirement in the text that the summary leaves out.`;
 
 export const CHECK_SYSTEM = `You check an AI-written plain-language summary of one part of the Constitution of the United States against the part's verbatim text, for a nonpartisan public reference website.
 
