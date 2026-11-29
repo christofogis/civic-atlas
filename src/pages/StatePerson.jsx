@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import OfficeLine from "../components/OfficeLine.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
 import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
@@ -57,6 +58,7 @@ export default function StatePerson() {
         {[...new Map(p.sources.map((u) => [host(u), u])).values()].map((u, i) => <span key={u}>{i ? ", " : ""}<a href={u} rel="noopener">{host(u)}</a></span>)}.
       </>} /></h1>
       {!p.active && <p className="meta">{tr("No longer in office", "Ya no ocupa el cargo")}</p>}
+      {p.active && now.map((r) => <OfficeLine key={`what-${r.type}${r.district}`} o={r} place={{ state: p.state }} />)}
       <SaveToggle official={p.id} />
       </header>
       <div className="split">

@@ -6,6 +6,7 @@ import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { stateOfficeParts, stateParty } from "../lib/stateOffices.js";
 import Seat from "./Seat.jsx";
+import OfficeLine from "./OfficeLine.jsx";
 
 export function StatePartyTag({ party }) {
   const p = stateParty(party);
@@ -33,6 +34,7 @@ export default function StateOfficialCard({ official, state }) {
           <p>{tr(`A new term began on ${date(official.term_ended)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(official.term_ended)}. La información de este cargo se está actualizando.`)}</p>
         )}
         {roster}
+        <OfficeLine o={official} place={{ state }} />
       </li>
     );
   }
@@ -46,6 +48,7 @@ export default function StateOfficialCard({ official, state }) {
         {official.party && <span className="compact-party"><StatePartyTag party={official.party} /> {official.party}{official.start_date && " · "}</span>}
         {official.start_date && <>{tr("In this office since", "En este cargo desde el")} {date(official.start_date)}</>}
       </p>
+      <OfficeLine o={official} place={{ state }} />
       {official.phone && <p className="fine card-phone"><a href={`tel:${official.phone.replace(/[^\d+]/g, "")}`}>{official.phone}</a></p>}
     </li>
   );
@@ -59,6 +62,7 @@ export function EmptySeatCard({ seat, state }) {
     <li className="card pending">
       <Seat parts={stateOfficeParts({ type: seat.type, district }, state)} />
       <p>{tr("No one is listed in this seat right now. It may be vacant, or a new member hasn't been added yet.", "Nadie figura en este escaño en este momento. Puede estar vacante, o aún no se ha agregado a un nuevo miembro.")}</p>
+      <OfficeLine o={{ type: seat.type }} place={{ state }} />
     </li>
   );
 }
@@ -80,6 +84,7 @@ export function ExtraStatewideCards({ state, boe = [] }) {
       <li key={`boe-${m.district}`} className="card pending">
         {seat}
         <p>{tr(`A new term began on ${date(data.seat_change_by)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(data.seat_change_by)}. La información de este cargo se está actualizando.`)}</p>
+        <OfficeLine o={{ boe: true }} place={{ state }} />
       </li>
     ) : (
       <li key={`boe-${m.district}`} className="card">
@@ -89,6 +94,7 @@ export function ExtraStatewideCards({ state, boe = [] }) {
           <StatePartyTag party={m.party} /> {m.party}
           {m.start_date && <> · {tr("In this office since", "En este cargo desde el")} {date(m.start_date)}</>}
         </p>
+        <OfficeLine o={{ boe: true }} place={{ state }} />
       </li>
     );
   });
@@ -97,6 +103,7 @@ export function ExtraStatewideCards({ state, boe = [] }) {
       <li key={o.office} className="card pending">
         <Seat parts={[tr(o.title[0], o.title[1]), stateName(state)]} />
         <p>{tr(`A new term began on ${date(data.seat_change_by)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(data.seat_change_by)}. La información de este cargo se está actualizando.`)}</p>
+        <OfficeLine o={{ office: o.office }} place={{ state }} />
       </li>
     ) : (
       <li key={o.office} className="card">
@@ -106,6 +113,7 @@ export function ExtraStatewideCards({ state, boe = [] }) {
           {o.nonpartisan ? tr("Nonpartisan office", "Cargo no partidista") : <><StatePartyTag party={o.party} /> {o.party}</>}
           {o.start_date && <> · {tr("In this office since", "En este cargo desde el")} {date(o.start_date)}</>}
         </p>
+        <OfficeLine o={{ office: o.office }} place={{ state }} />
       </li>
     )
   )), ...boeCards];
