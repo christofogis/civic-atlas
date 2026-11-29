@@ -112,6 +112,7 @@ export default function WhoDoesWhat() {
       <section aria-labelledby="wdw-federal">
         <h2 id="wdw-federal">{t("Federal", "Federal")}</h2>
         <OfficeTable keys={LEVEL_ROWS.federal} place={place} mine={mine} caption={t("Federal offices", "Cargos federales")} />
+        <p className="fine">{t("The federal rows come from the U.S. Constitution; ", "Las filas federales vienen de la Constitución de EE. UU.; ")}<Link to="/constitution">{t("read its full text", "lea su texto completo")}</Link>.</p>
         <p className="fine">{t("Washington, D.C., and five territories elect a delegate or resident commissioner to the House instead of a representative.", "Washington D.C. y cinco territorios eligen un delegado o comisionado residente en la Cámara en lugar de un representante.")} {[officeInfo("delegate").sources[0], officeInfo("resident_commissioner").sources[0]].map((s, i) => <span key={s.url}>{i ? " · " : ""}<a href={s.url} rel="noopener">{t(...s.label)}</a></span>)}</p>
       </section>
 
@@ -158,7 +159,7 @@ export default function WhoDoesWhat() {
         </div>
       </section>
 
-      <p className="fine">{t("How these explanations are written and checked: ", "Cómo se redactan y verifican estas explicaciones: ")}<Link to="/methods#offices">{t("How this site works", "Cómo funciona este sitio")}</Link>. <Link to="/government">{t("The three branches of the federal government", "Los tres poderes del gobierno federal")}</Link>.</p>
+      <p className="fine">{t("How these explanations are written and checked: ", "Cómo se redactan y verifican estas explicaciones: ")}<Link to="/methods#offices">{t("How this site works", "Cómo funciona este sitio")}</Link>. <Link to="/government">{t("The three branches of the federal government", "Los tres poderes del gobierno federal")}</Link>. <Link to="/constitution">{t("The full text of the U.S. Constitution", "El texto completo de la Constitución de EE. UU.")}</Link>.</p>
     </main>
   );
 }

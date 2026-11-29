@@ -51,6 +51,7 @@ const Topics = lazy(() => import("./pages/Topics.jsx"));
 const Topic = lazy(() => import("./pages/Topic.jsx"));
 const Elections = lazy(() => import("./pages/Elections.jsx"));
 const UpForElection = lazy(() => import("./pages/UpForElection.jsx"));
+const MyBallot = lazy(() => import("./pages/MyBallot.jsx"));
 const StyleTest = lazy(() => import("./pages/StyleTest.jsx"));
 const Corrections = lazy(() => import("./pages/Corrections.jsx"));
 const Nominations = lazy(() => import("./pages/Nominations.jsx"));
@@ -59,6 +60,7 @@ const ExplainStory = lazy(() => import("./pages/ExplainStory.jsx"));
 const Hearing = lazy(() => import("./pages/Hearing.jsx"));
 const Government = lazy(() => import("./pages/Government.jsx"));
 const WhoDoesWhat = lazy(() => import("./pages/WhoDoesWhat.jsx"));
+const Constitution = lazy(() => import("./pages/Constitution.jsx"));
 const Budget = lazy(() => import("./pages/Budget.jsx"));
 const Measures = lazy(() => import("./pages/Measures.jsx"));
 const FirstTimeVoter = lazy(() => import("./pages/FirstTimeVoter.jsx"));
@@ -92,6 +94,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/issues" element={<Issues />} />
         <Route path="/elections" element={<Elections />} />
         <Route path="/on-the-ballot" element={<UpForElection />} />
+        <Route path="/my-ballot" element={<MyBallot />} />
         <Route path="/style-test" element={<StyleTest />} />
         <Route path="/corrections" element={<Corrections />} />
         <Route path="/nominations" element={<Nominations />} />
@@ -101,6 +104,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/map" element={<MapPage />} />
         <Route path="/government" element={<Government />} />
         <Route path="/who-does-what" element={<WhoDoesWhat />} />
+        <Route path="/constitution" element={<Constitution />} />
         <Route path="/budget" element={<Budget />} />
         <Route path="/measures" element={<Measures />} />
         <Route path="/first-time-voter" element={<FirstTimeVoter />} />
