@@ -255,6 +255,22 @@ export default function MethodsEs() {
         glosarios de Congress.gov y del Senado en palabras sencillas.
       </p>
 
+      <h2 id="offices">Qué hace cada cargo</h2>
+      <p>
+        La tarjeta de cada funcionario, y el encabezado de la página de cada miembro y funcionario estatal, tiene una
+        línea sencilla que dice qué hace el cargo, con una (i) que indica cuántos hay, el período, cómo se eligen y qué
+        deciden. El mismo texto llena la página <Link to="/who-does-what">Quién hace qué</Link>. El texto de cada cargo
+        se redacta una sola vez y enumera las fuentes con que se verificó: la Constitución de EE. UU. (verificada con
+        la transcripción de los Archivos Nacionales), el Código de EE. UU. y el reglamento de la Cámara en govinfo.gov;
+        para California, la edición de la constitución estatal del Secretario de la Asamblea y su manual "California's
+        Legislature", los documentos de requisitos de 2026 de la Secretaría de Estado y las páginas de la Fiscalía
+        General y de la Junta de Igualación; para el Condado de Orange y Los Alamitos, el sitio web de cada oficina.
+        El sitio de códigos de la Legislatura (leginfo) rechaza las consultas automáticas, así que no se enlaza como
+        fuente. Si un dato no figura en una fuente verificada, se omite. Para los estados distintos de California, el
+        texto usa una redacción válida en todos los estados y enlaza a la legislatura de ese estado; las cifras y los
+        períodos no se dan hasta verificarlos.
+      </p>
+
       <h2 id="constitution">La página de la Constitución</h2>
       <p>
         La <Link to="/constitution">página de la Constitución</Link> muestra el texto completo, dividido en el

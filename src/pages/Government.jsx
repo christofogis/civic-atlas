@@ -62,6 +62,8 @@ export default function Government() {
         <Link to="/constitution">{tr("Read the Constitution, part by part", "Lea la Constitución, parte por parte")}</Link>
       </p>
 
+      <p className="fine"><Link to="/who-does-what">{tr("Who does what: federal, state, county and city offices compared", "Quién hace qué: los cargos federales, estatales, de condado y municipales comparados")}</Link></p>
+
       <div className="branches">
         <section className="branch" aria-labelledby="b-leg">
           <Capitol />

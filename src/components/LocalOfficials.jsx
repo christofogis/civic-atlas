@@ -6,6 +6,7 @@ import { tr } from "../lib/lang.js";
 import { councilParts, councilRole, countyEs, loadLocal, loadMinutes, officeName, roleName, rolesCurrent, seatUpdating, supervisorParts, termEnded } from "../lib/local.js";
 import Seat from "./Seat.jsx";
 import SupervisorRecord from "./SupervisorRecord.jsx";
+import OfficeLine from "./OfficeLine.jsx";
 
 // minutes: the Board's minutes as read (Orange County only); each card then shows that
 // supervisor's recorded votes.
@@ -15,6 +16,7 @@ export function SupervisorCard({ s, county, minutes }) {
       <li className="card pending">
         <Seat parts={supervisorParts(county, s.district)} />
         <p>{tr(`A new term began on ${date(s.term_end)}. Information for this seat is being updated.`, `Un nuevo período comenzó el ${date(s.term_end)}. La información de este escaño se está actualizando.`)}</p>
+        <OfficeLine o={{ supervisor: true }} place={{ state: "CA" }} />
       </li>
     );
   }
@@ -23,6 +25,7 @@ export function SupervisorCard({ s, county, minutes }) {
       <Seat parts={supervisorParts(county, s.district)} extra={s.role && roleName(s.role)} />
       <h3><a href={s.website} rel="noopener">{s.name}</a></h3>
       <p className="meta">{tr("Nonpartisan office", "Cargo no partidista")}{s.term_end && <> · {tr("term ends", "el período termina el")} {date(s.term_end)}</>}</p>
+      <OfficeLine o={{ supervisor: true }} place={{ state: "CA" }} />
       {s.phone && <p className="fine">{s.phone}</p>}
       <SupervisorRecord minutes={minutes} name={s.name} />
     </li>
@@ -35,6 +38,7 @@ export function OfficerCard({ o, county }) {
       <Seat parts={[officeName(o.office), tr(county, countyEs(county))]} />
       <h3>{o.name}</h3>
       <p className="meta">{tr("Nonpartisan office · elected countywide", "Cargo no partidista · elegido en todo el condado")}</p>
+      <OfficeLine o={{ office: o.office }} place={{ state: "CA" }} />
     </li>
   );
 }
@@ -45,6 +49,7 @@ export function CouncilCard({ m, city }) {
       <li className="card pending">
         <Seat parts={councilParts(city.name, m.district)} />
         <p>{tr("This seat was on the November ballot. Information for it is being updated.", "Este escaño estuvo en la boleta de noviembre. Su información se está actualizando.")}</p>
+        <OfficeLine o={{ council: true }} place={{ state: "CA", city: city.id }} />
       </li>
     );
   }
@@ -55,6 +60,7 @@ export function CouncilCard({ m, city }) {
       <h3><a href={city.website} rel="noopener">{m.name}</a></h3>
       <p className="meta">{tr("Nonpartisan office", "Cargo no partidista")} · {tr(`term ends ${m.term_end_label}`, `el período termina en ${m.term_end_label.replace("November", "noviembre de")}`)}</p>
       {m.on_ballot && <p className="fine">{tr("On the November 3, 2026 ballot; results are being certified.", "En la boleta del 3 de noviembre de 2026; los resultados se están certificando.")}</p>}
+      <OfficeLine o={{ council: true }} place={{ state: "CA", city: city.id }} />
     </li>
   );
 }
@@ -81,7 +87,8 @@ export default function LocalOfficials({ local, approximate }) {
       {(city || otherCity) && (
         <>
           <h2>{tr(`City: ${(city ?? otherCity).name}`, `Ciudad: ${(city ?? otherCity).name}`)}</h2>
-          <p className="level-what">{tr("The city council sets city laws and the city budget: police and fire, streets, parks, zoning and permits.", "El concejo municipal aprueba las leyes y el presupuesto de la ciudad: policía y bomberos, calles, parques, zonificación y permisos.")}</p>
+          {/* What the council is: on the council member's card, or here when no card is shown. */}
+          {!member && <OfficeLine o={{ council: true }} place={{ state: "CA", city: city?.id }} className="level-what" />}
           {city && <ul className="cards">{member && <CouncilCard m={member} city={city} />}</ul>}
           <p className="fine">
             {city && <Link to={`/local/${local.id}#${city.id}`}>{tr(`Whole ${city.name} City Council`, `Todo el Concejo Municipal de ${city.name}`)}</Link>}
@@ -106,7 +113,6 @@ export default function LocalOfficials({ local, approximate }) {
         </>
       )}
       <h2>{tr(`County: ${data.county}`, `Condado: ${data.county.replace(/ County$/, "")}`)}</h2>
-      <p className="level-what">{tr("The Board of Supervisors sets the county budget and runs county services: public health, social services, jails, elections, and local services in unincorporated areas.", "La Junta de Supervisores aprueba el presupuesto del condado y administra sus servicios: salud pública, servicios sociales, cárceles, elecciones y servicios locales en zonas no incorporadas.")}</p>
       <ul className="cards">
         {sup && <SupervisorCard s={sup} county={data.county} minutes={minutes} />}
         {data.officers.map((o) => <OfficerCard key={o.office} o={o} county={data.county} />)}

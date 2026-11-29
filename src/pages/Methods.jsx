@@ -255,6 +255,21 @@ export default function Methods() {
         the procedure only and follow the Congress.gov and Senate glossaries in plain words.
       </p>
 
+      <h2 id="offices">What each office does</h2>
+      <p>
+        Every official's card, and the top of each member's and state official's page, has one plain line saying
+        what the office does, with an (i) for how many there are, the term, how they're chosen and what they decide.
+        The same text fills the <Link to="/who-does-what">Who does what</Link> page. Each office's text is written
+        once and lists the sources it was checked against: the U.S. Constitution (checked against the National
+        Archives transcript), the U.S. Code and the House rules on govinfo.gov; for California, the Assembly Chief
+        Clerk's printing of the state constitution and its handbook "California's Legislature", the Secretary of
+        State's 2026 qualifications documents, and the Attorney General's and Board of Equalization's own pages; for
+        Orange County and Los Alamitos, each office's own website. The Legislature's code site (leginfo) refuses
+        automated requests, so it isn't linked as a source. Where a fact isn't stated in a source we checked, it's
+        left out. For states other than California, the text uses wording that holds in every state and links to that
+        state's legislature; numbers and terms aren't given until they're checked.
+      </p>
+
       <h2 id="constitution">The Constitution page</h2>
       <p>
         The <Link to="/constitution">Constitution page</Link> shows the full text, split into the Preamble, each

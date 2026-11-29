@@ -71,7 +71,7 @@ export default function LookupResults({ result, sectionRef, shared = false }) {
           </p>
         )}
 
-        <p className="fine no-print">{t("Tap a level to open or close it.", "Toque un nivel para abrirlo o cerrarlo.")}</p>
+        <p className="fine no-print">{t("Tap a level to open or close it.", "Toque un nivel para abrirlo o cerrarlo.")} <Link to="/who-does-what">{t("Who does what: every office compared", "Quién hace qué: todos los cargos comparados")}</Link></p>
         <div className="folds levels">
         <Fold id="level-federal" title={t("Federal: U.S. Congress", "Federal: Congreso de EE. UU.")} summary={fedNames} open={open.has("level-federal")} onToggle={toggle}>
           <p className="level-what">{t("Writes national laws, sets the federal budget and taxes, and oversees federal agencies. Every state has two senators; each House member represents one district.",
@@ -110,6 +110,7 @@ export default function LookupResults({ result, sectionRef, shared = false }) {
           <nav className="next-steps no-print" aria-label={t("What next", "Qué sigue")}>
             <h3>{t("What next?", "¿Qué sigue?")}</h3>
             <ul className="plain">
+              <li><Link to="/who-does-what">{t("Who does what: what each of these offices decides", "Quién hace qué: lo que decide cada uno de estos cargos")}</Link></li>
               <li><Link to="/your-week">{t("What your officials did this week, and what's coming up", "Lo que hicieron sus funcionarios esta semana y lo que viene")}</Link></li>
               <li><Link to="/my-ballot">{t("Your 2028 ballot: every contest and measure you'll vote on, and the deadlines", "Su boleta de 2028: cada contienda y medida en la que votará, y las fechas límite")}</Link></li>
               <li><Link to="/on-the-ballot">{t("Every seat on the next ballot nationwide", "Todos los escaños en la próxima boleta en el país")}</Link></li>
