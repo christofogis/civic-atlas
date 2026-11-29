@@ -476,6 +476,19 @@ export default function Methods() {
         redrew, so those districts show none yet.
       </p>
 
+      <h2 id="new-lines">Your district from Jan 3, 2027</h2>
+      <p>
+        In states whose House lines change with the 120th Congress (listed in the map files), the address lookup also
+        shows which district the address will be in from January 3, 2027. The current district comes from the address
+        lookup service, as always. The new one is found in your browser: the lookup returns the address's location,
+        rounded to about 10 meters, only in those states and only for a full street address, and the page places it on
+        the Census Bureau's 2026 TIGER/Line lines for the 120th Congress. Those are the same simplified lines the map
+        draws, so when the location is within 150 meters of another new district, the page names both and points to the
+        county elections office rather than picking one. The location is not stored, logged, put in saved or shared
+        links, or sent to the street map. No one is named as the new district's representative until the official
+        member list adds the new terms after January 3.
+      </p>
+
       <h2 id="accuracy">Checking our accuracy</h2>
       <p>
         Every week, a program picks random facts from this site (how members voted, who sponsored and cosponsored

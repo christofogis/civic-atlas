@@ -5,6 +5,7 @@ import { emptySeats } from "../../lib/stateleg.js";
 const LEGISLATIVE = new Set(["upper", "lower", "legislature"]);
 import OfficialCard from "./OfficialCard.jsx";
 import ShareResults from "./ShareResults.jsx";
+import NewDistrict from "./NewDistrict.jsx";
 import { stateName } from "../lib/format.js";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
@@ -70,6 +71,8 @@ export default function LookupResults({ result, sectionRef, shared = false }) {
             {t("This location may fall in more than one district. A full street address gives an exact match.", "Este lugar puede estar en más de un distrito. Una dirección completa da un resultado exacto.")}
           </p>
         )}
+
+        <NewDistrict result={result} />
 
         <p className="fine no-print">{t("Tap a level to open or close it.", "Toque un nivel para abrirlo o cerrarlo.")} <Link to="/who-does-what">{t("Who does what: every office compared", "Quién hace qué: todos los cargos comparados")}</Link></p>
         <div className="folds levels">

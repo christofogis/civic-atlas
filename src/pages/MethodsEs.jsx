@@ -498,6 +498,20 @@ export default function MethodsEs() {
         redibujaron sus distritos, así que esos distritos todavía no muestran ninguna.
       </p>
 
+      <h2 id="new-lines">Su distrito desde el 3 de enero de 2027</h2>
+      <p>
+        En los estados cuyas líneas de la Cámara cambian con el 120.º Congreso (indicados en los archivos del mapa), la
+        búsqueda por dirección también muestra en qué distrito estará la dirección desde el 3 de enero de 2027. El
+        distrito actual viene del servicio de búsqueda de direcciones, como siempre. El nuevo se calcula en su
+        navegador: la búsqueda devuelve la ubicación de la dirección, redondeada a unos 10 metros, solo en esos estados y
+        solo para una dirección completa, y la página la ubica en las líneas TIGER/Line de 2026 de la Oficina del Censo
+        para el 120.º Congreso. Son las mismas líneas simplificadas que dibuja el mapa, así que cuando la ubicación está a
+        menos de 150 metros de otro distrito nuevo, la página nombra ambos y remite a la oficina electoral del condado en
+        lugar de elegir uno. La ubicación no se guarda, no se registra, no se pone en enlaces guardados o compartidos ni
+        se envía al mapa de calles. No se nombra a nadie como representante del nuevo distrito hasta que la lista oficial
+        de miembros agregue los nuevos períodos después del 3 de enero.
+      </p>
+
       <h2 id="accuracy">Cómo verificamos la exactitud</h2>
       <p>
         Cada semana, un programa elige datos al azar de este sitio (cómo votaron los miembros, quién patrocinó y copatrocinó

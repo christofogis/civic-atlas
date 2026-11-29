@@ -1341,3 +1341,16 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
   .const-text p { font-size: 10pt; }
   .const-links a::after { content: " (" attr(href) ")"; font-size: 8pt; }
 }
+
+/* "House district lines change": old and new outlines, told apart by line style and a worded legend. */
+.new-district h3 { margin: 0 0 6px; }
+.new-district p { margin: 6px 0; }
+.new-district-map { margin: 10px 0 4px; max-width: 420px; }
+.new-district-map > svg { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.nd-next { fill: var(--accent-soft); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.nd-next-line { stroke: var(--text); stroke-width: 2.5; }
+.nd-old { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 7 4; stroke-linejoin: round; }
+.nd-dot { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.nd-legend { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.nd-key { display: inline-flex; align-items: center; gap: 8px; }
+.nd-key svg { flex: none; }
