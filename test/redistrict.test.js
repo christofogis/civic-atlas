@@ -67,7 +67,7 @@ test("works on the real 120th Congress file for California", () => {
 });
 
 test("option (a): Geocodio's next district decides, without a point or polygons", () => {
-  assert.equal(GEOCODIO_CD120, false); // off until Chris decides on the cost
+  assert.equal(GEOCODIO_CD120, true); // on: Chris chose the exact answer, Nov 29, 2026
   assert.deepEqual(nextDistrict({ ...base, features: [], exactNext: [41] }), { kind: "known", state: "CA", now: 45, next: 41, same: false });
   assert.equal(nextDistrict({ ...base, exactNext: [45] }).same, true);
   // No near-line hedge: a point on the line still takes Geocodio's answer.
