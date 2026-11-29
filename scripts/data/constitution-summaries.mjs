@@ -171,11 +171,13 @@ export function parseSimpleReply(text) {
   for (const t of [clean.en, clean.es]) if (sentences(t) > 5 || words(t) > 90) return null;
   return clean;
 }
-// The summary level: {en, es}, at most 200 words each (asked for 140 in English).
+// The summary level: {en, es}, at most 200 words in English (asked for 140) and 240 in Spanish,
+// which runs about a fifth longer for the same content (a 200-word cap on both held Amendment XX
+// back six times running, each a complete and valid reply).
 export function parseSummaryReply(text) {
   const r = parseReply(text);
   if (!r) return null;
-  for (const t of [r.en, r.es]) if (words(t) > 200) return null;
+  if (words(r.en) > 200 || words(r.es) > 240) return null;
   return r;
 }
 
@@ -241,7 +243,7 @@ export function applyResults(data, batch, results) {
       t[s.status]++;
     } else {
       const p = LEVELS[item.level].parse(raw);
-      if (!p) { t.failed++; console.log(`${r.custom_id}: reply was not the expected JSON: ${JSON.stringify(raw.slice(0, 200))}`); continue; }
+      if (!p) { t.failed++; console.log(`${r.custom_id}: reply was not the expected JSON, or ran over the word limit: ${JSON.stringify(raw.slice(0, 200))}`); continue; }
       part[item.level] = { en: p.en, es: p.es, status: "unchecked", attempts: item.attempts, model: batch.model, batch_id: batch.id,
         text_hash: part.text_hash, check_notes: item.kind === "r" ? part[item.level]?.check_notes ?? null : null };
       t.written++;

@@ -10,13 +10,14 @@
         "es": "De los primeros resúmenes con IA de la página de la Constitución, 40 de 52 pasaron la revisión automática y se mostraron desde el 28 de noviembre de 2026; al leerlos se encontró que el resumen de la Segunda Enmienda ponía el derecho antes de la cláusula sobre la milicia (al revés que el texto) y agregaba comentarios sobre su redacción."
       },
       "now": {
-        "en": "The rules for writing and checking these summaries now require following the text's order, naming every right, protection, prohibition and power a part states, and no remarks on wording; every part is being rewritten and checked again under these rules, and this entry will say when that is done.",
-        "es": "Las reglas para escribir y revisar estos resúmenes ahora exigen seguir el orden del texto, nombrar cada derecho, protección, prohibición y facultad que establece una parte, y no comentar la redacción; cada parte se está reescribiendo y revisando de nuevo con estas reglas, y esta entrada dirá cuándo termine."
+        "en": "The rules for writing and checking these summaries now require following the text's order, naming every right, protection, prohibition and power a part states, and no remarks on wording. Every part was rewritten and checked again under these rules on Nov 29, 2026. A summary that does not pass the check is not shown; its card shows the original text instead, as the Second Amendment's does now.",
+        "es": "Las reglas para escribir y revisar estos resúmenes ahora exigen seguir el orden del texto, nombrar cada derecho, protección, prohibición y facultad que establece una parte, y no comentar la redacción. Cada parte se reescribió y se revisó de nuevo con estas reglas el 29 de noviembre de 2026. Un resumen que no pasa la revisión no se muestra; su tarjeta muestra el texto original, como la de la Segunda Enmienda ahora."
       },
       "cause": "code",
       "commits": [
         "70a5515b36aa",
-        "1c5bfc5b8b66"
+        "1c5bfc5b8b66",
+        "be4961e"
       ],
       "sources": [
         {
