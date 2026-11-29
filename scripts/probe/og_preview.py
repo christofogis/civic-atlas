@@ -1,9 +1,9 @@
 """Check a deployed build's link previews: each page's og:image and alt text, and that the image
-URL returns a 1200x630 image/png. Base URL: the night/trust branch preview unless OG_BASE is set.
+URL returns a 1200x630 image/png. Base URL: the production site unless OG_BASE is set.
 Prints only."""
 import os, re, struct, urllib.request
 
-BASE = os.environ.get("OG_BASE", "https://night-trust.civic-atlas-cub.pages.dev")
+BASE = os.environ.get("OG_BASE", "https://civic-atlas-cub.pages.dev")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; civic-atlas-probe)"}
 
 def get(url, method="GET"):
