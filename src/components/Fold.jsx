@@ -24,8 +24,19 @@ export function Fold({ id, title, summary, count, level = 2, open, onToggle, sta
   );
 }
 
-// The same component under the name the other pages use for it.
-export const Disclosure = Fold;
+// A smaller disclosure inside a card, left to the browser to open and close (no page state), with
+// its contents always in the page so find-in-page and printing see them. Same chevron and title.
+export function Disclosure({ title, count, summary, defaultOpen = false, className = "", children }) {
+  return (
+    <details className={`fold fold-inline ${className}`.trim()} open={defaultOpen || undefined}>
+      <summary>
+        <span className="fold-title">{title}{count != null && <span className="fold-count">{count}</span>}</span>
+        {summary && <span className="fold-summary">{summary}</span>}
+      </summary>
+      <div className="fold-body">{children}</div>
+    </details>
+  );
+}
 
 // Which folds are open. A link to #<id> opens that fold and brings it into view once `ready`.
 export function useFolds(ids, ready, resetKey) {

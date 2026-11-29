@@ -123,7 +123,7 @@ export default function MyBallot() {
 function Deadlines({ ballot, official, county }) {
   if (!ballot.california || !official) {
     return (
-      <section className="ballot-deadlines">
+      <section className="section ballot-deadlines">
         <h2>{tr("Deadlines", "Fechas límite")}</h2>
         <p>{tr(`Registration deadlines, voting by mail and early voting are set by each state. vote.gov links to ${stateName(ballot.state)}'s official election office.`, `Las fechas de inscripción, el voto por correo y la votación anticipada los fija cada estado. vote.gov enlaza a la oficina electoral oficial de ${stateName(ballot.state)}.`)}</p>
         <p><a className="button-primary" href={getLang() === "es" ? VOTE_GOV.es : VOTE_GOV.en}>{tr("Register or check your state's rules at vote.gov", "Inscríbase o consulte las reglas de su estado en vote.gov")}</a></p>
@@ -134,7 +134,7 @@ function Deadlines({ ballot, official, county }) {
   const ROWS = [["registration_deadline", "Registration deadline", "Fecha límite de inscripción"], ["vote_by_mail_mailing", "Vote-by-mail ballots mailed", "Envío de boletas de voto por correo"], ["early_voting", "Early voting", "Votación anticipada"]];
   const dateText = (v) => (v ? <>{v.until ? `${date(v.date)}–${date(v.until)}` : date(v.date)} (<a href={v.source}>{tr("source", "fuente")}</a>)</> : <span className="ballot-unpublished">{tr("not published yet", "aún no publicada")}</span>);
   return (
-    <section className="ballot-deadlines" aria-labelledby="deadlines-head">
+    <section className="section ballot-deadlines" aria-labelledby="deadlines-head">
       <h2 id="deadlines-head">{tr("Deadlines and how to vote", "Fechas límite y cómo votar")}</h2>
       {ballot.elections.every((e) => ROWS.every(([k]) => !official.dates?.[e.date]?.[k])) ? (
         <p>{tr(`Registration deadline, when vote-by-mail ballots are mailed, and early voting dates, for ${ballot.elections.map((e) => date(e.date)).join(tr(" and ", " y "))}: `, `Fecha límite de inscripción, envío de las boletas de voto por correo y fechas de votación anticipada, para el ${ballot.elections.map((e) => date(e.date)).join(" y el ")}: `)}<span className="ballot-unpublished">{tr("not published yet", "aún no publicadas")}</span>.</p>

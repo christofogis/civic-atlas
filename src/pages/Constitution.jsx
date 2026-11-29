@@ -5,6 +5,8 @@ import { date } from "../lib/format.js";
 import { markTerms, markBlock } from "../lib/terms.js";
 import { matchesQuery, roman } from "../../lib/constitution.js";
 import { Terms } from "../components/Terms.jsx";
+import SectionCard from "../components/SectionCard.jsx";
+import { Disclosure } from "../components/Fold.jsx";
 
 // The Constitution of the United States, part by part: the verbatim text from the National Archives
 // transcriptions (data/constitution/us.json, built to /data/constitution/us.json), an AI summary of
@@ -12,25 +14,6 @@ import { Terms } from "../components/Terms.jsx";
 // simply" version, and links to the official text and to the Constitution Annotated, which explains
 // how courts have read each part. Our own words here only label and cross-reference; they never
 // characterize a clause.
-
-// Simple local stand-ins for the shared card and disclosure components (night/week); same markup idea,
-// so they can be swapped for the shared ones when those land.
-function SectionCard({ id, title, children }) {
-  return (
-    <article className="const-card" id={id} aria-labelledby={`${id}-h`}>
-      <h3 id={`${id}-h`}><a href={`#${id}`} className="const-anchor">{title}</a></h3>
-      {children}
-    </article>
-  );
-}
-function Disclosure({ summary, defaultOpen = false, className = "", children }) {
-  return (
-    <details className={`const-disclosure ${className}`} open={defaultOpen || undefined}>
-      <summary>{summary}</summary>
-      <div className="const-disclosure-body">{children}</div>
-    </details>
-  );
-}
 
 const GROUPS = [
   { id: "preamble", title: ["Preamble", "Preámbulo"] },
@@ -100,7 +83,7 @@ function PartCard({ part, byId }) {
   const link = (id) => <a href={`#${id}`}>{byId.get(id)?.heading[lang] ?? id}</a>;
   const notes = [...(part.changes ?? []).map((c) => ({ c })), ...part.blocks.flatMap((b) => (b.changes ?? []).map((c) => ({ c, b })))];
   return (
-    <SectionCard id={part.id} title={heading}>
+    <SectionCard id={part.id} level={3} className="const-card" title={<a href={`#${part.id}`} className="const-anchor">{heading}</a>}>
       {part.kind === "amendment" && (
         <p className="fine const-dates">
           {part.amendment === 27
@@ -125,8 +108,8 @@ function PartCard({ part, byId }) {
           )}
         </ul>
       )}
-      <Disclosure className="const-original" defaultOpen={!part.summary}
-        summary={<>{t("Original text", "Texto original")}{lang === "es" && <span className="fine"> (en inglés)</span>}</>}>
+      <Disclosure className="const-disclosure const-original" defaultOpen={!part.summary}
+        title={<>{t("Original text", "Texto original")}{lang === "es" && <span className="fine"> (en inglés)</span>}</>}>
         <div lang="en" className="const-text">
           {part.blocks.map((b, i) => (
             <p key={i}>
