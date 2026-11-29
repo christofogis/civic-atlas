@@ -2,7 +2,10 @@
 // GET /api/lookup?lat=..&lng=..     the officials for a location (the browser's, with permission)
 //
 // Privacy: the address or location is sent to Geocodio to find the districts and is never
-// stored, logged, or cached here. Only the districts and the officials are returned.
+// stored, logged, or cached here. The districts and the officials are returned, and, only in a
+// state whose House lines change with the next Congress, the geocoded point (rounded to about
+// 10 m) so the browser can find the new district on the Census lines it already loads for the
+// map. The point is not logged or put in saved or shared links.
 import { congressOn } from "../../lib/congress.js";
 import { districtsFromGeocodio } from "../../lib/geocodio.js";
 import { isCheckRequest, verifyTurnstile } from "../../lib/turnstile.js";
@@ -39,7 +42,8 @@ export async function onRequestGet({ request, env }) {
 
   // Ask for the districts of the Congress in session by date (cd119, then cd120 from Jan 3,
   // 2027) rather than Geocodio's default, so the map can't switch ahead of or behind our data.
-  const fields = `fields=cd${congressOn(asOf ?? new Date())},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
+  const congressNow = congressOn(asOf ?? new Date());
+  const fields = `fields=cd${congressNow},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
   // Five decimal places is about a meter: plenty for districts, and no more precise than needed.
   const geo = await fetch(byPoint
     ? `https://api.geocod.io/v2.1/reverse?q=${lat.toFixed(5)},${lng.toFixed(5)}&${fields}`
@@ -55,14 +59,29 @@ export async function onRequestGet({ request, env }) {
   const stateDistricts = stateDistrictsFromGeocodio(geoJson);
   stateDistricts.boe = await boeFor(place.state, byPoint ? { lat, lng } : geoJson.results?.[0]?.location, load);
 
+  const approximate = place.districts.length > 1 || !["rooftop", "range_interpolation", "point"].includes(place.accuracy_type);
+  const point = await pointForNewLines(place.state, congressNow, approximate, byPoint ? { lat, lng } : geoJson.results?.[0]?.location, load);
+
   try {
-    return json(await officialsFor({
+    return json({ ...(await officialsFor({
       state: place.state, districts: place.districts, congress: place.congress,
       stateDistricts, local,
       asOf,
-      approximate: place.districts.length > 1 || !["rooftop", "range_interpolation", "point"].includes(place.accuracy_type),
-    }));
+      approximate,
+    })), ...(point ? { point } : {}) });
   } catch {
     return json({ error: "Couldn't load officials right now. Try again shortly." }, 502);
   }
+}
+
+// The point is returned only while the next Congress's lines are still ahead, only in a state
+// whose lines change (public/maps/meta.json), and only for a precise match: a ZIP code's center
+// says nothing about which new district a home is in.
+async function pointForNewLines(state, congressNow, approximate, location, load) {
+  if (congressNow !== 119 || approximate || location?.lat == null || location?.lng == null || !load) return null;
+  try {
+    const meta = await load("/maps/meta.json");
+    if (!(meta?.changed120 ?? []).includes(state)) return null;
+  } catch { return null; }
+  return { lat: Math.round(location.lat * 1e4) / 1e4, lng: Math.round(location.lng * 1e4) / 1e4 };
 }
