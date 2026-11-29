@@ -34,7 +34,7 @@ for (const [label, address, want, local] of CASES) {
     // While the 120th Congress's lines are ahead, the current House district must still be a
     // 119th one (asking Geocodio for both must not mix them), and California gets its new one.
     const houseNums = fed.filter((o) => o.chamber === "house").map((o) => o.district);
-    console.log(`  ${label}: districts ${JSON.stringify(body.districts)} House ${JSON.stringify(houseNums)} next ${JSON.stringify(body.next_districts ?? null)}`);
+    console.log(`  ${label}: districts ${JSON.stringify(body.districts)} House ${JSON.stringify(houseNums)} next ${JSON.stringify(body.next_districts ?? null)} point ${body.point ? "yes" : "no"} approximate ${body.approximate} congresses ${JSON.stringify(body.check_congresses ?? null)}`);
     if (body.congress === 119 && /, CA /.test(String(address)) && !body.next_districts?.length && !body.approximate) problems.push("no next_districts for a California address");
     for (const [type, n] of Object.entries(want)) {
       if (st.filter((o) => o.type === type).length < n) problems.push(`no state ${type} member (districts ${JSON.stringify(body.state_districts)})`);

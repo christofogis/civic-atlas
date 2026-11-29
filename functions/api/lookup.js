@@ -74,7 +74,9 @@ export async function onRequestGet({ request, env }) {
       stateDistricts, local,
       asOf,
       approximate,
-    })), ...(point ? { point } : {}), ...(nextDistricts?.length ? { next_districts: nextDistricts } : {}) });
+    })), ...(point ? { point } : {}), ...(nextDistricts?.length ? { next_districts: nextDistricts } : {}),
+      // For the site's own lookup check only: which Congresses Geocodio returned districts for.
+      ...(automatedCheck ? { check_congresses: (geoJson.results?.[0]?.fields?.congressional_districts ?? []).map((d) => d.congress_number ?? null) } : {}) });
   } catch {
     return json({ error: "Couldn't load officials right now. Try again shortly." }, 502);
   }
