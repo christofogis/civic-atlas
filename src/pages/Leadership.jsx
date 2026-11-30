@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { NotesList, Ref } from "../components/Notes.jsx";
+import { Disclosure } from "../components/Fold.jsx";
 import Portrait from "../components/Portrait.jsx";
 import { PartyTag } from "../components/PartyTag.jsx";
 import VoteBreakdown from "../components/VoteBreakdown.jsx";
@@ -87,10 +88,9 @@ export default function Leadership() {
                 : <p className="fine">{tr("No current posts on record.", "No hay cargos actuales registrados.")}</p>) : <>
                 <ul className="cards">{posts.map((r) => <LeaderCard key={`${r.bioguide_id}-${r.title}`} role={r} person={people.get(r.bioguide_id)} />)}</ul>
                 {party.length > 0 && (
-                  <details>
-                    <summary>{tr(`Party conference and caucus officers (${party.length})`, `Funcionarios de las conferencias y bancadas de los partidos (${party.length})`)}</summary>
+                  <Disclosure title={tr("Party conference and caucus officers", "Funcionarios de las conferencias y bancadas de los partidos")} count={party.length}>
                     <ul className="plain">{party.map((r) => <RoleLine key={`${r.bioguide_id}-${r.title}`} role={r} person={people.get(r.bioguide_id)} />)}</ul>
-                  </details>
+                  </Disclosure>
                 )}
               </>}
             </section>
