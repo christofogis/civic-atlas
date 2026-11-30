@@ -22,8 +22,8 @@ for city, client in ca.CITIES.items():
             wf = sum(1 for i in raw if i.get("EventItemMatterFile"))
             wa = sum(1 for i in raw if i.get("EventItemMatterAttachments"))
             print(f"  items for {e['EventDate'][:10]}: all={len(raw)} with_file={wf} with_att={wa} kept={len(ca.legistar_items(raw))}")
-            for i in raw[:14]:
-                print("     ", repr((i.get('EventItemAgendaNumber') or '')), "|", (i.get("EventItemTitle") or "")[:80].replace("\n", " "), "| file", i.get("EventItemMatterFile"), "| att", len(i.get("EventItemMatterAttachments") or []))
+            for i in (raw if client == 'fullerton' else raw[:6]):
+                print("     ", repr((i.get('EventItemAgendaNumber') or '')), "|", (i.get("EventItemTitle") or "")[:110].replace("\n", " "), "| file", i.get("EventItemMatterFile"), "| att", len(i.get("EventItemMatterAttachments") or []), "| seq", i.get("EventItemAgendaSequence"), "| matter", i.get("EventItemMatterId"), "| action", (i.get("EventItemActionText") or "")[:30])
     except Exception as x:
         print("  ERROR", x)
 
