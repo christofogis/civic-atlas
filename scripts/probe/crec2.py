@@ -23,7 +23,7 @@ def mods(day):
     if day not in cache:
         try:
             cache[day] = ET.fromstring(get(f"https://www.govinfo.gov/metadata/pkg/CREC-{day}/mods.xml"))
-        except urllib.error.HTTPError as e:
+        except (urllib.error.HTTPError, ET.ParseError):
             cache[day] = None
     return cache[day]
 
@@ -73,9 +73,9 @@ for chamber, btype, num, vday in CASES:
                     speakers.append((cm.get("bioGuideId"), cm.get("party"), cm.get("state"), names))
             print("-" * 90)
             print(day, gid, "|", title, "| contexts", sorted(set(ctx)), "| roles", roles)
-            if "HEADERLINE" not in ctx:
+            if not ({"HEADERLINE", "FIRSTPARAGRAPH", "TITLE"} & set(ctx)) or re.match(r"(REPORT ON RESOLUTION|PROVIDING FOR|REPORTS OF COMMITTEES|ADDITIONAL COSPONSORS|TEXT OF AMENDMENTS|AMENDMENTS SUBMITTED)", title or ""):
                 continue
-            for s in speakers[:40]:
+            for s in speakers[:6]:
                 print("   SPK", s)
             try:
                 html = get(f"https://www.govinfo.gov/content/pkg/CREC-{day}/html/{gid}.htm").decode("utf-8", "replace")
@@ -94,7 +94,7 @@ for chamber, btype, num, vday in CASES:
             heads = [" ".join(h.split()) for h in re.findall(r"^ {12,}(\S[^\n]{0,80})$", text, re.M)]
             print("   HEADINGS:", heads[:30])
             ms = list(TURN.finditer(text))
-            for i, m in enumerate(ms[:80]):
+            for i, m in enumerate(ms[:45]):
                 end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
                 body = text[m.end():end]
                 w = len(body.split())
