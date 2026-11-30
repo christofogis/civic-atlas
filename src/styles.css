@@ -6,6 +6,11 @@
    wide pages split into a main column and a side column, while running text stays at a readable
    measure. No red or blue except the party badges on names. */
 
+/* Safari on iPhone and iPad enlarges small text on its own ("text autosizing"), mostly in landscape,
+   which undid the smaller notes and sources. Turn that off; the reader's own text size setting and
+   pinch zoom still apply. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 :root {
   --text: #18212b;        /* ink */
   --muted: #55616d;
