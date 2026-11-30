@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { matchPage, memberMeta, billMeta, committeeMeta, statePersonMeta, ballotMeta, constitutionMeta, headTags, rewriteHandlers, SHELL_TAGS } from "../lib/pageMeta.js";
+import { matchPage, memberMeta, billMeta, billStoryMeta, committeeMeta, statePersonMeta, ballotMeta, constitutionMeta, headTags, rewriteHandlers, SHELL_TAGS } from "../lib/pageMeta.js";
 import { getLang } from "../src/lib/lang.js";
 
 const url = (p) => new URL(p, "https://civic-atlas-cub.pages.dev");
@@ -63,6 +63,22 @@ test("bill: number, short title, introduced, latest action", () => {
   assert.equal(b.fallback.image, "https://civic-atlas-cub.pages.dev/og/site.png");
   const long = billMeta({ congress: 118, bill_type: "s", number: 9, title: "x ".repeat(200), latest_action_text: "y ".repeat(400) }, { url: url("/") });
   assert.ok(long.ogTitle.length <= 120 && long.description.length <= 300 && long.description.endsWith("…"));
+});
+
+test("weekly bill story: the bill's card, the story's URL, a title that says what the page is", () => {
+  assert.deepEqual(matchPage("/bill-of-the-week/119/hr/2347"), { kind: "billStory", congress: 119, type: "hr", number: 2347 });
+  assert.equal(matchPage("/bill-of-the-week/119/xx/1"), null);
+  assert.equal(matchPage("/bill-of-the-week"), null);
+  const row = { congress: 119, bill_type: "hr", number: 2347, title: "An Act", short_title: "Survivor Justice Tax Prevention Act", introduced_date: "2025-03-26", passed_house_date: "2026-04-27", passed_senate_date: "2026-11-19" };
+  const m = billStoryMeta(row, { url: url("/bill-of-the-week/119/hr/2347?x=1"), today });
+  assert.equal(m.canonical, "https://civic-atlas-cub.pages.dev/bill-of-the-week/119/hr/2347");
+  assert.equal(m.title, "This week's bill: H.R. 2347, Survivor Justice Tax Prevention Act · Civic Atlas");
+  assert.equal(m.image, "https://civic-atlas-cub.pages.dev/og/bill/119-hr-2347.png");
+  assert.ok(m.description.length <= 300);
+  const es = billStoryMeta(row, { url: url("/bill-of-the-week/119/hr/2347?lang=es"), lang: "es", today });
+  assert.equal(es.canonical, "https://civic-atlas-cub.pages.dev/bill-of-the-week/119/hr/2347?lang=es");
+  assert.match(es.ogTitle, /^El proyecto de la semana: H\.R\. 2347/);
+  assert.equal(getLang(), "en");
 });
 
 test("committee and subcommittee", () => {
