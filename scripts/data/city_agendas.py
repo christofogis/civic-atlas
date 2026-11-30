@@ -71,7 +71,9 @@ def legistar_items(raw):
             continue
         if not it.get("EventItemMatterFile") and not it.get("EventItemMatterAttachments"):
             # Headings (CONSENT CALENDAR), procedure (ROLL CALL) and layout lines.
-            if len(title) < 80 and title.upper() == title and re.search(r"[A-Z]{4}", title):
+            # A note in parentheses can be mixed case ("PRESENTATIONS (Item 1)"); judge the rest.
+            bare = re.sub(r"\([^)]*\)?", "", title).strip()
+            if len(title) < 80 and bare.upper() == bare and re.search(r"[A-Z]{4}", bare):
                 heading = title.title()
             continue
         atts = [{"name": a.get("MatterAttachmentName"), "url": a.get("MatterAttachmentHyperlink")}

@@ -199,3 +199,18 @@ class PrimeGovMeetings(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_heading_with_mixed_case_note():
+    # Fullerton, Dec 1, 2026: the presentation sat under "PRESENTATIONS (Item 1)", which the
+    # all-capitals test missed, so it was labeled with the heading before it.
+    raw = [
+        {"EventItemAgendaSequence": 19, "EventItemTitle": "CLOSED SESSION REPORT"},
+        {"EventItemAgendaSequence": 21, "EventItemTitle": "PRESENTATIONS (Item 1)"},
+        {"EventItemAgendaSequence": 22, "EventItemTitle": "PRESENTATION: Recognition", "EventItemMatterFile": "26-0401"},
+    ]
+    items = ca.legistar_items(raw)
+    assert [i["heading"] for i in items] == ["Presentations (Item 1)"], items
+
+
+test_heading_with_mixed_case_note()
