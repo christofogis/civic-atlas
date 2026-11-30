@@ -1,0 +1,294 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { db } from "../lib/db.js";
+import { loadBill } from "../lib/billPage.js";
+import { loadCurrentPick, loadWeeklyPicks, FIRST_WEEK, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
+import { isPassageVote } from "../../lib/weeklyBill.js";
+import { billLabel, date } from "../lib/format.js";
+import { tr } from "../lib/lang.js";
+import { myRepresentatives } from "../lib/myReps.js";
+import { Ref, NotesList } from "../components/Notes.jsx";
+import SectionCard from "../components/SectionCard.jsx";
+import StatusBar from "../components/StatusBar.jsx";
+import VoteBreakdown from "../components/VoteBreakdown.jsx";
+import VoteResult from "../components/VoteResult.jsx";
+import Clamp from "../components/Clamp.jsx";
+import LinkedText from "../components/LinkedText.jsx";
+import { PlainSummary } from "../components/PlainSummary.jsx";
+import { VoteMeaning, Explain } from "../components/Explain.jsx";
+import { VoteQuestion } from "../components/Terms.jsx";
+import { PartyTag } from "../components/PartyTag.jsx";
+// "What each side said on the floor" is being built separately (src/components/FloorDebate.jsx).
+// When it lands, import it here and render it in the marked slot below:
+// import FloorDebate from "../components/FloorDebate.jsx";
+
+const TYPES = new Set(["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"]);
+const filingUrl = (uuid) => `https://lda.gov/filings/public/filing/${uuid}/print/`;
+const rollCallsText = (n) => (n === 1 ? tr("1 roll-call vote on it", "1 votación nominal sobre él")
+  : tr(`${n} roll-call votes on it`, `${n} votaciones nominales sobre él`));
+
+// Who reported lobbying on the bill: counts only. Reports name a bill; they don't say which side,
+// and a report's income covers all its issues, so there's no amount per bill.
+function Lobbying({ congress, type, number }) {
+  const [s, setS] = useState(null);
+  useEffect(() => {
+    let live = true;
+    const key = (q) => q.eq("congress", congress).eq("bill_type", type).eq("number", number);
+    (async () => {
+      const [{ count, error }, totals] = await Promise.all([
+        key(db.from("lobbying_bill_mentions").select("filing_uuid", { count: "exact", head: true })),
+        key(db.from("bill_lobbying_totals").select("clients")).maybeSingle(),
+      ]);
+      if (error) throw error;
+      let top = [];
+      let by = "reports";
+      if (count > 0 && count <= 3000) {
+        // Tally reports per client from the reports themselves.
+        const rows = [];
+        for (let from = 0; from < count; from += 1000) {
+          const { data, error: e } = await key(db.from("lobbying_bill_mentions").select("filing_uuid,lobbying_filings(client_id,client_name)"))
+            .order("filing_uuid").range(from, from + 999);
+          if (e) throw e;
+          rows.push(...(data ?? []));
+        }
+        const tally = new Map();
+        for (const r of rows) {
+          const f = r.lobbying_filings;
+          if (!f) continue;
+          const t = tally.get(f.client_id) ?? { name: f.client_name, n: 0, uuid: r.filing_uuid };
+          t.n++;
+          tally.set(f.client_id, t);
+        }
+        top = [...tally.values()].sort((a, z) => z.n - a.n || a.name.localeCompare(z.name)).slice(0, 5);
+      } else if (count > 3000) {
+        // Too many reports to tally in a browser: the clients with the most quarters reported, as on the bill page.
+        by = "quarters";
+        const { data } = await key(db.from("bill_lobbying_clients").select("client_name,quarters,latest_filing_uuid")).order("quarters", { ascending: false }).order("client_name").limit(5);
+        top = (data ?? []).map((r) => ({ name: r.client_name, n: r.quarters, uuid: r.latest_filing_uuid }));
+      }
+      if (live) setS({ reports: count ?? 0, clients: totals.data?.clients ?? 0, top, by });
+    })().catch(() => live && setS({ error: true }));
+    return () => { live = false; };
+  }, [congress, type, number]);
+
+  const source = <>{tr("Quarterly lobbying reports (LD-2) filed under the Lobbying Disclosure Act, retrieved from LDA.gov. No dollar amounts are shown: a report's income covers every issue on it, not one bill. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.",
+    "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov. No se muestran montos: los ingresos de un informe cubren todos sus temas, no un solo proyecto. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr("About this data", "Sobre estos datos")}</Link>.</>;
+  return (
+    <SectionCard id="lobbying" title={<>{tr("Who lobbied on it", "Quién hizo cabildeo")}<Ref id="src-lobbying" text={source} /></>}
+      sub={tr("A report lists the bill; it doesn't say whether the organization supported or opposed it.", "Un informe menciona el proyecto; no dice si la organización lo apoyaba o se oponía.")}>
+      {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p>
+        : s.error ? <p className="fine">{tr("Lobbying reports didn't load.", "Los informes de cabildeo no se cargaron.")}</p>
+        : s.reports === 0 ? <p>{tr("No lobbying reports on file name this bill.", "Ningún informe de cabildeo registrado menciona este proyecto.")}</p>
+        : <>
+          <p>{tr(`${s.reports.toLocaleString()} report${s.reports === 1 ? "" : "s"} for ${s.clients.toLocaleString()} client${s.clients === 1 ? "" : "s"} name this bill.`,
+            `${s.reports.toLocaleString()} informe${s.reports === 1 ? "" : "s"} de ${s.clients.toLocaleString()} cliente${s.clients === 1 ? "" : "s"} mencionan este proyecto.`)}</p>
+          {s.top.length > 0 && <>
+            <p className="fine">{s.by === "reports" ? tr("Clients with the most reports naming it:", "Clientes con más informes que lo mencionan:") : tr("Clients with the most quarters reported:", "Clientes con más trimestres informados:")}</p>
+            <ul className="plain">
+              {s.top.map((c) => <li key={c.name}>{c.name} <span className="fine">· {s.by === "reports" ? tr(`${c.n} report${c.n === 1 ? "" : "s"}`, `${c.n} informe${c.n === 1 ? "" : "s"}`) : tr(`${c.n} quarter${c.n === 1 ? "" : "s"}`, `${c.n} trimestre${c.n === 1 ? "" : "s"}`)} · <a href={filingUrl(c.uuid)}>{tr("a report", "un informe")}</a></span></li>)}
+            </ul>
+          </>}
+        </>}
+    </SectionCard>
+  );
+}
+
+// The visitor's own members (from a remembered lookup) on this bill's passage roll calls.
+function YourMembers({ votes, mainVote }) {
+  const mine = useMemo(() => myRepresentatives(), []);
+  const [rows, setRows] = useState(null);
+  const passage = votes.filter(isPassageVote);
+  const ids = passage.map((v) => v.vote_id);
+  useEffect(() => {
+    if (!mine.size) return;
+    Promise.all([
+      db.from("member_directory").select("bioguide_id,name,chamber,state,district,party").in("bioguide_id", [...mine]),
+      ids.length ? db.from("vote_position_details").select("vote_id,bioguide_id,position").in("vote_id", ids).in("bioguide_id", [...mine]) : Promise.resolve({ data: [] }),
+    ]).then(([m, p]) => setRows({ people: m.data ?? [], positions: p.data ?? [] })).catch(() => setRows({ people: [], positions: [] }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mine, ids.join(",")]);
+  if (!mine.size) return <p className="fine"><Link to="/">{tr("Look up your address", "Busque su dirección")}</Link> {tr("to see how your own members voted.", "para ver cómo votaron sus propios miembros.")}</p>;
+  if (!rows) return null;
+  const chamberName = (ch) => (ch === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));
+  return (
+    <div className="story-mine">
+      <h3 className="small">{tr("Your members", "Sus miembros")}</h3>
+      <ul className="plain">
+        {rows.people.sort((a, z) => (a.chamber === z.chamber ? a.name.localeCompare(z.name) : a.chamber === "senate" ? -1 : 1)).map((m) => {
+          // Their chamber's passage roll call: the one asked about if it was theirs, else the latest.
+          const v = mainVote?.chamber === m.chamber ? mainVote : passage.filter((x) => x.chamber === m.chamber).sort((a, z) => z.voted_at.localeCompare(a.voted_at))[0];
+          const p = v && rows.positions.find((r) => r.vote_id === v.vote_id && r.bioguide_id === m.bioguide_id);
+          return (
+            <li key={m.bioguide_id}>
+              <Link to={`/member/${m.bioguide_id}`}>{m.name}</Link> <PartyTag p={m} />:{" "}
+              {!v ? <span className="fine">{tr(`no ${chamberName(m.chamber)} roll call on its passage`, `sin votación nominal de ${chamberName(m.chamber).toLowerCase()} sobre su aprobación`)}</span>
+                : p ? <><strong>{p.position}</strong> <span className="fine">· {chamberName(m.chamber)}, {date(v.voted_at)} · <a href={v.source_url}>{tr("record", "registro")}</a></span></>
+                : <span className="fine">{tr(`not on the ${chamberName(m.chamber)} roll call of ${date(v.voted_at)}`, `no figura en la votación de ${chamberName(m.chamber).toLowerCase()} del ${date(v.voted_at)}`)}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+// "How would you have voted?": the visitor answers first (kept only in this page; nothing is sent
+// or saved), then sees the recorded result and how each party voted.
+function YourVote({ vote, votes }) {
+  const [answer, setAnswer] = useState(null);
+  useEffect(() => setAnswer(null), [vote?.vote_id]);
+  if (!vote) return (
+    <SectionCard id="vote" title={tr("How would you have voted?", "¿Cómo habría votado usted?")}>
+      <p>{tr("No roll-call vote on this bill's passage is on record, so there's no recorded vote to compare with. Many bills pass by voice vote or unanimous consent.", "No hay una votación nominal registrada sobre la aprobación de este proyecto, así que no hay un voto registrado con qué comparar. Muchos proyectos se aprueban a viva voz o por consentimiento unánime.")}</p>
+    </SectionCard>
+  );
+  const ch = vote.chamber === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara");
+  const label = { yes: tr("Yes", "Sí"), no: tr("No", "No"), unsure: tr("Not sure", "No estoy seguro") };
+  return (
+    <SectionCard id="vote" title={<>{tr("How would you have voted?", "¿Cómo habría votado usted?")}<Ref id="src-votes" text={tr("House Clerk and Senate.gov roll-call records; party and state as the clerk recorded them at the time of the vote.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov; partido y estado tal como los registró el secretario al momento de la votación.")} /></>}
+      sub={tr("Choose before you see the result. Your answer stays on this page; it isn't sent or saved.", "Elija antes de ver el resultado. Su respuesta se queda en esta página; no se envía ni se guarda.")}>
+      <p className="fine">{ch} · {date(vote.voted_at)}</p>
+      <VoteMeaning v={vote} />
+      <p><VoteQuestion v={vote} /></p>
+      {!answer ? (
+        <div className="quiz-buttons" role="group" aria-label={tr("Your vote", "Su voto")}>
+          <button type="button" onClick={() => setAnswer("yes")}>{label.yes}</button>
+          <button type="button" onClick={() => setAnswer("no")}>{label.no}</button>
+          <button type="button" onClick={() => setAnswer("unsure")}>{label.unsure}</button>
+          <button type="button" className="link" onClick={() => setAnswer("skip")}>{tr("Skip to the result", "Ver el resultado")}</button>
+        </div>
+      ) : (
+        <div className="story-result" aria-live="polite">
+          {answer !== "skip" && <p>{tr("Your answer", "Su respuesta")}: <strong>{label[answer]}</strong> <button type="button" className="link fine" onClick={() => setAnswer(null)}>{tr("change", "cambiar")}</button></p>}
+          <p>{tr("Recorded result", "Resultado registrado")}: <strong><VoteResult v={vote} /></strong> <span className="fine">({tr("Yea", "Sí")} {vote.yea_total} – {tr("Nay", "No")} {vote.nay_total})</span></p>
+          <YourMembers votes={votes} mainVote={vote} />
+          <h3 className="small">{tr("How each party voted", "Cómo votó cada partido")}</h3>
+          <VoteBreakdown voteId={vote.vote_id} />
+        </div>
+      )}
+    </SectionCard>
+  );
+}
+
+// Earlier weeks' picks, newest first.
+function Archive({ picks, onAll, all, loadingAll }) {
+  const shown = picks.filter((p) => p.pick);
+  return (
+    <SectionCard id="earlier" title={tr("Earlier weeks", "Semanas anteriores")}
+      sub={tr("Each week's pick by the same rule. Weeks when no bill met the rule are left out.", "La selección de cada semana con la misma regla. Se omiten las semanas en que ningún proyecto cumplió la regla.")}>
+      <ul className="dots">
+        {shown.map((p) => (
+          <li key={p.week}>
+            <span className="fine">{weekSpan(p.week)}</span>{" "}
+            <Link to={storyPath(p.pick.bill)}>{billLabel(p.pick.bill)}</Link> <span lang="en">{p.pick.bill.short_title ?? p.pick.bill.title}</span>
+            <span className="fine item-meta">{tierText(p.pick)}</span>
+          </li>
+        ))}
+      </ul>
+      {!all && <p><button type="button" className="link" onClick={onAll} disabled={loadingAll}>{loadingAll ? tr("Loading…", "Cargando…") : tr("Show every week since January 2023", "Mostrar todas las semanas desde enero de 2023")}</button></p>}
+    </SectionCard>
+  );
+}
+
+export default function WeeklyBill() {
+  const params = useParams();
+  const asked = params.congress ? { congress: Number(params.congress), bill_type: String(params.type ?? "").toLowerCase(), number: Number(params.number) } : null;
+  const valid = !asked || (Number.isInteger(asked.congress) && TYPES.has(asked.bill_type) && Number.isInteger(asked.number) && asked.number > 0);
+  const [picks, setPicks] = useState(null);       // { latest, picks, all }
+  const [loadingAll, setLoadingAll] = useState(false);
+  const [state, setState] = useState({ status: "loading" });
+
+  useEffect(() => {
+    let live = true;
+    setState({ status: "loading" });
+    (async () => {
+      const r = asked ? await loadWeeklyPicks({ weeks: 12 }) : await loadCurrentPick();
+      if (!live) return;
+      setPicks({ latest: r.latest, picks: r.picks, all: r.from === FIRST_WEEK });
+      const target = asked ?? r.current?.pick.bill ?? r.picks.find((p) => p.pick)?.pick.bill;
+      if (!target) { setState({ status: "none" }); return; }
+      const data = await loadBill(target.congress, target.bill_type, target.number);
+      if (!live) return;
+      setState(data.bill ? { status: "done", data } : { status: "missing" });
+    })().catch(() => live && setState({ status: "error" }));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.congress, params.type, params.number]);
+
+  const loadAll = () => {
+    setLoadingAll(true);
+    loadWeeklyPicks({ weeks: "all" }).then((r) => setPicks({ latest: r.latest, picks: r.picks, all: true })).catch(() => {}).finally(() => setLoadingAll(false));
+  };
+
+  const b = state.data?.bill;
+  useEffect(() => { if (b) document.title = `${tr("This week's bill", "El proyecto de la semana")}: ${billLabel(b)} · Civic Atlas`; }, [b]);
+
+  const heading = tr("This week's bill", "El proyecto de la semana");
+  if (!valid || state.status === "missing") return <main className="page"><h1>{heading}</h1><p>{tr("That bill isn't in our records.", "Ese proyecto no está en nuestros registros.")} <Link to="/bill-of-the-week">{tr("This week's bill", "El proyecto de la semana")}</Link></p></main>;
+  if (state.status === "error") return <main className="page"><h1>{heading}</h1><p className="notice">{tr("Couldn't load this right now. Try again shortly.", "No se pudo cargar en este momento. Inténtelo de nuevo en un momento.")}</p></main>;
+  if (state.status === "none") return <main className="page"><h1>{heading}</h1><p>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></p></main>;
+  if (state.status === "loading") return <main className="page"><h1>{heading}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
+
+  const { votes, plain, simple, referrals, scheduled } = state.data;
+  // The week this bill was picked for, if it was (newest first).
+  const entry = picks?.picks.find((p) => p.pick && p.pick.bill.congress === b.congress && p.pick.bill.bill_type === b.bill_type && p.pick.bill.number === b.number) ?? null;
+  const newest = picks?.picks.find((p) => p.pick) ?? null;
+  const isCurrent = entry && newest && entry.week === newest.week;
+  const vote = (entry && votes.find((v) => v.vote_id === entry.pick.vote_id))
+    ?? votes.filter(isPassageVote).sort((a, z) => z.voted_at.localeCompare(a.voted_at))[0] ?? null;
+  const today = new Date().toISOString().slice(0, 10);
+  const ahead = scheduled.filter((e) => e.kind === "floor" || e.event_date >= today);
+
+  return (
+    <main className="page story-page">
+      <header className="page-head">
+        <p className="fine story-kicker">
+          {entry ? <>{isCurrent ? heading : tr("Weekly bill", "Proyecto semanal")} · {tr("week of", "semana del")} {weekSpan(entry.week)}</> : tr("Bill story", "La historia de un proyecto")}
+        </p>
+        <h1 className="bill-title" lang="en">{b.short_title ?? b.title}</h1>
+        <p className="fine">{billLabel(b)}{b.short_title && b.short_title !== b.title ? <> · <span lang="en">{tr("Official title", "Título oficial")}: <Clamp lines={2}>{b.title}</Clamp></span></> : null}</p>
+        {entry ? (
+          <p className="story-why">
+            {tr(`Picked by a fixed rule, not by an editor: that week it ${tierText(entry.pick)}, with ${rollCallsText(entry.pick.rollCalls)}.`,
+              `Elegido con una regla fija, no por un editor: esa semana ${tierText(entry.pick)}, con ${rollCallsText(entry.pick.rollCalls)}.`)}{" "}
+            <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link>
+          </p>
+        ) : <p className="story-why fine">{tr("This bill hasn't been a weekly pick in the weeks shown below; its story is told the same way.", "Este proyecto no ha sido el proyecto de la semana en las semanas que se muestran abajo; su historia se cuenta de la misma forma.")}</p>}
+        {isCurrent && picks.latest !== entry.week && (
+          <p className="notice">{tr(`No bill met the rule in the week of ${weekSpan(picks.latest)}, so this is the most recent pick.`, `Ningún proyecto cumplió la regla en la semana del ${weekSpan(picks.latest)}, así que esta es la selección más reciente.`)}</p>
+        )}
+      </header>
+
+      <SectionCard id="what-it-does" title={tr("What it does", "Qué hace")}>
+        {plain && b.crs_summary && <PlainSummary row={plain} simple={simple} bill={b} />}
+        <div id="crs-summary">
+          <h3 className="small">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}<Ref id="src-crs" text={<>{tr("Congressional Research Service, via GovInfo Bill Status.", "Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>} /></h3>
+          {b.crs_summary
+            ? <p lang="en"><Clamp lines={plain ? 4 : 8}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p>
+            : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto.")}</p>}
+          <p className="fine"><a href={`${b.source_url}/text`}>{tr("Official text at Congress.gov", "Texto oficial en Congress.gov (en inglés)")}</a></p>
+        </div>
+      </SectionCard>
+
+      {/* SLOT: "What each side said on the floor". Render <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
+          here once src/components/FloorDebate.jsx exists (see the import note at the top of this file). */}
+
+      <div className="story-track">
+        <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
+        <p className="fine">{tr("Dates from GovInfo Bill Status (Library of Congress).", "Fechas de GovInfo Bill Status (Biblioteca del Congreso).")} <a href={`${b.source_url}/all-actions`}>{tr("Every action at Congress.gov", "Todas las acciones en Congress.gov (en inglés)")}</a></p>
+      </div>
+
+      <div className="story-pair">
+        <YourVote vote={vote} votes={votes} />
+        <Lobbying congress={b.congress} type={b.bill_type} number={b.number} />
+      </div>
+
+      <p className="story-more">
+        <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{tr("The full bill page: every part, text versions, cosponsors, all votes and lobbying", "La página completa del proyecto: cada parte, versiones del texto, copatrocinadores, todas las votaciones y el cabildeo")}</Link>
+      </p>
+
+      {picks && <Archive picks={picks.picks} all={picks.all} onAll={loadAll} loadingAll={loadingAll} />}
+      <NotesList />
+    </main>
+  );
+}
