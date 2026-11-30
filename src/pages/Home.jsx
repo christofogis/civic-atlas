@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import LookupResults from "../components/LookupResults.jsx";
 import { saveDistricts, savedDistricts, forgetDistricts } from "../lib/savedDistricts.js";
@@ -11,7 +11,11 @@ import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import HomeDashboard from "../components/HomeDashboard.jsx";
 import IssuesCard from "../components/IssuesCard.jsx";
-import { BallotDrawing, MapDrawing, BranchesDrawing, WeekDrawing } from "../components/FeatureDrawings.jsx";
+import { MapDrawing, BranchesDrawing, WeekDrawing } from "../components/FeatureDrawings.jsx";
+
+// This week's bill brings the selection rule and the bill-stage code; loaded after the page so the
+// first download stays the same size. The placeholder keeps its space so nothing below jumps.
+const HomeWeeklyBill = lazy(() => import("../components/HomeWeeklyBill.jsx"));
 
 // Lookup errors come from /api/lookup in English; these are their Spanish versions.
 const ERR_ES = {
@@ -131,8 +135,8 @@ export default function Home() {
     </>
   );
 
+  // The quiz has its own line under this week's bill (it used to be the first of these cards).
   const features = [
-    ["/quiz", BallotDrawing, t("Do you vote like your representatives?", "¿Vota usted como sus representantes?"), t("Answer 10 real bills", "Responda sobre 10 proyectos reales")],
     ["/map", MapDrawing, t("Explore the map", "Explore el mapa"), t("Districts down to your street", "Distritos hasta su calle")],
     ["/government", BranchesDrawing, t("Three branches", "Los tres poderes"), t("Who does what, and who serves now", "Quién hace qué y quién sirve ahora")],
     ["/week", WeekDrawing, t("This week in Congress", "Esta semana en el Congreso"), t("What's scheduled and what passed", "Lo programado y lo aprobado")],
@@ -164,6 +168,12 @@ export default function Home() {
 
       </div>
 
+      <div className="home-side">
+      <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>
+      <Link to="/quiz" className="quiz-strip">
+        <strong>{t("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</strong>
+        <span>{t("Answer 10 recent bills, then compare your answers with how members voted.", "Responda sobre 10 proyectos recientes y compare sus respuestas con cómo votaron los miembros.")}</span>
+      </Link>
       <nav className="home-features" aria-label={t("Explore", "Explorar")}>
         {features.map(([to, Drawing, title, line]) => (
           <Link key={to} to={to} className="feature-card">
@@ -173,6 +183,7 @@ export default function Home() {
           </Link>
         ))}
       </nav>
+      </div>
       </section>
 
       {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
