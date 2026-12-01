@@ -18,13 +18,17 @@ import VoteBreakdown from "../components/VoteBreakdown.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import Follow from "../components/Follow.jsx";
 import { Explain, VoteMeaning } from "../components/Explain.jsx";
-import { PartyTag } from "../components/PartyTag.jsx";
 import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import BillRelated from "../components/BillRelated.jsx";
+import { LINK } from "../lib/linkText.js";
+import { useHearingIds } from "../lib/useHearingIds.js";
+import { billsPath, committeePath, hearingPath } from "../lib/paths.js";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -71,7 +75,7 @@ function FormerOfficials({ rows }) {
 function BillGlance({ b, sponsor, cosponsors, votes, lobbyTotal }) {
   const lines = [];
   lines.push(sponsor
-    ? tr(`Introduced ${date(b.introduced_date)} by ${sponsor.name}.`, `Presentado el ${date(b.introduced_date)} por ${sponsor.name}.`)
+    ? <>{tr(`Introduced ${date(b.introduced_date)} by `, `Presentado el ${date(b.introduced_date)} por `)}<MemberLink p={sponsor} />.</>
     : tr(`Introduced ${date(b.introduced_date)}.`, `Presentado el ${date(b.introduced_date)}.`));
   lines.push(tr(`${cosponsors} cosponsor${cosponsors === 1 ? "" : "s"}; ${votes} recorded roll-call vote${votes === 1 ? "" : "s"}.`, `${cosponsors} copatrocinador${cosponsors === 1 ? "" : "es"}; ${votes} votaci${votes === 1 ? "ón nominal registrada" : "ones nominales registradas"}.`));
   if (lobbyTotal != null) lines.push(tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on it.`, `${lobbyTotal.toLocaleString()} organizaci${lobbyTotal === 1 ? "ón informó" : "ones informaron"} cabildeo sobre este proyecto.`));
@@ -113,7 +117,7 @@ function BillRecord({ b, referrals, source }) {
           <ul className="plain">
             {referrals.map((r) => (
               <li key={r.committee_id}>
-                <Link to={`/committee/${r.committee_id}`}>{r.committees?.name ?? r.committee_id}</Link>
+                <Link to={committeePath(r.committee_id)}>{r.committees?.name ?? r.committee_id}</Link>
                 {r.first_activity_date && <span className="fine"> · {date(r.first_activity_date)}</span>}
                 {r.activities?.length > 0 && <span className="fine"> · {r.activities.join(", ")}</span>}
               </li>
@@ -133,6 +137,7 @@ export default function Bill() {
   const valid = Number.isInteger(congress) && TYPES.has(type) && Number.isInteger(number) && number > 0;
   const [state, setState] = useState({ status: "loading" });
   const { open, toggle } = useFolds(["steps", "parts", "text", "cosponsors", "hearings", "votes", "lobbying"], state.status === "done", `${congress}-${type}-${number}`);
+  const hearingIds = useHearingIds(state.data?.scheduled ?? []);
   const [allLobbying, setAllLobbying] = useState(false);
   const [openVote, setOpenVote] = useState(null);
 
@@ -150,7 +155,7 @@ export default function Bill() {
     if (b) document.title = `${billLabel(b)} · Civic Atlas`;
   }, [state.data]);
   if (state.status === "loading") return <main className="page"><p>{tr("Loading…", "Cargando…")}</p></main>;
-  if (state.status === "missing") return <main className="page"><h1>{tr("Bill not found", "Proyecto no encontrado")}</h1><p>{tr("Bills from the 118th Congress (2023) on are covered.", "Se incluyen los proyectos desde el 118.º Congreso (2023).")} <Link to="/">{tr("Back to search", "Volver a la búsqueda")}</Link></p></main>;
+  if (state.status === "missing") return <main className="page"><h1>{tr("Bill not found", "Proyecto no encontrado")}</h1><p>{tr("Bills from the 118th Congress (2023) on are covered.", "Se incluyen los proyectos desde el 118.º Congreso (2023).")} <Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
 
   const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple } = state.data;
@@ -164,15 +169,13 @@ export default function Bill() {
   const byParty = Object.entries(current.reduce((acc, x) => ({ ...acc, [x.party ?? "Unknown"]: (acc[x.party ?? "Unknown"] ?? 0) + 1 }), {}))
     .sort((a, z) => a[0].localeCompare(z[0]));
   const shownLobbying = !lobbying ? [] : allLobbying ? lobbying : lobbying.slice(0, LOBBY_PREVIEW);
-  const person = (p) => (
-    <><Link to={`/member/${p.bioguide_id}`}>{p.name}</Link>{p.party && <> <PartyTag p={p} /></>}</>
-  );
+  const person = (p) => <MemberLink p={p} withTag />;
 
   return (
     <NotesProvider>
     <main className="page full">
       <header className="page-head">
-        <p className="fine">{billLabel(b)} · {ordinal(b.congress)} {tr("Congress", "Congreso")} · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
+        <p className="fine">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
         <h1 className="bill-title" lang="en">{b.short_title ?? b.title}</h1>
         {b.short_title && b.short_title !== b.title && <p className="lede"><Clamp lines={3}><span className="fine">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
         {plain && b.crs_summary && (
@@ -201,8 +204,8 @@ export default function Bill() {
             {scheduled.map((e) => (
               <li key={e.event_id}>
                 {e.kind === "floor"
-                  ? <>{tr("On the House floor schedule for the week of", "En la agenda del pleno de la Cámara para la semana del")} {date(e.event_date)}{e.category === "suspension" ? tr(" as a fast-track vote (needs two-thirds)", " como votación por vía rápida (requiere dos tercios)") : e.category === "rule" ? tr(" under a rule", " bajo una regla") : ""}.</>
-                  : <>{e.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} {e.committee_id ? <Link to={`/committee/${e.committee_id}`}>{e.committee_name}</Link> : e.committee_name} {tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}, {date(e.event_date)}{e.event_time ? tr(` at ${e.event_time} ET`, ` a las ${e.event_time} (hora del Este)`) : ""}.</>}
+                  ? <>{tr("On the", "En la")} <Link to="/week#floor">{tr("House floor schedule", "agenda del pleno de la Cámara")}</Link> {tr("for the week of", "para la semana del")} {date(e.event_date)}{e.category === "suspension" ? tr(" as a fast-track vote (needs two-thirds)", " como votación por vía rápida (requiere dos tercios)") : e.category === "rule" ? tr(" under a rule", " bajo una regla") : ""}.</>
+                  : <>{e.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} {e.committee_id ? <Link to={committeePath(e.committee_id)}>{e.committee_name}</Link> : e.committee_name} {hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}</Link> : tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}, {date(e.event_date)}{e.event_time ? tr(` at ${e.event_time} ET`, ` a las ${e.event_time} (hora del Este)`) : ""}.</>}
                 {" "}<a href={e.source_url} className="fine">{tr("Schedule", "Agenda")}</a>
               </li>
             ))}
@@ -256,7 +259,7 @@ export default function Bill() {
           </>
         )}
         {withdrawn.length > 0 && (
-          <p className="fine">{tr("Withdrawn", "Retirados")}: {withdrawn.map((x, i) => <span key={x.bioguide_id}>{i ? "; " : ""}{x.name} ({date(x.withdrawn_date)})</span>)}</p>
+          <p className="fine">{tr("Withdrawn", "Retirados")}: {withdrawn.map((x, i) => <span key={x.bioguide_id}>{i ? "; " : ""}<MemberLink p={x} /> ({date(x.withdrawn_date)})</span>)}</p>
         )}
       </Section>
       </Fold>
@@ -309,7 +312,7 @@ export default function Bill() {
           : lobbyTotal ? tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on it`, `${lobbyTotal.toLocaleString()} organizaci${lobbyTotal === 1 ? "ón informó" : "ones informaron"} cabildeo sobre este proyecto`)
           : tr("No lobbying reports name this bill", "Ningún informe de cabildeo menciona este proyecto")}>
       <Section title={tr("Lobbying reports naming this bill", "Informes de cabildeo que mencionan este proyecto")}
-        source={<>{tr("Quarterly lobbying reports (LD-2) filed under the Lobbying Disclosure Act, retrieved from LDA.gov.", "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov.")}{updated("lobbying")} {tr("The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
+        source={<>{tr("Quarterly lobbying reports (LD-2) filed under the Lobbying Disclosure Act, retrieved from LDA.gov.", "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov.")}{updated("lobbying")} {tr("The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr(...LINK.aboutData)}</Link>.</>}>
         {lobbying == null ? <p className="notice">{tr("Lobbying reports didn't load. Reload the page to try again.", "Los informes de cabildeo no se cargaron. Vuelva a cargar la página para intentarlo de nuevo.")}</p>
           : lobbying.length === 0 ? <Empty>{tr("No lobbying reports on file name this bill.", "No hay informes de cabildeo registrados que mencionen este proyecto.")}</Empty> : (
           <>
@@ -355,6 +358,7 @@ export default function Bill() {
       </div>
       </div>
       </div>
+      <BillRelated bill={b} sponsor={sponsor} referrals={referrals} />
       <NotesList />
     </main>
     </NotesProvider>
