@@ -29,3 +29,7 @@ export const nominationsPath = (params = {}) => `/nominations${q(params)}`;
 export const electionsPath = (state) => `/elections${q({ state })}`;
 export const onTheBallotPath = (year) => `/on-the-ballot${q({ year })}`;
 export const storyPath = (b) => `/bill-of-the-week/${b.congress}/${b.bill_type ?? b.type}/${b.number}`;
+
+// Anchors on a county page (/local/:id) for each supervisor and council member card.
+export const supervisorAnchor = (district) => `supervisor-${district}`;
+export const councilAnchor = (city, district) => `council-${city}-${district}`;

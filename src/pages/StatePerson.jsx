@@ -12,6 +12,8 @@ import { calendarChecks, calendarStale, isCurrentStateRole, rosterFor } from "..
 import SaveToggle from "../components/SaveToggle.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { LINK } from "../lib/linkText.js";
+import { electionsPath, membersPath } from "../lib/paths.js";
 
 // A state legislator or statewide official: current office, contact details, past roles.
 // Data: Open States (openstates/people, public domain), compiled from state legislature sites.
@@ -45,12 +47,12 @@ export default function StatePerson() {
   }, [p, roles]);
 
   if (p === undefined) return <main className="page"><p className="fine">{tr("Loading…", "Cargando…")}</p></main>;
-  if (p === null) return <main className="page"><h1>{tr("Official not found", "Funcionario no encontrado")}</h1><p><Link to="/">{tr("Look up your address", "Buscar su dirección")}</Link></p></main>;
+  if (p === null) return <main className="page"><h1>{tr("Official not found", "Funcionario no encontrado")}</h1><p><Link to="/">{tr(...LINK.home)}</Link></p></main>;
 
   const now = roles.filter(current), upcoming = roles.filter((r) => r.start_date && r.start_date > today), past = roles.filter((r) => r.end_date && r.end_date <= today);
   return (
     <main className="page wide">
-      <p className="fine"><Link to="/">{tr("Home", "Inicio")}</Link> / {stateName(p.state)}</p>
+      <p className="fine"><Link to="/">{tr("Home", "Inicio")}</Link> / <Link to={membersPath({ state: p.state })}>{stateName(p.state)}</Link></p>
       <header className="page-head member-head">
       <Portrait className="member-photo" party={p.party} src={p.image_url} alt={p.name} width="90" height="110" referrerPolicy="no-referrer" />
       <h1>{p.name}<Ref id="src" text={<>
@@ -118,6 +120,12 @@ export default function StatePerson() {
           </SectionCard>
         </aside>
       </div>
+      <SectionCard className="related" title={tr("Related", "Relacionado")}>
+        <ul className="plain">
+          <li><Link to={membersPath({ state: p.state })}>{tr(`Members of Congress from ${stateName(p.state)}`, `Miembros del Congreso de ${stateName(p.state)}`)}</Link></li>
+          <li><Link to={electionsPath(p.state)}>{tr(`All races in ${stateName(p.state)}`, `Todas las contiendas en ${stateName(p.state)}`)}</Link> · <Link to="/my-ballot">{tr(...LINK.myBallot)}</Link>{p.state === "CA" && <> · <Link to="/measures">{tr(...LINK.measures)}</Link></>}</li>
+        </ul>
+      </SectionCard>
       <NotesList />
     </main>
   );

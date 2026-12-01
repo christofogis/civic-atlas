@@ -9,7 +9,7 @@ export const LINK = {
   billOfWeek: ["This week's bill", "El proyecto de la semana"],
   week: ["This week in Congress", "Esta semana en el Congreso"],
   committeeCalendar: ["Committee calendar", "Calendario de comités"],
-  elections: ["Registered candidates", "Candidatos inscritos"],
+  elections: ["Candidates who have filed with the FEC", "Candidatos inscritos ante la FEC"],
   howCalculated: ["How these are calculated", "Cómo se calculan"],
   aboutData: ["About this data", "Sobre estos datos"],
   compare: ["Compare with another member", "Comparar con otro miembro"],
