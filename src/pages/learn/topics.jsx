@@ -309,6 +309,7 @@ function MoneyInPolitics() {
         </Example>
       </Live>
       <Deeper>
+        <li><Link to="/trades">{t("Stock trades members report, by member and by security", "Operaciones bursátiles que informan los miembros, por miembro y por valor")}</Link></li>
         <li><Link to="/money">{t("Money in politics: the full explainer", "El dinero en la política: la explicación completa")}</Link></li>
         <li><Link to="/methods#money">{t("How this site shows campaign finance data", "Cómo este sitio muestra los datos de financiamiento de campañas")}</Link></li>
         <li><Src href="https://www.fec.gov/introduction-campaign-finance/understanding-ways-support-federal-candidates">{t("Ways to support federal candidates (FEC)", "Formas de apoyar a candidatos federales (FEC, en inglés)")}</Src></li>

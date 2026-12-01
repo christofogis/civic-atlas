@@ -571,6 +571,7 @@ export default function Member() {
       <Fold id="trades" title={tr("Stock trades", "Compraventa de acciones")} open={open.has("trades")} onToggle={toggle} status={sectionStatus("trades")} summary={sum.trades}>
 
       <Section title={tr("Stock trades", "Compraventa de acciones")} source={<>{tr("Periodic Transaction Reports filed under the STOCK Act with the House Clerk and Senate, 2025 on.", "Informes periódicos de transacciones presentados según la Ley STOCK ante el Secretario de la Cámara y el Senado, desde 2025.")}{updated("trades")} <Link to="/methods#trades">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
+        <p className="fine"><Link to="/trades">{tr("Totals for all members", "Totales de todos los miembros")}</Link></p>
         {!ts ? <Empty>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</Empty> : (
           <>
             <p>

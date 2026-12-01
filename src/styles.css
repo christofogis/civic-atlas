@@ -1474,3 +1474,18 @@ h1 + .learn-link { margin: -6px 0 16px; }
 .hexmap .hex-outline-selected { fill: none; stroke: var(--accent); stroke-width: 3; pointer-events: none; }
 .hexmap .hex-outline-mine { fill: none; stroke: #f4d35e; stroke-width: 3; pointer-events: none; }
 .hexmap-note { font-size: 8px; fill: var(--muted); }
+/* Stock trades page (/trades) */
+.trades .lede { max-width: 72ch; }
+.trades-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1rem; margin: 0 0 1rem; }
+.trades-figures > div { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.trades-figures dt { font-size: 0.8rem; color: var(--muted); }
+.trades-figures dd { margin: 0.2rem 0 0; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.trades-figures dd .fine { font-size: 0.8rem; font-weight: 400; }
+.trades-chart svg { width: 100%; max-width: 40rem; height: auto; display: block; }
+.trades-chart .axis { font-size: 11px; fill: var(--muted); }
+.trades th.num, .trades td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.trades td { vertical-align: top; }
+.sort-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; white-space: nowrap; }
+.sort-btn:hover { color: var(--text); text-decoration: underline; }
+.trades button.link { text-align: left; }
+.trades-open > td { background: var(--surface, transparent); padding: 0.5rem 0 1rem; }

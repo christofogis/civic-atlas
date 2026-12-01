@@ -760,6 +760,19 @@ export default function Methods() {
         its own filing date, the dates are shown as filed and not counted either way.
       </p>
       <p>
+        The <Link to="/trades">stock trades page</Link> adds up the same filings for every member over a period
+        you choose, by member and by security. Because each trade is disclosed only as a range (for example
+        $1,001 to $15,000), every total is a range too: the sum of the lower bounds to the sum of the upper
+        bounds. A filed range with no upper limit ("Over $1,000,000") leaves the upper total unstated, and the
+        page says so. Purchases are "purchase"; sales are "sale" and "sale (partial)"; exchanges are counted
+        in transactions only. Periods use the transaction date as filed, and the ones that end at today leave
+        out dates after today, which are filing errors. A security is its ticker as filed or, when none was
+        filed, its asset name with spacing normalized; the same company filed under different names with no
+        ticker is therefore not combined. Members are listed A to Z by default and securities by number of
+        transactions, which ranks securities, not people. Nothing there prices a trade, measures a return, or
+        relates a trade to a vote, hearing or news item. The 45-day deadline is in the STOCK Act, 5 U.S.C. § 13105(l).
+      </p>
+      <p>
         Amended reports often repeat trades from an earlier report. Each trade is shown once, from the
         first report that listed it. Trades that first appear in an amended report are never counted
         as reported after 45 days, since an amendment's date can reflect a correction rather than when
