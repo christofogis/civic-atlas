@@ -320,3 +320,16 @@ test("lint: legal wording from a bill ('admitted to', 'calls for') is not mistak
   assert.match(lintSummary(ok(`Sen. Lee said ${pad(25)}.`, `Lee also said he admitted that ${pad(15)}.`), REF).join(), /admitted that/);
   assert.match(lintSummary(ok(`Sen. Lee said ${pad(25)}.`, `Lee also said ${pad(20)}.`, "La senadora Lee dijo que sí.", "Lee también dijo que urge la derrota del proyecto."), REF).join(), /"urge"/);
 });
+
+test("lint: Nov 30 additions are quote-only, for every side alike", async () => {
+  const { lintSummary } = await import("../scripts/ingest/floorLint.mjs");
+  const ref = { en: "Rep. Doe", es: "El representante Doe", surname: "Doe" };
+  const es = "El representante Doe dijo que el proyecto cambia el registro de votantes en todos los estados del país. Doe también dijo que las oficinas estatales tendrían acceso gratuito a las bases de datos federales para verificar la ciudadanía.";
+  const filler = " The bill would also give States access to federal databases to verify citizenship at no cost, he said, and the changes would apply to Federal elections.";
+  for (const phrase of ["the nonpartisan CBO", "$500 billion in Medicare reductions", "Republicans are pushing a bill", "violent criminals", "Democrats oppose it"]) {
+    const bad = `Rep. Doe said the bill concerns ${phrase} and changes how voters register in every State.${filler.replace(", he said,", "")}`.replace(" The bill would", " Doe also said the bill would");
+    assert.ok(lintSummary({ summary_en: bad, summary_es: es }, ref).length > 0, phrase);
+    const ok = bad.replace(phrase, `"${phrase}"`);
+    assert.ok(!lintSummary({ summary_en: ok, summary_es: es }, ref).some((p) => p.includes(phrase.split(" ").pop())), `quoted ${phrase}`);
+  }
+});

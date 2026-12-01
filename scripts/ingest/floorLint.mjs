@@ -30,6 +30,13 @@ export const LOADED_EN = [
   /\btax (?:cuts?|breaks?) for (?:the )?(?:rich|wealthy|wealthiest|billionaires|millionaires)\b/i,
   /\bjob-?killing\b/i,
   /\bcommon[- ]?sense\b/i,
+  // Added Nov 30, 2026 after the sample: synonyms for cuts, rating words, words for groups of people,
+  // and party names (a summary reports what the speaker said about the bill, not about a party).
+  /\b(?:medicare|medicaid|social security)\s+(?:reductions?|slashing)\b/i,
+  /\b(?:reductions?|slashing)\s+(?:to|in|from|of)\s+(?:medicare|medicaid|social security)\b/i,
+  /\b(?:non|bi)?partisan\b/i,
+  /\bcriminals?\b/i,
+  /\b(?:republicans?|democrats?|democratic|GOP)\b/i,
 ];
 
 // The same terms in Spanish. (Word edges are Unicode-aware here: "\b" doesn't see accented letters.)
@@ -54,6 +61,10 @@ export const LOADED_ES = [
   "recortes? de impuestos para (?:los )?(?:ricos|adinerados|millonarios|multimillonarios)",
   "sentido com[uú]n",
   "que (?:destruye|mata) empleos",
+  "(?:reducci[oó]n|reducciones) (?:a|de|en) (?:Medicare|Medicaid|la Seguridad Social)",
+  "(?:no |bi)?partidist[ao]s?",
+  "criminales",
+  "republican[oa]s?|dem[oó]cratas?|dem[oó]crata",
 ].map(es);
 
 // Reporting verbs other than "said" (English and Spanish), refused outside quotation marks.
@@ -62,8 +73,8 @@ export const VERBS_ES = es("inst[oó]|insta|instaba|urge|urgi[oó]|pide|pidi[oó
 
 // The same rules in words, for the writer's instructions (so the writer is told exactly what the
 // code will refuse).
-export const LOADED_TERMS_TEXT = "illegal immigrant(s), illegal alien(s), alien(s), undocumented, extreme, radical, reckless, dangerous, fear-mongering, class warfare, socialist, MAGA, woke, giveaway, handout, scam, sham, Medicare/Medicaid/Social Security cuts or cuts to Medicare/Medicaid/Social Security, tax cuts (or breaks) for the rich/wealthy/billionaires, job-killing, common-sense/commonsense";
-export const LOADED_TERMS_TEXT_ES = "inmigrante(s) o extranjero(s) ilegal(es), indocumentado(s), extremo, radical, imprudente, peligroso, alarmismo, guerra de clases, socialista, MAGA, woke, dádiva, regalo, estafa, farsa, recortes a Medicare/Medicaid/Seguridad Social, recortes de impuestos para los ricos/millonarios, que destruye empleos, sentido común";
+export const LOADED_TERMS_TEXT = "illegal immigrant(s), illegal alien(s), alien(s), undocumented, extreme, radical, reckless, dangerous, fear-mongering, class warfare, socialist, MAGA, woke, giveaway, handout, scam, sham, Medicare/Medicaid/Social Security cuts or cuts to Medicare/Medicaid/Social Security, tax cuts (or breaks) for the rich/wealthy/billionaires, job-killing, common-sense/commonsense, Medicare/Medicaid/Social Security reductions, nonpartisan/bipartisan/partisan, criminal(s), the name of any political party";
+export const LOADED_TERMS_TEXT_ES = "inmigrante(s) o extranjero(s) ilegal(es), indocumentado(s), extremo, radical, imprudente, peligroso, alarmismo, guerra de clases, socialista, MAGA, woke, dádiva, regalo, estafa, farsa, recortes a Medicare/Medicaid/Seguridad Social, recortes de impuestos para los ricos/millonarios, que destruye empleos, sentido común, reducciones a Medicare/Medicaid/Seguridad Social, (no) partidista/bipartidista, criminales, el nombre de cualquier partido político";
 export const VERBS_TEXT = "urge, call (\"called it\"), claim, argue, warn, insist, admit that, slam, blast, praise, criticize, accuse; in Spanish instar, pedir, calificar, llamar, afirmar, sostener, argumentar, advertir, insistir, admitir, criticar, acusar, elogiar, arremeter, reclamar";
 
 // Text with everything inside quotation marks blanked out ("...", “...”, «...»).
