@@ -2,7 +2,7 @@ import { NotesList, Ref } from "../components/Notes.jsx";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { billLabel, ordinal, date } from "../lib/format.js";
+import { ordinal, date } from "../lib/format.js";
 import { areaFromSlug, areaName } from "../lib/policyAreas.js";
 import { congressOn, congressYears } from "../../lib/congress.js";
 import { KindLabel, VoteMeaning } from "../components/Explain.jsx";
@@ -12,6 +12,10 @@ import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import BillLink from "../components/BillLink.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import { billsPath, parentCommitteePath } from "../lib/paths.js";
 
 const CURRENT = congressOn();
 const BILL = "congress,bill_type,number,title,short_title,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
@@ -46,7 +50,7 @@ export default function Topic() {
 
   if (state.status === "missing") return <main className="page"><h1>{tr("Topic not found", "Tema no encontrado")}</h1><p><Link to="/topics">{tr("All topics", "Todos los temas")}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this topic right now.", "No se pudo cargar este tema en este momento.")}</p></main>;
-  const link = (b) => <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{billLabel(b)}</Link>;
+  const link = (b) => <BillLink b={b} />;
   const s = state.stats;
 
   return (
@@ -67,7 +71,7 @@ export default function Topic() {
                 `En el ${ordinal(congress)} Congreso se presentaron ${s.bills.toLocaleString()} proyectos y resoluciones sobre este tema; ${s.passed_any.toLocaleString()} se aprobaron en al menos una cámara y ${s.laws.toLocaleString()} se convirtieron en ley.`)
               : tr(`No bills on this topic in the ${ordinal(congress)} Congress yet.`, `Todavía no hay proyectos sobre este tema en el ${ordinal(congress)} Congreso.`)}
           </p>
-          <p><Link to={`/bills?congress=${congress}&issue=${encodeURIComponent(area)}`}>{tr("Browse every bill on this topic →", "Ver todos los proyectos sobre este tema →")}</Link></p>
+          <p><Link to={billsPath({ congress, issue: area })}>{tr("Browse every bill on this topic →", "Ver todos los proyectos sobre este tema →")}</Link></p>
 
           <SectionCard title={tr("Became law", "Se convirtieron en ley")}>
             {state.laws.length === 0 ? <Empty>{tr("No bills on this topic have become law yet.", "No hay proyectos sobre este tema que se hayan convertido en ley todavía.")}</Empty> : (
@@ -102,7 +106,8 @@ export default function Topic() {
                     <tr key={v.vote_id}>
                       <td>{date(v.voted_at)}<div className="fine">{v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div></td>
                       <td><VoteMeaning v={v} /><KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                        <div className="fine">{link({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</div></td>
+                        <div className="fine">{link({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</div>
+                        <VoteBreakdownToggle voteId={v.vote_id} /></td>
                       <td>{v.result}<div className="fine">{v.yea_total}–{v.nay_total}</div></td>
                     </tr>
                   ))}
@@ -110,9 +115,63 @@ export default function Topic() {
               </table>
             )}
           </SectionCard>
+
+          <TopicRelated area={area} congress={congress} />
         </>
       )}
       <NotesList />
     </main>
+  );
+}
+
+const SAMPLE = 300;
+
+// Which committees the bills on this topic were referred to, and who sponsored them, counted over
+// the SAMPLE bills on the topic with the most recent action (a count over every bill would mean
+// reading thousands of rows in the browser). Ordered by count, then alphabetically; same for everyone.
+function TopicRelated({ area, congress }) {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const [cb, bl] = await Promise.all([
+        db.from("committee_bills").select("committee_id").eq("congress", congress).eq("policy_area", area).order("latest_action_date", { ascending: false, nullsFirst: false }).limit(SAMPLE),
+        db.from("bill_list").select("sponsor_bioguide_id,sponsor_name,sponsor_party,sponsor_chamber,sponsor_state,sponsor_district").eq("congress", congress).eq("policy_area", area).not("sponsor_bioguide_id", "is", null)
+          .order("latest_action_date", { ascending: false, nullsFirst: false }).limit(SAMPLE),
+      ]);
+      const tally = (rows, key) => rows.reduce((m, r) => m.set(r[key], (m.get(r[key]) ?? 0) + 1), new Map());
+      const byCommittee = tally((cb.data ?? []).map((r) => ({ id: r.committee_id.slice(0, 4) })), "id");
+      const ids = [...byCommittee.keys()];
+      const names = ids.length ? (await db.from("committees").select("committee_id,name").in("committee_id", ids)).data ?? [] : [];
+      const nameOf = new Map(names.map((c) => [c.committee_id, c.name]));
+      const committees = [...byCommittee].filter(([id]) => nameOf.has(id)).map(([id, n]) => ({ id, name: nameOf.get(id), n }))
+        .sort((a, z) => z.n - a.n || a.name.localeCompare(z.name)).slice(0, 6);
+      const bySponsor = tally(bl.data ?? [], "sponsor_bioguide_id");
+      const person = new Map((bl.data ?? []).map((r) => [r.sponsor_bioguide_id, r]));
+      const sponsors = [...bySponsor].map(([id, n]) => ({ p: person.get(id), n }))
+        .sort((a, z) => z.n - a.n || a.p.sponsor_name.localeCompare(z.p.sponsor_name)).slice(0, 6);
+      if (live) setData({ committees, sponsors, sampled: Math.min(SAMPLE, bl.data?.length ?? 0) });
+    })().catch(() => live && setData({ committees: [], sponsors: [], sampled: 0 }));
+    return () => { live = false; };
+  }, [area, congress]);
+  if (!data || (!data.committees.length && !data.sponsors.length)) return null;
+  return (
+    <SectionCard title={tr("Related", "Relacionado")} sub={tr(`Counted over the ${SAMPLE} bills on this topic with the most recent action. Ordered by count, then alphabetically.`, `Contado entre los ${SAMPLE} proyectos de este tema con la acción más reciente. Ordenado por cantidad y luego alfabéticamente.`)}>
+      {data.committees.length > 0 && (
+        <>
+          <h3 className="small">{tr("Committees these bills were referred to", "Comités a los que se remitieron estos proyectos")}</h3>
+          <ul className="plain columns">{data.committees.map((c) => <li key={c.id}><Link to={parentCommitteePath(c.id)}>{c.name}</Link> <span className="fine">· {c.n}</span></li>)}</ul>
+        </>
+      )}
+      {data.sponsors.length > 0 && (
+        <>
+          <h3 className="small">{tr("Sponsors of these bills", "Patrocinadores de estos proyectos")}</h3>
+          <ul className="plain columns">{data.sponsors.map(({ p, n }) => (
+            <li key={p.sponsor_bioguide_id}><MemberLink p={{ bioguide_id: p.sponsor_bioguide_id, name: p.sponsor_name, party: p.sponsor_party, chamber: p.sponsor_chamber, state: p.sponsor_state, district: p.sponsor_district }} withTag /> <span className="fine">· {n}</span></li>
+          ))}</ul>
+        </>
+      )}
+      <p><Link to="/issues">{tr("Pick the issues you care about", "Elija los temas que le importan")} →</Link></p>
+    </SectionCard>
   );
 }
