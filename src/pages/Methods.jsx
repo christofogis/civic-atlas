@@ -314,6 +314,53 @@ export default function Methods() {
         summary is labeled as written by AI and sits next to the full statement.
       </p>
 
+      <h2 id="words-and-votes">Their words and their votes; how members voted at each stage</h2>
+      <p>
+        A member's page lists each bill the member spoke about on the House or Senate floor, newest first, with the
+        date and a link to each of their remarks in the Congressional Record, and next to it their own recorded
+        votes to pass that bill, with dates. It lines up dated records only: the site does not judge whether a
+        member's remarks and votes are consistent, and does not describe any vote as a change of position. Readers
+        can follow the links and decide for themselves. Covered: the 119th Congress on.
+      </p>
+      <ul>
+        <li>
+          <strong>Which remarks.</strong> The debates read are the same ones the opening statements above come from:
+          the debate before each recorded vote to pass a bill or a joint or concurrent resolution (passage, passage
+          under suspension of the rules, adoption, concurring in the other chamber's version, a veto override, or a
+          conference report). Every member's turns in those debates are listed when the turn is about the measure (by
+          the same tests as above) and has at least 100 words besides the form of address and procedure, the same
+          minimum as for opening statements. Shorter, procedural turns (yielding time, unanimous consent requests,
+          motions) are left out. The rule is the same for every member and party; nothing about a remark's content
+          or tone enters it.
+        </li>
+        <li>
+          <strong>What is shown.</strong> For each remark: the date, the chamber, the Record page with a link, its
+          length, and its opening words (about 300 characters) as printed. No summaries are written for these
+          remarks. A bill appears only when the member spoke on it; a member who did not speak on a bill has no
+          entry for it, and nothing is said about that.
+        </li>
+        <li>
+          <strong>Which votes.</strong> Next to each bill, the member's recorded positions on the votes to pass it
+          (the same kinds of votes listed above), oldest first, as the House Clerk and Senate recorded them. When a
+          member voted more than once (for example, on House passage and again on a conference report), each vote is
+          a separate dated row.
+        </li>
+        <li>
+          <strong>Limits.</strong> The Record counts a remark as about a measure only if the Record itself ties it
+          to the measure, so a speech that discusses a bill without naming it may be missed, especially in the
+          Senate, where speeches on a bill can be spread over several days and sections. Remarks made in other
+          debates, in committee, or outside Congress are not included. Members may revise their remarks before the
+          Record is printed, and some remarks were submitted rather than spoken; the Record is shown as published.
+        </li>
+      </ul>
+      <p>
+        A bill's page also has <strong>How members voted at each stage</strong>: every floor roll call on the bill in
+        the order taken, with the question and result as the clerks recorded them, and one member's position on
+        each (the visitor's own representatives from their last address lookup are offered first; any member can be
+        picked). Committee votes and votes taken by voice are not included: there is no member-by-member roll-call
+        record of them in the House Clerk and Senate data this site uses.
+      </p>
+
       <h2 id="terms">Tap-to-define words</h2>
       <p>
         In the AI summaries, in the CRS summary on a bill's page and on the quiz, and in a bill's roll-call questions,

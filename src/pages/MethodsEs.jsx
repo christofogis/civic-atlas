@@ -318,6 +318,58 @@ export default function MethodsEs() {
         junto a la declaración completa.
       </p>
 
+      <h2 id="words-and-votes">Sus palabras y sus votos; cómo votaron los miembros en cada etapa</h2>
+      <p>
+        La página de un miembro enumera cada proyecto sobre el que habló en el pleno de la Cámara o del Senado, del
+        más reciente al más antiguo, con la fecha y un enlace a cada una de sus intervenciones en el Registro del
+        Congreso, y junto a ello sus propios votos registrados para aprobar ese proyecto, con fechas. Solo ordena
+        registros fechados: el sitio no juzga si las intervenciones y los votos de un miembro son coherentes ni
+        describe ningún voto como un cambio de posición. Los lectores pueden seguir los enlaces y sacar sus propias
+        conclusiones. Cobertura: desde el 119.º Congreso.
+      </p>
+      <ul>
+        <li>
+          <strong>Qué intervenciones.</strong> Los debates leídos son los mismos de los que provienen las
+          declaraciones iniciales descritas arriba: el debate previo a cada votación registrada para aprobar un
+          proyecto o una resolución conjunta o concurrente (aprobación, aprobación con suspensión de las reglas,
+          adopción, aceptación de la versión de la otra cámara, anulación de un veto o un informe de conferencia).
+          Se enumeran los turnos de palabra de todos los miembros en esos debates cuando el turno trata sobre la medida
+          (con las mismas pruebas de arriba) y tiene al menos 100 palabras aparte de la forma de dirigirse a quien
+          preside y de los trámites, el mismo mínimo que para las declaraciones iniciales. Se omiten los turnos más
+          cortos y de trámite (ceder tiempo, solicitudes de consentimiento unánime, mociones). La regla es la misma
+          para todos los miembros y partidos; el contenido o el tono de una intervención no influye en ella.
+        </li>
+        <li>
+          <strong>Qué se muestra.</strong> Para cada intervención: la fecha, la cámara, la página del Registro con un
+          enlace, su extensión y sus primeras palabras (unos 300 caracteres) tal como se publicaron, en inglés. No se
+          escriben resúmenes de estas intervenciones. Un proyecto aparece solo cuando el miembro habló sobre él; un
+          miembro que no habló sobre un proyecto no tiene una entrada para él, y no se dice nada al respecto.
+        </li>
+        <li>
+          <strong>Qué votos.</strong> Junto a cada proyecto, los votos registrados del miembro en las votaciones
+          para aprobarlo (los mismos tipos de votación de arriba), del más antiguo al más reciente, tal como los
+          registraron el Secretario de la Cámara y el Senado. Cuando un miembro votó más de una vez (por ejemplo, en
+          la aprobación de la Cámara y de nuevo en un informe de conferencia), cada voto es una fila aparte con su
+          fecha.
+        </li>
+        <li>
+          <strong>Límites.</strong> El Registro solo cuenta una intervención como referida a una medida si el propio
+          Registro la vincula con ella, de modo que puede omitirse un discurso que trata un proyecto sin nombrarlo,
+          sobre todo en el Senado, donde los discursos sobre un proyecto pueden repartirse en varios días y secciones.
+          No se incluyen las intervenciones en otros debates, en comités ni fuera del Congreso. Los miembros pueden
+          revisar sus palabras antes de que se imprima el Registro, y algunas intervenciones se presentaron por
+          escrito en lugar de pronunciarse; el Registro se muestra tal como se publicó.
+        </li>
+      </ul>
+      <p>
+        La página de un proyecto tiene además <strong>Cómo votaron los miembros en cada etapa</strong>: cada votación
+        nominal en el pleno sobre el proyecto, en el orden en que se hizo, con el asunto y el resultado tal como los
+        registraron los secretarios, y el voto de un miembro en cada una (primero se ofrecen los representantes del
+        visitante según su última búsqueda de dirección; se puede elegir a cualquier miembro). No se incluyen las
+        votaciones en comités ni las votaciones a viva voz: no hay un registro nominal miembro por miembro de ellas
+        en los datos del Secretario de la Cámara y del Senado que usa este sitio.
+      </p>
+
       <h2 id="terms">Palabras con definición</h2>
       <p>
         En los resúmenes hechos por IA, en el resumen del CRS de la página de un proyecto y del cuestionario, y en las
