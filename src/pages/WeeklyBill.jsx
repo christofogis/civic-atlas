@@ -151,7 +151,7 @@ function YourVote({ vote, votes }) {
       <p className="fine">{ch} · {date(vote.voted_at)}</p>
       <p><VoteQuestion v={vote} /></p>
       {/* What a Yes meant, without the result: the sentence that gives the result waits for the answer. */}
-      {positionMeaning(vote, "Yea") && <p>{tr("A Yes vote was", "Un voto a favor era para")} {positionMeaning(vote, "Yea")}.</p>}
+      {!answer && positionMeaning(vote, "Yea") && <p>{tr("A Yes vote was", "Un voto a favor era para")} {positionMeaning(vote, "Yea")}.</p>}
       {!answer && (
         <div className="quiz-buttons" role="group" aria-label={tr("Your vote", "Su voto")}>
           <button type="button" onClick={() => setAnswer("yes")}>{label.yes}</button>
