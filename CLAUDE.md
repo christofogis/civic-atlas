@@ -27,6 +27,10 @@ Two goals; every feature should serve at least one. More data sources are not a 
   quotation marks, nothing about other members, and nothing added. Speeches are chosen by a fixed rule that is the
   same for every party, never for quotability.
 - Treat every party and official identically in layout, wording, and data coverage.
+- Money (Chris, Dec 1, 2026): donors shown by employer as filed plus the FEC's own PAC categories; no industry
+  classification of our own or a third party's. Cross-member money tables are sortable but default to alphabetical
+  order. Money is never placed next to a specific vote, and no wording links a donation to a vote. Members' personal
+  finances (annual disclosures) come later.
 
 ## Scope
 - **Milestone 1 is federal**: 535 members of Congress, keyed on `bioguide_id`.
