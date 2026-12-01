@@ -478,7 +478,7 @@ export function constitutionRefs(text) {
 
 const WHO = String.raw`(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF JUSTICE|Chief Justice|JUSTICE|Justice) [A-Z][A-Za-z'’-]+)`;
 // The heading may run over several lines and contain "No." (e.g. "as it applies to No. 22–1219").
-const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,?\s(?:and\s)?${WHO})*,(?:[^.]|\b(?:No|Nos|n)\.\s){0,500}?(?:concurring|dissenting)[a-z ,\s–-]*\.)[*†‡\d]*[ \t]*(?=\n)`, "g");
+const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,?\s(?:and\s)?${WHO})*,(?:[^.]|\b(?:No|Nos|n)\.\s){0,500}?(?:con-?\s*curring|dis-?\s*senting)[a-z ,\s–-]*\.)[*†‡\d]*[ \t]*(?=\n)`, "g");
 const COURT_RE = new RegExp(String.raw`(^|\n)[ \t]*(?:(${WHO.replace(/ /g, "\\s+")})(?:\s+announced\s+the\s+judgment\s+of\s+the\s+Court\s+and)?\s+delivered\s+(?:the|an)\s+opinion\b|(PER CURIAM|Per Curiam)\.[ \t]*\n)`, "g");
 const NOTED_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,? (would [^.]+|dissents?|concurs? in the judgment|took no part [^.]+)\.)`, "g");
 

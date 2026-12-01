@@ -130,6 +130,9 @@ test("headings of separate opinions", () => {
   assert.deepEqual(parseHeading("JUSTICE SOTOMAYOR, JUSTICE KAGAN, and JUSTICE JACKSON, concurring in the judgment.", roster).authors, ["sotomayor", "kagan", "jackson"]);
   assert.deepEqual(parseHeading("THE CHIEF JUSTICE, concurring.", roster).authors, ["roberts"]);
   assert.equal(parseHeading("Justice Nobody, dissenting.", roster), null);
+  // Headings break across lines (even mid-word) and carry footnote marks.
+  const seg = segmentOpinions("x\nJustice Kagan delivered the opinion of the Court.\nb\nJustice Alito, with whom The Chief Justice joins, con-\ncurring in the judgment.\nc\nJustice Kagan, with whom Justice Sotomayor and\nJustice Jackson join,* dissenting.\nd\n", roster);
+  assert.deepEqual(seg.opinions.map((o) => `${o.kind}:${o.authors}:${o.joins.map((j) => j.justice)}`), ["court:kagan:", "concur_judgment:alito:roberts", "dissent:kagan:sotomayor,jackson"]);
 });
 
 test("segmenting a per curiam with a dissent and a noted vote", () => {
