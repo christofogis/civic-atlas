@@ -246,6 +246,74 @@ export default function Methods() {
         summary get one, the quiz's bills first.
       </p>
 
+      <h2 id="floor-statements">What each side said on the floor</h2>
+      <p>
+        For each recorded vote to pass a bill or a joint or concurrent resolution (or to concur in the other
+        chamber's version, or to override a veto), the bill's page shows one opening statement per party from the
+        debate before that vote, taken from the Congressional Record as the Government Publishing Office publishes
+        it on GovInfo. Each statement appears in full, as printed, with a link to its page of the Record. Members
+        may revise their remarks before the Record is printed, and some statements in the Record were submitted
+        rather than spoken; the Record is shown as published. Covered: the 119th Congress on.
+      </p>
+      <p>
+        <strong>Which statement.</strong> The same rule picks the statement for every party, and nothing about a
+        statement's content, tone or length beyond the minimum below enters the choice.
+      </p>
+      <ul>
+        <li>
+          <strong>House:</strong> the debate is the Record article in which the measure is called up or moved and
+          the chair says who "will control" the debate time, on the day of the vote or up to 14 days before. The
+          members named in the chair's first such sentence are the floor managers (usually the chair and ranking
+          member of the committee). For a party with a floor manager, the statement is that manager's first
+          statement in the debate. For a party without one, it is the first statement in the debate by a member of
+          that party.
+        </li>
+        <li>
+          <strong>Senate:</strong> the debate is every part of the Senate's pages about the measure from 30 days
+          before the vote (or from the day after an earlier Senate vote to pass it) up to the roll call. A part is
+          about the measure when its heading names the measure (by number, by its title, or by words from its
+          title) or when the speaker's opening words cite or name it. The statement is the first one in that debate
+          by a member of the party.
+        </li>
+        <li>
+          A statement is a speaker's turn with at least 100 words besides the form of address and procedure
+          (yielding time, requests for unanimous consent, motions, quorum calls, announcements of absences).
+        </li>
+        <li>
+          <strong>Sides.</strong> Democrats and Republicans always appear; if no member of one of them made a
+          statement, the page says so, with the date of the debate. A speaker's party is the letter the Record's
+          official metadata (GovInfo) gives them. Independents appear under their own label, Independent, not
+          under the party they caucus with (the Record does not print caucus membership), and only in a debate
+          where an Independent made a statement.
+        </li>
+        <li>
+          The sides appear in the same order everywhere: alphabetical by party letter (D, I, R).
+        </li>
+      </ul>
+      <p>
+        The Record only counts a statement as about the measure if the Record itself ties it to the measure, so a
+        speech that discusses a measure without naming it may be missed; in that case the page says no member of
+        that party made a statement. Statements are read automatically from the Record's text; to report an error,
+        use the link on any page.
+      </p>
+      <p>
+        <strong>AI summaries.</strong> Each statement may also have a two- or three-sentence summary, in English and
+        Spanish, written ahead of time by Anthropic's Claude Haiku model from the statement alone, with the same
+        written instructions for every statement. The model is not told the speaker's party. Every sentence is
+        attributed to the speaker with the word "said" ("Rep. Lee said the bill would..."): a summary reports what
+        the speaker said, not what the site thinks is true. Words of the speaker's that characterize something are
+        in quotation marks; numbers are kept as the speaker stated them; nothing is added; the summary never says
+        whether a claim is true and never describes a speaker's motive or tone; only what the speaker said about
+        this measure is reported, and remarks about other people, other subjects and procedure are left out. Besides
+        the second request described next, a fixed program checks every summary in both languages: each sentence
+        must start "Rep. [name] said" (or "Sen. [name] said") or "[name] also said", no other reporting verb ("urged", "claimed",
+        "called it") may be used, and a fixed list of characterizing terms (such as "illegal aliens",
+        "undocumented", "extreme", "class warfare", "tax cuts for the rich", "common-sense") may appear only inside
+        quotation marks as the speaker's words. The list is the same for every speaker. A second request compares each summary with the statement; a flagged summary is
+        rewritten once and checked again, and if it still fails it is not shown (the full statement still is). Each
+        summary is labeled as written by AI and sits next to the full statement.
+      </p>
+
       <h2 id="terms">Tap-to-define words</h2>
       <p>
         In the AI summaries, in the CRS summary on a bill's page and on the quiz, and in a bill's roll-call questions,

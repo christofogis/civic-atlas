@@ -1,6 +1,8 @@
 name: Probe
 
 # One-off checks of outside data sources, by hand. Prints only; writes nothing.
+# A .sh script runs with Node and the repo's packages installed, and reads the database with the
+# public (read-only) key only.
 on:
   workflow_dispatch:
     inputs:
@@ -11,8 +13,22 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
-      - run: python3 "scripts/probe/${{ inputs.script }}"
+      - uses: actions/setup-node@v4
+        if: ${{ endsWith(inputs.script, '.sh') }}
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: ${{ endsWith(inputs.script, '.sh') }}
+      - name: Run
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          case "$SCRIPT" in
+            *.sh) bash "scripts/probe/$SCRIPT" ;;
+            *) python3 "scripts/probe/$SCRIPT" ;;
+          esac

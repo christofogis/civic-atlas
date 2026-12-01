@@ -1,0 +1,88 @@
+name: Floor debates
+
+# "What each side said on the floor": opening statements from the Congressional Record (GovInfo,
+# no key) for each recorded passage vote, then short AI summaries of them through Anthropic's Batch
+# API, checked before publishing. Daily after the votes job (4:47am/pm PT) and the Record's
+# overnight publication; each run reads only the Record issues that new votes need.
+on:
+  schedule:
+    - cron: "37 14 * * *"   # 6:37am PST / 7:37am PDT, after the morning votes run
+    - cron: "37 2 * * *"    # 6:37pm PST / 7:37pm PDT, after the evening votes run
+  workflow_dispatch:
+    inputs:
+      bills:
+        description: "Bills to read, e.g. 119-hr-1,119-s-5 (blank: votes not yet read)"
+        type: string
+        default: ""
+      limit:
+        description: "Most votes to read this run (blank: all)"
+        type: string
+        default: ""
+      redo:
+        description: "Read again votes already read (after the rule changes)"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Print what would be stored and a summary cost estimate; write nothing, send nothing"
+        type: boolean
+        default: false
+      summaries:
+        description: "Also write AI summaries"
+        type: boolean
+        default: true
+      sample_summaries:
+        description: "With a dry run: send the dry run's statements for summaries and print them (writes nothing to the database)"
+        type: boolean
+        default: false
+      wait:
+        description: "Minutes to wait for the summary batch before leaving it for the next run"
+        type: string
+        default: "90"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: floor-debates
+  cancel-in-progress: false
+
+jobs:
+  floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      # A dry run never calls the API (so gets no key), unless asked to sample summaries.
+      ANTHROPIC_API_KEY: ${{ (!inputs.dry_run || inputs.sample_summaries) && secrets.ANTHROPIC_API_KEY || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Statements from the Congressional Record
+        env:
+          BILLS: ${{ inputs.bills }}
+          LIMIT: ${{ inputs.limit }}
+          REDO: ${{ inputs.redo && '--redo' || '' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          ARGS=()
+          if [ -n "$BILLS" ]; then ARGS+=(--bills "$BILLS"); fi
+          if [[ "$LIMIT" =~ ^[0-9]+$ ]]; then ARGS+=(--limit "$LIMIT"); fi
+          if [ -n "$DRY_RUN" ]; then ARGS+=(--out /tmp/floor-dry.json); fi
+          node scripts/ingest/floor-debates.mjs "${ARGS[@]}" $REDO $DRY_RUN
+      - name: AI summaries of the statements
+        if: ${{ github.event_name == 'schedule' || inputs.summaries }}
+        env:
+          WAIT: ${{ inputs.wait || '90' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          SAMPLE: ${{ inputs.sample_summaries && '--print-only' || '' }}
+        run: |
+          if [ -n "$DRY_RUN" ]; then
+            # Dry run: price (or, with sample_summaries, write and print) the statements found above.
+            if [ -n "$SAMPLE" ]; then node scripts/ingest/floor-summaries.mjs --from-file /tmp/floor-dry.json --print-only --wait "$WAIT"
+            else node scripts/ingest/floor-summaries.mjs --from-file /tmp/floor-dry.json --dry-run; fi
+          else node scripts/ingest/floor-summaries.mjs --wait "$WAIT"; fi

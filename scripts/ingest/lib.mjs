@@ -1,11 +1,15 @@
 // Shared helpers for ingest jobs. Server-side only: uses the service-role key.
 import { createClient } from "@supabase/supabase-js";
 
-export function getClient() {
+// { readOnly: true }: for dry runs and probes. Uses SUPABASE_READ_KEY (the public, publishable key,
+// read-only under Row Level Security) when no service-role key is set, so each variable's name says
+// what the key is. Writes made with it are refused by the database.
+export function getClient({ readOnly = false } = {}) {
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || (readOnly ? process.env.SUPABASE_READ_KEY : undefined);
   if (!url || !key) {
-    throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set");
+    throw new Error(readOnly ? "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_READ_KEY must be set"
+      : "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set");
   }
   return createClient(url, key, { auth: { persistSession: false } });
 }
