@@ -23,8 +23,8 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { getClient, upsertBatches, withRun } from "./lib.mjs";
 import {
-  parseMods, htmlToText, blocks, turns, turnText, sectionStarts, wordCount, isDebateTitle, citeRe,
-  headingNamesMeasure, controllers, matchController, selectStatements, rollMarker, isPassageQuestion,
+  parseMods, htmlToText, blocks, turns, turnText, wordCount, isDebateTitle, citeRe,
+  headingNamesMeasure, openingNamesMeasure, controllers, matchController, selectStatements, rollMarker, isPassageQuestion,
   granuleUrls, PARTY_LETTER, substantiveWords,
 } from "./floorRecord.mjs";
 
@@ -152,7 +152,7 @@ export async function debateFor(v, bill, prevDay) {
     if (t == null) continue;
     if (cut && day === cut.day && g.order === cut.order) t = t.slice(0, cut.offset);
     const bl = blocks(t, g.startPage);
-    parsed.push({ day, g, text: t, blocks: bl, turns: turns(bl, g.speakers), sections: sectionStarts(bl) });
+    parsed.push({ day, g, text: t, blocks: bl, turns: turns(bl, g.speakers) });
   }
   const window = { start: parsed[0]?.day ?? startDay, end: endDay };
 
@@ -177,7 +177,7 @@ export async function debateFor(v, bill, prevDay) {
   for (const p of parsed) {
     for (const turn of p.turns) {
       const heading = turn.section === 0 ? p.g.title : turn.heading;
-      const onMeasure = headingNamesMeasure(heading, bill) || cite.test(p.sections[turn.section] ?? "");
+      const onMeasure = headingNamesMeasure(heading, bill) || openingNamesMeasure(turnText(turn), bill);
       items.push({ turn, day: p.day, g: p.g, onMeasure, controller: false });
     }
   }

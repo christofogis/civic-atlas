@@ -40,8 +40,13 @@ export function parseMods(xml) {
   if (!root) return null;
   const out = [];
   list(root.relatedItem).forEach((it, order) => {
-    const ext = it.extension;
-    if (!ext || typeof ext !== "object") return;
+    // Some granules carry their metadata in more than one <extension>: merge them.
+    const exts = list(it.extension).filter((e) => e && typeof e === "object");
+    if (!exts.length) return;
+    const ext = {};
+    for (const e of exts) for (const [k, val] of Object.entries(e)) ext[k] = k in ext ? [...list(ext[k]), ...list(val)] : val;
+    if (Array.isArray(ext.accessId)) ext.accessId = ext.accessId[0];
+    if (Array.isArray(ext.granuleClass)) ext.granuleClass = ext.granuleClass[0];
     const id = txt(ext.accessId);
     if (!id) return;
     const extent = it.part?.extent;
@@ -164,13 +169,21 @@ const norm = (s) => String(s ?? "").toUpperCase().replace(/[‘’`']/g, "'").re
 export function measureNames(bill) {
   return [bill.title, bill.short_title].filter((t) => t && t.length <= 120).map(norm).filter((t) => t.length >= 6);
 }
-// A heading names the measure: by citation, or by one of its titles (ignoring "--Resumed",
-// "--Motion to Proceed", "(Executive Session)").
+// A heading names the measure: by citation, or by one of its titles or a run of whole words
+// from one (the Record's editors head a section "Rescissions" for the Rescissions Act of 2025),
+// ignoring "--Resumed", "--Motion to Proceed", "(Executive Session)".
 export function headingNamesMeasure(heading, bill) {
   if (!heading) return false;
   if (citeRe(bill.bill_type, bill.number).test(heading)) return true;
   const h = norm(String(heading).split(/--|\(/)[0]);
-  return h.length >= 6 && measureNames(bill).some((n) => n === h);
+  return h.replace(/[^A-Z]/g, "").length >= 8 && measureNames(bill).some((n) => ` ${n} `.includes(` ${h} `));
+}
+// The opening of a turn cites the measure or names it by a title.
+export function openingNamesMeasure(text, bill, chars = 600) {
+  const head = String(text).slice(0, chars);
+  if (citeRe(bill.bill_type, bill.number).test(head)) return true;
+  const h = ` ${norm(head)} `;
+  return measureNames(bill).some((n) => n.length >= 8 && h.includes(` ${n} `));
 }
 
 // Statement checks. A turn counts as a statement when, after the form of address and the
@@ -245,7 +258,7 @@ export function selectStatements(items, sides) {
 
 // Roll-call markers as printed: House "[Roll No. 101]", Senate "[Rollcall Vote No. 318 Leg.]".
 export const rollMarker = (chamber, roll) => chamber === "house"
-  ? new RegExp(`\\[Roll No\\. ${roll}\\]`) : new RegExp(`\\[Rollcall Vote No\\. ${roll}(?: Leg\\.)?\\]`);
+  ? new RegExp(`\\[\\s*Roll\\s+No\\.\\s+${roll}\\s*\\]`) : new RegExp(`\\[\\s*Rollcall\\s+Vote\\s+No\\.\\s+${roll}(?:\\s+Leg\\.)?\\s*\\]`);
 
 // Which votes count as passage or adoption (the question as the clerk worded it).
 export function isPassageQuestion(chamber, q) {
