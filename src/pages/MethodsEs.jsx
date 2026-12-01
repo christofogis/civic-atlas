@@ -617,9 +617,12 @@ export default function MethodsEs() {
         (los distritos de distintos estados difieren algo porque los escaños son números enteros; dentro de un estado,
         los distritos se trazan con población casi igual). Las casillas se agrupan por estado y se ubican
         aproximadamente donde están los estados. El diseño es propio, hecho por un programa (scripts/maps/tiles.mjs) a
-        partir de los archivos de límites del Censo: el bloque de cada estado crece en una cuadrícula de hexágonos desde
-        un punto fijado por su ubicación, con más espacio para las regiones más pobladas, y dentro de un estado los
-        distritos se asignan a las casillas de modo que su orden de norte a sur y de este a oeste siga el mapa. Es
+        partir de los archivos de límites del Censo: cada estado parte de un punto en una cuadrícula fija de posiciones
+        relativas aproximadas (Washington arriba a la izquierda, Maine arriba a la derecha, Florida abajo a la derecha);
+        el país se dibuja como un solo bloque sin huecos de 432 casillas alrededor de esos puntos; luego las casillas se
+        reparten para que cada estado tenga exactamente tantas como escaños, lo más cerca posible de su punto y en una
+        sola pieza, con Alaska y Hawái como bloques aparte abajo a la izquierda. Dentro de un estado, los distritos se
+        asignan a las casillas de modo que su orden de norte a sur y de este a oeste siga el mapa. Es
         aproximado; las casillas vecinas no siempre son vecinas en el terreno. Los delegados sin voto (el Distrito de
         Columbia y los territorios) se muestran en una fila aparte, porque sus escaños no se asignan según la población.
         Los escaños del Senado son por estado (dos cada uno), no por persona, así que ninguna de las dos vistas se aplica

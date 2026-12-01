@@ -5,25 +5,42 @@
 // Deterministic: the same inputs always give the same layout.
 //
 // Method
-// 1. Each state's target point is its outline's centroid (states.json) on a simple equal-area-like
-//    projection (longitude scaled by cos 38°). Alaska and Hawaii get fixed targets below the West Coast.
-// 2. States grow on a hexagon grid at the same time, one tile per turn, the state with the largest
-//    share of its seats still unplaced going first. A state takes the free tile next to its block that
-//    is closest to its target and touches most of its own tiles, so blocks stay compact and crowded
-//    states (the Northeast) push their neighbors outward instead of overlapping.
-// 3. Inside a state, districts are matched to tiles so that their order east-west and north-south
-//    (by each district's centroid) follows the tiles' order, minimizing total distance (Hungarian method).
+// 1. Seeds: a fixed, hand-made grid of each state's rough relative position (WA top left, ME top right,
+//    TX bottom middle, FL bottom right; SEED below), scaled up onto a hexagon grid.
+// 2. Shape: a smooth field, the sum over states of a bell curve around each seed (weighted gently by
+//    seats); the country is the 432 cells (435 minus Alaska and Hawaii) where it is highest, so it is one
+//    compact region with no gaps whose outline follows the seed grid. Any enclosed empty cell is swapped
+//    in for the outermost cell.
+// 3. States: cells are divided among states with exactly as many tiles as seats, minimizing total squared
+//    distance to the seeds (an optimal assignment, Hungarian method); then seeds move partway toward their
+//    blocks' centers and the division repeats, which rounds the blocks. Stray pieces are traded with
+//    neighbors until every state is one connected block.
+// 4. Alaska and Hawaii are compact blocks at the lower left, apart from the mainland.
+// 5. Inside a state, districts are matched to tiles so that their order east-west and north-south
+//    (by each district's centroid) follows the tiles' order, minimizing total distance.
 // Non-voting delegates (DC and the territories) are not apportioned by population, so they are listed
-// in a separate row rather than in the state blocks.
+// in a separate row under the grid.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { feature } from "topojson-client";
 
 const OUT = "public/maps/tiles.json";
 const DELEGATES = ["DC", "PR", "GU", "VI", "AS", "MP"];
 const COS = Math.cos((38 * Math.PI) / 180);
-const BLEND = 0.5;           // 0 = pure geography, 1 = pure seat share
-const WIDTH = 56, HEIGHT = 30; // spread of the targets in hex units; tuned by eye for a compact layout
-const FIXED = { AK: [-121.5, 27.5], HI: [-111.5, 25.5] }; // targets (lon, lat) placed below the West Coast
+// Rough relative positions (column, row; rows go down). Our own arrangement, not geography to scale.
+const SEED = {
+  WA: [0, 0], MT: [2.1, 0], ND: [3.3, 0], MN: [4.3, 0.2], WI: [5.3, 0.5], MI: [6.4, 0.5], VT: [9.1, -0.2], NH: [9.7, 0], ME: [10.4, -0.6],
+  OR: [0, 1.2], ID: [1.1, 0.8], WY: [2.1, 1.1], SD: [3.3, 1], IA: [4.4, 1.4], IL: [5.2, 1.9], IN: [6, 2], OH: [6.9, 1.8], PA: [7.9, 1.6], NY: [8.5, 0.6],
+  MA: [9.8, 0.8], CT: [9.3, 1.4], RI: [10, 1.5], NJ: [8.8, 2.1],
+  CA: [0.1, 2.9], NV: [1, 2], UT: [1.9, 2.1], CO: [2.9, 2.2], NE: [3.4, 1.8], KS: [3.6, 2.6], MO: [4.6, 2.6], KY: [6, 2.8], WV: [7, 2.3],
+  VA: [7.9, 2.9], MD: [8.5, 2.4], DE: [9, 2.7],
+  AZ: [1.3, 3.7], NM: [2.4, 3.6], OK: [3.6, 3.4], AR: [4.6, 3.5], TN: [5.8, 3.4], NC: [7.9, 3.4], SC: [7.8, 4.3],
+  TX: [3.2, 4.7], LA: [4.6, 4.6], MS: [5.2, 4.3], AL: [5.9, 4.4], GA: [6.7, 4.5], FL: [7.5, 5.5],
+};
+const SPREAD = 4.3;   // hex units per seed-grid step
+const XSTRETCH = 1.0;  // widens the seed grid; sets the overall aspect ratio (tests keep it between 1.3 and 2)
+const LLOYD = 6;      // rounds of re-centering
+const SIGMA = 0.9 * SPREAD;               // smoothing of the national outline
+const WEIGHT = (n) => n ** 0.3;             // how much a state's seats bulge the outline
 
 const readTopo = (path) => { const t = JSON.parse(readFileSync(path, "utf8")); return feature(t, Object.values(t.objects)[0]); };
 
@@ -86,79 +103,141 @@ const ranks = (vals) => {
   return out;
 };
 
-export function layoutStates(seats, targets) {
-  // targets: st -> [x, y] in hex units (y down). Returns st -> [[col,row], ...].
-  const owner = new Map(), blocks = {};
-  const states = Object.keys(seats).sort((a, b) => seats[b] - seats[a] || a.localeCompare(b));
-  const d2 = ([x0, y0], [x1, y1]) => (x0 - x1) ** 2 + (y0 - y1) ** 2;
-  const nearestFree = (t) => {
-    // Search outward on the grid from the target's nearest cell.
-    const r0 = Math.round(t[1] / 1.5), c0 = Math.round(t[0] / Math.sqrt(3));
-    let best = null;
-    for (let rad = 0; rad < 60 && !best; rad++) {
-      for (let r = r0 - rad; r <= r0 + rad; r++) for (let c = c0 - rad; c <= c0 + rad; c++) {
-        if (owner.has(key(c, r))) continue;
-        const d = d2(center(c, r), t);
-        if (!best || d < best.d || (d === best.d && key(c, r) < key(best.c, best.r))) best = { c, r, d };
-      }
+const d2 = ([x0, y0], [x1, y1]) => (x0 - x1) ** 2 + (y0 - y1) ** 2;
+// Odd-r cells within a pixel box, for searching.
+function cellsAround(xmin, xmax, ymin, ymax) {
+  const out = [];
+  for (let r = Math.floor(ymin / 1.5) - 1; r <= Math.ceil(ymax / 1.5) + 1; r++)
+    for (let c = Math.floor(xmin / Math.sqrt(3)) - 1; c <= Math.ceil(xmax / Math.sqrt(3)) + 1; c++) out.push([c, r]);
+  return out;
+}
+
+// Empty cells that can't reach the outside without crossing occupied cells.
+export function holes(occupied) {
+  const pts = [...occupied].map((k) => k.split(",").map(Number));
+  const c0 = Math.min(...pts.map((p) => p[0])) - 1, c1 = Math.max(...pts.map((p) => p[0])) + 1;
+  const r0 = Math.min(...pts.map((p) => p[1])) - 1, r1 = Math.max(...pts.map((p) => p[1])) + 1;
+  const outside = new Set([key(c0, r0)]), queue = [[c0, r0]];
+  while (queue.length) {
+    const [c, r] = queue.pop();
+    for (const [a, b] of neighbors(c, r)) {
+      const k = key(a, b);
+      if (a < c0 || a > c1 || b < r0 || b > r1 || occupied.has(k) || outside.has(k)) continue;
+      outside.add(k); queue.push([a, b]);
     }
-    return [best.c, best.r];
-  };
-  const take = (st, c, r) => { owner.set(key(c, r), st); blocks[st].push([c, r]); };
-  for (const st of states) { blocks[st] = []; take(st, ...nearestFree(targets[st])); }
-  for (;;) {
-    const open = states.filter((st) => blocks[st].length < seats[st]);
-    if (!open.length) break;
-    open.sort((a, b) => (seats[b] - blocks[b].length) / seats[b] - (seats[a] - blocks[a].length) / seats[a]
-      || seats[b] - seats[a] || a.localeCompare(b));
-    const st = open[0];
-    // The block's own center pulls new tiles in as well as the target, which keeps blocks round.
-    const own = blocks[st].map(([c, r]) => center(c, r));
-    const mid = [own.reduce((s, p) => s + p[0], 0) / own.length, own.reduce((s, p) => s + p[1], 0) / own.length];
-    let best = null;
-    const seen = new Set();
-    for (const [c, r] of blocks[st]) for (const [nc, nr] of neighbors(c, r)) {
-      const k = key(nc, nr);
-      if (owner.has(k) || seen.has(k)) continue;
-      seen.add(k);
-      const p = center(nc, nr);
-      const same = neighbors(nc, nr).filter(([a, b]) => owner.get(key(a, b)) === st).length;
-      const cost = 0.6 * d2(p, targets[st]) + d2(p, mid) - 2.2 * same;
-      if (!best || cost < best.cost || (cost === best.cost && k < best.k)) best = { c: nc, r: nr, cost, k };
-    }
-    if (best) take(st, best.c, best.r);
-    else take(st, ...nearestFree(mid));   // enclosed by neighbors: next free tile nearest its block
   }
+  const out = [];
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (!occupied.has(key(c, r)) && !outside.has(key(c, r))) out.push([c, r]);
+  return out;
+}
+
+// One connected piece per state: move a stray cell to the neighboring state whose block it touches,
+// taking back from that state the cell (on this state's border) that keeps both connected.
+function pieces(cells) {
+  const set = new Set(cells.map(([c, r]) => key(c, r))), seen = new Set(), out = [];
+  for (const k of set) {
+    if (seen.has(k)) continue;
+    const comp = [k]; seen.add(k);
+    for (let i = 0; i < comp.length; i++) {
+      const [c, r] = comp[i].split(",").map(Number);
+      for (const [a, b] of neighbors(c, r)) { const n = key(a, b); if (set.has(n) && !seen.has(n)) { seen.add(n); comp.push(n); } }
+    }
+    out.push(comp);
+  }
+  return out.sort((a, b) => b.length - a.length);
+}
+
+export function layoutStates(seats) {
+  const sts = Object.keys(seats).sort();
+  const seed0 = Object.fromEntries(sts.map((st) => [st, [SEED[st][0] * SPREAD * XSTRETCH, SEED[st][1] * SPREAD]]));
+  const total = sts.reduce((a, st) => a + seats[st], 0);
+  // Shape: cells nearest to the seed disks.
+  const xs = sts.map((st) => seed0[st][0]), ys = sts.map((st) => seed0[st][1]);
+  const cand = cellsAround(Math.min(...xs) - 15, Math.max(...xs) + 15, Math.min(...ys) - 15, Math.max(...ys) + 15)
+    .map(([c, r]) => { const p = center(c, r); return { c, r, k: key(c, r), f: -sts.reduce((sum, st) => sum + WEIGHT(seats[st]) * Math.exp(-d2(p, seed0[st]) / (2 * SIGMA ** 2)), 0) }; })
+    .sort((a, b) => a.f - b.f || a.k.localeCompare(b.k));
+  const shape = cand.slice(0, total);
+  // Fill enclosed holes with the outermost cells.
+  for (let guard = 0; guard < 50; guard++) {
+    const occ = new Set(shape.map((x) => x.k));
+    const h = holes(occ);
+    if (!h.length) break;
+    for (const [c, r] of h) { shape.pop(); shape.unshift({ c, r, k: key(c, r), f: -Infinity }); }
+  }
+
+  // Optimal division with exact counts; re-center seeds and repeat.
+  const slots = sts.flatMap((st) => Array(seats[st]).fill(st));
+  let seed = { ...seed0 }, owner;
+  for (let it = 0; it <= LLOYD; it++) {
+    const pts = shape.map((x) => center(x.c, x.r));
+    const cost = pts.map((p) => slots.map((st) => d2(p, seed[st])));
+    const pick = hungarian(cost);
+    owner = new Map(shape.map((x, i) => [x.k, slots[pick[i]]]));
+    const next = {};
+    for (const st of sts) {
+      const mine = shape.filter((x) => owner.get(x.k) === st).map((x) => center(x.c, x.r));
+      const m = [mine.reduce((a, p) => a + p[0], 0) / mine.length, mine.reduce((a, p) => a + p[1], 0) / mine.length];
+      next[st] = [(seed0[st][0] + m[0]) / 2, (seed0[st][1] + m[1]) / 2];
+    }
+    seed = next;
+  }
+
+  // Repair: a state in several pieces gives each stray cell to a neighbor and takes one back.
+  const cellsOf = (st) => [...owner].filter(([, s]) => s === st).map(([k]) => k.split(",").map(Number));
+  for (let guard = 0; guard < 500; guard++) {
+    const bad = sts.find((st) => pieces(cellsOf(st)).length > 1);
+    if (!bad) break;
+    const stray = pieces(cellsOf(bad)).slice(1).flat()[0];
+    const [c, r] = stray.split(",").map(Number);
+    const main = new Set(pieces(cellsOf(bad))[0]);
+    let done = false;
+    for (const [a, b] of neighbors(c, r)) {
+      const other = owner.get(key(a, b));
+      if (!other || other === bad) continue;
+      // A cell of `other` touching bad's main piece that `other` can spare.
+      const options = cellsOf(other).filter(([x, y]) => neighbors(x, y).some(([p, q]) => main.has(key(p, q))))
+        .sort((u, v) => d2(center(...u), seed[bad]) - d2(center(...v), seed[bad]));
+      for (const [x, y] of options) {
+        owner.set(stray, other); owner.set(key(x, y), bad);
+        if (pieces(cellsOf(other)).length === 1) { done = true; break; }
+        owner.set(stray, bad); owner.set(key(x, y), other);
+      }
+      if (done) break;
+    }
+    if (!done) throw new Error(`can't join ${bad}`);
+  }
+  const blocks = Object.fromEntries(sts.map((st) => [st, cellsOf(st)]));
   return blocks;
 }
 
 export function build() {
-  const states = readTopo("public/maps/states.json");
-  const target = {};
-  for (const f of states.features) target[f.properties.st] = centroid(f.geometry);
-  for (const [st, [lon, lat]] of Object.entries(FIXED)) target[st] = [lon * COS, lat];
-
   const congresses = [119, 120].filter((n) => existsSync(`public/maps/cd${n}/us.json`));
   const us = readTopo(`public/maps/cd${congresses[0]}/us.json`);
   const seats = {};
   for (const f of us.features) if (!DELEGATES.includes(f.properties.st)) seats[f.properties.st] = (seats[f.properties.st] ?? 0) + 1;
-
-  // Projected targets -> hex units, y pointing down. The Northeast holds many seats in little land, so
-  // each axis is a blend of geography and the seats' running share along that axis (a rough cartogram):
-  // states keep their order, and crowded regions get room.
-  const sts = Object.keys(seats);
-  const warp = (vals) => {
-    const lo = Math.min(...vals), hi = Math.max(...vals);
-    const order = vals.map((v, i) => i).sort((a, b) => vals[a] - vals[b]);
-    const share = Array(vals.length);
-    let run = 0;
-    for (const i of order) { share[i] = (run + seats[sts[i]] / 2) / 435; run += seats[sts[i]]; }
-    return vals.map((v, i) => BLEND * share[i] + (1 - BLEND) * (v - lo) / (hi - lo));
+  const { AK: ak, HI: hi, ...mainland } = seats;
+  const blocks = layoutStates(mainland);
+  // Alaska and Hawaii: compact blocks at the lower left, one empty cell away from the mainland.
+  const occ = new Set(Object.values(blocks).flat().map(([c, r]) => key(c, r)));
+  const near = (c, r) => neighbors(c, r).some(([a, b]) => occ.has(key(a, b)) || neighbors(a, b).some(([x, y]) => occ.has(key(x, y))));
+  const all0 = Object.values(blocks).flat();
+  const minC0 = Math.min(...all0.map(([c]) => c)), maxR0 = Math.max(...all0.map(([, r]) => r));
+  const place = (n, target) => {
+    // n cells: the free cell nearest the target that isn't near the mainland, plus its nearest free neighbors.
+    const free = cellsAround(...[target[0] - 20, target[0] + 20, target[1] - 20, target[1] + 20])
+      .filter(([c, r]) => !occ.has(key(c, r)) && !near(c, r))
+      .sort((a, b) => d2(center(...a), target) - d2(center(...b), target) || key(...a).localeCompare(key(...b)));
+    const got = [free[0]];
+    while (got.length < n) {
+      const nb = free.find(([c, r]) => !got.some(([x, y]) => x === c && y === r) && got.some(([x, y]) => neighbors(x, y).some(([p, q]) => p === c && q === r)));
+      got.push(nb);
+    }
+    for (const [c, r] of got) occ.add(key(c, r));
+    return got;
   };
-  const wx = warp(sts.map((st) => target[st][0])), wy = warp(sts.map((st) => -target[st][1]));
-  const hexTargets = {};
-  sts.forEach((st, i) => { hexTargets[st] = [wx[i] * WIDTH + 2, wy[i] * HEIGHT + 2]; });
-  const blocks = layoutStates(seats, hexTargets);
+  const corner = center(minC0, maxR0);
+  if (ak) blocks.AK = place(ak, [corner[0] + 2, corner[1] - 2]);
+  if (hi) blocks.HI = place(hi, [corner[0] + 7, corner[1] + 1]);
 
   // Shift so the smallest column and row are 0 (rows keep their parity so the hex offsets stay right).
   const all = Object.values(blocks).flat();

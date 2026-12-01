@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { feature } from "topojson-client";
-import { build } from "../scripts/maps/tiles.mjs";
+import { build, holes } from "../scripts/maps/tiles.mjs";
 import { readMapParams, writeMapParams, densityClass, densityLabels, inkOn, DENSITY_BREAKS } from "../src/lib/mapShade.js";
 import { densities } from "../scripts/maps/density.mjs";
 
@@ -56,6 +56,44 @@ for (const n of ["119", "120"]) {
     }
   });
 }
+
+for (const n of ["119", "120"]) {
+  const mainland = layout.congresses[n].tiles.filter((t) => t.st !== "AK" && t.st !== "HI");
+  const cells = new Set(mainland.map((t) => `${t.col},${t.row}`));
+
+  test(`${n}th: the mainland is one connected block`, () => {
+    const start = [...cells][0], seen = new Set([start]), queue = [start];
+    while (queue.length) {
+      const [c, r] = queue.pop().split(",").map(Number);
+      for (const [a, b] of neighbors(c, r)) { const k = `${a},${b}`; if (cells.has(k) && !seen.has(k)) { seen.add(k); queue.push(k); } }
+    }
+    assert.equal(seen.size, cells.size);
+  });
+
+  test(`${n}th: no empty cells enclosed by the mainland`, () => {
+    assert.deepEqual(holes(cells), []);
+  });
+
+  test(`${n}th: the mainland's bounding box is between 1.3 and 2 times as wide as tall`, () => {
+    const xs = mainland.map((t) => Math.sqrt(3) * (t.col + 0.5 * (t.row & 1))), ys = mainland.map((t) => 1.5 * t.row);
+    const w = Math.max(...xs) - Math.min(...xs) + Math.sqrt(3), h = Math.max(...ys) - Math.min(...ys) + 2;
+    assert.ok(w / h >= 1.3 && w / h <= 2, `aspect ${w / h}`);
+  });
+
+  test(`${n}th: Alaska and Hawaii are compact blocks apart from the mainland`, () => {
+    for (const st of ["AK", "HI"]) {
+      const own = layout.congresses[n].tiles.filter((t) => t.st === st);
+      for (const t of own) for (const [a, b] of neighbors(t.col, t.row)) assert.ok(!cells.has(`${a},${b}`), `${st} touches the mainland`);
+    }
+  });
+}
+
+test("holes() finds an enclosed empty cell", () => {
+  const ring = new Set(neighbors(5, 5).map(([a, b]) => `${a},${b}`));
+  assert.deepEqual(holes(ring), [[5, 5]]);
+  ring.add("5,5");
+  assert.deepEqual(holes(ring), []);
+});
 
 test("states whose lines didn't change keep the same tiles in both Congresses", () => {
   const meta = JSON.parse(readFileSync("public/maps/meta.json", "utf8"));

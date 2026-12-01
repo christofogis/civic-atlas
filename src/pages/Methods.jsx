@@ -586,9 +586,11 @@ export default function Methods() {
         <a href="https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html">761,169 people on average</a>{" "}
         (states' districts differ somewhat because seats are whole numbers; within a state, districts are drawn to
         nearly equal population). Tiles are grouped by state and placed roughly where the states are. The layout is our
-        own, made by a program (scripts/maps/tiles.mjs) from the Census boundary files: each state's block grows on a
-        hexagon grid from a point set by its location, with crowded regions given more room, and within a state the
-        districts are matched to tiles so that their order north to south and east to west follows the map. It is
+        own, made by a program (scripts/maps/tiles.mjs) from the Census boundary files: each state starts from a point in a fixed
+        grid of rough relative positions (Washington top left, Maine top right, Florida bottom right); the country is
+        drawn as one gap-free block of 432 tiles around those points; the tiles are then divided so each state gets
+        exactly as many as its seats, as close to its point as possible, in one connected piece, with Alaska and
+        Hawaii as separate blocks at the lower left. Within a state the districts are matched to tiles so that their order north to south and east to west follows the map. It is
         approximate; neighbors on the tiles are not always neighbors on the ground. Non-voting delegates (the
         District of Columbia and the territories) are shown in a separate row, since their seats are not apportioned
         by population. Senate seats are per state (two each), not per person, so neither view applies to the Senate.
