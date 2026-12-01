@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30",
+ "built_at": "2026-12-01",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Costa Mesa": {
@@ -138,8 +138,12 @@
          "url": "https://huntingtonbeach.legistar1.com/huntingtonbeach/attachments/dae637e6-3f48-4cdd-a516-622288c42d97.pdf"
         },
         {
-         "name": "Exhibit \"A\" to Resolution No. 2026-45",
+         "name": "SC - Exhibit \"A\" to Resolution No. 2026-45",
          "url": "https://huntingtonbeach.legistar1.com/huntingtonbeach/attachments/f319570f-31f4-4c3a-83aa-058b35589862.pdf"
+        },
+        {
+         "name": "11-30 SC - Public Comment",
+         "url": "https://huntingtonbeach.legistar1.com/huntingtonbeach/attachments/05e33d22-0b72-4e5b-a699-719489e64ff7.pdf"
         }
        ]
       },
@@ -242,6 +246,16 @@
      "location": "City Council Chamber, 24035 El Toro Road",
      "agenda_url": null,
      "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/856/files",
+     "agenda_status": null,
+     "items": []
+    },
+    {
+     "body": "City Council / Planning Agency Regular Meeting",
+     "date": "2027-01-12",
+     "time": "6:00 PM",
+     "location": "City Council Chamber, 24035 El Toro Road",
+     "agenda_url": null,
+     "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/943/files",
      "agenda_status": null,
      "items": []
     }
