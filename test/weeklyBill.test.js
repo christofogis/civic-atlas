@@ -64,6 +64,10 @@ test("tiers: law or veto, second chamber, first chamber on a roll call, failed p
   const byId = (b) => votes.filter((v) => v.bill_number === b.number);
   assert.equal(weekEvent(law, byId(law), MON).tier, "law");
   assert.equal(weekEvent(vetoed, byId(vetoed), MON).tier, "law");
+  // The top tier says which of the two happened.
+  assert.equal(weekEvent(law, byId(law), MON).outcome, "law");
+  assert.equal(weekEvent(vetoed, byId(vetoed), MON).outcome, "vetoed");
+  assert.equal(weekEvent(second, byId(second), MON).outcome, "second");
   assert.equal(weekEvent(second, byId(second), MON).tier, "second");
   assert.equal(weekEvent(first, byId(first), MON).tier, "first");
   // Passed this week by voice vote: no passage roll call that week, so it doesn't rank as a first-chamber passage.

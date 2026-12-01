@@ -4,6 +4,7 @@ import { db } from "../lib/db.js";
 import { loadBill } from "../lib/billPage.js";
 import { loadCurrentPick, loadWeeklyPicks, FIRST_WEEK, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
 import { isPassageVote } from "../../lib/weeklyBill.js";
+import { positionMeaning } from "../lib/voteKind.js";
 import { billLabel, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { myRepresentatives } from "../lib/myReps.js";
@@ -148,17 +149,20 @@ function YourVote({ vote, votes }) {
     <SectionCard id="vote" title={<>{tr("How would you have voted?", "¿Cómo habría votado usted?")}<Ref id="src-votes" text={tr("House Clerk and Senate.gov roll-call records; party and state as the clerk recorded them at the time of the vote.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov; partido y estado tal como los registró el secretario al momento de la votación.")} /></>}
       sub={tr("Choose before you see the result. Your answer stays on this page; it isn't sent or saved.", "Elija antes de ver el resultado. Su respuesta se queda en esta página; no se envía ni se guarda.")}>
       <p className="fine">{ch} · {date(vote.voted_at)}</p>
-      <VoteMeaning v={vote} />
       <p><VoteQuestion v={vote} /></p>
-      {!answer ? (
+      {/* What a Yes meant, without the result: the sentence that gives the result waits for the answer. */}
+      {positionMeaning(vote, "Yea") && <p>{tr("A Yes vote was", "Un voto a favor era para")} {positionMeaning(vote, "Yea")}.</p>}
+      {!answer && (
         <div className="quiz-buttons" role="group" aria-label={tr("Your vote", "Su voto")}>
           <button type="button" onClick={() => setAnswer("yes")}>{label.yes}</button>
           <button type="button" onClick={() => setAnswer("no")}>{label.no}</button>
           <button type="button" onClick={() => setAnswer("unsure")}>{label.unsure}</button>
-          <button type="button" className="link" onClick={() => setAnswer("skip")}>{tr("Skip to the result", "Ver el resultado")}</button>
         </div>
-      ) : (
+      )}
+      {!answer && <p><button type="button" className="link" onClick={() => setAnswer("skip")}>{tr("Skip to the result", "Ir al resultado")}</button></p>}
+      {answer && (
         <div className="story-result" aria-live="polite">
+          <VoteMeaning v={vote} />
           {answer !== "skip" && <p>{tr("Your answer", "Su respuesta")}: <strong>{label[answer]}</strong> <button type="button" className="link fine" onClick={() => setAnswer(null)}>{tr("change", "cambiar")}</button></p>}
           <p>{tr("Recorded result", "Resultado registrado")}: <strong><VoteResult v={vote} /></strong> <span className="fine">({tr("Yea", "Sí")} {vote.yea_total} – {tr("Nay", "No")} {vote.nay_total})</span></p>
           <YourMembers votes={votes} mainVote={vote} />
@@ -273,7 +277,7 @@ export default function WeeklyBill() {
       {/* SLOT: "What each side said on the floor". Render <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
           here once src/components/FloorDebate.jsx exists (see the import note at the top of this file). */}
 
-      <div className="story-track">
+      <div className="story-track section sec-card">
         <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
         <p className="fine">{tr("Dates from GovInfo Bill Status (Library of Congress).", "Fechas de GovInfo Bill Status (Biblioteca del Congreso).")} <a href={`${b.source_url}/all-actions`}>{tr("Every action at Congress.gov", "Todas las acciones en Congress.gov (en inglés)")}</a></p>
       </div>

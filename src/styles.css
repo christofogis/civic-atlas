@@ -820,6 +820,8 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .story-kicker { text-transform: none; margin-bottom: 2px; }
 .story-why { max-width: var(--measure); }
 .story-track { margin: 20px 0; }
+.story-page .quiz-buttons { flex-wrap: wrap; gap: 8px; }
+.story-page .quiz-buttons button:not(.link) { padding: 10px 22px; }
 .story-pair { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 24px; align-items: start; }
 .story-pair > .sec-card { margin-top: 0; }
 .story-result h3.small, .story-mine h3.small { margin: 16px 0 4px; }

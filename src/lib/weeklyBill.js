@@ -83,10 +83,9 @@ export function weekSpan(mon) {
 
 // Why the rule picked it, in the words of the rule (lib/weeklyBill.js).
 export function tierText(pick) {
-  const b = pick.bill;
-  switch (pick.tier) {
-    case "law": return b.became_law_date && b.became_law_date >= pick.week && b.became_law_date <= weekEnd(pick.week)
-      ? tr("became law", "se convirtió en ley") : tr("was vetoed", "fue vetado");
+  switch (pick.outcome ?? pick.tier) {
+    case "law": return tr("became law", "se convirtió en ley");
+    case "vetoed": return tr("was vetoed", "fue vetado");
     case "second": return tr("passed its second chamber", "fue aprobado por su segunda cámara");
     case "first": return tr("passed its first chamber on a roll-call vote", "fue aprobado por su primera cámara en votación nominal");
     default: return tr("failed a passage vote", "fue rechazado en una votación de aprobación");
