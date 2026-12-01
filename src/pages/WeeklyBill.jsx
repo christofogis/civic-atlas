@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { loadBill } from "../lib/billPage.js";
-import { loadCurrentPick, loadWeeklyPicks, FIRST_WEEK, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
+import { loadWeeklyPicks, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
 import { isPassageVote } from "../../lib/weeklyBill.js";
 import { positionMeaning } from "../lib/voteKind.js";
 import { billLabel, date } from "../lib/format.js";
@@ -167,16 +167,19 @@ function YourVote({ vote, votes }) {
           <p>{tr("Recorded result", "Resultado registrado")}: <strong><VoteResult v={vote} /></strong> <span className="fine">({tr("Yea", "Sí")} {vote.yea_total} – {tr("Nay", "No")} {vote.nay_total})</span></p>
           <YourMembers votes={votes} mainVote={vote} />
           <h3 className="small">{tr("How each party voted", "Cómo votó cada partido")}</h3>
-          <VoteBreakdown voteId={vote.vote_id} />
+          <VoteBreakdown voteId={vote.vote_id} showMine={false} />
         </div>
       )}
     </SectionCard>
   );
 }
 
-// Earlier weeks' picks, newest first.
-function Archive({ picks, onAll, all, loadingAll }) {
-  const shown = picks.filter((p) => p.pick);
+// Earlier weeks' picks, newest first: the last twelve, then all on request.
+const ARCHIVE_PREVIEW = 12;
+function Archive({ picks }) {
+  const [all, setAll] = useState(false);
+  const withPick = picks.filter((p) => p.pick);
+  const shown = all ? withPick : withPick.slice(0, ARCHIVE_PREVIEW);
   return (
     <SectionCard id="earlier" title={tr("Earlier weeks", "Semanas anteriores")}
       sub={tr("Each week's pick by the same rule. Weeks when no bill met the rule are left out.", "La selección de cada semana con la misma regla. Se omiten las semanas en que ningún proyecto cumplió la regla.")}>
@@ -189,7 +192,7 @@ function Archive({ picks, onAll, all, loadingAll }) {
           </li>
         ))}
       </ul>
-      {!all && <p><button type="button" className="link" onClick={onAll} disabled={loadingAll}>{loadingAll ? tr("Loading…", "Cargando…") : tr("Show every week since January 2023", "Mostrar todas las semanas desde enero de 2023")}</button></p>}
+      {!all && withPick.length > ARCHIVE_PREVIEW && <p><button type="button" className="link" onClick={() => setAll(true)}>{tr(`Show all ${withPick.length} weeks since January 2023`, `Mostrar las ${withPick.length} semanas desde enero de 2023`)}</button></p>}
     </SectionCard>
   );
 }
@@ -198,18 +201,17 @@ export default function WeeklyBill() {
   const params = useParams();
   const asked = params.congress ? { congress: Number(params.congress), bill_type: String(params.type ?? "").toLowerCase(), number: Number(params.number) } : null;
   const valid = !asked || (Number.isInteger(asked.congress) && TYPES.has(asked.bill_type) && Number.isInteger(asked.number) && asked.number > 0);
-  const [picks, setPicks] = useState(null);       // { latest, picks, all }
-  const [loadingAll, setLoadingAll] = useState(false);
+  const [picks, setPicks] = useState(null);       // { latest, picks }
   const [state, setState] = useState({ status: "loading" });
 
   useEffect(() => {
     let live = true;
     setState({ status: "loading" });
     (async () => {
-      const r = asked ? await loadWeeklyPicks({ weeks: 12 }) : await loadCurrentPick();
+      const r = await loadWeeklyPicks();
       if (!live) return;
-      setPicks({ latest: r.latest, picks: r.picks, all: r.from === FIRST_WEEK });
-      const target = asked ?? r.current?.pick.bill ?? r.picks.find((p) => p.pick)?.pick.bill;
+      setPicks({ latest: r.latest, picks: r.picks });
+      const target = asked ?? r.current?.pick.bill;
       if (!target) { setState({ status: "none" }); return; }
       const data = await loadBill(target.congress, target.bill_type, target.number);
       if (!live) return;
@@ -218,11 +220,6 @@ export default function WeeklyBill() {
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.congress, params.type, params.number]);
-
-  const loadAll = () => {
-    setLoadingAll(true);
-    loadWeeklyPicks({ weeks: "all" }).then((r) => setPicks({ latest: r.latest, picks: r.picks, all: true })).catch(() => {}).finally(() => setLoadingAll(false));
-  };
 
   const b = state.data?.bill;
   useEffect(() => { if (b) document.title = `${tr("This week's bill", "El proyecto de la semana")}: ${billLabel(b)} · Civic Atlas`; }, [b]);
@@ -250,14 +247,24 @@ export default function WeeklyBill() {
           {entry ? <>{isCurrent ? heading : tr("Weekly bill", "Proyecto semanal")} · {tr("week of", "semana del")} {weekSpan(entry.week)}</> : tr("Bill story", "La historia de un proyecto")}
         </p>
         <h1 className="bill-title" lang="en">{b.short_title ?? b.title}</h1>
-        <p className="fine">{billLabel(b)}{b.short_title && b.short_title !== b.title ? <> · <span lang="en">{tr("Official title", "Título oficial")}: <Clamp lines={2}>{b.title}</Clamp></span></> : null}</p>
+        <p className="fine">{billLabel(b)}</p>
+        {/* Two titles from the same record (GovInfo Bill Status): the heading is a short title, the other is
+            the record's title. We don't store which text version each came from, so each is labeled by its
+            source and Congress.gov's list gives the stage of every title. */}
+        {b.short_title && b.short_title !== b.title && (
+          <p className="fine story-titles">
+            {tr("The heading is a short title listed in the bill's GovInfo Bill Status record. Title in the same record:", "El encabezado es un título corto que figura en el registro GovInfo Bill Status del proyecto. Título en el mismo registro:")}{" "}
+            <span lang="en">{b.title}</span>.{" "}
+            <a href={`${b.source_url}/titles`}>{tr("Every title, with the stage it was given, at Congress.gov", "Todos los títulos, con la etapa en que se dieron, en Congress.gov (en inglés)")}</a>
+          </p>
+        )}
         {entry ? (
           <p className="story-why">
             {tr(`Picked by a fixed rule, not by an editor: that week it ${tierText(entry.pick)}, with ${rollCallsText(entry.pick.rollCalls)}.`,
               `Elegido con una regla fija, no por un editor: esa semana ${tierText(entry.pick)}, con ${rollCallsText(entry.pick.rollCalls)}.`)}{" "}
             <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link>
           </p>
-        ) : <p className="story-why fine">{tr("This bill hasn't been a weekly pick in the weeks shown below; its story is told the same way.", "Este proyecto no ha sido el proyecto de la semana en las semanas que se muestran abajo; su historia se cuenta de la misma forma.")}</p>}
+        ) : <p className="story-why fine">{tr("This bill hasn't been a weekly pick; its story is told the same way.", "Este proyecto no ha sido el proyecto de la semana; su historia se cuenta de la misma forma.")}</p>}
         {isCurrent && picks.latest !== entry.week && (
           <p className="notice">{tr(`No bill met the rule in the week of ${weekSpan(picks.latest)}, so this is the most recent pick.`, `Ningún proyecto cumplió la regla en la semana del ${weekSpan(picks.latest)}, así que esta es la selección más reciente.`)}</p>
         )}
@@ -291,7 +298,7 @@ export default function WeeklyBill() {
         <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{tr("The full bill page: every part, text versions, cosponsors, all votes and lobbying", "La página completa del proyecto: cada parte, versiones del texto, copatrocinadores, todas las votaciones y el cabildeo")}</Link>
       </p>
 
-      {picks && <Archive picks={picks.picks} all={picks.all} onAll={loadAll} loadingAll={loadingAll} />}
+      {picks && <Archive picks={picks.picks} />}
       <NotesList />
     </main>
   );

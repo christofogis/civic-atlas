@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { weekOf, weekEnd, lastCompletedWeek, weeksBetween, weekEvent, rankWeek, weeklyPicks, currentPick } from "../lib/weeklyBill.js";
 
-// Week of Mon Nov 16 – Sun Nov 22, 2026.
-const MON = "2026-11-16";
+// Week of Sat Nov 14 – Fri Nov 20, 2026.
+const MON = "2026-11-14";
 const bill = (number, f = {}, bill_type = "hr") => ({ congress: 119, bill_type, number, ...f });
 // A roll call at 3pm Eastern on a day (20:00 UTC in November).
 const vote = (id, b, day, question, extra = {}) => ({
@@ -12,15 +12,19 @@ const vote = (id, b, day, question, extra = {}) => ({
 });
 const PASS = "On Motion to Suspend the Rules and Pass";
 
-test("weeks run Monday to Sunday", () => {
-  assert.equal(weekOf("2026-11-16"), "2026-11-16");
-  assert.equal(weekOf("2026-11-22"), "2026-11-16");
-  assert.equal(weekOf("2026-11-23"), "2026-11-23");
-  assert.equal(weekEnd(MON), "2026-11-22");
-  // On a Monday, the last completed week is the one before.
-  assert.equal(lastCompletedWeek("2026-11-30"), "2026-11-23");
-  assert.equal(lastCompletedWeek("2026-11-29"), "2026-11-16");
-  assert.deepEqual(weeksBetween("2026-11-02", "2026-11-16"), ["2026-11-16", "2026-11-09", "2026-11-02"]);
+test("weeks run Saturday to Friday", () => {
+  assert.equal(weekOf("2026-11-14"), "2026-11-14"); // Saturday
+  assert.equal(weekOf("2026-11-16"), "2026-11-14"); // Monday
+  assert.equal(weekOf("2026-11-20"), "2026-11-14"); // Friday
+  assert.equal(weekOf("2026-11-21"), "2026-11-21");
+  assert.equal(weekEnd(MON), "2026-11-20");
+  // On a Saturday the week that ended the day before is ready.
+  assert.equal(lastCompletedWeek("2026-11-21"), "2026-11-14");
+  assert.equal(lastCompletedWeek("2026-11-20"), "2026-11-07");
+  assert.equal(lastCompletedWeek("2026-11-30"), "2026-11-21");
+  // The week holding Jan 3, 2023 (the start of coverage) began Dec 31, 2022.
+  assert.equal(weekOf("2023-01-03"), "2022-12-31");
+  assert.deepEqual(weeksBetween("2026-10-31", "2026-11-14"), ["2026-11-14", "2026-11-07", "2026-10-31"]);
 });
 
 test("a roll call's day is its Eastern day", () => {
@@ -28,9 +32,9 @@ test("a roll call's day is its Eastern day", () => {
   // 02:30 UTC Nov 17 is 9:30pm Nov 16 in Washington: that day's passage vote, this week.
   const v = { ...vote("s1", b, "2026-11-17", "On Passage of the Bill", { chamber: "senate" }), voted_at: "2026-11-17T02:30:00Z" };
   assert.equal(weekEvent(b, [v], MON)?.tier, "first");
-  // 02:30 UTC Nov 16 is Nov 15 in Washington: the week before, so not a first-chamber passage this week.
-  const early = { ...v, voted_at: "2026-11-16T02:30:00Z" };
-  assert.equal(weekEvent(bill(1, { passed_senate_date: "2026-11-15" }, "s"), [early], MON), null);
+  // 02:30 UTC Saturday Nov 14 is Friday Nov 13 in Washington: the week before, so not this week's.
+  const early = { ...v, voted_at: "2026-11-14T02:30:00Z" };
+  assert.equal(weekEvent(bill(1, { passed_senate_date: "2026-11-13" }, "s"), [early], MON), null);
 });
 
 test("eligibility: only measures that can become law, with a recorded passage roll call by the week's end", () => {
@@ -103,10 +107,10 @@ test("weekly picks: a week with nothing eligible has no pick; the current pick i
   const b = bill(2347, { passed_house_date: "2026-04-27", passed_senate_date: "2026-11-19" });
   const law = bill(4930, { passed_house_date: "2026-04-27", passed_senate_date: "2026-11-10", became_law_date: "2026-11-23" });
   const votes = [vote("s1", b, "2026-11-19", "On Passage of the Bill", { chamber: "senate", result: "Bill Passed" })];
-  const picks = weeklyPicks([b, law], votes, { from: "2026-11-16", to: "2026-11-23" });
-  assert.deepEqual(picks.map((p) => [p.week, p.pick?.bill.number ?? null]), [["2026-11-23", null], ["2026-11-16", 2347]]);
-  assert.equal(currentPick(picks).week, "2026-11-16");
-  assert.equal(currentPick([{ week: "2026-11-23", pick: null }]), null);
+  const picks = weeklyPicks([b, law], votes, { from: "2026-11-14", to: "2026-11-21" });
+  assert.deepEqual(picks.map((p) => [p.week, p.pick?.bill.number ?? null]), [["2026-11-21", null], ["2026-11-14", 2347]]);
+  assert.equal(currentPick(picks).week, "2026-11-14");
+  assert.equal(currentPick([{ week: "2026-11-21", pick: null }]), null);
 });
 
 test("the same rows always give the same pick, whatever order they arrive in", () => {
@@ -116,4 +120,20 @@ test("the same rows always give the same pick, whatever order they arrive in", (
   const two = rankWeek([...bills].reverse(), [...votes].reverse(), MON).map((c) => c.bill.number);
   assert.deepEqual(one, two);
   assert.deepEqual(one, [1, 2, 3, 4]);
+});
+
+test("a bill already picked is skipped; the next one that week is picked, or none", () => {
+  // H.R. 1 passes its second chamber in week 1 and becomes law in week 2; H.R. 50 passes the House in week 2.
+  const a = bill(1, { passed_house_date: "2026-04-01", passed_senate_date: "2026-11-18", became_law_date: "2026-11-25" });
+  const z = bill(50, { passed_house_date: "2026-11-24" });
+  const votes = [vote("a1", a, "2026-04-01", PASS), vote("z1", z, "2026-11-24", PASS)];
+  const picks = weeklyPicks([a, z], votes, { from: "2026-11-14", to: "2026-11-21" });
+  // Week 2 ranks H.R. 1 first (became law) but it was week 1's pick, so H.R. 50 is picked.
+  assert.deepEqual(picks.map((p) => [p.week, p.pick?.bill.number ?? null, p.candidates]), [["2026-11-21", 50, 2], ["2026-11-14", 1, 1]]);
+  // Without another eligible bill, week 2 has no pick.
+  const alone = weeklyPicks([a], votes, { from: "2026-11-14", to: "2026-11-21" });
+  assert.deepEqual(alone.map((p) => p.pick?.bill.number ?? null), [null, 1]);
+  // The skip only looks back: computed from week 2 alone, H.R. 1 would be picked, which is why
+  // the site always works the picks out from the first week of coverage.
+  assert.equal(weeklyPicks([a, z], votes, { from: "2026-11-21", to: "2026-11-21" })[0].pick.bill.number, 1);
 });

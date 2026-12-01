@@ -328,9 +328,9 @@ export default function Methods() {
         visitor's browser computes the same pick from the same bill and vote records.
       </p>
       <p>
-        Weeks run Monday to Sunday, using the dates Congress records (a roll call's date is its date in Washington). Only a
-        week that has ended gets a pick, so the pick doesn't change while a week is under way: from Monday on, the page shows
-        the bill picked from the week before. Only bills and joint resolutions (H.R., S., H.J.Res., S.J.Res.) are eligible,
+        Weeks run Saturday to Friday, using the dates Congress records (a roll call's date is its date in Washington).
+        Congress rarely votes on weekends, so a week's pick is ready on Saturday morning and is at most about eight days old.
+        Only a week that has ended gets a pick, so the pick doesn't change while a week is under way. Only bills and joint resolutions (H.R., S., H.J.Res., S.J.Res.) are eligible,
         because they are the measures that can become law; simple and concurrent resolutions are left out, partly because the
         House adopts its "rules" for debate by roll call nearly every week. A bill must also have at least one recorded roll
         call on its passage by the end of the week, so there is a recorded vote to show. Many bills, including many that
@@ -341,8 +341,10 @@ export default function Methods() {
         that passed its second chamber; then one that passed its first chamber on a roll-call vote that week; then one that
         failed a passage vote that week. Ties go to the bill with more roll-call votes on it that week (of any kind, such as
         cloture or amendments), then by type (H.R., S., H.J.Res., S.J.Res.), then to the lower number. If no bill qualifies
-        in a week (a recess, for example), the page says so and shows the most recent pick. The same bill can be picked in two
-        weeks, for example when it passes its second chamber one week and becomes law a later week.
+        in a week (a recess, for example), the page says so and shows the most recent pick. A bill that was already picked in
+        an earlier week is skipped, and the next bill in the order is picked instead; if there is none, that week has no pick.
+        Because of this, every week's pick is worked out in order from the first week of coverage (the week of January 3,
+        2023).
       </p>
       <p>
         The vote shown is the bill's most recent passage roll call by the end of that week. You can say how you would have
