@@ -10,6 +10,7 @@ import CityAgendas from "../components/CityAgendas.jsx";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // A county's elected officials (pilot: Orange County, CA). Data: a small file kept from the
 // county's own pages, checked weekly against them; districts from the county's GIS layer.
@@ -41,6 +42,7 @@ export default function County() {
         {tr("A five-member Board of Supervisors, each elected by one district, sets the county budget and policy and runs county services, including in unincorporated areas. Six more officials are elected countywide. All county offices in California are nonpartisan.",
           "Una Junta de Supervisores de cinco miembros, cada uno elegido por un distrito, aprueba el presupuesto y las políticas del condado y administra sus servicios, incluso en las zonas no incorporadas. Otros seis funcionarios se eligen en todo el condado. En California, todos los cargos de condado son no partidistas.")}
       </p>
+      <LearnLink topic="state-and-local" />
       <SectionCard title={tr("Board of Supervisors", "Junta de Supervisores")}>
       <ul className="cards">{data.supervisors.map((s) => <SupervisorCard key={s.district} s={s} county={data.county} minutes={minutes} />)}</ul>
       <p className="branch-links">

@@ -389,6 +389,27 @@ export default function Methods() {
         full list of actions at Congress.gov.
       </p>
 
+      <h2 id="learn">Learn: the explainers and their live examples</h2>
+      <p>
+        The <Link to="/learn">Learn</Link> pages explain one idea each in plain language, with links to the Constitution, House
+        and Senate rules and other official sources, then show it with real records from this site under "See it live."
+        No one picks those records. Each is the most recent record of its kind by a fixed rule printed next to it, which looks
+        only at dates, procedure and counts, never at party, sponsor or subject:
+      </p>
+      <ul className="plain">
+        <li><strong>Most recent law:</strong> the latest date a bill became law; among laws signed the same day, the highest public law number.</li>
+        <li><strong>Passed one chamber, then stopped:</strong> a bill or joint resolution that passed one chamber at least 90 days ago, hasn't passed or been rejected in the other, wasn't sent to the President, and whose latest action is within 14 days of passing (the other chamber receiving it and referring it to a committee). The most recent such passage is shown.</li>
+        <li><strong>Votes:</strong> the most recent roll call of each kind, using the same labels as the vote tables: simple-majority passage of a bill, House suspension (two-thirds), Senate cloture at three-fifths, Senate confirmation and veto override.</li>
+        <li><strong>Passed without a roll call:</strong> the most recent bill that passed the House with no House roll call on its passage in our records.</li>
+        <li><strong>Lobbying:</strong> the bill in the current Congress that the most organizations reported lobbying on (the previous Congress in a new Congress's first weeks).</li>
+        <li><strong>Committee meeting:</strong> the most recent committee meeting that has taken place. <strong>Leaders:</strong> the five core posts of each chamber held today.</li>
+      </ul>
+      <p>
+        The examples are worked out from the database twice a day, after the bills, votes, lobbying, committee meeting and
+        members updates, and published as one small file, so every visitor sees the same ones. Data pages link back to the
+        matching explainer with a "How this works" line.
+      </p>
+
       <h2 id="weekly-bill">This week's bill</h2>
       <p>
         Each week one bill is told start to finish: what it does, where it stands, the recorded vote and who reported

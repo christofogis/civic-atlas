@@ -12,6 +12,7 @@ import { congressOn } from "../../lib/congress.js";
 import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerElections, todayEastern } from "../../lib/leadership.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 const CURRENT = congressOn();
 const photo = (id) => `https://unitedstates.github.io/images/congress/225x275/${id}.jpg`;
@@ -69,6 +70,7 @@ export default function Leadership() {
       <p className="lede">{tr(
         "Who holds each leadership post in the House and Senate, how the House elected its Speaker, and who chairs each committee and is its ranking member.",
         "Quién ocupa cada cargo de liderazgo en la Cámara y el Senado, cómo eligió la Cámara a su Presidente (Speaker) y quién preside cada comité y es su miembro de mayor rango de la minoría.")}</p>
+      <LearnLink topic="parties-and-leadership" />
 
       <SectionCard title={<>{tr(`Leaders in the ${ordinal(CURRENT)} Congress`, `Líderes en el ${ordinal(CURRENT)} Congreso`)}<Ref id="src-leaders" text={<>
         {tr("Source: ", "Fuente: ")}<a href="https://github.com/unitedstates/congress-legislators">unitedstates/congress-legislators</a>

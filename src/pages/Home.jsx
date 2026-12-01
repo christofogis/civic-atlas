@@ -163,6 +163,7 @@ export default function Home() {
 
         {lookupForm}
         <p className="first-voter-link"><Link to="/first-time-voter">{t("First time voting? Three steps to get ready", "¿Va a votar por primera vez? Tres pasos para prepararse")}</Link></p>
+        <p className="first-voter-link"><Link to="/learn">{t("New to this? How government works, in short explainers", "¿Es nuevo en esto? Cómo funciona el gobierno, en explicaciones cortas")}</Link></p>
         {status !== "done" && <IssuesCard />}
         </>}
 

@@ -3,6 +3,7 @@ import { billTrack, trackSentence, stepLabelEs } from "../../lib/billTrack.js";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import LearnLink from "./LearnLink.jsx";
 
 // "Became law (Public Law 119-21)" keeps the law number as published.
 export const label = (l) => tr(l, stepLabelEs(l));
@@ -45,6 +46,7 @@ export default function StatusBar({ bill, referrals, votes, scheduled }) {
           );
         })}
       </ol>
+      <LearnLink topic="how-a-bill-becomes-law" />
       <p className="fine"><Link to="/methods#bill-stage">{tr("How the stage is determined", "Cómo se determina la etapa")}</Link></p>
     </section>
   );

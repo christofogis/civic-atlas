@@ -31,6 +31,7 @@ import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import SaveToggle from "../components/SaveToggle.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 import { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -473,6 +474,7 @@ export default function Member() {
           <p><Link to={`/member/${m.bioguide_id}/votes`}>{tr("All votes, searchable by issue →", "Todos los votos, con búsqueda por tema (en inglés) →")}</Link></p>
           </>
         )}
+        <LearnLink topic="how-to-read-a-vote" />
       </Section>
 
       </Fold>
@@ -532,6 +534,7 @@ export default function Member() {
             ))}
           </ul>
         )}
+        <LearnLink topic="congress-day-to-day" />
       </Section>
 
       </Fold>
@@ -562,6 +565,7 @@ export default function Member() {
           </div>
         )}
         {detailCycle > 0 && <FinanceDetail cycle={detailCycle} bySize={inCycle(bySize)} byState={inCycle(byState)} home={latest?.state} employers={inCycle(employers)} pacs={inCycle(pacs)} outside={inCycle(outside)} fecId={finance.find((f) => f.cycle === detailCycle)?.fec_candidate_id} />}
+        <LearnLink topic="money-in-politics" />
       </Section>
       </Fold>
       <Fold id="trades" title={tr("Stock trades", "Compraventa de acciones")} open={open.has("trades")} onToggle={toggle} status={sectionStatus("trades")} summary={sum.trades}>

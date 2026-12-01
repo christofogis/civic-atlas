@@ -19,6 +19,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import LearnLink from "../components/LearnLink.jsx";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -128,6 +129,7 @@ export default function Week() {
     <main className="page week-page">
       <h1>{tr("This week in Congress", "Esta semana en el Congreso")}</h1>
       <p className="lede">{tr("What Congress has scheduled next, and what it did in the last week with recorded votes.", "Lo que el Congreso tiene programado y lo que hizo en la última semana con votaciones registradas.")}</p>
+      <LearnLink topic="congress-day-to-day" />
 
       <SectionCard id="coming-up" title={tr("Coming up", "Próximamente")}
         sub={tr("As published by the House and Senate; schedules can change.", "Según lo publican la Cámara y el Senado; las agendas pueden cambiar.")}>
@@ -225,6 +227,7 @@ export default function Week() {
             </Fold>
           </div>
         </>}
+        <LearnLink topic="how-to-read-a-vote" />
       </SectionCard>
 
       {mine.size > 0 && (

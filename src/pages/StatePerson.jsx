@@ -11,6 +11,7 @@ import { NotesList, Ref } from "../components/Notes.jsx";
 import { calendarChecks, calendarStale, isCurrentStateRole, rosterFor } from "../../lib/stateleg.js";
 import SaveToggle from "../components/SaveToggle.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // A state legislator or statewide official: current office, contact details, past roles.
 // Data: Open States (openstates/people, public domain), compiled from state legislature sites.
@@ -57,6 +58,7 @@ export default function StatePerson() {
         {tr(" (public domain), compiled from state legislature and government websites; the photo, where shown, is the official one it links to, loaded from that website. Sources it lists: ", " (dominio público), recopilado de los sitios web de las legislaturas y gobiernos estatales; la foto, cuando aparece, es la oficial que enlaza, cargada desde ese sitio. Fuentes que cita: ")}
         {[...new Map(p.sources.map((u) => [host(u), u])).values()].map((u, i) => <span key={u}>{i ? ", " : ""}<a href={u} rel="noopener">{host(u)}</a></span>)}.
       </>} /></h1>
+      <LearnLink topic="state-and-local" />
       {!p.active && <p className="meta">{tr("No longer in office", "Ya no ocupa el cargo")}</p>}
       {p.active && now.map((r) => <OfficeLine key={`what-${r.type}${r.district}`} o={r} place={{ state: p.state }} />)}
       <SaveToggle official={p.id} />

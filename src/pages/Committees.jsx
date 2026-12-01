@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
 import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 export default function Committees() {
   const [rows, setRows] = useState(null);
@@ -17,6 +18,7 @@ export default function Committees() {
   return (
     <main className="page">
       <h1>{tr("Committees", "Comités")}<Ref id="src" text={<>{tr("Source", "Fuente")}: unitedstates/congress-legislators.</>} /></h1>
+      <LearnLink topic="congress-day-to-day" />
       {error && <p className="notice">{tr("Couldn't load committees right now.", "No se pudieron cargar los comités en este momento.")}</p>}
       {!rows && !error && <p>{tr("Loading…", "Cargando…")}</p>}
       {rows && ["senate", "house", "joint"].map((ch) => {

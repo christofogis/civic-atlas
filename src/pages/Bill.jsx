@@ -24,6 +24,7 @@ import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -298,6 +299,7 @@ export default function Bill() {
             </tbody>
           </table>
         )}
+        <LearnLink topic="how-to-read-a-vote" />
       </Section>
 
       </Fold>
@@ -347,6 +349,7 @@ export default function Bill() {
             )}
           </>
         )}
+        <LearnLink topic="lobbying" />
       </Section>
       </Fold>
       </div>

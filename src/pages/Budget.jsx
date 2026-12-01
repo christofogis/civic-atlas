@@ -5,6 +5,7 @@ import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // Federal money in and out, from the Treasury's Monthly Treasury Statement (Table 9) and Debt to
 // the Penny, built monthly into /data/budget.json by scripts/data/budget.mjs. Category names are
@@ -487,6 +488,7 @@ export default function Budget() {
         {tr("Congress sets taxes and approves spending; the Treasury reports what actually came in and went out. These figures are the Treasury's, for each fiscal year (October through September).",
           "El Congreso fija los impuestos y aprueba el gasto; el Tesoro informa lo que realmente entró y salió. Estas cifras son del Tesoro, para cada año fiscal (de octubre a septiembre).")}<Ref id="mts" />
       </p>
+      <LearnLink topic="budget-and-spending" />
 
       <label className="fy-pick">
         {tr("Fiscal year ", "Año fiscal ")}

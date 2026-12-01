@@ -5,6 +5,7 @@ import { db } from "../lib/db.js";
 import { STATE_NAMES, stateName, money, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // "PADILLA, ALEX" -> "Alex Padilla"; the name as filed is kept in the FEC link's title.
 export function displayName(filed) {
@@ -60,6 +61,7 @@ export default function Elections() {
       <h1>{year ? tr(`${year} elections: who has filed`, `Elecciones ${year}: quién se ha inscrito`) : tr("Upcoming elections: who has filed", "Próximas elecciones: quién se ha inscrito")}<Ref id="src" text={<>{tr("Source: Federal Election Commission (OpenFEC). Updated weekly.", "Fuente: Comisión Federal de Elecciones (OpenFEC). Actualizado cada semana.")}</>} /></h1>
       <p className="lede">{tr("Candidates for Congress who have registered with the Federal Election Commission.", "Candidatos al Congreso que se han inscrito ante la Comisión Federal de Elecciones.")}{" "}
         <Link to={`/on-the-ballot${year ? `?year=${year}` : ""}`}>{tr("Which seats are on the ballot", "Qué escaños están en la boleta")}</Link></p>
+      <LearnLink topic="elections-and-voting" />
       <p className="fine">
         {tr(`Anyone can file, and filing doesn't mean a campaign is active; money raised shows which campaigns are reporting activity. Listed alphabetically. House districts are as filed; ${year} House races use the district maps adopted for 2026.`,
           `Cualquiera puede inscribirse, y la inscripción no significa que haya una campaña activa; el dinero recaudado muestra qué campañas informan actividad. En orden alfabético. Los distritos de la Cámara son los indicados en la inscripción; las contiendas de ${year} usan los mapas adoptados para 2026.`)}
