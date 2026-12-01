@@ -10,13 +10,16 @@ import { congressOn } from "../../lib/congress.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import { DistrictFacts, placeList } from "../components/DistrictFacts.jsx";
-import { partyTag } from "../lib/format.js";
+import { partyTag, partyBadge } from "../lib/format.js";
 import SectionCard from "../components/SectionCard.jsx";
+import EqualPopMap from "../components/EqualPopMap.jsx";
+import { readMapParams, writeMapParams, densityClass, densityLabels, inkOn } from "../lib/mapShade.js";
 
 // Interactive map: states, congressional districts (current lines, or the lines that take effect
-// with the next Congress), zooming down to streets. Districts are drawn in one neutral color;
-// party appears only on names, as everywhere on the site. The state list under the map is the
-// keyboard and screen-reader way to do everything the map does.
+// with the next Congress), zooming down to streets, or the equal-population view (one same-size tile
+// per district). Districts are drawn in one neutral color unless the visitor picks a shading: party of
+// the current representative (opt-in, with letters in the legend) or people per square mile of land.
+// The state list under the map is the keyboard and screen-reader way to do everything the map does.
 // Base map and line colors follow the site's light or dark theme, chosen when the map opens.
 // OpenFreeMap's dark style is the Dark Matter style it hosts beside Positron.
 const isDark = () => document.documentElement.dataset.theme === "dark"
@@ -32,6 +35,12 @@ const OTHER = AVAILABLE.includes(CURRENT + 1) ? CURRENT + 1 : AVAILABLE.includes
 const MARK = "#f4d35e";
 // Same colors as the party badges: D blue, R red, independents and others neutral grey; vacant seats pale.
 const PARTY_FILL = { d: "#1f4e9c", r: "#b42318", other: "#5b6470" };
+// Density colors come from styles.css (--dens-0 … --dens-5), so light and dark each have their own steps.
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const densityRamp = () => [0, 1, 2, 3, 4, 5].map((i) => cssVar(`--dens-${i}`));
+const CENSUS_APPORTIONMENT = "https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html";
+const CENSUS_CD = "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html";
+const CENSUS_ACS = "https://www.census.gov/programs-surveys/acs/data/summary-file.html";
 const AT_LARGE = new Set(["AK", "DE", "ND", "SD", "VT", "WY", "DC", "PR", "GU", "VI", "AS", "MP"]);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -40,6 +49,10 @@ const KIND = { Democrat: "d", Republican: "r" };
 // in states whose lines didn't change.
 const factsFor = (facts, meta, congress, st, cd) =>
   facts && (congress === 119 || (congress === 120 && meta?.changed120 && !meta.changed120.includes(st))) ? facts.districts[`${st}-${cd ?? 0}`] : null;
+
+const perSqMi = (v) => (v < 10 ? v.toLocaleString(locale(), { maximumFractionDigits: 1 }) : Math.round(v).toLocaleString(locale()));
+const densityText = (dn) => tr(`${perSqMi(dn.per_sq_mi)} people per square mile of land`, `${perSqMi(dn.per_sq_mi)} personas por milla cuadrada de tierra`)
+  + (dn.basis === "state_average" ? tr(" (state average; new lines)", " (promedio estatal; líneas nuevas)") : "");
 
 const loadTopo = async (url) => {
   const topo = await (await fetch(url)).json();
@@ -82,9 +95,17 @@ export default function MapPage() {
     const cd = params.get("district");
     return /^[A-Z]{2}$/.test(st) ? { st, cd: cd != null && /^\d+$/.test(cd) ? Number(cd) : undefined } : null;
   });
+  // View (geographic or equal population) and shading (none, party, density) are in the URL too.
+  const [{ view, shade }, setOpts] = useState(() => readMapParams(params));
+  const urlFor = (v, o) => writeMapParams(new URLSearchParams(v?.st ? { state: v.st, ...(v.cd != null ? { district: String(v.cd) } : {}) } : {}), o);
   const setSel = (v) => {
     setSelState(v);
-    setParams({ ...(v?.st ? { state: v.st, ...(v.cd != null ? { district: String(v.cd) } : {}) } : {}), ...(byParty ? { color: "party" } : {}) }, { replace: true });
+    setParams(urlFor(v, { view, shade }), { replace: true });
+  };
+  const setOpt = (patch) => {
+    const o = { view, shade, ...patch };
+    setOpts(o);
+    setParams(urlFor(sel, o), { replace: true });
   };
   const [people, setPeople] = useState([]);      // members for the selected state
   const [peopleFor, setPeopleFor] = useState(null); // the state they were loaded for
@@ -92,12 +113,15 @@ export default function MapPage() {
   const [myDistrict, setMyDistrict] = useState(null);
   const [facts, setFacts] = useState(null);
   // Opt-in: color each district by the party of its current representative. Off by default.
-  const [byParty, setByParty] = useState(() => params.get("color") === "party");
+  const byParty = shade === "party";
+  const byDensity = shade === "density";
+  const [layout, setLayout] = useState(null);     // equal-population tiles
+  const [density, setDensity] = useState({});     // congress -> density.json (or false if not built)
   const [repsLoaded, setRepsLoaded] = useState(false);
   // Every serving House member, for the hover snapshot (about 440 rows).
   const reps = useRef(new Map());
   const live = useRef({});   // latest values for map event handlers
-  live.current = { facts, meta, congress, future: congress > CURRENT, current: congress === CURRENT };
+  live.current = { facts, meta, congress, future: congress > CURRENT, current: congress === CURRENT, dens: byDensity ? density[congress] : null };
 
   // Districts of the visitor's own representative (remembered from a lookup on this device), highlighted.
   useEffect(() => {
@@ -108,6 +132,12 @@ export default function MapPage() {
 
   useEffect(() => { fetch("/maps/meta.json").then((r) => r.json()).then(setMeta).catch(() => {}); }, []);
   useEffect(() => { fetch("/maps/cd119/facts.json").then((r) => r.json()).then(setFacts).catch(() => {}); }, []);
+  useEffect(() => { if (view === "equal" && !layout) fetch("/maps/tiles.json").then((r) => r.json()).then(setLayout).catch(() => setFailed(true)); }, [view, layout]);
+  useEffect(() => {
+    if (!byDensity || density[congress] !== undefined) return;
+    fetch(`/maps/cd${congress}/density.json`).then((r) => (r.ok ? r.json() : false)).catch(() => false)
+      .then((d) => setDensity((x) => ({ ...x, [congress]: d && d.districts ? d : false })));
+  }, [byDensity, congress, density]);
   useEffect(() => {
     db.from("member_directory").select("bioguide_id,name,chamber,state,district,party").eq("chamber", "house").eq("serving", true)
       .then(({ data }) => { reps.current = new Map((data ?? []).map((p) => [`${p.state}-${p.district ?? 0}`, p])); setRepsLoaded(true); });
@@ -134,9 +164,10 @@ export default function MapPage() {
       for (const src of ["districts", "detail"]) {
         const party = ["coalesce", ["feature-state", "party"], ""];
         m.addLayer({ id: `${src}-fill`, type: "fill", source: src, paint: {
-          "fill-color": ["match", party, "d", PARTY_FILL.d, "r", PARTY_FILL.r, "other", PARTY_FILL.other, "vacant", theme.vacant, theme.accent],
+          "fill-color": ["match", party, "d", PARTY_FILL.d, "r", PARTY_FILL.r, "other", PARTY_FILL.other, "vacant", theme.vacant, "nodata", theme.vacant,
+            ...densityRamp().flatMap((c, i) => [`dens${i}`, c || theme.accent]), theme.accent],
           "fill-opacity": ["case", ["!=", party, ""],
-            ["case", ["boolean", ["feature-state", "selected"], false], 0.95, ["boolean", ["feature-state", "hover"], false], 0.85, 0.62],
+            ["case", ["boolean", ["feature-state", "selected"], false], 0.95, ["boolean", ["feature-state", "hover"], false], 0.88, 0.72],
             ["case", ["boolean", ["feature-state", "selected"], false], 0.28, ["boolean", ["feature-state", "hover"], false], 0.14, ["boolean", ["feature-state", "mine"], false], 0.0, 0.03]] } });
         m.addLayer({ id: `${src}-mine`, type: "line", source: src, paint: { "line-color": MARK, "line-width": ["case", ["boolean", ["feature-state", "mine"], false], 4, 0] } });
         m.addLayer({ id: `${src}-line`, type: "line", source: src, paint: { "line-color": theme.line, "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 8, 1.2] } });
@@ -157,6 +188,8 @@ export default function MapPage() {
       let html = `<strong>${esc(districtName(st, cd))}</strong>`;
       if (rep) html += `<div class="map-tip-rep">${esc(rep.name)} <span class="party party-${KIND[rep.party] ?? "other"}">${esc(partyTag(rep))}</span></div>`;
       else if (future) html += `<div class="map-tip-rep">${esc(tr("New lines; members take office Jan. 3", "Líneas nuevas; los miembros asumen el 3 de enero"))}</div>`;
+      const dn = live.current.dens?.districts?.[`${st}-${cd ?? 0}`];
+      if (dn) html += `<div>${esc(densityText(dn))}</div>`;
       if (f) {
         html += `<div>${esc(tr("Population", "Población"))} ${esc(f.population?.toLocaleString(locale()) ?? "—")}</div>`;
         if (f.places.length) html += `<div>${esc(placeList(f.places))}</div>`;
@@ -188,23 +221,27 @@ export default function MapPage() {
     return () => m.remove();
   }, [themeKey]);
 
-  // Party coloring: set or clear each district's party feature-state.
-  const paintParty = (source, features) => {
-    const on = byParty && congress === CURRENT && repsLoaded;
-    features.forEach((f, i) => {
-      const rep = reps.current.get(`${f.properties.st}-${f.properties.cd ?? 0}`);
-      map.current.setFeatureState({ source, id: i }, { party: on ? (rep ? KIND[rep.party] ?? "other" : "vacant") : "" });
-    });
+  // Shading: set or clear each district's feature-state (party letter class, or density step).
+  const shadeKey = (st, cd) => {
+    if (byParty && congress === CURRENT && repsLoaded) { const rep = reps.current.get(`${st}-${cd ?? 0}`); return rep ? KIND[rep.party] ?? "other" : "vacant"; }
+    if (byDensity && density[congress]) { const c = densityClass(density[congress].districts[`${st}-${cd ?? 0}`]?.per_sq_mi); return c == null ? "nodata" : `dens${c}`; }
+    return "";
   };
+  const paintParty = (source, features) => {
+    features.forEach((f, i) => map.current.setFeatureState({ source, id: i }, { party: shadeKey(f.properties.st, f.properties.cd) }));
+  };
+  const shaded = (byParty && congress === CURRENT) || (byDensity && Boolean(density[congress]));
   const loaded = useRef({ districts: [], detail: [] });
   useEffect(() => {
     if (!ready) return;
     paintParty("districts", loaded.current.districts);
     paintParty("detail", loaded.current.detail);
-    map.current.setPaintProperty("districts-line", "line-color", byParty && congress === CURRENT ? "#ffffff" : colors.current.line);
-    map.current.setPaintProperty("detail-line", "line-color", byParty && congress === CURRENT ? "#ffffff" : colors.current.line);
+    map.current.setPaintProperty("districts-line", "line-color", shaded ? "#ffffff" : colors.current.line);
+    map.current.setPaintProperty("detail-line", "line-color", shaded ? "#ffffff" : colors.current.line);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, byParty, repsLoaded, congress]);
+  }, [ready, shade, repsLoaded, congress, density]);
+  // The map canvas is hidden in the equal-population view; size it again when it comes back.
+  useEffect(() => { if (ready && view === "geo") map.current.resize(); }, [ready, view]);
 
   // District lines for the chosen Congress.
   useEffect(() => {
@@ -248,6 +285,24 @@ export default function MapPage() {
       .eq("state", sel.st).eq("serving", true).order("district").then(({ data }) => { setPeople(data ?? []); setPeopleFor(sel.st); });
   }, [sel?.st]);
 
+  // Equal-population tiles: fill and label color for the chosen shading, and the accessible name.
+  const ramp = useMemo(() => (byDensity ? densityRamp() : []), [byDensity, themeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tileStyle = (t) => {
+    const k = shadeKey(t.st, t.cd);
+    const rep = k && byParty ? reps.current.get(`${t.st}-${t.cd}`) : null;
+    const fill = PARTY_FILL[k] ?? (k === "vacant" || k === "nodata" ? colors.current.vacant : k.startsWith("dens") ? ramp[Number(k.slice(4))] : null);
+    return { fill: fill ?? "var(--hex-none)", ink: fill ? inkOn(fill) : "var(--text)", tag: rep ? partyBadge(rep.party)?.letter : k === "vacant" ? "–" : "" };
+  };
+  const tileLabel = (t) => {
+    const parts = [districtName(t.st, t.cd)];
+    const rep = congress === CURRENT ? reps.current.get(`${t.st}-${t.cd}`) : null;
+    if (rep) parts.push(`${rep.name} (${partyTag(rep)})`);
+    else if (congress === CURRENT && repsLoaded) parts.push(tr("Vacant, or updating", "Vacante, o actualizándose"));
+    const dn = byDensity ? density[congress]?.districts?.[`${t.st}-${t.cd}`] : null;
+    if (dn) parts.push(densityText(dn));
+    return parts.join(". ");
+  };
+
   const senators = people.filter((p) => p.chamber === "senate");
   const house = people.filter((p) => p.chamber === "house");
   const future = congress > CURRENT;
@@ -280,29 +335,52 @@ export default function MapPage() {
               .map((st) => <option key={st} value={st}>{stateName(st)}</option>)}
           </select>
         </label>
-        <label className="check">
-          <input type="checkbox" checked={byParty && congress === CURRENT} disabled={congress !== CURRENT}
-            onChange={(e) => {
-              setByParty(e.target.checked);
-              const next = new URLSearchParams(params);
-              if (e.target.checked) next.set("color", "party"); else next.delete("color");
-              setParams(next, { replace: true });
-            }} />{" "}
-          {tr("Color districts by party of the current representative", "Colorear los distritos según el partido del representante actual")}
-        </label>
+      </div>
+      <div className="filters">
+        <div className="toggle" role="group" aria-label={tr("Map view", "Vista del mapa")}>
+          {[["geo", tr("Geographic", "Geográfico")], ["equal", tr("Equal population", "Población igual")]].map(([k, text]) => (
+            <button key={k} type="button" aria-pressed={view === k} className={view === k ? "on" : ""} onClick={() => setOpt({ view: k })}>{text}</button>
+          ))}
+        </div>
+        <div className="toggle" role="group" aria-label={tr("Shade districts by", "Sombrear los distritos según")}>
+          {[["none", tr("No shading", "Sin sombreado")], ["party", tr("Party of current representative", "Partido del representante actual")], ["density", tr("People per square mile", "Personas por milla cuadrada")]].map(([k, text]) => (
+            <button key={k} type="button" aria-pressed={shade === k} className={shade === k ? "on" : ""} disabled={k === "party" && congress !== CURRENT}
+              title={k === "party" && congress !== CURRENT ? tr("Party shading shows today's seats, on the current lines only.", "El sombreado por partido muestra los escaños de hoy, solo con las líneas actuales.") : undefined}
+              onClick={() => setOpt({ shade: k })}>{text}</button>
+          ))}
+        </div>
       </div>
       {byParty && congress === CURRENT && (
         <div className="fine map-legend">
-          {[["d", tr("D: Democrat", "D: Demócrata")], ["r", tr("R: Republican", "R: Republicano")], ["other", tr("Independent or other", "Independiente u otro")], ["vacant", tr("Vacant, or new member being added", "Vacante, o se está agregando al nuevo miembro")]].map(([k, label]) => (
+          {[["d", tr("D: Democrat", "D: Demócrata")], ["r", tr("R: Republican", "R: Republicano")], ["other", tr("Independent or other (letter as on the badge)", "Independiente u otro (letra como en la insignia)")], ["vacant", tr("Vacant, or updating (new term began; data updating)", "Vacante, o actualizándose (comenzó un nuevo período; datos en actualización)")]].map(([k, label]) => (
             <span key={k} className="map-legend-item"><span className="swatch" style={{ background: k === "vacant" ? colors.current.vacant : PARTY_FILL[k] }} aria-hidden="true" />{label}</span>
           ))}
-          <p className="fine">{tr("Shows who holds each seat today, not vote margins. Hover or tap a district for its representative's name and party letter.",
-            "Muestra quién ocupa cada escaño hoy, no márgenes de votación. Pase el cursor o toque un distrito para ver el nombre y la letra del partido de su representante.")}</p>
+          <p className="fine">{tr("Shows who holds each seat today, not vote margins. Tiles show the party letter; on the geographic map, hover or tap a district for its representative's name and party letter.",
+            "Muestra quién ocupa cada escaño hoy, no márgenes de votación. Las casillas muestran la letra del partido; en el mapa geográfico, pase el cursor o toque un distrito para ver el nombre y la letra del partido de su representante.")}</p>
           {repsLoaded && reps.current.size === 0 && (
             <p className="notice">{tr(`No House member is listed as serving today. The ${ordinal(CURRENT)} Congress's members are colored in once the official member list adds their new terms.`,
               `Hoy no figura ningún miembro de la Cámara en el cargo. Los miembros del ${ordinal(CURRENT)} Congreso se colorean cuando la lista oficial de miembros agregue sus nuevos períodos.`)}</p>
           )}
         </div>
+      )}
+      {byParty && congress !== CURRENT && (
+        <p className="fine">{tr("Party shading shows who holds each seat today, so it's available on the current lines only.", "El sombreado por partido muestra quién ocupa cada escaño hoy, así que solo está disponible con las líneas actuales.")}</p>
+      )}
+      {byDensity && density[congress] && (
+        <div className="fine map-legend">
+          <strong className="map-legend-title">{tr("People per square mile of land", "Personas por milla cuadrada de tierra")}</strong>
+          {densityLabels((n) => n.toLocaleString(locale()), { under: tr("Under", "Menos de"), more: tr("or more", "o más") }).map((label, i) => (
+            <span key={i} className="map-legend-item"><span className="swatch swatch-edge" style={{ background: `var(--dens-${i})` }} aria-hidden="true" />{label}</span>
+          ))}
+          <span className="map-legend-item"><span className="swatch swatch-edge" style={{ background: colors.current.vacant }} aria-hidden="true" />{tr("No figure", "Sin cifra")}</span>
+          <p className="fine">{tr(`Each step is about five times the one before (a logarithmic scale). A district's population divided by its land area. Population: Census Bureau American Community Survey ${density[congress].years} 5-year estimates; land area: Census boundary files.`,
+            `Cada escalón es unas cinco veces el anterior (escala logarítmica). La población del distrito dividida por su superficie de tierra. Población: estimaciones de 5 años ${density[congress].years} de la Encuesta sobre la Comunidad Estadounidense de la Oficina del Censo; superficie: archivos de límites del Censo.`)}
+            {density[congress].state_average?.length ? tr(" In states with new lines, each new district shows the state's population divided by its number of districts, because the Census Bureau hasn't published figures for the new districts.",
+              " En los estados con líneas nuevas, cada distrito nuevo muestra la población del estado dividida por su número de distritos, porque la Oficina del Censo aún no ha publicado cifras para los distritos nuevos.") : ""}</p>
+        </div>
+      )}
+      {byDensity && density[congress] === false && (
+        <p className="notice">{tr("Land-area figures for these lines haven't been built yet, so districts aren't shaded.", "Las cifras de superficie para estas líneas aún no se han generado, así que los distritos no se sombrean.")}</p>
       )}
       {future && meta?.changed120 && (
         <p className="notice">
@@ -312,10 +390,32 @@ export default function MapPage() {
         </p>
       )}
 
-      <div className="map-wrap">
+      <div className={`map-wrap${view === "equal" ? " map-hidden" : ""}`}>
         <div ref={box} className="map-canvas" role="region" aria-label={tr("Map of states and congressional districts", "Mapa de estados y distritos del Congreso")} />
         {failed && <p className="notice map-failed">{tr("The map couldn't load. The state list still works.", "El mapa no se pudo cargar. La lista de estados sigue funcionando.")}</p>}
       </div>
+      {view === "equal" && (
+        <div className="hexmap-wrap">
+          <p className="fine hexmap-hint">{tr("Scroll sideways to see the whole map.", "Desplácese hacia los lados para ver todo el mapa.")}</p>
+          {layout ? (
+            <EqualPopMap layout={layout} congress={congress} style={tileStyle} label={tileLabel} selected={sel?.cd != null ? sel : null} mine={myDistrict}
+              onSelect={(t) => setSel({ st: t.st, cd: t.cd, zoom: false })} />
+          ) : <p className="fine">{tr("Loading…", "Cargando…")}</p>}
+        </div>
+      )}
+      <p className="fine map-views-note">
+        {view === "equal"
+          ? tr("Each tile is one House district. Districts have roughly the same number of people (after the 2020 Census, ",
+            "Cada casilla es un distrito de la Cámara. Los distritos tienen aproximadamente la misma cantidad de personas (tras el Censo de 2020, ")
+          : tr("The geographic map shows land area: a district covering many square miles and one covering a few city blocks can have about the same number of people (after the 2020 Census, ",
+            "El mapa geográfico muestra superficie: un distrito que cubre muchas millas cuadradas y uno que cubre unas pocas cuadras pueden tener aproximadamente la misma cantidad de personas (tras el Censo de 2020, ")}
+        <a href={CENSUS_APPORTIONMENT} target="_blank" rel="noreferrer">{tr("761,169 on average", "761,169 en promedio")}</a>
+        {view === "equal"
+          ? tr("), so each gets the same space; tiles are grouped by state and placed roughly where the states are. ", "), así que cada uno ocupa el mismo espacio; las casillas se agrupan por estado y se ubican aproximadamente donde están los estados. ")
+          : tr("). The equal-population view gives each district the same space. ", "). La vista de población igual le da a cada distrito el mismo espacio. ")}
+        {tr("Senate seats are per state (two each), not per person.", "Los escaños del Senado son por estado (dos cada uno), no por persona.")}{" "}
+        <Link to="/methods#map">{tr("How these views are made", "Cómo se hacen estas vistas")}</Link>.
+      </p>
       {myDistrict && <p className="fine"><span className="swatch-mine" aria-hidden="true" /> {tr("Outlined in yellow: your district, from your last lookup on this device.", "Contorno amarillo: su distrito, según su última búsqueda en este dispositivo.")}</p>}
 
       {sel?.st && (
@@ -366,7 +466,11 @@ export default function MapPage() {
       <p className="fine">
         {tr("District lines: U.S. Census Bureau boundary files", "Líneas de distrito: archivos de límites de la Oficina del Censo de EE. UU.")}
         {meta?.built && tr(` (built ${meta.built})`, ` (generados el ${meta.built})`)}. {tr("Street map: OpenFreeMap, © OpenStreetMap contributors. Lines are simplified for display; to confirm your district, ", "Mapa de calles: OpenFreeMap, © colaboradores de OpenStreetMap. Las líneas se simplifican para mostrarlas; para confirmar su distrito, ")}
-        <Link to="/">{tr("look up your address", "busque su dirección")}</Link>.
+        <Link to="/">{tr("look up your address", "busque su dirección")}</Link>.{" "}
+        {tr("Population and land area: ", "Población y superficie: ")}
+        <a href={CENSUS_ACS} target="_blank" rel="noreferrer">{tr("Census Bureau American Community Survey", "Encuesta sobre la Comunidad Estadounidense de la Oficina del Censo")}</a>{", "}
+        <a href={CENSUS_CD} target="_blank" rel="noreferrer">{tr("Census boundary files (land area)", "archivos de límites del Censo (superficie)")}</a>{". "}
+        {tr("Equal-population tiles: our own layout, made by a program from the boundary files (see Methods).", "Casillas de población igual: diseño propio, hecho por un programa a partir de los archivos de límites (vea Métodos).")}
       </p>
     </main>
   );
