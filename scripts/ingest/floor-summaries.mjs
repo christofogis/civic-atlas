@@ -47,7 +47,7 @@ What to write:
 - 2 or 3 sentences, 45 to 75 words in all, reporting the main points the speaker made about the measure, in the order the speaker made them.
 - Every sentence is attributed to the speaker. The first sentence begins with the English reference form you are given followed by "said" (for example "Rep. Lee said"). Each later sentence begins with the surname followed by "also said" (for example "Lee also said"). Use the verb "said" only; never "claimed", "argued", "admitted", "insisted", "warned", "noted", "touted" or any other verb.
 - Report what the speaker said the measure does or would do, whom the speaker said it would affect, and the reasons the speaker gave for supporting or opposing it. If the speaker said how they would vote or asked others to vote a certain way, you may include it.
-- Use the speaker's own terms for the measure, people and groups. When you use words of the speaker's that characterize something (a label, a judgment, or a prediction in vivid terms), put those words in quotation marks.
+- Use the speaker's own terms. Words of the speaker's that characterize something go in quotation marks: a label for the measure, for people or groups (for example a term for immigrants, workers or the other party), a judgment, or a prediction in vivid terms. Plain descriptions (amounts, programs, agencies, what a provision does) need no quotation marks.
 - Keep numbers, amounts, dates and names exactly as the speaker stated them. Do not round, total, convert or correct them.
 
 Neutrality:
@@ -70,7 +70,7 @@ List every problem you find. Look for:
 - a claim stated as fact in the summary's own voice instead of attributed to the speaker;
 - any statement or hint about whether a claim is true, false, disputed or misleading;
 - any description of the speaker's motive, tone, intent, emotion or strategy, or any verb other than "said" ("claimed", "argued", "warned", "noted", ...);
-- words that judge or rate (such as significant, extreme, controversial, harmful, important, bipartisan, partisan) that are not in quotation marks as the speaker's words; a characterizing label of the speaker's used without quotation marks;
+- words that judge or rate (such as significant, extreme, controversial, harmful, important, bipartisan, partisan) that are not in quotation marks as the speaker's words; a characterizing label of the speaker's (for the measure, or for people or groups) used without quotation marks;
 - added background, context or facts that are not in the statement;
 - leaving out the speaker's main point about the measure, or making the speaker's position on the measure seem different from what the statement says;
 - remarks aimed at other members, parties, officials or administrations as persons, thanks, or procedure included in the summary;
@@ -206,6 +206,7 @@ async function sample(statements, bills) {
     return items.map((it, i) => ({ ...it, check: parseCheck(replyText(res[`c${i}`])) }));
   };
   let items = await write(statements.map((st) => ({ st, prompt: userPrompt(st, bills.get(st.vote_id)) })));
+  for (const it of items.filter((x) => !x.summary)) console.log(`unusable reply for ${tag(it.st)}: ${JSON.stringify(String(it.raw).slice(0, 1200))}`);
   items = await check(items.filter((it) => it.summary));
   const flagged = items.filter((it) => !it.check?.ok);
   let redone = flagged.length ? await write(flagged.map((it) => ({ st: it.st, prompt: rewritePrompt(it.st, bills.get(it.st.vote_id), it.check?.problems ?? []), first: it }))) : [];
