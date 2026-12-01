@@ -8,6 +8,7 @@ import { VoteMeaning } from "./Explain.jsx";
 import { decodeEntities } from "../../lib/ptr.js";
 import VoteResult from "./VoteResult.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
+import { Empty } from "./SectionCard.jsx";
 
 // A member's record in date order: roll-call votes (their recorded position, the clerk's wording),
 // bills they introduced, their bills that became law, and stock trades they reported. Every member
@@ -141,7 +142,7 @@ export default function MemberTimeline({ bioguide }) {
           )];
         })}
       </ol>
-      {status === "done" && shown.length === 0 && <p>{tr("Nothing in this period.", "Nada en este período.")}</p>}
+      {status === "done" && shown.length === 0 && <Empty>{tr("No actions on record in this period.", "No hay acciones registradas en este período.")}</Empty>}
       <p>
         {status === "loading" ? <span className="fine">{tr("Loading…", "Cargando…")}</span> : until >= "2023-01-01" && (
           <button type="button" className="button-secondary" onClick={() => loadMore(until)}>{tr(`Show earlier (before ${date(back(until, -1))})`, `Ver antes (antes del ${date(back(until, -1))})`)}</button>

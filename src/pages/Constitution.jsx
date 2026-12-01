@@ -5,7 +5,7 @@ import { date } from "../lib/format.js";
 import { markTerms, markBlock } from "../lib/terms.js";
 import { matchesQuery, roman } from "../../lib/constitution.js";
 import { Terms } from "../components/Terms.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 
 // The Constitution of the United States, part by part: the verbatim text from the National Archives
@@ -227,7 +227,7 @@ export default function Constitution() {
             </section>
           );
         })}
-        {q.trim() && !shown.length && <p className="notice">{t("No part matches. Try fewer words.", "Ninguna parte coincide. Pruebe con menos palabras.")}</p>}
+        {q.trim() && !shown.length && <Empty>{t("No parts match. Try fewer words.", "Ninguna parte coincide. Pruebe con menos palabras.")}</Empty>}
         <p className="fine const-source">
           {t("Source: National Archives transcriptions of the Constitution, the Bill of Rights and Amendments XI–XXVII (public domain). Dates as the National Archives gives them.",
             "Fuente: transcripciones de los Archivos Nacionales de la Constitución, la Carta de Derechos y las Enmiendas XI–XXVII (dominio público). Fechas según los Archivos Nacionales.")}{" "}

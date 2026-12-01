@@ -9,7 +9,7 @@ import { isFinal } from "../lib/voteKind.js";
 import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
 import { myRepresentatives } from "../lib/myReps.js";
 import { FloorItems } from "../components/ComingUp.jsx";
-import SectionCard, { Stat, Stats } from "../components/SectionCard.jsx";
+import SectionCard, { Stat, Stats, Empty } from "../components/SectionCard.jsx";
 import { PartyTag } from "../components/PartyTag.jsx";
 import CommitteeCalendar from "../components/CommitteeCalendar.jsx";
 import { tr } from "../lib/lang.js";
@@ -160,7 +160,7 @@ export default function Week() {
 
       <SectionCard id="last-week" title={happened ? tr(`Last week with votes: ${span(state.from, state.to)}`, `Última semana con votaciones: ${span(state.from, state.to)}`) : tr("Last week with votes", "Última semana con votaciones")}
         sub={tr("The most recent seven days with a roll-call vote in either chamber.", "Los siete días más recientes con una votación nominal en cualquiera de las cámaras.")}>
-        {loading ? <p className="fine">{wait}</p> : !happened ? <p>{tr("No votes on record yet.", "Todavía no hay votos registrados.")}</p> : <>
+        {loading ? <p className="fine">{wait}</p> : !happened ? <Empty>{tr("No votes on record yet.", "No hay votos registrados todavía.")}</Empty> : <>
           <Stats>
             <Stat n={laws.length} href="#laws" label={tr(s(laws.length, "became law", "became law"), s(laws.length, "se convirtió en ley", "se convirtieron en ley"))} />
             <Stat n={passed.length} href="#passed" onOpen={() => reveal("passed")} label={tr("passed a chamber", "aprobados por una cámara")} />
@@ -169,7 +169,7 @@ export default function Week() {
 
           <div id="laws" className="list-group">
             <h3 className="list-group-head">{tr("Became law", "Se convirtieron en ley")} <span className="fold-count">{laws.length}</span></h3>
-            {laws.length === 0 ? <p>{tr("None that week.", "Ninguno esa semana.")}</p> : (
+            {laws.length === 0 ? <Empty>{tr("No bills became law that week.", "No hay proyectos que se convirtieran en ley esa semana.")}</Empty> : (
               <ul className="dots">{laws.map((b) => (
                 <li key={`${b.bill_type}${b.number}`}>
                   {billLink(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
@@ -184,7 +184,7 @@ export default function Week() {
           <div className="folds">
             <Fold id="passed" level={3} title={tr("Passed a chamber", "Aprobados por una cámara")} count={passed.length} open={open.has("passed")} onToggle={toggle}
               summary={tr("Bills and resolutions passed by the House or Senate", "Proyectos y resoluciones aprobados por la Cámara o el Senado")}>
-              {passed.length === 0 ? <p>{tr("None that week.", "Ninguno esa semana.")}</p> : (
+              {passed.length === 0 ? <Empty>{tr("No bills passed a chamber that week.", "No hay proyectos aprobados por una cámara esa semana.")}</Empty> : (
                 <ul className="dots">{passed.map((b) => (
                   <li key={`${b.bill_type}${b.number}`}>
                     {billLink(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
@@ -203,7 +203,7 @@ export default function Week() {
                 <button type="button" aria-pressed={allVotes} className={allVotes ? "on" : ""} onClick={() => setAllVotes(true)}>{tr(`All ${votes.length} votes`, `Los ${votes.length} votos`)}</button>
               </div>
               {mine.size === 0 && <p className="fine"><Link to="/">{tr("Look up your address", "Busque su dirección")}</Link> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</p>}
-              {shown.length === 0 ? <p>{tr("No final votes that week.", "No hubo votos finales esa semana.")}</p> : (
+              {shown.length === 0 ? <Empty>{tr("No final votes that week.", "No hay votos finales esa semana.")}</Empty> : (
                 <table className="vote-table">
                   <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Vote", "Votación")}</th><th>{tr("Result", "Resultado")}</th>{mine.size > 0 && <th>{tr("Your representatives", "Sus representantes")}</th>}</tr></thead>
                   <tbody>

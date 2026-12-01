@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { STATE_NAMES, stateName, money, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 // "PADILLA, ALEX" -> "Alex Padilla"; the name as filed is kept in the FEC link's title.
 export function displayName(filed) {
@@ -64,7 +64,7 @@ export default function Elections() {
         {tr(`Anyone can file, and filing doesn't mean a campaign is active; money raised shows which campaigns are reporting activity. Listed alphabetically. House districts are as filed; ${year} House races use the district maps adopted for 2026.`,
           `Cualquiera puede inscribirse, y la inscripción no significa que haya una campaña activa; el dinero recaudado muestra qué campañas informan actividad. En orden alfabético. Los distritos de la Cámara son los indicados en la inscripción; las contiendas de ${year} usan los mapas adoptados para 2026.`)}
       </p>
-      {rows === false ? <p className="notice">{tr("Couldn't load candidates right now.", "No se pudieron cargar los candidatos en este momento.")}</p> : !rows ? <p>{tr("Loading…", "Cargando…")}</p> : inYear.length === 0 ? <p>{tr("No candidates have filed yet.", "Todavía no se ha inscrito ningún candidato.")}</p> : (
+      {rows === false ? <p className="notice">{tr("Couldn't load candidates right now.", "No se pudieron cargar los candidatos en este momento.")}</p> : !rows ? <p>{tr("Loading…", "Cargando…")}</p> : inYear.length === 0 ? <Empty>{tr("No candidates have filed yet.", "No hay candidatos inscritos todavía.")}</Empty> : (
         <>
           <div className="filters">
             <label>{tr("State", "Estado")}{" "}

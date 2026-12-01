@@ -13,6 +13,7 @@ import Clamp from "../components/Clamp.jsx";
 import { billTrack, trackShort } from "../../lib/billTrack.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
+import { Empty } from "../components/SectionCard.jsx";
 
 const SORTS = {
   action: { label: "Most recent action", es: "Acción más reciente", column: "latest_action_date" },
@@ -96,7 +97,7 @@ export default function Bills() {
         <p>{tr(`No bills from the ${ordinal(CURRENT)} Congress are in the record yet. Bills appear here as they're introduced and published by GovInfo. `,
           `Todavía no hay proyectos del ${ordinal(CURRENT)} Congreso en el registro. Los proyectos aparecen aquí a medida que se presentan y GovInfo los publica. `)}
           <Link to={`/bills?congress=${CURRENT - 1}`}>{tr(`Bills of the ${ordinal(CURRENT - 1)} Congress`, `Proyectos del ${ordinal(CURRENT - 1)} Congreso`)}</Link></p>
-      ) : <p>{tr("No bills match.", "Ningún proyecto coincide.")}</p>)}
+      ) : <Empty>{tr("No bills match.", "Ningún proyecto coincide.")}</Empty>)}
       {state.rows.length > 0 && (
         <table className={`bill-table${state.status === "loading" ? " dim" : ""}`}>
           <thead><tr><th>{tr("Bill", "Proyecto")}</th><th>{tr("Sponsor", "Patrocinador")}</th><th>{tr("Latest action", "Última acción")}</th>{sort === "lobbying" && <th>{tr("Lobbying", "Cabildeo")}</th>}</tr></thead>

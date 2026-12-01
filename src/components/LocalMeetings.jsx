@@ -2,7 +2,7 @@ import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { listedDates, ruleDates } from "../../lib/localMeetings.js";
 import { Ref, useHasNote } from "./Notes.jsx";
-import SectionCard from "./SectionCard.jsx";
+import SectionCard, { Empty } from "./SectionCard.jsx";
 
 // Next regular meetings of the county board and a city council, from the county's published
 // schedule and the city's municipal-code rule. Special meetings and cancellations appear only on
@@ -20,7 +20,7 @@ function Body({ title, rows, time, place, posted, agendasUrl, notes, source, cou
   return (
     <div className="local-meetings">
       <H>{title}{cited && <Ref id={noteId} />}</H>
-      {rows.length === 0 ? <p className="fine">{tr("No upcoming dates on the published schedule.", "No hay fechas próximas en el calendario publicado.")}</p> : (
+      {rows.length === 0 ? <Empty>{tr("No upcoming dates on the published schedule.", "No hay fechas próximas en el calendario publicado.")}</Empty> : (
         <ul className="plain">
           {rows.slice(0, count).map((r) => (
             <li key={r.date}>

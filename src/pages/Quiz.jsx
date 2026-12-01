@@ -12,7 +12,7 @@ import { PlainSummary } from "../components/PlainSummary.jsx";
 import { fetchPlainSummaries, fetchSimpleSummaries, plainKey, plainFilter } from "../lib/plainSummaries.js";
 import { Terms } from "../components/Terms.jsx";
 import { Disclosure } from "../components/Fold.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const QUESTIONS = QUIZ_QUESTIONS;
 
@@ -123,7 +123,7 @@ export default function Quiz() {
   if (state.status === "loading") return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
   if (state.status === "error") return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><p className="notice">{tr("Couldn't load the questions right now.", "No se pudieron cargar las preguntas en este momento.")}</p></main>;
   const qs = state.qs;
-  if (qs.length === 0) return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><p>{tr("No contested final votes with summaries yet this Congress.", "Todavía no hay votaciones finales disputadas con resumen en este Congreso.")}</p></main>;
+  if (qs.length === 0) return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><Empty>{tr("No contested final votes with summaries yet this Congress.", "Todavía no hay votaciones finales disputadas con resumen en este Congreso.")}</Empty></main>;
 
   if (results) {
     if (results.status === "loading") return <main className="page"><h1>{tr("Your results", "Sus resultados")}</h1><p>{tr("Comparing…", "Comparando…")}</p></main>;

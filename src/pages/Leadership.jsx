@@ -11,7 +11,7 @@ import { tr } from "../lib/lang.js";
 import { congressOn } from "../../lib/congress.js";
 import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerElections, todayEastern } from "../../lib/leadership.js";
 import { voteUrl } from "../lib/voteUrl.js";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const CURRENT = congressOn();
 const photo = (id) => `https://unitedstates.github.io/images/congress/225x275/${id}.jpg`;
@@ -87,7 +87,7 @@ export default function Leadership() {
                 ? <p className="notice">{tr(`The ${ordinal(CURRENT)} Congress began on ${date(congressStart(CURRENT))}. Leadership posts for it aren't in the source data yet; they appear here once it records them. Until then, see the official list: `,
                     `El ${ordinal(CURRENT)} Congreso comenzó el ${date(congressStart(CURRENT))}. Los cargos de liderazgo de este Congreso aún no están en los datos de la fuente; aparecerán aquí cuando se registren. Mientras tanto, consulte la lista oficial: `)}
                     <a href={chamber === "house" ? "https://www.house.gov/leadership" : "https://www.senate.gov/senators/leadership.htm"}>{chamber === "house" ? "house.gov/leadership" : "senate.gov"}</a>.</p>
-                : <p className="fine">{tr("No current posts on record.", "No hay cargos actuales registrados.")}</p>) : <>
+                : <Empty>{tr("No current posts on record.", "No hay cargos actuales registrados.")}</Empty>) : <>
                 <ul className="cards">{posts.map((r) => <LeaderCard key={`${r.bioguide_id}-${r.title}`} role={r} person={people.get(r.bioguide_id)} />)}</ul>
                 {party.length > 0 && (
                   <Disclosure title={tr("Party conference and caucus officers", "Funcionarios de las conferencias y bancadas de los partidos")} count={party.length}>
@@ -105,7 +105,7 @@ export default function Leadership() {
         "Source: House Clerk roll-call records, question “Election of the Speaker”, since 2023. Members vote by calling out a name; positions and the result are shown as the Clerk recorded them. A Speaker is elected by a majority of the votes cast for a person by name; “Present” and “Not Voting” do not count toward it. The majority line is worked out from the recorded counts.",
         "Fuente: registros de votaciones nominales del Secretario de la Cámara, pregunta “Election of the Speaker”, desde 2023. Los miembros votan diciendo un nombre; las posiciones y el resultado se muestran como los registró el Secretario. Se elige Presidente con la mayoría de los votos emitidos por una persona por su nombre; “Present” y “Not Voting” no cuentan. La línea de mayoría se calcula a partir de los conteos registrados.")}</>} /></>}>
       {!elections ? <p className="notice">{tr("Speaker elections aren't available right now.", "Las elecciones del Presidente no están disponibles en este momento.")}</p>
-        : elections.length === 0 ? <p className="fine">{tr("No Speaker elections on record.", "No hay elecciones del Presidente registradas.")}</p>
+        : elections.length === 0 ? <Empty>{tr("No Speaker elections on record.", "No hay elecciones del Presidente registradas.")}</Empty>
         : <div className="folds">{elections.map((e, i) => <SpeakerElection key={e.ballots[0].vote_id} election={e} open={i === 0} />)}</div>}
       </SectionCard>
 

@@ -6,6 +6,7 @@ import { date } from "../lib/format.js";
 import { Explain } from "./Explain.jsx";
 import { tr } from "../lib/lang.js";
 import { Disclosure } from "./Fold.jsx";
+import { Empty } from "./SectionCard.jsx";
 
 const LISTED = 30;
 const readUrl = (v) => v.version_code === "law"
@@ -42,7 +43,7 @@ export default function TextVersions({ congress, type, number, inFold = false })
     ]).then(([v, c]) => setData({ versions: v.data ?? [], changes: c.data ?? [] }));
   }, [congress, type, number]);
   if (!data) return inFold ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : null;
-  if (!data.versions.length) return inFold ? <p>{tr("No text versions have been published for this bill yet.", "Todavía no se han publicado versiones del texto de este proyecto.")}</p> : null;
+  if (!data.versions.length) return inFold ? <Empty>{tr("No text versions have been published for this bill yet.", "No hay versiones del texto publicadas para este proyecto todavía.")}</Empty> : null;
   const name = Object.fromEntries(data.versions.map((v) => [v.version_code, v.version_name]));
   const changeTo = Object.fromEntries(data.changes.map((c) => [c.to_code, c]));
 

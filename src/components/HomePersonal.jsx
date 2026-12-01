@@ -6,6 +6,7 @@ import { rest } from "../../lib/rest.js";
 import { weekItems } from "../../lib/yourWeek.js";
 import { PartyTag } from "./PartyTag.jsx";
 import IssuesCard from "./IssuesCard.jsx";
+import { Empty } from "./SectionCard.jsx";
 
 // The top of the home page for someone who has looked up an address on this device: their members
 // of Congress and the next few things coming up for them at every level, with a way into "Your
@@ -46,7 +47,7 @@ export default function HomePersonal({ saved, onForget }) {
         </ul>
       )}
       <h2>{tr("Coming up for you", "Lo que viene para usted")}</h2>
-      {items === null ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : next.length === 0 ? <p>{tr("Nothing scheduled in the next few weeks.", "Nada programado en las próximas semanas.")}</p> : (
+      {items === null ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : next.length === 0 ? <Empty>{tr("No events scheduled in the next few weeks.", "No hay eventos programados en las próximas semanas.")}</Empty> : (
         <ul className="bare next-up">
           {next.map((it) => (
             <li key={it.key}>

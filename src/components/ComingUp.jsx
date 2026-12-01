@@ -9,6 +9,7 @@ import { tr } from "../lib/lang.js";
 import { MineCommittee } from "./Mine.jsx";
 import { PlainLead } from "./PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
+import { Empty } from "./SectionCard.jsx";
 
 const todayEastern = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 const KIND = () => ({ hearing: tr("Hearing", "Audiencia"), markup: tr("Markup", "Sesión de enmiendas"), meeting: tr("Meeting", "Reunión") });
@@ -104,7 +105,7 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
       </>}
       {showCommittees && <>
       <h3 className="small">{tr("Committee hearings and markups", "Audiencias y sesiones de comités")}<Ref id="src-committee-schedule" text={<>{tr("Sources: senate.gov hearings schedule; House committee meeting notices (docs.house.gov).", "Fuentes: agenda de audiencias de senate.gov; avisos de reuniones de comités de la Cámara (docs.house.gov).")}</>} /></h3>
-      {byDay.size === 0 ? <p>{tr("None scheduled yet.", "Nada programado todavía.")}</p> : [...byDay].map(([day, list]) => (
+      {byDay.size === 0 ? <Empty>{tr("No hearings or markups scheduled yet.", "No hay audiencias ni sesiones programadas todavía.")}</Empty> : [...byDay].map(([day, list]) => (
         <div key={day}>
           <p><strong>{weekdayDate(day)}</strong></p>
           <ul className="bare events">

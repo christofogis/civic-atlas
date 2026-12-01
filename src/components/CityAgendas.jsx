@@ -3,6 +3,7 @@ import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { Ref } from "./Notes.jsx";
 import { Disclosure } from "./Fold.jsx";
+import { Empty } from "./SectionCard.jsx";
 
 // City council meetings coming up, for the Orange County cities that publish agendas through
 // Legistar's, CivicClerk's or PrimeGov's public data feed or portal: date, time, place, the agenda, and each item as the city titled it
@@ -60,7 +61,7 @@ export default function CityAgendas({ only }) {
         <div key={name}>
           <h4>{tr(`${name} City Council`, `Concejo Municipal de ${name}`)}</h4>
           {c.meetings.length ? <ul className="bare">{c.meetings.map((m) => <Meeting key={m.date + m.time} m={m} />)}</ul>
-            : <p className="fine">{tr("No council meeting posted in the next 45 days.", "No hay reuniones del concejo publicadas en los próximos 45 días.")} <a href={c.source} rel="noopener">{tr("Calendar", "Calendario")}</a></p>}
+            : <Empty>{tr("No council meeting posted in the next 45 days.", "No hay reuniones del concejo publicadas en los próximos 45 días.")} <a href={c.source} rel="noopener">{tr("Calendar", "Calendario")}</a></Empty>}
         </div>
       ))}
     </section>

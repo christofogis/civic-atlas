@@ -10,6 +10,7 @@ import { billLabel, ordinal, partyTag, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
+import { Empty } from "../components/SectionCard.jsx";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -124,7 +125,7 @@ export default function Committee() {
         summary={roster.length ? [tr(`${roster.length} member${roster.length === 1 ? "" : "s"}`, `${roster.length} miembro${roster.length === 1 ? "" : "s"}`), chair && tr(`chair: ${chair}`, `presidencia: ${chair}`), ranking && tr(`ranking member: ${ranking}`, `miembro de mayor rango de la minoría: ${ranking}`)].filter(Boolean).join("; ") : tr("No membership on record", "No hay miembros registrados")}>
       <section className="section">
         <h3>{tr("Members", "Miembros")}{rosterCongress && tr(` (${ordinal(rosterCongress)} Congress)`, ` (${ordinal(rosterCongress)} Congreso)`)}<Ref id="src-members" text={<>{tr("Source: unitedstates/congress-legislators. Listed in committee rank order.", "Fuente: unitedstates/congress-legislators. En el orden de rango del comité.")}</>} /></h3>
-        {sides.length === 0 ? <p>{tr("No membership on record.", "No hay miembros registrados.")}</p> : sides.map(([side, list]) => (
+        {sides.length === 0 ? <Empty>{tr("No membership on record.", "No hay miembros registrados.")}</Empty> : sides.map(([side, list]) => (
           <div key={side}>
             <h3 className="small">{side === "majority" ? tr("Majority", "Mayoría") : tr("Minority", "Minoría")}</h3>
             <ul className="plain columns">

@@ -23,7 +23,7 @@ import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -244,7 +244,7 @@ export default function Bill() {
         summary={current.length ? tr(`${current.length} cosponsor${current.length === 1 ? "" : "s"}`, `${current.length} copatrocinador${current.length === 1 ? "" : "es"}`) : tr("No cosponsors", "Sin copatrocinadores")}>
 
       <Section title={tr("Cosponsors", "Copatrocinadores")} source={tr(`GovInfo Bill Status (Library of Congress).${updated("bills")} Party and seat as of the day each member signed on.`, `GovInfo Bill Status (Biblioteca del Congreso).${updated("bills")} Partido y escaño a la fecha en que cada miembro se sumó.`)}>
-        {current.length === 0 ? <p>{tr("No cosponsors.", "Sin copatrocinadores.")}</p> : (
+        {current.length === 0 ? <Empty>{tr("No cosponsors on record.", "No hay copatrocinadores registrados.")}</Empty> : (
           <>
             <p>{tr(`${current.length} cosponsor${current.length === 1 ? "" : "s"}`, `${current.length} copatrocinador${current.length === 1 ? "" : "es"}`)}: {byParty.map(([p, k]) => `${k} ${partyName(p)}`).join(", ")}.</p>
             <ul className="plain columns">
@@ -309,7 +309,7 @@ export default function Bill() {
       <Section title={tr("Lobbying reports naming this bill", "Informes de cabildeo que mencionan este proyecto")}
         source={<>{tr("Quarterly lobbying reports (LD-2) filed under the Lobbying Disclosure Act, retrieved from LDA.gov.", "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov.")}{updated("lobbying")} {tr("The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
         {lobbying == null ? <p className="notice">{tr("Lobbying reports didn't load. Reload the page to try again.", "Los informes de cabildeo no se cargaron. Vuelva a cargar la página para intentarlo de nuevo.")}</p>
-          : lobbying.length === 0 ? <p>{tr("No lobbying reports on file name this bill.", "Ningún informe de cabildeo registrado menciona este proyecto.")}</p> : (
+          : lobbying.length === 0 ? <Empty>{tr("No lobbying reports on file name this bill.", "No hay informes de cabildeo registrados que mencionen este proyecto.")}</Empty> : (
           <>
             <p>
               {tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on this bill. A report lists the bill; it doesn't say whether the organization supported or opposed it.`,

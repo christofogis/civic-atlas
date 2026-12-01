@@ -10,7 +10,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const pct = (n, d) => (d ? `${Math.round((1000 * n) / d) / 10}%` : "—");
@@ -106,7 +106,7 @@ export default function Compare() {
                 </p>
               </SectionCard>
               <SectionCard title={tr("Votes where they differed", "Votaciones en que votaron distinto")}>
-                {result.differed.length === 0 ? <p>{tr("None.", "Ninguna.")}</p> : (
+                {result.differed.length === 0 ? <Empty>{tr("No votes where they differed.", "No hay votaciones en que votaran distinto.")}</Empty> : (
                   <>
                     <table className="vote-table">
                       <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Question", "Asunto")}</th><th>{short(ma)}</th><th>{short(mb)}</th></tr></thead>

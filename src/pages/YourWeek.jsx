@@ -10,7 +10,7 @@ import { statePersonPath } from "../components/StateOfficialCard.jsx";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { nextElection } from "../../lib/measures.js";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 // "Your week": everything coming up for the officials from the visitor's last lookup, at every
 // level, on one list (and as a calendar file), followed by what their members of Congress did in
@@ -85,7 +85,7 @@ export default function YourWeek() {
 
         <SectionCard id="coming-up" title={tr("Coming up", "Próximamente")} sub={tr("The next 45 days, by day.", "Los próximos 45 días, por día.")}
           headExtra={<Ref id="sources" text={tr("Congress: committee and floor schedules from the House and Senate, matched to the committees your members of Congress sit on. California: the state constitution (the Legislature convenes the first Monday of December in even-numbered years) and the Secretary of State. County and city: the Board of Supervisors' adopted schedule and the city's meeting rule; special meetings and cancellations are posted on each agenda page. Times are local to where the meeting is held.", "Congreso: agendas de comités y del pleno de la Cámara y el Senado, según los comités en que están sus miembros del Congreso. California: la constitución estatal (la Legislatura se reúne el primer lunes de diciembre de los años pares) y el Secretario de Estado. Condado y ciudad: el calendario adoptado por la Junta de Supervisores y la regla de reuniones de la ciudad; las reuniones especiales y cancelaciones se publican en cada página de agenda. Las horas son las del lugar de la reunión.")} />}>
-          {items === null ? <p>{tr("Loading…", "Cargando…")}</p> : items.length === 0 ? <p>{tr("Nothing on the calendar in the next 45 days.", "Nada en el calendario en los próximos 45 días.")}</p> : (
+          {items === null ? <p>{tr("Loading…", "Cargando…")}</p> : items.length === 0 ? <Empty>{tr("No events on the calendar in the next 45 days.", "No hay eventos en el calendario en los próximos 45 días.")}</Empty> : (
             <>
               <ul className="agenda">
                 {[...byDay].map(([d, list]) => (

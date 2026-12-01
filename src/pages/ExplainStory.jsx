@@ -6,7 +6,7 @@ import { findMembers, findBills } from "../../lib/explain.js";
 import { congressOn } from "../../lib/congress.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const CURRENT = congressOn();
 const MAX_CHARS = 100_000;
@@ -72,7 +72,7 @@ export default function ExplainStory() {
       {result && (
         <>
           <SectionCard title={tr("Members of Congress named", "Miembros del Congreso mencionados")}>
-          {result.people.length === 0 ? <p>{tr("None found.", "No se encontró ninguno.")}</p> : (
+          {result.people.length === 0 ? <Empty>{tr("No members of Congress named in this story.", "No hay miembros del Congreso mencionados en esta noticia.")}</Empty> : (
             <ul className="plain">
               {result.people.map((m) => (
                 <li key={m.bioguide_id}>
@@ -87,7 +87,7 @@ export default function ExplainStory() {
           )}
           </SectionCard>
           <SectionCard title={tr("Bills named", "Proyectos mencionados")}>
-          {result.bills.length === 0 ? <p>{tr("None found. Stories often name a bill by its title instead; try ", "No se encontró ninguno. Las noticias suelen nombrar un proyecto por su título; pruebe la ")}<Link to="/search">{tr("search", "búsqueda")}</Link>.</p> : (
+          {result.bills.length === 0 ? <Empty>{tr("No bill numbers in this story. Stories often name a bill by its title instead; try ", "No hay números de proyecto en esta noticia. Las noticias suelen nombrar un proyecto por su título; pruebe la ")}<Link to="/search">{tr("search", "búsqueda")}</Link>.</Empty> : (
             <ul className="plain">
               {result.bills.map(({ ref, matches }) => (
                 <li key={`${ref.bill_type}${ref.number}`}>

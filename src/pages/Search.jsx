@@ -9,7 +9,7 @@ import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const BILL_COLUMNS = "congress,bill_type,number,title,short_title,latest_action_date,policy_area,sponsor_name";
 
@@ -67,7 +67,7 @@ export default function Search() {
       {state.status === "done" && (
         <>
           <SectionCard title={tr("Members", "Miembros")}>
-            {state.members.length === 0 ? <p className="fine">{tr("No members match.", "Ningún miembro coincide.")}</p> : (
+            {state.members.length === 0 ? <Empty>{tr("No members match.", "Ningún miembro coincide.")}</Empty> : (
               <ul className="plain">
                 {state.members.map((m) => (
                   <li key={m.bioguide_id}>
@@ -79,7 +79,7 @@ export default function Search() {
             )}
           </SectionCard>
           <SectionCard title={tr("Bills", "Proyectos de ley")}>
-            {state.bills.length === 0 ? <p className="fine">{state.byNumber ? tr("No bills match that number since the 118th Congress (2023).", "Ningún proyecto coincide con ese número desde el 118.º Congreso (2023).") : tr("No bills match.", "Ningún proyecto coincide.")}</p> : (
+            {state.bills.length === 0 ? <Empty>{state.byNumber ? tr("No bills match that number since the 118th Congress (2023).", "Ningún proyecto coincide con ese número desde el 118.º Congreso (2023).") : tr("No bills match.", "Ningún proyecto coincide.")}</Empty> : (
               <ul className="plain">
                 {state.bills.map((b) => (
                   <li key={`${b.congress}-${b.bill_type}-${b.number}`}>

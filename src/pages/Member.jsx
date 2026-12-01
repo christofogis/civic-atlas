@@ -30,6 +30,7 @@ import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import SaveToggle from "../components/SaveToggle.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
+import { Empty } from "../components/SectionCard.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -424,7 +425,7 @@ export default function Member() {
       <Fold id="votes" title={tr("Votes", "Votos")} open={open.has("votes")} onToggle={toggle} status={sectionStatus("votes")} summary={sum.votes}>
 
       <Section title={tr("Voting record", "Historial de votos")} source={<>{tr("Calculated from House Clerk and Senate.gov roll-call records.", "Calculado a partir de los registros de votaciones nominales del Secretario de la Cámara y de Senate.gov.")} <Link to="/methods">{tr("How these are calculated", "Cómo se calculan")}</Link>.</>}>
-        {voteStats.length === 0 ? <p>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</p> : (
+        {voteStats.length === 0 ? <Empty>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</Empty> : (
           <>
             {delegate(latest) && (
               <p className="notice">
@@ -443,7 +444,7 @@ export default function Member() {
       </Section>
 
       <Section title={tr("Recent roll-call votes", "Votaciones nominales recientes")} source={<>{tr("House Clerk and Senate.gov roll-call records; positions as recorded.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no).")}{voteJob ? updated(voteJob) : ""} <Link to="/methods#vote-types">{tr("About vote types", "Sobre los tipos de votación")}</Link>.</>}>
-        {votes.length === 0 ? <p>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</p> : (
+        {votes.length === 0 ? <Empty>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</Empty> : (
           <>
           <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
             <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinalOnly(false)}>{tr("All votes", "Todos los votos")}</button>
@@ -468,7 +469,7 @@ export default function Member() {
               ))}
             </tbody>
           </table>
-          {finalOnly && votes.filter(isFinal).length === 0 && <p className="fine">{tr("No final votes among the most recent 120 roll calls.", "No hay votos finales entre las 120 votaciones más recientes.")}</p>}
+          {finalOnly && votes.filter(isFinal).length === 0 && <Empty>{tr("No final votes among the most recent 120 roll calls.", "No hay votos finales entre las 120 votaciones más recientes.")}</Empty>}
           <p><Link to={`/member/${m.bioguide_id}/votes`}>{tr("All votes, searchable by issue →", "Todos los votos, con búsqueda por tema (en inglés) →")}</Link></p>
           </>
         )}
@@ -516,7 +517,7 @@ export default function Member() {
       </Fold>
       <Fold id="committees" title={tr("Committees", "Comités")} open={open.has("committees")} onToggle={toggle} summary={sum.committees}>
       <Section title={currentCongress ? tr(`Committees (${ordinal(currentCongress)} Congress)`, `Comités (${ordinal(currentCongress)} Congreso)`) : tr("Committees", "Comités")} source={`unitedstates/congress-legislators.${updated("committees")}`}>
-        {fullCommittees.length === 0 ? <p>{tr("No committee assignments on record.", "No hay asignaciones a comités registradas.")}</p> : (
+        {fullCommittees.length === 0 ? <Empty>{tr("No committee assignments on record.", "No hay asignaciones a comités registradas.")}</Empty> : (
           <ul className="plain">
             {fullCommittees.map((c) => (
               <li key={c.committee.committee_id}>
@@ -537,7 +538,7 @@ export default function Member() {
       <Fold id="money" title={tr("Campaign money", "Dinero de campaña")} open={open.has("money")} onToggle={toggle} status={sectionStatus("money")} summary={sum.money}>
 
       <Section title={tr("Campaign finance", "Finanzas de campaña")} source={<>{tr("Federal Election Commission (OpenFEC).", "Comisión Federal de Elecciones (OpenFEC).")}{updated("fec-summaries")} <Link to="/methods#money">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
-        {finance.length === 0 ? <p>{tr("No FEC filings on record for this member.", "No hay declaraciones ante la FEC registradas para este miembro.")}</p> : (
+        {finance.length === 0 ? <Empty>{tr("No FEC filings on record for this member.", "No hay declaraciones ante la FEC registradas para este miembro.")}</Empty> : (
           <table>
             <thead><tr><th>{tr("Cycle", "Ciclo")}</th><th>{tr("Raised", "Recaudado")}</th><th>{tr("Spent", "Gastado")}</th><th>{tr("Cash on hand", "Efectivo disponible")}</th><th>{tr("Individuals", "Personas")}</th><th>PAC</th><th>{tr("Through", "Hasta")}</th></tr></thead>
             <tbody>
@@ -566,7 +567,7 @@ export default function Member() {
       <Fold id="trades" title={tr("Stock trades", "Compraventa de acciones")} open={open.has("trades")} onToggle={toggle} status={sectionStatus("trades")} summary={sum.trades}>
 
       <Section title={tr("Stock trades", "Compraventa de acciones")} source={<>{tr("Periodic Transaction Reports filed under the STOCK Act with the House Clerk and Senate, 2025 on.", "Informes periódicos de transacciones presentados según la Ley STOCK ante el Secretario de la Cámara y el Senado, desde 2025.")}{updated("trades")} <Link to="/methods#trades">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
-        {!ts ? <p>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</p> : (
+        {!ts ? <Empty>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</Empty> : (
           <>
             <p>
               {tr(`${ts.filings} report${ts.filings === 1 ? "" : "s"} filed, listing ${ts.trades.toLocaleString()} transaction${ts.trades === 1 ? "" : "s"}.`, `${ts.filings} informe${ts.filings === 1 ? "" : "s"} presentado${ts.filings === 1 ? "" : "s"}, con ${ts.trades.toLocaleString()} transacci${ts.trades === 1 ? "ón" : "ones"}.`)}
@@ -724,7 +725,7 @@ function RaceFilers({ seat, upIn, mode }) {
   return (
     <div id="race-filers">
       <h3>{tr(`Filed with the FEC for this seat in ${upIn}`, `Inscritos ante la FEC para este escaño en ${upIn}`)}</h3>
-      {list.length === 0 ? <p>{tr("No one has filed yet.", "Nadie se ha inscrito todavía.")}</p> : <CandidateTable list={list} />}
+      {list.length === 0 ? <Empty>{tr("No candidates have filed yet.", "No hay candidatos inscritos todavía.")}</Empty> : <CandidateTable list={list} />}
       <p className="fine">
         {tr(`Anyone can file, and filing doesn't mean a campaign is active. ${self ? "" : "This member hasn't filed for the seat. "}Party is shown as filed.`, `Cualquiera puede inscribirse, y la inscripción no significa que haya una campaña activa. ${self ? "" : "Este miembro no se ha inscrito para el escaño. "}El partido aparece según la inscripción.`)}{" "}
         <Link to={`/elections?state=${seat.state}`}>{tr(`All races in ${stateName(seat.state)}`, `Todas las contiendas en ${stateName(seat.state)}`)}</Link>

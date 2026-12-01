@@ -9,7 +9,7 @@ import { billLabel, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { Ref, NotesList } from "../components/Notes.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import VoteBreakdown from "../components/VoteBreakdown.jsx";
 import VoteResult from "../components/VoteResult.jsx";
@@ -78,7 +78,7 @@ function Lobbying({ congress, type, number }) {
       sub={tr("A report lists the bill; it doesn't say whether the organization supported or opposed it.", "Un informe menciona el proyecto; no dice si la organización lo apoyaba o se oponía.")}>
       {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p>
         : s.error ? <p className="fine">{tr("Lobbying reports didn't load.", "Los informes de cabildeo no se cargaron.")}</p>
-        : s.reports === 0 ? <p>{tr("No lobbying reports on file name this bill.", "Ningún informe de cabildeo registrado menciona este proyecto.")}</p>
+        : s.reports === 0 ? <Empty>{tr("No lobbying reports on file name this bill.", "No hay informes de cabildeo registrados que mencionen este proyecto.")}</Empty>
         : <>
           <p>{tr(`${s.reports.toLocaleString()} report${s.reports === 1 ? "" : "s"} for ${s.clients.toLocaleString()} client${s.clients === 1 ? "" : "s"} name this bill.`,
             `${s.reports.toLocaleString()} informe${s.reports === 1 ? "" : "s"} de ${s.clients.toLocaleString()} cliente${s.clients === 1 ? "" : "s"} mencionan este proyecto.`)}</p>
@@ -226,7 +226,7 @@ export default function WeeklyBill() {
   const heading = tr("This week's bill", "El proyecto de la semana");
   if (!valid || state.status === "missing") return <main className="page"><h1>{heading}</h1><p>{tr("That bill isn't in our records.", "Ese proyecto no está en nuestros registros.")} <Link to="/bill-of-the-week">{tr("This week's bill", "El proyecto de la semana")}</Link></p></main>;
   if (state.status === "error") return <main className="page"><h1>{heading}</h1><p className="notice">{tr("Couldn't load this right now. Try again shortly.", "No se pudo cargar en este momento. Inténtelo de nuevo en un momento.")}</p></main>;
-  if (state.status === "none") return <main className="page"><h1>{heading}</h1><p>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></p></main>;
+  if (state.status === "none") return <main className="page"><h1>{heading}</h1><Empty>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></Empty></main>;
   if (state.status === "loading") return <main className="page"><h1>{heading}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
 
   const { votes, plain, simple, referrals, scheduled } = state.data;

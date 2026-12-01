@@ -26,3 +26,8 @@ export function Stat({ n, label, href, onOpen }) {
   return <a className="stat stat-link" href={href} onClick={onOpen && ((e) => { e.preventDefault(); onOpen(); })}>{body}</a>;
 }
 export const Stats = ({ children }) => <div className="stats">{children}</div>;
+
+// "Nothing here" in a section or list: one wording pattern and one style everywhere. Say what is
+// missing and over what span, "No <items> <on record / scheduled / match> <when>." / "No hay …",
+// never a bare "None." (Chris, Dec 1, 2026).
+export const Empty = ({ children }) => <p className="empty">{children}</p>;

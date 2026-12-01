@@ -128,6 +128,8 @@ td p, td li { max-width: none; }
    didn't load, a caveat, a status after an action). One style everywhere, boxed so it isn't missed. */
 .notice { margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--notice-edge); background: var(--notice-bg); }
 .notice ul { margin: 4px 0 0; }
+/* Nothing in a list or section yet (Empty in SectionCard.jsx): plain, muted, never a box. */
+.empty { color: var(--muted); }
 .bill-title { font-size: 2rem; }
 
 /* ---- Page frame ------------------------------------------------------------------------------ */
