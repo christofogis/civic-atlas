@@ -9,6 +9,7 @@ import { PartyBadge } from "../components/PartyTag.jsx";
 import { OfficeFacts } from "../components/OfficeLine.jsx";
 import LevelsDiagram from "../components/LevelsDiagram.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // Who does what: every office a resident can vote for, compared (how many, term, chosen by, what
 // they decide), from src/lib/offices.js with each row's sources. With a lookup remembered on this
@@ -93,6 +94,7 @@ export default function WhoDoesWhat() {
       <h1>{t("Who does what", "Quién hace qué")}</h1>
       <p className="lede">{t("An address can be represented at four levels of government: federal, state, county and city. Each office below shows how many there are, how long a term lasts, who chooses them and what they decide, with the sources for each.",
         "Una dirección puede estar representada en cuatro niveles de gobierno: federal, estatal, de condado y municipal. Cada cargo a continuación muestra cuántos hay, cuánto dura el período, quién los elige y qué deciden, con las fuentes de cada uno.")}</p>
+      <LearnLink topic="who-represents-you" />
 
       <p className="filters">
         <label htmlFor="wdw-state">{t("State", "Estado")} </label>

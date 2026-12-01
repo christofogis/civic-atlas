@@ -13,6 +13,7 @@ import { electionNameEs } from "../../lib/measures.js";
 import { TERM_CALENDARS } from "../../lib/stateleg.js";
 import { VOTE_GOV } from "../../lib/firstVoter.js";
 import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // "Your 2028 ballot": every contest and statewide measure on the visitor's 2028 ballots, by election,
 // from the districts of their last lookup on this device (never an address, and nothing in the URL).
@@ -52,6 +53,7 @@ export default function MyBallot() {
         <h1>{tr(`Your ${YEAR} ballot`, `Su boleta de ${YEAR}`)}</h1>
         <p className="lede">{tr(`Look up your address once, and this page lists every contest and statewide measure you'll vote on in ${YEAR}, with who holds each seat now and the official deadlines.`,
           `Busque su dirección una vez y esta página mostrará cada contienda y medida estatal en la que votará en ${YEAR}, con quién ocupa cada escaño ahora y las fechas límite oficiales.`)}</p>
+        <LearnLink topic="elections-and-voting" />
         <p><Link className="button-primary" to="/">{tr("Look up your address", "Buscar su dirección")}</Link></p>
         <p className="fine">{tr("Only your district numbers are kept, on this device. Your address is never stored.", "Solo se guardan los números de sus distritos, en este dispositivo. Su dirección nunca se guarda.")}</p>
         <p className="fine"><Link to={`/on-the-ballot?year=${YEAR}`}>{tr(`Every seat on the ${YEAR} ballot nationwide`, `Todos los escaños en la boleta de ${YEAR} en el país`)}</Link></p>
@@ -71,6 +73,7 @@ export default function MyBallot() {
         {tr(`Every contest and statewide measure on your ${YEAR} ballots${where ? ` for ${where}` : ""}, in ballot order, with who holds each seat now. A seat on the ballot doesn't mean its holder is running.`,
           `Cada contienda y medida estatal en sus boletas de ${YEAR}${where ? ` para ${where}` : ""}, en el orden de la boleta, con quién ocupa cada escaño ahora. Que un escaño esté en la boleta no significa que su titular se presente.`)}
       </p>
+      <LearnLink topic="elections-and-voting" />
       <p className="fine no-print">
         {tr("From the districts of your last lookup on this device. Your address isn't stored. ", "Según los distritos de su última búsqueda en este dispositivo. Su dirección no se guarda. ")}
         <Link to="/">{tr("Look up a different address", "Buscar otra dirección")}</Link>

@@ -11,6 +11,7 @@ import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
 import { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -84,6 +85,7 @@ export default function Committee() {
     <main className="page wide">
       <p className="fine"><Link to="/committees">{tr("Committees", "Comités")}</Link>{c.parent && <> · <Link to={`/committee/${c.parent.committee_id}`}>{c.parent.name}</Link></>}</p>
       <h1>{c.chamber === "joint" || /^(house|senate)\b/i.test(c.name) ? c.name : `${chamberName} ${c.name}`}</h1>
+      <LearnLink topic="congress-day-to-day" />
       {c.url && <p className="fine"><a className="tap" href={c.url}>{tr("Committee website", "Sitio web del comité (en inglés)")}</a></p>}
       <Follow calendar={`/api/calendar/committee/${c.committee_id}`} />
 

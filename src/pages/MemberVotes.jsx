@@ -13,6 +13,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import LearnLink from "../components/LearnLink.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const PAGE = 50;
@@ -104,6 +105,7 @@ export default function MemberVotes() {
     <main className="page wide">
       <p className="fine"><Link to={`/member/${bioguide}`}>{name || tr("Member", "Miembro")}</Link></p>
       <h1>{tr("Roll-call votes", "Votaciones nominales")}{name && <>: {name}</>}<Ref id="src" text={<>{tr("Source: House Clerk and Senate.gov roll-call records; positions as recorded. Policy areas: Library of Congress, via GovInfo Bill Status.", "Fuente: registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no). Áreas de política: Biblioteca del Congreso, vía GovInfo Bill Status.")}</>} /></h1>
+      <LearnLink topic="how-to-read-a-vote" />
       <p className="fine">
         {tr("Issue is the policy area the Library of Congress assigns to the bill a vote was on. Votes on amendments and procedural motions count under their bill.", "El tema es el área de política que la Biblioteca del Congreso asigna al proyecto votado. Las votaciones sobre enmiendas y mociones de procedimiento cuentan bajo su proyecto.")}{" "}
         <Link to="/methods#vote-issues">{tr("How votes are grouped", "Cómo se agrupan los votos")}</Link>.

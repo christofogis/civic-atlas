@@ -6,6 +6,7 @@ import { date, partyName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import { Capitol, WhiteHouse, SupremeCourt } from "../components/BranchDrawing.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // The three branches of the federal government: what each does under the Constitution, who
 // serves now, and recent official actions. Facts only; each section links to its source.
@@ -132,6 +133,7 @@ export default function Government() {
           <ul className="plain">
             <li>{tr("Can rule that a law or an executive action violates the Constitution.", "Puede decidir que una ley o una acción del ejecutivo viola la Constitución.")}</li>
           </ul>
+          <LearnLink topic="the-courts" />
           <p className="branch-links">
             <a href="https://www.supremecourt.gov/opinions/opinions.aspx" rel="noopener">{tr("Supreme Court opinions", "Opiniones de la Corte Suprema")}</a>{" "}
             <a href={court?.source ?? "https://www.supremecourt.gov/about/biographies.aspx"} rel="noopener">{tr("Justices' biographies", "Biografías de los magistrados")}</a>

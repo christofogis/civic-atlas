@@ -1424,3 +1424,5 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 .learn-next a { display: flex; flex-direction: column; max-width: 48%; }
 .learn-next a[rel="next"], .learn-next a:last-child { text-align: right; margin-left: auto; }
 .learn-link { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.lede + .learn-link { margin: -20px 0 24px; }
+h1 + .learn-link { margin: -6px 0 16px; }

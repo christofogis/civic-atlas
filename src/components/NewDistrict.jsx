@@ -6,6 +6,7 @@ import { Disclosure } from "./Fold.jsx";
 import { stateName } from "../lib/format.js";
 import { congressOn } from "../../lib/congress.js";
 import { nextDistrict, districtLabel, tigerFile } from "../../lib/redistrict.js";
+import LearnLink from "./LearnLink.jsx";
 
 // "Your district is changing": in a state whose House lines change with the next Congress, the
 // address's current district (from the lookup) and its district from Jan 3, 2027 (found here, on
@@ -161,6 +162,7 @@ export default function NewDistrict({ result }) {
           {source}
         </Disclosure>
       )}
+      <LearnLink topic="elections-and-voting" />
     </section>
   );
 }
