@@ -397,6 +397,27 @@ export default function MethodsEs() {
         completa de acciones en Congress.gov.
       </p>
 
+      <h2 id="learn">Aprender: las explicaciones y sus ejemplos en vivo</h2>
+      <p>
+        Las páginas de <Link to="/learn">Aprender</Link> explican una idea cada una en lenguaje sencillo, con enlaces a la Constitución,
+        las reglas de la Cámara y del Senado y otras fuentes oficiales, y luego la muestran con registros reales de este sitio en
+        "Véalo en vivo". Nadie elige esos registros. Cada uno es el registro más reciente de su tipo según una regla fija que se
+        muestra a su lado, y que solo mira fechas, procedimiento y cantidades, nunca el partido, el patrocinador ni el tema:
+      </p>
+      <ul className="plain">
+        <li><strong>Ley más reciente:</strong> la fecha más reciente en que un proyecto se convirtió en ley; entre las leyes firmadas el mismo día, el número de ley pública más alto.</li>
+        <li><strong>Aprobado en una cámara y luego detenido:</strong> un proyecto o resolución conjunta que se aprobó en una cámara hace al menos 90 días, no se ha aprobado ni rechazado en la otra, no se envió al Presidente y cuya última acción es de no más de 14 días después de aprobarse (la otra cámara lo recibe y lo remite a un comité). Se muestra la aprobación más reciente de este tipo.</li>
+        <li><strong>Votaciones:</strong> la votación nominal más reciente de cada tipo, con las mismas categorías que las tablas de votaciones: aprobación de un proyecto por mayoría simple, suspensión de las reglas en la Cámara (dos tercios), cloture en el Senado con tres quintos, confirmación en el Senado y anulación de un veto.</li>
+        <li><strong>Aprobado sin votación nominal:</strong> el proyecto más reciente que se aprobó en la Cámara sin votación nominal de la Cámara sobre su aprobación en nuestros registros.</li>
+        <li><strong>Cabildeo:</strong> el proyecto del Congreso actual sobre el que más organizaciones informaron cabildeo (el del Congreso anterior en las primeras semanas de un Congreso nuevo).</li>
+        <li><strong>Reunión de comité:</strong> la reunión de comité más reciente que ya se celebró. <strong>Líderes:</strong> los cinco cargos principales de cada cámara que se ocupan hoy.</li>
+      </ul>
+      <p>
+        Los ejemplos se calculan a partir de la base de datos dos veces al día, después de las actualizaciones de proyectos,
+        votaciones, cabildeo, reuniones de comité y miembros, y se publican en un solo archivo pequeño, así que todos los
+        visitantes ven los mismos. Las páginas de datos enlazan a la explicación correspondiente con una línea "Cómo funciona".
+      </p>
+
       <h2 id="weekly-bill">El proyecto de la semana</h2>
       <p>
         Cada semana se cuenta la historia completa de un proyecto: qué hace, en qué etapa está, la votación registrada y
