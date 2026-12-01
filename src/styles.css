@@ -1552,3 +1552,19 @@ main table.money-shares { display: table; overflow: visible; table-layout: fixed
 .finance-detail { min-width: 0; }
 .money-shares .share-line { display: block; color: var(--muted); }
 .money-shares th.row-head { white-space: normal; }
+
+/* Approval polls (src/components/Polls.jsx): one card per pollster, side by side, same frame for
+   every official. Figures in the text color: approval is opinion, not a score to highlight. */
+.poll-cards { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 12px; }
+.poll-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.poll-card > * { margin: 0.25rem 0; }
+.poll-pollster { font-size: 1rem; margin: 0 0 0.3rem; }
+.poll-figures { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.poll-figures strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; margin-right: 0.2rem; }
+.poll-question { overflow-wrap: anywhere; }
+.poll-note { margin-top: 0.5rem; }
+.poll-line { margin: 0.4rem 0 0; }
+.poll-trend svg { max-width: 40rem; }
+.poll-table { border-collapse: collapse; }
+.poll-table th, .poll-table td { padding: 4px 10px 4px 0; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.poll-table .num { text-align: right; font-variant-numeric: tabular-nums; }

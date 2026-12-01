@@ -33,6 +33,7 @@ import SaveToggle from "../components/SaveToggle.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 import { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { MemberPolls } from "../components/Polls.jsx";
 import { campaignFigures, pickCampaign } from "../../lib/moneyCompare.js";
 import { SRC } from "../lib/moneySources.js";
 
@@ -707,6 +708,7 @@ export default function Member() {
 
 
       </Fold>
+      <MemberPolls bioguide={m.bioguide_id} />
       <Fold id="follow" title={tr("Follow and share", "Seguir y compartir")} open={open.has("follow")} onToggle={toggle}
         summary={tr("News feed, calendar of their committees' hearings, and a box for your own site", "Noticias, calendario de audiencias de sus comités y un recuadro para su sitio")}>
       <Follow feed={`/api/feed/member/${m.bioguide_id}`} calendar={`/api/calendar/member/${m.bioguide_id}`}

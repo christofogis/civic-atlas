@@ -18,7 +18,7 @@ const TITLES = {
   "/quiz": ["Quiz", "Cuestionario"], "/topics": ["Topics", "Temas"], "/topic": ["Topic", "Tema"],
   "/issues": ["Issues you care about", "Los temas que le importan"],
   "/elections": ["2028 candidates", "Candidatos de 2028"], "/on-the-ballot": ["On the ballot", "En la boleta"], "/my-ballot": ["Your 2028 ballot", "Su boleta de 2028"], "/corrections": ["Corrections", "Correcciones"],
-  "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/story": ["Look up a news story", "Buscar una noticia"],
+  "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/approval": ["Approval polls", "Encuestas de aprobación"], "/story": ["Look up a news story", "Buscar una noticia"],
   "/hearing": ["Hearing", "Audiencia"], "/map": ["Map", "Mapa"],
   "/government": ["Three branches of government", "Los tres poderes del gobierno"], "/constitution": ["The Constitution", "La Constitución"], "/who-does-what": ["Who does what", "Quién hace qué"], "/learn": ["Learn", "Aprender"],
   "/budget": ["Federal budget", "Presupuesto federal"], "/money": ["Campaign money", "Dinero de campaña"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
@@ -36,7 +36,7 @@ const TITLES = {
 const MENU_GROUPS = [
   { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/topic/", "/bill-of-the-week/"], links: [
     ["/members", "Members", "Miembros"], ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
-    ["/committees", "Committees", "Comités"], ["/leadership", "Leadership", "Liderazgo"], ["/nominations", "Nominations", "Nominaciones"], ["/trades", "Stock trades", "Compraventa de acciones"],
+    ["/committees", "Committees", "Comités"], ["/leadership", "Leadership", "Liderazgo"], ["/approval", "Approval polls", "Encuestas de aprobación"], ["/nominations", "Nominations", "Nominaciones"], ["/trades", "Stock trades", "Compraventa de acciones"],
     ["/compare", "Compare two members", "Comparar dos miembros"], ["/map", "Map", "Mapa"]] },
   { id: "elections", title: ["Elections", "Elecciones"], links: [
     ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],

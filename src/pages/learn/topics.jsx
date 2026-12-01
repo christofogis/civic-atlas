@@ -4,6 +4,7 @@ import { date, partyName } from "../../lib/format.js";
 import { Explain } from "../../components/Explain.jsx";
 import { PartyBadge } from "../../components/PartyTag.jsx";
 import LevelsDiagram from "../../components/LevelsDiagram.jsx";
+import { PollBlock } from "../../components/Polls.jsx";
 import { RULES } from "../../../lib/learnExamples.js";
 import { generalElectionDate, nextElectionYear } from "../../../lib/upForElection.js";
 import { CA, Src, useJson, Live, Example, Pending, Deeper, BillLink, VoteBlock } from "./parts.jsx";
@@ -89,6 +90,9 @@ function CongressDayToDay({ ex }) {
         </Example>
         <Example title={t("What's scheduled this week", "Lo programado esta semana")}>
           <p><Link to="/week">{t("This week in Congress: floor schedule, committee meetings and recorded votes", "Esta semana en el Congreso: calendario del pleno, reuniones de comité y votaciones registradas")}</Link></p>
+        </Example>
+        <Example title={t("How the public rates Congress", "Cómo califica el público al Congreso")}>
+          <PollBlock official="congress" none={t("No qualifying public poll of Congress's approval in the last 12 months.", "No hay ninguna encuesta pública que cumpla la regla sobre la aprobación del Congreso en los últimos 12 meses.")} />
         </Example>
       </Live>
       <Deeper>
