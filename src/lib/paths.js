@@ -12,8 +12,10 @@ export const memberVotesPath = (id, params = {}) => `/member/${id}/votes${q(para
 // A bill: { congress, bill_type | type, number }.
 export const billPath = (b) => `/bill/${b.congress}/${b.bill_type ?? b.type}/${b.number}`;
 export const billsPath = (params = {}) => `/bills${q(params)}`;
-// A committee or subcommittee by Congress.gov system code; a subcommittee opens its parent committee's page.
-export const committeePath = (id) => `/committee/${String(id).slice(0, 4)}`;
+// A committee or subcommittee by Congress.gov system code (HSAP, or HSAP15 for a subcommittee).
+export const committeePath = (id) => `/committee/${id}`;
+// The full committee a code belongs to, for a list that names only committees (HSAP15 -> HSAP).
+export const parentCommitteePath = (id) => committeePath(String(id).slice(0, 4));
 export const topicPath = (slug, congress) => `/topic/${slug}${q({ congress })}`;
 // The same, from a policy area's name as the Library of Congress publishes it.
 export const areaPath = (area, congress) => topicPath(topicSlug(area), congress);

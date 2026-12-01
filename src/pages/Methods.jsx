@@ -21,7 +21,7 @@ export default function Methods() {
         member of Congress, and links back to its source. This page explains how.
       </p>
 
-      <h2>Party-line rate</h2>
+      <h2 id="party-line">Party-line rate</h2>
       <p>
         A <strong>party-split vote</strong> is a roll call where a majority of the Democrats who voted
         and a majority of the Republicans who voted took opposite sides. Votes without a yes-or-no
