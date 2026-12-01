@@ -3,6 +3,7 @@ import LinkedText from "../components/LinkedText.jsx";
 import Portrait from "../components/Portrait.jsx";
 import OfficeLine from "../components/OfficeLine.jsx";
 import LeadershipLine from "../components/LeadershipLine.jsx";
+import YourSay from "../components/YourSay.jsx";
 import { noPhoto } from "../lib/photo.js";
 import { Fold } from "../components/Fold.jsx";
 import { memberPage } from "../lib/memberPage.js";
@@ -409,6 +410,8 @@ export default function Member() {
 
       <AtAGlance terms={terms} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
         finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} />
+
+      <YourSay seat={seat} term={terms[0]} />
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">

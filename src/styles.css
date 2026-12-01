@@ -1402,3 +1402,9 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 .floor-summary { margin: 0.5rem 0; }
 .floor-text { font-size: 0.92rem; line-height: 1.55; max-height: 28rem; overflow: auto; }
 .floor-text p { margin: 0 0 0.6rem; }
+
+/* Your say block on member pages */
+.your-say h3 { font-size: 1rem; margin: 16px 0 4px; }
+.your-say > h2 + div > h3 { margin-top: 0; }
+.your-say p { margin: 4px 0; }
+.your-say-line { margin: 4px 0; }
