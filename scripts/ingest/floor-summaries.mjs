@@ -145,6 +145,12 @@ export function parseReply(text, st) {
 export function checkPrompt(st, bill, s) {
   return `${userPrompt(st, bill)}\n\nAI summary (English):\n${s.summary_en}\n\nAI summary (Spanish):\n${s.summary_es}`;
 }
+// check_notes is a list of problems; tolerate an object or a string (a hand-edited row once crashed the run).
+export function notesList(notes) {
+  if (Array.isArray(notes)) return notes.map(String);
+  if (notes && typeof notes === "object") return Object.values(notes).flat().map(String);
+  return notes ? [String(notes)] : [];
+}
 export function rewritePrompt(st, bill, problems) {
   return `${userPrompt(st, bill)}\n\nA reviewer found these problems in an earlier summary of this statement. Write a new summary that avoids them:\n${problems.map((p) => `- ${p}`).join("\n")}`;
 }
@@ -331,7 +337,7 @@ async function send(db, { newSummaries }) {
     // The summary rides along so the lint can run on it when the check comes back.
     add("c", { ...base(w), attempts: w.row.attempts, summary_batch: w.row.batch_id, summary: pick(w.row, ["summary_en", "summary_es"]) }, checkParams(checkPrompt(w.st, bills.get(w.st.vote_id), w.row)));
   }
-  for (const w of plan.rewrite) { if (requests.length >= MAX_REQUESTS) break; const problems = w.row.check_notes ?? []; add("r", { ...base(w), attempts: (w.row.attempts ?? 1) + 1, problems }, summaryParams(rewritePrompt(w.st, bills.get(w.st.vote_id), problems))); }
+  for (const w of plan.rewrite) { if (requests.length >= MAX_REQUESTS) break; const problems = notesList(w.row.check_notes); add("r", { ...base(w), attempts: (w.row.attempts ?? 1) + 1, problems }, summaryParams(rewritePrompt(w.st, bills.get(w.st.vote_id), problems))); }
   console.log(`${statements.length} statements; ${requests.length} requests: ${plan.summarize.length} summaries, ${plan.check.length} checks, ${plan.rewrite.length} rewrites; ${plan.skipped.tooLong} too long to summarize`);
   if (!requests.length) return { sent: 0 };
   if (DRY) { estimate(plan); console.log("dry run: first request:\n" + JSON.stringify(requests[0], null, 2).slice(0, 3000)); return { sent: 0 }; }
