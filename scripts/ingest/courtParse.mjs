@@ -400,6 +400,9 @@ export function extractSyllabus(text, line) {
   if (end < 0 && !line) {
     const pc = t.search(/\n\s*(?:PER CURIAM|Per Curiam)\.\s*\n/);
     end = pc > at ? pc : -1;
+    // A per curiam's syllabus is followed by the list of counsel, then "Per Curiam."
+    const counsel = t.slice(at, end > at ? end : undefined).search(/\n[^\n]*\b(?:argued the cause|on the briefs? (?:was|were)|filed a brief)\b/);
+    if (counsel > 0) end = at + counsel;
   }
   if (end <= at) return null;
   const lines = t.slice(at, end).split("\n").map((l) => l.trim()).filter((l) => l && !isFurniture(l) && !isRunningHead(l));
@@ -433,7 +436,8 @@ export function disposition(syllabus, line) {
   const last = lastSentence(flat);
   if (!/\b(?:affirm|revers|vacat|remand|dismiss|grant|denied|deny|so ordered)/i.test(last)) return null;
   // Leading citations of the judgment below: "55 F. 4th 634, " / "No. 22–277, 34 F. 4th 1196; No. 22–555, 49 F. 4th 439, "
-  return last.replace(/^(?:(?:No\. [\d–-]+[A-Z]*, )?\d+ [A-Za-z0-9. ]+? \d+(?:, \d+)?(?: \([^)]*\))?[;,] ?)+/, "").replace(/\.$/, "").trim() || null;
+  const d = last.replace(/^(?:(?:and )?(?:No\. [\d–-]+[A-Z]*, )?\d+ [A-Za-z0-9. ]+? \d+(?:, \d+)?(?: \([^)]*\))?[;,] ?)+/, "").replace(/\.$/, "").trim();
+  return d && d.length <= 120 ? d : null;
 }
 // The last sentence of a text, not cutting at abbreviations ("F. 4th", "U. S.", "Supp.", "App.").
 const ABBR = /(?:\b[A-Z]|\b(?:Supp|App|Cir|No|Nos|Pp|Ct|Cal|Fed|Reg|Stat|ch|cl|Art|art|Inc|Co|Corp|Ltd|Jr|St|v|vs|id|Id|n|nn|al|ed|eds|Cl|Crim|Civ|Proc|Ann|Rev|Dept|Govt))\.$/;
