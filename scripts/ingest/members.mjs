@@ -13,6 +13,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 import YAML from "yaml";
 import { getClient, fetchAll, upsertBatches, withRun, changed } from "./lib.mjs";
 
+// The source's official_full name, unless it doesn't contain the member's own last name: on
+// Dec 1, 2026 T000493 (Mark Tedford) carried "Kevin Hern" there, which made two "Kevin Hern"s on
+// the site. Then the name is built from first + last, as printed in the same record.
+export function officialName(n) {
+  const full = n.official_full ?? null;
+  const fold = (x) => (x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (full && n.last && !fold(full).includes(fold(n.last))) return [n.first, n.last, n.suffix].filter(Boolean).join(" ");
+  return full;
+}
+
 const BASE = "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/";
 const HISTORY_FROM = "2023-01-03"; // start of the 118th Congress
 
@@ -61,7 +71,7 @@ export function mapLegislators(legislators, social = new Map()) {
       last_name: m.name.last,
       suffix: m.name.suffix ?? null,
       nickname: m.name.nickname ?? null,
-      official_full_name: m.name.official_full ?? null,
+      official_full_name: officialName(m.name),
       birthday: m.bio?.birthday ?? null,
       gender: m.bio?.gender ?? null,
       source_url: `https://bioguide.congress.gov/search/bio/${id.bioguide}`,
