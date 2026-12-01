@@ -763,6 +763,20 @@ export default function MethodsEs() {
         no se cuentan en ningún sentido.
       </p>
       <p>
+        La <Link to="/trades">página de operaciones bursátiles</Link> suma los mismos informes de todos los miembros
+        en el período que usted elija, por miembro y por valor. Como cada operación se divulga solo como un rango
+        (por ejemplo, de $1,001 a $15,000), cada total también es un rango: la suma de los límites inferiores hasta
+        la suma de los superiores. Un rango presentado sin límite superior ("Más de $1,000,000") deja sin indicar el
+        total superior, y la página lo dice. Las compras son "purchase"; las ventas son "sale" y "sale (partial)"; los
+        intercambios se cuentan solo en las transacciones. Los períodos usan la fecha de la transacción tal como se
+        presentó, y los que terminan hoy omiten fechas posteriores a hoy, que son errores de presentación. Un valor es
+        su símbolo bursátil tal como se presentó o, si no hay, el nombre del activo con el espaciado normalizado; por
+        lo tanto, una misma empresa presentada con nombres distintos y sin símbolo no se combina. Los miembros se
+        listan de la A a la Z y los valores por número de transacciones, lo que ordena valores, no personas. Nada allí
+        pone precio a una operación, mide un rendimiento ni la relaciona con un voto, una audiencia o una noticia. El plazo
+        de 45 días está en la Ley STOCK, 5 U.S.C. § 13105(l).
+      </p>
+      <p>
         Los informes enmendados a menudo repiten transacciones de un informe anterior. Cada transacción se muestra una vez,
         desde el primer informe que la incluyó. Las transacciones que aparecen por primera vez en un informe enmendado nunca
         se cuentan como informadas después de 45 días, porque la fecha de una enmienda puede reflejar una corrección y no

@@ -12,6 +12,7 @@ export const PAGES = [
   ["/bill/119/hr/1#text", ["Engrossed in House"]],
   ["/bill/119/hr/1#lobbying", ["Lobbying reports naming this bill"]],
   ["/leadership", ["Congressional leadership", "Speaker of the House", "Speaker elections", "Committee leaders"]],
+  ["/trades", ["Stock trades reported by members of Congress", "Summary", "Value as reported", "By member", "Most traded securities", "What these reports cover"]],
   ["/bills", ["Bills", "Latest action"]],
   ["/members", ["Members of Congress", "California"]],
   ["/committees", ["Committees", "Senate"]],
