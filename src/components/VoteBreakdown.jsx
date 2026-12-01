@@ -76,3 +76,17 @@ export default function VoteBreakdown({ voteId, showMine = true }) {
     </div>
   );
 }
+
+// A "How members voted" button that opens the breakdown in place: the toggle the bill page's vote
+// table uses, for lists where a vote's question links off the site to the Clerk's own page.
+export function VoteBreakdownToggle({ voteId, showMine = true }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button type="button" className="link fine" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? tr("Hide how members voted", "Ocultar cómo votaron") : tr("How members voted", "Cómo votaron los miembros")}
+      </button>
+      {open && <VoteBreakdown voteId={voteId} showMine={showMine} />}
+    </div>
+  );
+}

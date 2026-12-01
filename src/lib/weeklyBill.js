@@ -21,7 +21,7 @@ export function loadWeeklyPicks() {
 }
 export const loadCurrentPick = loadWeeklyPicks;
 
-export const storyPath = (b) => `/bill-of-the-week/${b.congress}/${b.bill_type}/${b.number}`;
+export { storyPath } from "./paths.js";
 
 // "Nov 16–22, 2026" (or "Nov 30 – Dec 6, 2026") for a week starting on a Monday.
 export const weekSpan = (mon) => dateRange(mon, weekEnd(mon));
