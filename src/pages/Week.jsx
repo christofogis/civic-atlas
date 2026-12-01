@@ -4,7 +4,7 @@ import { NotesList, Ref } from "../components/Notes.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { billLabel, date } from "../lib/format.js";
+import { billLabel, date, dateRange } from "../lib/format.js";
 import { isFinal } from "../lib/voteKind.js";
 import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
 import { myRepresentatives } from "../lib/myReps.js";
@@ -105,12 +105,8 @@ export default function Week() {
   const up = upcoming;
   const nFloor = up?.floorItems.length ?? 0;
   // "Nov 14–20" (or "Nov 28 – Dec 4") instead of two full dates.
-  const span = (a, z) => {
-    const d1 = new Date(`${a}T12:00:00Z`), d2 = new Date(`${z}T12:00:00Z`);
-    const loc = tr("en-US", "es-US");
-    const m = (d) => d.toLocaleDateString(loc, { month: "short", timeZone: "UTC" });
-    return d1.getUTCMonth() === d2.getUTCMonth() ? `${m(d1)} ${d1.getUTCDate()}–${d2.getUTCDate()}` : `${m(d1)} ${d1.getUTCDate()} – ${m(d2)} ${d2.getUTCDate()}`;
-  };
+  const span = (a, z) => dateRange(a, z, { year: false });
+
   const happened = !loading && votes.length > 0 && state.from;
   const wait = tr("Loading…", "Cargando…");
   const myMeetings = up ? up.meetings.filter((e) => myCommittees.has(e.committee_id) || myCommittees.has(e.committee_id?.slice(0, 4))).length : 0;

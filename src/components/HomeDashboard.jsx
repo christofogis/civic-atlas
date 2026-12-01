@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { date } from "../lib/format.js";
+import { date, weekdayDate } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { loadLocal } from "../lib/local.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
@@ -15,7 +15,7 @@ import SectionCard from "./SectionCard.jsx";
 // no arrows, no judgments.
 const todayLA = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const todayEastern = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(tr("en-US", "es-US"), { weekday: "short", month: "short", day: "numeric" });
+const day = (d) => weekdayDate(d, "short");
 const T = (n) => `$${(n / 1e12).toFixed(2)} ${tr("trillion", "billones")}`;
 
 // One fact per row, read left to right: the figure or date big on the left, a few words on what

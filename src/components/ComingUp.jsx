@@ -2,10 +2,10 @@ import { Ref } from "./Notes.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { date, shortCommittee } from "../lib/format.js";
+import { date, shortCommittee, weekdayDate } from "../lib/format.js";
 import Clamp from "./Clamp.jsx";
 import { Explain } from "./Explain.jsx";
-import { tr, locale } from "../lib/lang.js";
+import { tr } from "../lib/lang.js";
 import { MineCommittee } from "./Mine.jsx";
 import { PlainLead } from "./PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
@@ -106,7 +106,7 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
       <h3 className="small">{tr("Committee hearings and markups", "Audiencias y sesiones de comités")}<Ref id="src-committee-schedule" text={<>{tr("Sources: senate.gov hearings schedule; House committee meeting notices (docs.house.gov).", "Fuentes: agenda de audiencias de senate.gov; avisos de reuniones de comités de la Cámara (docs.house.gov).")}</>} /></h3>
       {byDay.size === 0 ? <p>{tr("None scheduled yet.", "Nada programado todavía.")}</p> : [...byDay].map(([day, list]) => (
         <div key={day}>
-          <p><strong>{new Date(`${day}T12:00:00Z`).toLocaleDateString(locale(), { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" })}</strong></p>
+          <p><strong>{weekdayDate(day)}</strong></p>
           <ul className="bare events">
             {list.map((e) => (
               <li key={e.event_id} className={`event-row${myCommittees.has(e.committee_id) || myCommittees.has(e.committee_id?.slice(0, 4)) ? " mine-row" : ""}`}>

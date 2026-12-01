@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { shortCommittee } from "../lib/format.js";
+import { dateRange, dayMonth, shortCommittee, weekdayDate } from "../lib/format.js";
 import { tr, locale } from "../lib/lang.js";
 import { meetingHeading } from "../../lib/meetings.js";
 import { itemsLabel } from "../lib/meetingLabels.js";
@@ -110,11 +110,11 @@ function WeekGrid({ start, mine, onGoTo }) {
       <p className="fine cal-key"><span className="cal-swatch house" /> {tr("House", "Cámara")} <span className="cal-swatch senate" /> {tr("Senate", "Senado")}{mine.size > 0 && <> <span className="cal-swatch mine" /> {tr("your representatives' committees", "comités de sus representantes")}</>}</p>
       {rows.length === 0 && (
         <p className="cal-empty">
-          {tr(`No committee meetings are on record for ${dayLabel(start, { month: "short", day: "numeric" })} – ${dayLabel(end, { month: "short", day: "numeric" })}.`,
-            `No hay reuniones de comités registradas del ${dayLabel(start, { day: "numeric", month: "short" })} al ${dayLabel(end, { day: "numeric", month: "short" })}.`)}{" "}
+          {tr(`No committee meetings on record for ${dateRange(start, end, { year: false })}.`,
+            `No hay reuniones de comités registradas para ${dateRange(start, end, { year: false })}.`)}{" "}
           {next && (
             <button type="button" className="link" onClick={() => onGoTo(mondayOf(next))}>
-              {tr(`Next meetings: week of ${dayLabel(mondayOf(next), { month: "short", day: "numeric" })}`, `Próximas reuniones: semana del ${dayLabel(mondayOf(next), { day: "numeric", month: "short" })}`)}
+              {tr(`Next meetings: week of ${dayMonth(mondayOf(next))}`, `Próximas reuniones: semana del ${dayMonth(mondayOf(next))}`)}
             </button>
           )}
         </p>
@@ -148,7 +148,7 @@ function WeekGrid({ start, mine, onGoTo }) {
       <div className="cal-week-mobile">
         {days.filter((d) => rows.some((m) => m.day === d)).map((d) => (
           <div key={d}>
-            <h3 className="small">{dayLabel(d, { weekday: "long", month: "short", day: "numeric" })}</h3>
+            <h3 className="small">{weekdayDate(d)}</h3>
             <ul className="bare events">
               {rows.filter((m) => m.day === d).map((m) => (
                 <li key={m.event_id} className={`event-row${isMine(m, mine) ? " mine-row" : ""}`}>
@@ -202,7 +202,7 @@ function MonthGrid({ month, mine }) {
       </div>
       {show && byDay[show] && (
         <section className="cal-daylist">
-          <h3 className="small">{dayLabel(show, { weekday: "long", month: "long", day: "numeric" })}</h3>
+          <h3 className="small">{weekdayDate(show)}</h3>
           <ul className="bare events">
             {byDay[show].map((m) => (
               <li key={m.event_id} className={`event-row${isMine(m, mine) ? " mine-row" : ""}`}>
@@ -245,7 +245,7 @@ export default function CommitteeCalendar({ mine = new Set() }) {
         {view === "week" && (
           <div className="cal-nav">
             <button type="button" className="link" onClick={() => set("week", addDays(week, -7))} aria-label={tr("Previous week", "Semana anterior")}>‹</button>
-            <span className="cal-range">{dayLabel(week, { month: "short", day: "numeric" })} – {dayLabel(addDays(week, 6), { month: "short", day: "numeric", year: "numeric" })}</span>
+            <span className="cal-range">{dateRange(week, addDays(week, 6))}</span>
             <button type="button" className="link" onClick={() => set("week", addDays(week, 7))} aria-label={tr("Next week", "Semana siguiente")}>›</button>
             {week !== thisWeek && <button type="button" className="link fine" onClick={() => set("week", "")}>{tr("This week", "Esta semana")}</button>}
             {week === thisWeek && <button type="button" className="link fine" onClick={() => set("week", addDays(thisWeek, 7))}>{tr("Next week", "Semana siguiente")}</button>}

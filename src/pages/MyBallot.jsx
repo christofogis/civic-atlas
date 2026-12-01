@@ -5,7 +5,7 @@ import Seat from "../components/Seat.jsx";
 import { PartyName } from "../components/PartyTag.jsx";
 import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
-import { date, stateName } from "../lib/format.js";
+import { date, dateRange, stateName } from "../lib/format.js";
 import { tr, getLang } from "../lib/lang.js";
 import { stateOfficeParts } from "../lib/stateOffices.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
@@ -131,7 +131,7 @@ function Deadlines({ ballot, official, county }) {
   }
   const mine = (x) => !x.county || x.county === county;
   const ROWS = [["registration_deadline", "Registration deadline", "Fecha límite de inscripción"], ["vote_by_mail_mailing", "Vote-by-mail ballots mailed", "Envío de boletas de voto por correo"], ["early_voting", "Early voting", "Votación anticipada"]];
-  const dateText = (v) => (v ? <>{v.until ? `${date(v.date)}–${date(v.until)}` : date(v.date)} (<a href={v.source}>{tr("source", "fuente")}</a>)</> : <span className="ballot-unpublished">{tr("not published yet", "aún no publicada")}</span>);
+  const dateText = (v) => (v ? <>{v.until ? dateRange(v.date, v.until) : date(v.date)} (<a href={v.source}>{tr("source", "fuente")}</a>)</> : <span className="ballot-unpublished">{tr("not published yet", "aún no publicada")}</span>);
   return (
     <SectionCard className="ballot-deadlines" id="deadlines-head" title={tr("Deadlines and how to vote", "Fechas límite y cómo votar")}>
       {ballot.elections.every((e) => ROWS.every(([k]) => !official.dates?.[e.date]?.[k])) ? (
