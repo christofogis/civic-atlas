@@ -614,8 +614,8 @@ export default function MethodsEs() {
         Las líneas de los distritos provienen de la Oficina del Censo: su archivo cartográfico de límites para el
         Congreso actual y sus archivos TIGER/Line de 2026 para el siguiente, recortados a la costa. Las líneas se
         simplifican para que el mapa cargue rápido, así que cerca de un límite el mapa puede diferir por una cuadra o
-        algo así; la búsqueda por dirección usa las líneas exactas. Todos los distritos se dibujan del mismo color; el
-        partido aparece solo junto a los nombres. El mapa de calles es de OpenFreeMap, basado en datos de
+        algo así; la búsqueda por dirección usa las líneas exactas. Todos los distritos se dibujan del mismo color salvo que
+        usted elija un sombreado (abajo); si no, el partido aparece solo junto a los nombres. El mapa de calles es de OpenFreeMap, basado en datos de
         OpenStreetMap; no necesita cuenta y no le enviamos nada sobre usted, aunque, como cualquier sitio web, recibe
         las solicitudes de las imágenes del mapa que muestra su navegador.
       </p>
@@ -628,6 +628,39 @@ export default function MethodsEs() {
         (como la mayor parte de Manhattan) muestra en cambio la ciudad que cubre la mayor parte de su territorio, marcada
         como parte. La Oficina del Censo aún no ha publicado cifras para las nuevas líneas de los estados que
         redibujaron sus distritos, así que esos distritos todavía no muestran ninguna.
+      </p>
+      <p>
+        <strong>Dos vistas.</strong> El mapa geográfico muestra superficie, así que un distrito que cubre miles de millas
+        cuadradas se ve mucho más grande que un distrito urbano con más o menos la misma cantidad de personas. La vista
+        de población igual dibuja cada distrito de la Cámara como un hexágono del mismo tamaño, porque cada uno tiene
+        aproximadamente la misma cantidad de personas: tras el Censo de 2020, cada miembro representa{" "}
+        <a href="https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html">761,169 personas en promedio</a>{" "}
+        (los distritos de distintos estados difieren algo porque los escaños son números enteros; dentro de un estado,
+        los distritos se trazan con población casi igual). Las casillas se agrupan por estado y se ubican
+        aproximadamente donde están los estados. El diseño es propio, hecho por un programa (scripts/maps/tiles.mjs) a
+        partir de los archivos de límites del Censo: cada estado parte de un punto en una cuadrícula fija de posiciones
+        relativas aproximadas (Washington arriba a la izquierda, Maine arriba a la derecha, Florida abajo a la derecha);
+        el país se dibuja como un solo bloque sin huecos de 432 casillas alrededor de esos puntos; luego las casillas se
+        reparten para que cada estado tenga exactamente tantas como escaños, lo más cerca posible de su punto y en una
+        sola pieza, con Alaska y Hawái como bloques aparte abajo a la izquierda. Dentro de un estado, los distritos se
+        asignan a las casillas de modo que su orden de norte a sur y de este a oeste siga el mapa. Es
+        aproximado; las casillas vecinas no siempre son vecinas en el terreno. Los delegados sin voto (el Distrito de
+        Columbia y los territorios) se muestran en una fila aparte, porque sus escaños no se asignan según la población.
+        Los escaños del Senado son por estado (dos cada uno), no por persona, así que ninguna de las dos vistas se aplica
+        al Senado.
+      </p>
+      <p>
+        <strong>Sombreado.</strong> Desactivado por omisión. «Partido del representante actual» colorea cada distrito
+        según el partido del miembro que ocupa el escaño hoy (D azul, R rojo, independientes y otros gris, con la letra
+        en cada casilla y en la leyenda); muestra quién ocupa cada escaño, no qué tan reñida fue la votación, y un escaño
+        cuyo nuevo período ya comenzó antes de que se actualice la lista de miembros se muestra en gris claro, como en
+        actualización. «Personas por milla cuadrada» divide la población de cada distrito (la estimación de 5 años de la
+        Encuesta sobre la Comunidad Estadounidense indicada arriba) por su superficie de tierra (el campo ALAND del
+        archivo de límites del Censo con que se dibuja el mapa; no se cuenta el agua). Usa una sola escala verde en seis
+        escalones, cada uno unas cinco veces el anterior, porque la densidad de los distritos va desde alrededor de una
+        persona por milla cuadrada hasta decenas de miles. Para las líneas nuevas del 120.º Congreso, donde la Oficina
+        del Censo no ha publicado cifras por distrito, cada distrito nuevo muestra la población de su estado dividida
+        por su número de distritos.
       </p>
 
       <h2 id="new-lines">Su distrito desde el 3 de enero de 2027</h2>

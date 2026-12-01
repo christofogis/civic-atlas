@@ -586,7 +586,7 @@ export default function Methods() {
         District lines come from the Census Bureau: its cartographic boundary file for the current Congress, and its
         2026 TIGER/Line files for the next one, trimmed to the coastline. Lines are simplified so the map loads quickly,
         so near a boundary the map can be off by a block or so; the address lookup uses exact lines. Districts are all
-        drawn in one color; party appears only beside names. The street map is from OpenFreeMap, built on
+        drawn in one color unless you choose a shading (below); otherwise party appears only beside names. The street map is from OpenFreeMap, built on
         OpenStreetMap data; it needs no account, and we don't send it anything about you, though like any website it
         sees requests for the map tiles your browser shows.
       </p>
@@ -598,6 +598,34 @@ export default function Methods() {
         district that lies inside one big city (most of Manhattan, for example) instead shows the city that covers most
         of its land, marked as part. The Census Bureau hasn't published figures for the new lines in states that
         redrew, so those districts show none yet.
+      </p>
+      <p>
+        <strong>Two views.</strong> The geographic map shows land area, so a district covering thousands of square
+        miles looks far bigger than a city district with about as many people. The equal-population view draws every
+        House district as the same size hexagon, because each has roughly the same number of people: after the 2020
+        Census, each member represents{" "}
+        <a href="https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html">761,169 people on average</a>{" "}
+        (states' districts differ somewhat because seats are whole numbers; within a state, districts are drawn to
+        nearly equal population). Tiles are grouped by state and placed roughly where the states are. The layout is our
+        own, made by a program (scripts/maps/tiles.mjs) from the Census boundary files: each state starts from a point in a fixed
+        grid of rough relative positions (Washington top left, Maine top right, Florida bottom right); the country is
+        drawn as one gap-free block of 432 tiles around those points; the tiles are then divided so each state gets
+        exactly as many as its seats, as close to its point as possible, in one connected piece, with Alaska and
+        Hawaii as separate blocks at the lower left. Within a state the districts are matched to tiles so that their order north to south and east to west follows the map. It is
+        approximate; neighbors on the tiles are not always neighbors on the ground. Non-voting delegates (the
+        District of Columbia and the territories) are shown in a separate row, since their seats are not apportioned
+        by population. Senate seats are per state (two each), not per person, so neither view applies to the Senate.
+      </p>
+      <p>
+        <strong>Shading.</strong> Off by default. "Party of current representative" colors each district by the party
+        of the member serving today (D blue, R red, independents and others grey, with the letter on each tile and in
+        the legend); it shows who holds each seat, not how close the vote was, and a seat whose new term has begun
+        before the member list updates is shown in light grey as updating. "People per square mile" divides each
+        district's population (the American Community Survey 5-year estimate above) by its land area (the ALAND field
+        of the Census boundary file the map is drawn from; water is not counted). It uses one green scale in six steps,
+        each about five times the one before, because district densities range from about one person per square mile
+        to tens of thousands. For the 120th Congress's new lines, where the Census Bureau hasn't published district
+        figures, each new district shows its state's population divided by its number of districts.
       </p>
 
       <h2 id="new-lines">Your district from Jan 3, 2027</h2>

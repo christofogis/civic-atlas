@@ -1430,3 +1430,47 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 .learn-link { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
 .lede + .learn-link { margin: -20px 0 24px; }
 h1 + .learn-link { margin: -6px 0 16px; }
+
+/* Map shading and the equal-population view. Density: one green hue, light to dark, six steps on a
+   log scale (src/lib/mapShade.js); never party blue, red or grey. Checked with the dataviz validator
+   (one hue, lightness steps far enough apart). As in any choropleth the lightest light-theme step may fade
+   toward the white card; state outlines and tile labels keep every tile visible. In dark mode the
+   darkest step still clears 2:1 against the dark card. */
+:root {
+  --dens-0: #bfe5d4; --dens-1: #8fd0b6; --dens-2: #5fb795; --dens-3: #389775; --dens-4: #1f7656; --dens-5: #0b4d37;
+  --hex-none: #eef2f0;
+}
+:root[data-theme="dark"] {
+  --dens-0: #bfe5d4; --dens-1: #8fd0b6; --dens-2: #5fb795; --dens-3: #389775; --dens-4: #24805f; --dens-5: #1a6a50;
+  --hex-none: #222b35;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --dens-0: #bfe5d4; --dens-1: #8fd0b6; --dens-2: #5fb795; --dens-3: #389775; --dens-4: #24805f; --dens-5: #1a6a50;
+    --hex-none: #222b35;
+  }
+}
+.map-hidden { display: none; }
+.map-legend-title { font-weight: 600; color: var(--text); }
+.map-legend .swatch-edge { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.map-views-note { max-width: var(--measure); }
+.hexmap-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.hexmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.hexmap { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; }
+.hexmap-zoom, .hexmap-deleg-note { display: none; margin: 6px 10px; }
+@media (max-width: 920px) {
+  .hexmap-zoom, .hexmap-deleg-note { display: block; }
+  .hexmap-scroll:not(.zoomed) .hexmap { min-width: 0; }
+  .hexmap-scroll:not(.zoomed) .hex-st, .hexmap-scroll:not(.zoomed) .hex-cd, .hexmap-scroll:not(.zoomed) .hexmap-note { display: none; }
+  .hexmap-scroll:not(.zoomed) .hexmap-borders { stroke-width: 2.4; }
+}
+.hexmap .hex { cursor: pointer; outline: none; }
+.hexmap .hex-shape { stroke: var(--surface); stroke-width: 1; }
+.hexmap .hex:hover .hex-shape { stroke: var(--text); stroke-width: 1.5; }
+.hexmap .hex:focus-visible .hex-shape { stroke: var(--accent); stroke-width: 3; }
+.hexmap .hex-st { font-size: 7.5px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.hexmap .hex-cd { font-size: 8px; text-anchor: middle; pointer-events: none; }
+.hexmap-borders { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.hexmap .hex-outline-selected { fill: none; stroke: var(--accent); stroke-width: 3; pointer-events: none; }
+.hexmap .hex-outline-mine { fill: none; stroke: #f4d35e; stroke-width: 3; pointer-events: none; }
+.hexmap-note { font-size: 8px; fill: var(--muted); }
