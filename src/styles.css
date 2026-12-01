@@ -674,6 +674,18 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .glance-tile h3 { margin: 0 0 0.5rem; font-size: 1rem; }
 .glance-tile .glance-link { margin: auto 0 0; padding-top: 0.5rem; }
 .glance-figures { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+/* A row: the figure or a small calendar date on the left, short words beside it, detail in grey. */
+.glance .glance-figures { gap: 0.7rem; }
+.glance .glance-figures > li.g-row { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.75rem; align-items: center; padding: 0; border: 0; }
+.g-num { font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; text-align: center; }
+.g-cal { display: grid; justify-items: center; width: 3.4rem; border: 1px solid var(--border-strong); border-radius: 6px; padding: 3px 0 4px; line-height: 1.1; }
+.g-cal-m { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.g-cal-d { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.g-cal-w { font-size: 0.68rem; color: var(--faint); }
+.g-what { font-size: 0.95rem; line-height: 1.3; }
+.g-sub { display: block; font-size: 0.8rem; color: var(--faint); margin-top: 2px; }
+.glance-figures > li.g-sub { padding: 0; border: 0; }
+.g-note { font-size: 0.78rem; color: var(--faint); margin: 0.8rem 0 0; }
 .glance-tile .fig { font-weight: 700; font-variant-numeric: tabular-nums; }
 .glance-bars { display: grid; gap: 0.35rem; }
 .glance-bars > div { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 0.5rem; align-items: center; font-size: 0.9rem; }

@@ -17,6 +17,32 @@ const todayEastern = () => new Date().toLocaleDateString("en-CA", { timeZone: "A
 const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(tr("en-US", "es-US"), { weekday: "short", month: "short", day: "numeric" });
 const T = (n) => `$${(n / 1e12).toFixed(2)} ${tr("trillion", "billones")}`;
 
+// One fact per row, read left to right: the figure or date big on the left, a few words on what
+// it counts beside it, and any detail in grey under those words.
+function Row({ big, what, sub }) {
+  return (
+    <li className="g-row">
+      {big}
+      <span className="g-what">{what}{sub && <span className="g-sub">{sub}</span>}</span>
+    </li>
+  );
+}
+const Num = ({ n }) => <span className="g-num">{n}</span>;
+// A date as a small calendar page: month over the day, then the weekday (or the year when it isn't this year).
+function Cal({ d }) {
+  const t = new Date(`${d}T12:00:00`);
+  const loc = tr("en-US", "es-US");
+  const other = t.getFullYear() !== new Date().getFullYear();
+  return (
+    <span className="g-cal" aria-label={other ? date(d) : day(d)}>
+      <span className="g-cal-m" aria-hidden="true">{t.toLocaleDateString(loc, { month: "short" }).replace(".", "")}</span>
+      <span className="g-cal-d" aria-hidden="true">{t.getDate()}</span>
+      <span className="g-cal-w" aria-hidden="true">{other ? t.getFullYear() : t.toLocaleDateString(loc, { weekday: "short" }).replace(".", "")}</span>
+    </span>
+  );
+}
+const isToday = (d, today) => d === today;
+
 function Tile({ title, to, linkText, children }) {
   return (
     <section className="glance-tile">
@@ -54,10 +80,14 @@ function CongressTile() {
       {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : s.error ? <p className="fine">{tr("Couldn't load the schedule.", "No se pudo cargar la agenda.")}</p> : (
         <ul className="glance-figures">
           {s.floorWeek
-            ? <li><span className="fig">{s.floor}</span> {tr(`${s.floor === 1 ? "item" : "items"} on the House floor schedule, week of ${day(s.floorWeek)}`, `${s.floor === 1 ? "asunto" : "asuntos"} en la agenda del pleno de la Cámara, semana del ${day(s.floorWeek)}`)}</li>
-            : <li>{tr("The House hasn't posted its next floor schedule yet.", "La Cámara aún no ha publicado su próxima agenda del pleno.")}</li>}
-          <li><span className="fig">{s.meetings}</span> {tr(s.meetings === 1 ? "committee hearing or meeting in the next two weeks" : "committee hearings and meetings in the next two weeks", s.meetings === 1 ? "audiencia o reunión de comité en las próximas dos semanas" : "audiencias y reuniones de comité en las próximas dos semanas")}</li>
-          {s.convene && <li>{tr(`The ${s.convene.chamber === "senate" ? "Senate" : "House"} next meets ${day(s.convene.event_date)}`, `${s.convene.chamber === "senate" ? "El Senado" : "La Cámara"} se reúne el ${day(s.convene.event_date)}`)}</li>}
+            ? <Row big={<Num n={s.floor} />} what={tr(`House floor ${s.floor === 1 ? "item" : "items"}`, `${s.floor === 1 ? "asunto" : "asuntos"} en el pleno de la Cámara`)}
+                sub={tr(`Week of ${day(s.floorWeek)}`, `Semana del ${day(s.floorWeek)}`)} />
+            : <li className="g-sub">{tr("The House hasn't posted its next floor schedule yet.", "La Cámara aún no ha publicado su próxima agenda del pleno.")}</li>}
+          <Row big={<Num n={s.meetings} />} what={tr(s.meetings === 1 ? "Committee hearing or meeting" : "Committee hearings and meetings", s.meetings === 1 ? "Audiencia o reunión de comité" : "Audiencias y reuniones de comité")}
+            sub={tr("Next two weeks", "Próximas dos semanas")} />
+          {s.convene && <Row big={<Cal d={s.convene.event_date} />}
+            what={tr(`${s.convene.chamber === "senate" ? "Senate" : "House"} meets`, `Sesión ${s.convene.chamber === "senate" ? "del Senado" : "de la Cámara"}`)}
+            sub={isToday(s.convene.event_date, todayEastern()) ? tr("Today", "Hoy") : tr("Next session", "Próxima sesión")} />}
         </ul>
       )}
     </Tile>
@@ -77,10 +107,15 @@ function LocalTile({ params }) {
   return (
     <Tile title={tr("Your next local meetings", "Sus próximas reuniones locales")} to={`/local/${co}${city ? `#${city.id}` : ""}`} linkText={tr("Agendas and officials", "Agendas y funcionarios")}>
       <ul className="glance-figures">
-        {council && <li><span className="fig">{day(council.date)}</span> {tr(`${city.name} City Council`, `Concejo Municipal de ${city.name}`)}</li>}
-        {board && <li><span className="fig">{day(board.date)}</span> {tr(`${data.county} Board of Supervisors`, `Junta de Supervisores del Condado de ${data.county.replace(/ County$/, "")}`)}</li>}
+        {/* Soonest first. */}
+        {[
+          council && { d: council.date, what: tr(`${city.name} City Council`, `Concejo Municipal de ${city.name}`) },
+          board && { d: board.date, what: tr(`${data.county} Board of Supervisors`, `Junta de Supervisores del Condado de ${data.county.replace(/ County$/, "")}`) },
+        ].filter(Boolean).sort((a, z) => a.d.localeCompare(z.d)).map((m) => (
+          <Row key={m.what} big={<Cal d={m.d} />} what={m.what} sub={isToday(m.d, from) ? tr("Today", "Hoy") : null} />
+        ))}
       </ul>
-      <p className="fine">{tr("Open to the public, with time for public comment.", "Abiertas al público, con tiempo para comentarios.")}</p>
+      <p className="g-note">{tr("Open to the public, with time for public comment.", "Abiertas al público, con tiempo para comentarios.")}</p>
     </Tile>
   );
 }
@@ -98,9 +133,9 @@ function BallotTile() {
     <Tile title={tr("On your next statewide ballots", "En sus próximas boletas estatales")} to="/measures" linkText={tr("California ballot measures", "Medidas en la boleta de California")}>
       <ul className="glance-figures">
         {elections.map((e) => (
-          <li key={e.date}><span className="fig">{date(e.date)}</span>{" "}
-            {tr(`${n(e, "qualified")} measure${n(e, "qualified") === 1 ? "" : "s"} qualified so far`, `${n(e, "qualified")} medida${n(e, "qualified") === 1 ? " calificada" : "s calificadas"} hasta ahora`)}
-            {n(e, "eligible") > 0 && tr(`; ${n(e, "eligible")} more eligible, not yet certified`, `; ${n(e, "eligible")} más elegible${n(e, "eligible") === 1 ? "" : "s"}, aún no certificada${n(e, "eligible") === 1 ? "" : "s"}`)}</li>
+          <Row key={e.date} big={<Cal d={e.date} />}
+            what={tr(`${n(e, "qualified")} measure${n(e, "qualified") === 1 ? "" : "s"} qualified`, `${n(e, "qualified")} medida${n(e, "qualified") === 1 ? " calificada" : "s calificadas"}`)}
+            sub={tr("So far", "Hasta ahora") + (n(e, "eligible") > 0 ? tr(` · ${n(e, "eligible")} more eligible, not yet certified`, ` · ${n(e, "eligible")} más elegible${n(e, "eligible") === 1 ? "" : "s"}, aún no certificada${n(e, "eligible") === 1 ? "" : "s"}`) : "")} />
         ))}
       </ul>
     </Tile>
