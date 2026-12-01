@@ -109,6 +109,10 @@ Two goals; every feature should serve at least one. More data sources are not a 
   around the block; House-only coverage would break equal treatment of members.
 - Orange County agendas: ocagendaext.oc.gov (bosmeetingc upcoming, bosmeetingd past; agenda PDFs) via
   `scripts/data/oc_agendas.py`, twice daily, to `public/data/local/ca-orange-agendas.json`. Items as printed; never summarized.
+- Supreme Court (Dec 1, 2026): supremecourt.gov opinion lists (/opinions/slipopinion/{yy}) and opinion PDFs, OT2023 on,
+  one request a second (robots.txt Crawl-delay: 1; /rss/, incl. the docket JSON, is disallowed, so it isn't used).
+  Preliminary prints map fi/fl ligatures to "f"; `scripts/ingest/court_pdftext.py` (pypdf) fixes the fonts before pdftotext.
+  Positions come only from the Court's printed line/headings by fixed rules (`courtParse.mjs`); anything unread is held for review.
 - Address → district: Geocodio `cd` field (free tier 2,500 lookups/day). Results may be stored.
 - Do not use: ProPublica Congress API (no new keys issued). Prefer the official sources above
   over third-party aggregators.

@@ -393,7 +393,7 @@ export function isoDate(s) {
 // the Reporter's note that it is not part of the opinion (slip opinions print that note). Returns
 // the text with page furniture (running heads, page numbers) removed, or null.
 export function extractSyllabus(text, line) {
-  const t = String(text);
+  const t = String(text).replace(/\f/g, "\n");
   const at = t.search(/(^|\n)[ \t]*Syllabus[ \t]*\n/);
   if (at < 0) return null;
   let end = line ? flatIndexOf(t, line.slice(0, 80)) : -1;
