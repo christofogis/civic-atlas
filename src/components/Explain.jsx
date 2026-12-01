@@ -3,6 +3,7 @@ import { GLOSSARY } from "../lib/glossary.js";
 import { voteKind, positionMeaning } from "../lib/voteKind.js";
 import { voteMeaning } from "../lib/voteMeaning.js";
 import { useLang, tr } from "../lib/i18n.jsx";
+import { useGlossaryMode } from "../lib/glossaryMode.js";
 
 // Open/close state for a small pop-up that closes on a tap outside or Escape.
 export function usePop() {
@@ -48,11 +49,28 @@ export function Explain({ id, children }) {
       {open && (
         <span className="explain-pop">
           <strong>{t(g.term, g.term_es)}</strong>
-          <span>{t(g.text, g.text_es)}</span>
+          <GlossDef g={g} />
           <button type="button" className="explain-close" aria-label={t("Close", "Cerrar")} onClick={close}>×</button>
         </span>
       )}
     </span>
+  );
+}
+
+// A term's definition inside a pop-up, following the site-wide Simple / Full choice
+// (src/lib/glossaryMode.js): in Simple, the one-line version with "Full definition" to open the rest.
+export function GlossDef({ g }) {
+  const [mode] = useGlossaryMode();
+  const [more, setMore] = useState(false);
+  const { t } = useLang();
+  if (mode === "full" || !g.simple) return <span>{t(g.text, g.text_es)}</span>;
+  return (
+    <>
+      <span>{t(g.simple, g.simple_es)}</span>
+      {more
+        ? <span className="gloss-full">{t(g.text, g.text_es)}</span>
+        : <button type="button" className="link gloss-more" onClick={() => setMore(true)}>{t("Full definition", "Definición completa")}</button>}
+    </>
   );
 }
 

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { GLOSSARY } from "../lib/glossary.js";
 import { markTerms } from "../lib/terms.js";
 import { useLang, tr } from "../lib/i18n.jsx";
-import { usePop } from "./Explain.jsx";
+import { usePop, GlossDef } from "./Explain.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 
 // One glossary term inside a text, as a small dotted-underline button that opens its definition.
@@ -41,7 +41,7 @@ export function Term({ id, children }) {
       {open && (
         <span className="explain-pop term-pop" lang={lang}>
           <strong>{t(g.term, g.term_es)}</strong>
-          <span>{t(g.text, g.text_es)}</span>
+          <GlossDef g={g} />
           <Link to={`/glossary#${id}`}>{t("In the glossary", "En el glosario")}</Link>
           <button type="button" className="explain-close" aria-label={t("Close", "Cerrar")} onClick={close}>×</button>
         </span>

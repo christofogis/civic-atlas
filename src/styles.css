@@ -334,8 +334,30 @@ button.kind::after, .lang-switch::after, .account-link::after, .ai-tag::after, .
 .breakdown { padding: 8px 0; }
 .breakdown table { margin: 8px 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-dl.glossary dt { font-weight: 600; margin-top: 18px; }
-dl.glossary dd { margin: 4px 0 0; max-width: var(--measure); }
+/* Glossary: a Simple / Full switch, a search box and topic links, then one card per topic with
+   each term as a row (term in bold, definition under it). */
+.gl-sources { max-width: var(--measure); margin: -16px 0 18px; }
+.gl-controls { margin: 0 0 14px; }
+.gl-controls .toggle { margin-bottom: 4px; }
+.gl-controls .toggle button { padding: 8px 18px; font-size: 0.92rem; }
+.gl-mode-note { margin: 0 0 12px; max-width: var(--measure); }
+.gl-search label { display: block; font-weight: 600; margin-bottom: 4px; }
+.gl-search input { width: 100%; max-width: 28rem; padding: 9px 12px; border: 1px solid var(--field-edge); border-radius: 8px; font: inherit; background: var(--surface); color: var(--text); }
+.gl-groups { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 4px 0 8px; }
+.gl-groups a { display: inline-block; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.88rem; text-decoration: none; color: var(--text); line-height: 1.5; }
+.gl-groups a:hover { border-color: var(--accent); color: var(--accent); }
+dl.gl-list { margin: 0; }
+.gl-term { padding: 12px 0; border-top: 1px solid var(--border); scroll-margin-top: 16px; }
+.gl-term:first-child { border-top: 0; padding-top: 2px; }
+.gl-term:target { background: var(--accent-soft); margin: 0 -10px; padding-inline: 10px; border-radius: 6px; }
+.gl-term dt { font-weight: 700; }
+.gl-term dd { margin: 3px 0 0; max-width: var(--measure); }
+.gl-term dd p { margin: 0; }
+.gl-term .gl-links { margin-top: 5px; }
+.gl-links button.link { font-size: inherit; padding-block: 3px; }
+/* In a term pop-up: "Full definition" opens the rest under the simple line. */
+.explain-pop .gloss-more { align-self: flex-start; font-size: 0.84rem; padding-block: 3px; }
+.explain-pop .gloss-full { padding-top: 4px; border-top: 1px solid var(--border); }
 .corrections li { padding: 14px 0; border-bottom: 1px solid var(--border); }
 .corrections p { margin: 4px 0; }
 h2.week-head { font-size: 1.4rem; margin-top: 44px; }
