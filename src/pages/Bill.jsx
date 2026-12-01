@@ -22,6 +22,7 @@ import { PartyTag } from "../components/PartyTag.jsx";
 import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
+import FloorDebate from "../components/FloorDebate.jsx";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -223,6 +224,8 @@ export default function Bill() {
           : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet. The bill text is at Congress.gov.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto. El texto está en Congress.gov.")}</p>}
       </Section>
       </div>
+
+      <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">

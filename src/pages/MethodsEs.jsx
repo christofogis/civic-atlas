@@ -245,6 +245,73 @@ export default function MethodsEs() {
         cuestionario.
       </p>
 
+      <h2 id="floor-statements">Lo que dijo cada lado en el pleno</h2>
+      <p>
+        Para cada votación registrada para aprobar un proyecto de ley o una resolución conjunta o concurrente (o
+        para aceptar la versión de la otra cámara, o para anular un veto), la página del proyecto muestra una
+        declaración inicial por partido del debate previo a esa votación, tomada del Registro del Congreso
+        (Congressional Record) tal como lo publica la Oficina de Publicaciones del Gobierno en GovInfo. Cada
+        declaración aparece completa, tal como se publicó (en inglés), con un enlace a su página del Registro. Los
+        miembros pueden revisar sus palabras antes de que se imprima el Registro, y algunas declaraciones fueron
+        presentadas por escrito en lugar de pronunciadas; el Registro se muestra tal como se publicó. Se incluye
+        desde el 119.º Congreso.
+      </p>
+      <p>
+        <strong>Qué declaración.</strong> La misma regla elige la declaración de cada partido, y nada del contenido,
+        el tono o la extensión de una declaración, más allá del mínimo indicado abajo, influye en la elección.
+      </p>
+      <ul>
+        <li>
+          <strong>Cámara de Representantes:</strong> el debate es el artículo del Registro en el que se presenta la
+          medida y quien preside indica quién "controlará" el tiempo de debate, el día de la votación o hasta 14
+          días antes. Los miembros nombrados en la primera de esas frases son los responsables del debate (por lo
+          general, el presidente y el miembro de mayor rango de la minoría del comité). Para un partido con un
+          responsable del debate, la declaración es la primera de ese responsable en el debate. Para un partido sin
+          responsable, es la primera declaración en el debate de un miembro de ese partido.
+        </li>
+        <li>
+          <strong>Senado:</strong> el debate son todas las partes de las páginas del Senado sobre la medida desde 30
+          días antes de la votación (o desde el día siguiente a una votación anterior del Senado para aprobarla)
+          hasta la votación nominal. Una parte trata sobre la medida cuando su encabezado la nombra (por número, por
+          su título o con palabras de su título) o cuando las primeras palabras del orador la citan o la nombran. La
+          declaración es la primera de un miembro del partido en ese debate.
+        </li>
+        <li>
+          Una declaración es un turno de palabra con al menos 100 palabras aparte de la forma de dirigirse a quien
+          preside y de los trámites (ceder tiempo, solicitudes de consentimiento unánime, mociones, llamadas de
+          quórum, anuncios de ausencias).
+        </li>
+        <li>
+          <strong>Los partidos</strong> son los de los miembros registrados en esa votación nominal. El partido de
+          un orador es la letra que le asignan los metadatos oficiales del Registro (GovInfo). Los independientes
+          aparecen con su propia etiqueta, Independiente, y no con el partido con el que forman bancada; el Registro
+          no publica la pertenencia a bancadas. Si ningún miembro de un partido hizo una declaración, la página lo
+          indica, con la fecha del debate.
+        </li>
+        <li>
+          Los lados aparecen siempre en el mismo orden: alfabético por la letra del partido (D, I, R).
+        </li>
+      </ul>
+      <p>
+        Una declaración solo cuenta como referida a la medida si el propio Registro la vincula con ella, de modo
+        que puede omitirse un discurso que trata la medida sin nombrarla; en ese caso la página indica que ningún
+        miembro de ese partido hizo una declaración. Las declaraciones se leen automáticamente del texto del
+        Registro; para informar un error, use el enlace que aparece en cada página.
+      </p>
+      <p>
+        <strong>Resúmenes hechos por IA.</strong> Cada declaración puede tener además un resumen de dos o tres
+        oraciones, en inglés y en español, escrito con anticipación por el modelo Claude Haiku de Anthropic a partir
+        de la declaración solamente, con las mismas instrucciones escritas para todas las declaraciones. El modelo
+        no recibe el partido del orador. Cada oración se atribuye al orador con la palabra "dijo" ("El representante
+        Lee dijo que el proyecto..."): un resumen informa lo que dijo el orador, no lo que el sitio considera cierto.
+        Las palabras del orador que califican algo van entre comillas; las cifras se mantienen tal como las dijo el
+        orador; no se agrega nada; el resumen nunca dice si una afirmación es cierta ni describe el motivo o el tono
+        del orador; se omiten los comentarios sobre otras personas y los trámites. Una segunda solicitud compara cada
+        resumen con la declaración; un resumen señalado se reescribe una vez y se vuelve a verificar, y si vuelve a
+        fallar no se muestra (la declaración completa sí). Cada resumen está marcado como hecho por IA y aparece
+        junto a la declaración completa.
+      </p>
+
       <h2 id="terms">Palabras con definición</h2>
       <p>
         En los resúmenes hechos por IA, en el resumen del CRS de la página de un proyecto y del cuestionario, y en las
