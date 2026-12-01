@@ -27,6 +27,8 @@ jobs:
       - name: Run
         env:
           SCRIPT: ${{ inputs.script }}
+          # Only the summary sample gets the API key (temporary, for reviewing floor-statement summaries).
+          ANTHROPIC_API_KEY: ${{ inputs.script == 'floor_sample.sh' && secrets.ANTHROPIC_API_KEY || '' }}
         run: |
           case "$SCRIPT" in
             *.sh) bash "scripts/probe/$SCRIPT" ;;

@@ -280,10 +280,11 @@ export default function Methods() {
           (yielding time, requests for unanimous consent, motions, quorum calls, announcements of absences).
         </li>
         <li>
-          <strong>Parties</strong> are those of the members recorded on that roll call. A speaker's party is the
-          letter the Record's official metadata (GovInfo) gives them. Independents are shown under their own label,
-          Independent, not under the party they caucus with; the Record does not print caucus membership. If no
-          member of a party made a statement, the page says so, with the date of the debate.
+          <strong>Sides.</strong> Democrats and Republicans always appear; if no member of one of them made a
+          statement, the page says so, with the date of the debate. A speaker's party is the letter the Record's
+          official metadata (GovInfo) gives them. Independents appear under their own label, Independent, not
+          under the party they caucus with (the Record does not print caucus membership), and only in a debate
+          where an Independent made a statement.
         </li>
         <li>
           The sides appear in the same order everywhere: alphabetical by party letter (D, I, R).
@@ -302,8 +303,13 @@ export default function Methods() {
         attributed to the speaker with the word "said" ("Rep. Lee said the bill would..."): a summary reports what
         the speaker said, not what the site thinks is true. Words of the speaker's that characterize something are
         in quotation marks; numbers are kept as the speaker stated them; nothing is added; the summary never says
-        whether a claim is true and never describes a speaker's motive or tone; remarks about other people and
-        procedure are left out. A second request compares each summary with the statement; a flagged summary is
+        whether a claim is true and never describes a speaker's motive or tone; only what the speaker said about
+        this measure is reported, and remarks about other people, other subjects and procedure are left out. Besides
+        the second request described next, a fixed program checks every summary in both languages: each sentence
+        must start "Rep. [name] said" (or "Sen. [name] said") or "[name] also said", no other reporting verb ("urged", "claimed",
+        "called it") may be used, and a fixed list of characterizing terms (such as "illegal aliens",
+        "undocumented", "extreme", "class warfare", "tax cuts for the rich", "common-sense") may appear only inside
+        quotation marks as the speaker's words. The list is the same for every speaker. A second request compares each summary with the statement; a flagged summary is
         rewritten once and checked again, and if it still fails it is not shown (the full statement still is). Each
         summary is labeled as written by AI and sits next to the full statement.
       </p>

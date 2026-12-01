@@ -1,0 +1,105 @@
+// Deterministic checks of an AI summary of a floor statement, run after the AI checker on both
+// languages. Any problem found here counts as a failed check (one rewrite, then held). Code, not a
+// model, so the same words are caught the same way every time.
+//
+// THESE LISTS APPLY IDENTICALLY TO EVERY SPEAKER AND EVERY PARTY. A term is here because it
+// characterizes people, a measure or its effects; when a speaker uses it, the summary may repeat it
+// only inside quotation marks, as the speaker's word. Add terms in pairs where the other side has
+// one, and never make a rule that depends on who is speaking.
+
+// Loaded terms (English): allowed only inside quotation marks.
+export const LOADED_EN = [
+  /\billegal (?:immigrants?|aliens?)\b/i,
+  /\baliens?\b/i,
+  /\bundocumented\b/i,
+  /\bextreme\b/i,
+  /\bradical\b/i,
+  /\breckless\b/i,
+  /\bdangerous\b/i,
+  /\bfear-?mongering\b/i,
+  /\bclass warfare\b/i,
+  /\bsocialist\b/i,
+  /\bMAGA\b/,
+  /\bwoke\b/i,
+  /\bgiveaways?\b/i,
+  /\bhandouts?\b/i,
+  /\bscams?\b/i,
+  /\bshams?\b/i,
+  /\b(?:medicare|medicaid|social security)\s+cuts?\b/i,
+  /\bcuts?\s+(?:to|in|from|of)\s+(?:medicare|medicaid|social security)\b/i,
+  /\btax (?:cuts?|breaks?) for (?:the )?(?:rich|wealthy|wealthiest|billionaires|millionaires)\b/i,
+  /\bjob-?killing\b/i,
+  /\bcommon[- ]?sense\b/i,
+];
+
+// The same terms in Spanish. (Word edges are Unicode-aware here: "\b" doesn't see accented letters.)
+const es = (body) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${body})(?![\\p{L}\\p{N}])`, "iu");
+export const LOADED_ES = [
+  "(?:inmigrantes?|extranjeros?) ilegal(?:es)?",
+  "indocumentad[oa]s?",
+  "extrem[oa]s?",
+  "radical(?:es)?",
+  "imprudentes?",
+  "peligros[oa]s?",
+  "alarmismo",
+  "guerra de clases",
+  "socialistas?",
+  "MAGA",
+  "woke",
+  "d[aá]divas?",
+  "regal[oa]s?",
+  "estafas?",
+  "farsas?",
+  "recortes?\\s+(?:a|en|de|al)\\s+(?:medicare|medicaid|(?:la )?seguridad social)",
+  "recortes? de impuestos para (?:los )?(?:ricos|adinerados|millonarios|multimillonarios)",
+  "sentido com[uú]n",
+  "que (?:destruye|mata) empleos",
+].map(es);
+
+// Reporting verbs other than "said" (English and Spanish), refused outside quotation marks.
+export const VERBS_EN = /\b(?:urg(?:e|es|ed|ing)|call(?:s|ed|ing)?\s+(?:it|them|him|her|this|that|these|those|the\s+\w+|for\s+(?:colleagues|members|senators|a\s+(?:yes|no)))|claim(?:s|ed|ing)?|argu(?:e|es|ed|ing)|warn(?:s|ed)?|insist(?:s|ed|ing)?|admit(?:s|ted|ting)?|slam(?:s|med|ming)?|blast(?:s|ed|ing)?|prais(?:e|es|ed|ing)|criticiz(?:e|es|ed|ing)|accus(?:e|es|ed|ing))\b/i;
+export const VERBS_ES = es("inst[oó]|insta|instaba|pidi[oó]|calific[oó]|llam[oó]|afirm[oó]|sostuvo|argument[oó]|advirti[oó]|insisti[oó]|admiti[oó]|critic[oó]|acus[oó]|elogi[oó]|arremeti[oó]|reclam[oó]");
+
+// Text with everything inside quotation marks blanked out ("...", “...”, «...»).
+export function unquoted(s) {
+  return String(s).replace(/"[^"]*"|“[^”]*”|«[^»]*»/g, (m) => " ".repeat(m.length));
+}
+
+// Sentences of a summary, without splitting after "Rep.", "Sen.", "H.R.", "U.S." and the like, and
+// with a sentence ending inside a closing quotation mark.
+const ABBREV = /(?:\b[A-Z]\.|\b(?:Rep|Sen|Del|Res|Con|Mr|Mrs|Ms|Dr|No|St|Jr|Sr|Gen|Sec|Amdt|a\.m|p\.m|etc|vs)\.)$/;
+export function summarySentences(s) {
+  const out = [];
+  for (const piece of String(s).trim().split(/(?<=[.?!]["”»']?)\s+(?=[A-ZÁÉÍÓÚÑ¿¡"“«(])/)) {
+    if (out.length && ABBREV.test(out[out.length - 1])) out[out.length - 1] += " " + piece;
+    else out.push(piece);
+  }
+  return out.filter((x) => x.trim());
+}
+const words = (s) => String(s).split(/\s+/).filter(Boolean).length;
+export const MIN_WORDS = 40, MAX_WORDS = 80;
+
+// Problems in one summary, given the reference forms {en, es, surname}. Empty list = passes.
+export function lintSummary({ summary_en, summary_es }, ref) {
+  const problems = [];
+  const check = (lang, text, first, later, loaded, verbs) => {
+    const ss = summarySentences(text);
+    if (ss.length < 2 || ss.length > 3) problems.push(`${lang}: ${ss.length} sentences; must be 2 or 3`);
+    ss.forEach((s, i) => {
+      const start = i === 0 ? first : later;
+      if (!s.startsWith(start)) problems.push(`${lang}: sentence ${i + 1} must begin "${start}" — "${s.slice(0, 60)}"`);
+    });
+    const bare = unquoted(text);
+    const v = bare.match(verbs);
+    if (v) problems.push(`${lang}: reporting verb "${v[0].trim()}" outside quotation marks; use only "${lang === "en" ? "said" : "dijo"}"`);
+    for (const re of loaded) {
+      const m = bare.match(re);
+      if (m) problems.push(`${lang}: "${m[0]}" must be in quotation marks as the speaker's word, or left out`);
+    }
+  };
+  check("en", summary_en, `${ref.en} said `, `${ref.surname} also said `, LOADED_EN, VERBS_EN);
+  check("es", summary_es, `${ref.es} dijo que `, `${ref.surname} también dijo que `, LOADED_ES, VERBS_ES);
+  const n = words(summary_en);
+  if (n < MIN_WORDS || n > MAX_WORDS) problems.push(`en: ${n} words; must be ${MIN_WORDS} to ${MAX_WORDS}`);
+  return problems;
+}

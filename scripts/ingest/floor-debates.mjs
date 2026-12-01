@@ -11,7 +11,8 @@
 //   Senate: every section of the Senate's pages about the measure (heading names it, or its opening
 //           cites it) from 30 days before the vote, or the day after an earlier Senate passage
 //           vote on it, up to the roll call.
-// Sides: the parties of the members on that roll call, as the clerk recorded them.
+// Sides: Democrats and Republicans always; any other party on the roll call (as the clerk recorded
+// it) only when one of its members made a statement in the debate.
 //
 // Each run handles votes not yet done (and votes whose Record day wasn't published yet), so it
 // reads only the Record issues that new votes need. Idempotent.
@@ -208,6 +209,10 @@ async function sidesFor(db, voteId) {
   return [...new Set(data.map((r) => PARTY_LETTER[r.party_at_vote] ?? String(r.party_at_vote)[0]))].sort();
 }
 
+export function sidesShown(onRoll, picks) {
+  return [...new Set(["D", "R", ...onRoll.filter((p) => picks[p])])].sort();
+}
+
 export function statementRow(v, bill, side, sel) {
   const { turn, day, g } = sel.item;
   const text = turnText(turn);
@@ -223,7 +228,7 @@ export function statementRow(v, bill, side, sel) {
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
-  const db = getClient();
+  const db = getClient({ readOnly: DRY });
   const work = async () => {
     const all = (await pagedVotes(db)).filter((v) => isPassageQuestion(v.chamber, v.question));
     // The previous passage vote on the same measure in the same chamber bounds the window.
@@ -264,8 +269,11 @@ if (isMain) {
       let d;
       try { d = await debateFor(v, bill, prev.get(v.vote_id)); }
       catch (e) { console.log(`${v.vote_id}: ${String(e.message).slice(0, 200)}`); continue; }
-      const sides = await sidesFor(db, v.vote_id);
-      const picks = d.status === "found" ? selectStatements(d.items, sides) : {};
+      const onRoll = await sidesFor(db, v.vote_id);
+      const picks = d.status === "found" ? selectStatements(d.items, onRoll) : {};
+      // Shown sides: D and R always (a "no member spoke" line when absent); any other party on the
+      // roll call (Independents) only when one of its members made a statement in this debate.
+      const sides = sidesShown(onRoll, picks);
       for (const it of d.items) { if (it.onMeasure && !it.turn.officer && it.turn.label) { tally.turns++; if (!it.turn.speaker) tally.unknownTurns++; } }
       tally[d.status]++;
       debateRows.push({

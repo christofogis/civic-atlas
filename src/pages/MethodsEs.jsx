@@ -282,11 +282,11 @@ export default function MethodsEs() {
           quórum, anuncios de ausencias).
         </li>
         <li>
-          <strong>Los partidos</strong> son los de los miembros registrados en esa votación nominal. El partido de
-          un orador es la letra que le asignan los metadatos oficiales del Registro (GovInfo). Los independientes
-          aparecen con su propia etiqueta, Independiente, y no con el partido con el que forman bancada; el Registro
-          no publica la pertenencia a bancadas. Si ningún miembro de un partido hizo una declaración, la página lo
-          indica, con la fecha del debate.
+          <strong>Los lados.</strong> Demócratas y republicanos aparecen siempre; si ningún miembro de uno de ellos
+          hizo una declaración, la página lo indica, con la fecha del debate. El partido de un orador es la letra que
+          le asignan los metadatos oficiales del Registro (GovInfo). Los independientes aparecen con su propia
+          etiqueta, Independiente, y no con el partido con el que forman bancada (el Registro no publica la
+          pertenencia a bancadas), y solo en un debate en el que un independiente hizo una declaración.
         </li>
         <li>
           Los lados aparecen siempre en el mismo orden: alfabético por la letra del partido (D, I, R).
@@ -306,7 +306,13 @@ export default function MethodsEs() {
         Lee dijo que el proyecto..."): un resumen informa lo que dijo el orador, no lo que el sitio considera cierto.
         Las palabras del orador que califican algo van entre comillas; las cifras se mantienen tal como las dijo el
         orador; no se agrega nada; el resumen nunca dice si una afirmación es cierta ni describe el motivo o el tono
-        del orador; se omiten los comentarios sobre otras personas y los trámites. Una segunda solicitud compara cada
+        del orador; solo se informa lo que el orador dijo sobre esta medida, y se omiten los comentarios sobre otras
+        personas, otros temas y los trámites. Además de la segunda solicitud descrita a continuación, un programa fijo
+        revisa cada resumen en ambos idiomas: cada oración debe comenzar con "El representante [nombre] dijo que" (o "El
+        senador [nombre] dijo que") o "[nombre] también dijo que", no se puede usar otro verbo de habla ("instó", "afirmó", "lo calificó de"), y
+        una lista fija de términos que califican (como "extranjeros ilegales", "indocumentados", "extremo", "guerra
+        de clases", "recortes de impuestos para los ricos", "sentido común") solo puede aparecer entre comillas,
+        como palabras del orador. La lista es la misma para todos los oradores. Una segunda solicitud compara cada
         resumen con la declaración; un resumen señalado se reescribe una vez y se vuelve a verificar, y si vuelve a
         fallar no se muestra (la declaración completa sí). Cada resumen está marcado como hecho por IA y aparece
         junto a la declaración completa.

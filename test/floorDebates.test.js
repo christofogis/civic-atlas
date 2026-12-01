@@ -242,3 +242,74 @@ test("the Record's narration (clerk, text of the bill) ends a turn, so bill text
   const pick = selectStatements(ts.map((t) => item(t, { controller: t.speaker?.bioguide === "G000597" })), ["R"]);
   assert.match(turnText(pick.R.item.turn), /speech/);
 });
+
+import { lintSummary, unquoted, summarySentences, LOADED_EN, LOADED_ES } from "../scripts/ingest/floorLint.mjs";
+import { combinedCheck } from "../scripts/ingest/floor-summaries.mjs";
+import { sidesShown } from "../scripts/ingest/floor-debates.mjs";
+
+const REF = { en: "Sen. Lee", es: "La senadora Lee", surname: "Lee" };
+const pad = (n) => words(n, "funding");
+const ok = (en1, en2, es1 = "La senadora Lee dijo que el proyecto cambia la ley.", es2 = "Lee también dijo que se debe votar.") =>
+  ({ summary_en: `${en1} ${en2}`, summary_es: `${es1} ${es2}` });
+
+test("lint: a well-formed summary passes; sentences split after 'Sen.', 'H.R.' and inside closing quotes", () => {
+  const s = ok(`Sen. Lee said H.R. 4 would cancel ${pad(20)}.`, `Lee also said it is "a ${pad(15)}."`);
+  assert.deepEqual(lintSummary(s, REF), []);
+  assert.equal(summarySentences('Sen. Lee said it is "bad." Lee also said no.').length, 2);
+});
+
+test("lint: every sentence starts with the reference form; other reporting verbs are refused in both languages", () => {
+  const base = `Sen. Lee said the bill would ${pad(25)}.`;
+  assert.match(lintSummary(ok(base, `She also said ${pad(20)}.`), REF).join(), /sentence 2 must begin "Lee also said "/);
+  assert.match(lintSummary(ok(base, `Lee also said ${pad(20)} and urged a yes vote.`), REF).join(), /reporting verb "urged"/);
+  assert.match(lintSummary(ok(base, `Lee also said ${pad(20)}, calling it a mistake.`), REF).join(), /reporting verb "calling it"/);
+  assert.match(lintSummary(ok(base, `Lee also said ${pad(20)}.`, "La senadora Lee dijo que el proyecto cambia la ley.", "Lee también dijo que pidió votar a favor."), REF).join(), /reporting verb "pidió"/);
+  assert.match(lintSummary(ok(base, `Lee also said ${pad(20)}.`, "La senadora Lee dijo que sí.", "Lo calificó de error."), REF).join(), /sentence 2 must begin "Lee también dijo que "/);
+  // A banned verb inside the speaker's own quoted words is the speaker's, not ours.
+  assert.deepEqual(lintSummary(ok(base, `Lee also said "I urge a yes vote" on ${pad(15)}.`), REF), []);
+});
+
+test("lint: loaded terms only inside quotation marks — the same for terms either side uses", () => {
+  const base = `Sen. Lee said the bill would ${pad(25)}.`;
+  const cases = [
+    ["illegal aliens", "extranjeros ilegales"],
+    ["undocumented immigrants", "inmigrantes indocumentados"],
+    ["tax cuts for the rich", "recortes de impuestos para los ricos"],
+    ["Medicaid cuts", "recortes a Medicaid"],
+    ["fear-mongering", "alarmismo"],
+    ["class warfare", "guerra de clases"],
+    ["common-sense", "sentido común"],
+    ["a radical", "radicales"],
+  ];
+  for (const [en, es] of cases) {
+    const bare = lintSummary(ok(base, `Lee also said it targets ${en} and ${pad(12)}.`, `La senadora Lee dijo que trata de ${es}.`, "Lee también dijo que sí."), REF);
+    assert.ok(bare.some((p) => p.startsWith("en:") && p.includes("quotation marks")), `en ${en}`);
+    assert.ok(bare.some((p) => p.startsWith("es:") && p.includes("quotation marks")), `es ${es}`);
+    const quoted = lintSummary(ok(base, `Lee also said it targets "${en}" and ${pad(12)}.`, `La senadora Lee dijo que trata de "${es}".`, "Lee también dijo que sí."), REF);
+    assert.deepEqual(quoted, [], `quoted ${en}`);
+  }
+  // Plain words that only look like loaded terms pass.
+  assert.deepEqual(lintSummary(ok(base, `Lee also said the tax credit for families and the Medicaid program ${pad(10)}.`), REF), []);
+  assert.ok(LOADED_EN.length > 15 && LOADED_ES.length > 15);
+  assert.equal(unquoted('a "b" c').trim().replace(/\s+/g, " "), "a c");
+});
+
+test("lint: English length 40 to 80 words", () => {
+  assert.match(lintSummary(ok("Sen. Lee said yes.", "Lee also said no."), REF).join(), /words; must be 40 to 80/);
+  assert.match(lintSummary(ok(`Sen. Lee said ${pad(60)}.`, `Lee also said ${pad(30)}.`), REF).join(), /must be 40 to 80/);
+});
+
+test("combinedCheck: a model pass with a lint problem fails, and the lint problem is passed on for the rewrite", () => {
+  const stLee = st({ chamber: "senate", printed_name: "Ms. LEE", last_name: "Lee" });
+  const s = ok(`Sen. Lee said the bill would ${pad(25)}.`, `Lee also said it hurts "workers" and ${pad(10)} and warned of costs.`);
+  const r = combinedCheck({ ok: true, problems: [] }, s, stLee);
+  assert.equal(r.ok, false);
+  assert.match(r.problems.join(), /\[lint\] en: reporting verb "warned"/);
+  assert.equal(combinedCheck({ ok: true, problems: [] }, ok(`Sen. Lee said the bill would ${pad(25)}.`, `Lee also said ${pad(20)}.`), stLee).ok, true);
+});
+
+test("sides: D and R always; an Independent only when one made a statement", () => {
+  assert.deepEqual(sidesShown(["D", "I", "R"], { D: {}, R: null, I: null }), ["D", "R"]);
+  assert.deepEqual(sidesShown(["D", "I", "R"], { D: {}, R: {}, I: {} }), ["D", "I", "R"]);
+  assert.deepEqual(sidesShown(["D", "R"], {}), ["D", "R"]);
+});

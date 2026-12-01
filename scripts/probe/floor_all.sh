@@ -3,7 +3,7 @@
 # and a cost estimate. Public read-only key; writes nothing to the database.
 set -euo pipefail
 export SUPABASE_URL=https://fkbzxaoeyrtzviyfzulq.supabase.co
-export SUPABASE_SERVICE_ROLE_KEY=sb_publishable_M_uX1gyqB4R-7cqapPLdTQ_D4lbhVdT   # publishable key, read-only by RLS
+export SUPABASE_READ_KEY=sb_publishable_M_uX1gyqB4R-7cqapPLdTQ_D4lbhVdT   # the public publishable key (read-only under RLS)
 node scripts/ingest/floor-debates.mjs --dry-run --out /tmp/floor-dry.json
 node -e '
 const { debates, statements } = JSON.parse(require("fs").readFileSync("/tmp/floor-dry.json", "utf8"));

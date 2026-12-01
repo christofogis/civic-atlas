@@ -4,8 +4,9 @@
 -- described on /methods#floor-statements). Source: GovInfo CREC (public domain). Written by
 -- scripts/ingest/floor-debates.mjs; AI summaries by scripts/ingest/floor-summaries.mjs.
 
--- One row per passage vote read: whether its debate was found, the Record days read, and which
--- parties had members on the roll call (each gets a statement or a "no member spoke" line).
+-- One row per passage vote read: whether its debate was found, the Record days read, and the sides
+-- shown: D and R always (each gets a statement or a "no member spoke" line), and any other party on
+-- the roll call (Independents) only when one of its members made a statement in the debate.
 create table floor_debates (
   vote_id        text primary key references votes on delete cascade,
   congress       smallint not null,
@@ -15,7 +16,7 @@ create table floor_debates (
   vote_date      date not null,            -- Eastern time
   question       text not null,            -- as the clerk worded it
   status         text not null check (status in ('found', 'none', 'waiting')),
-  sides          text[] not null default '{}',   -- party letters on the roll call, e.g. {D,R}
+  sides          text[] not null default '{}',   -- party letters shown, e.g. {D,R} or {D,I,R}
   window_start   date,                     -- first Record day read for the debate
   window_end     date,                     -- last Record day read (the roll call's day)
   debate_granule text,                     -- House: the debate's Record article

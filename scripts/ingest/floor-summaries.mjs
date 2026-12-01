@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { parseCheck } from "./section-summaries.mjs";
 import { textHash } from "./floor-debates.mjs";
+import { lintSummary } from "./floorLint.mjs";
 
 const args = process.argv.slice(2);
 const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
@@ -44,9 +45,9 @@ const anthropic = (path, init = {}) => fetch(path.startsWith("http") ? path : `$
 export const SYSTEM = `You summarize one member of Congress's statement on the House or Senate floor about a measure, from the Congressional Record, for a nonpartisan public reference website. Readers see your summary next to the full statement, labeled as written by AI. The same instructions are used for every member of every party, and a summary of another member's statement in the same debate sits next to yours, so it must read the same way.
 
 What to write:
-- 2 or 3 sentences, 45 to 75 words in all, reporting the main points the speaker made about the measure, in the order the speaker made them.
+- 2 or 3 sentences, 45 to 75 words in all (never fewer than 40 or more than 80), reporting the main points the speaker made about the measure, in the order the speaker made them.
 - Every sentence is attributed to the speaker. The first sentence begins with the English reference form you are given followed by "said" (for example "Rep. Lee said"). Each later sentence begins with the surname followed by "also said" (for example "Lee also said"). Use the verb "said" only; never "claimed", "argued", "admitted", "insisted", "warned", "noted", "touted" or any other verb.
-- Report what the speaker said the measure does or would do, whom the speaker said it would affect, and the reasons the speaker gave for supporting or opposing it. If the speaker said how they would vote or asked others to vote a certain way, you may include it.
+- Report only what the speaker said about this measure: what the speaker said it does or would do, whom the speaker said it would affect, and the reasons the speaker gave for supporting or opposing it. If the speaker said how they would vote or asked others to vote a certain way, you may include it, with "said" ("Rep. Lee said members should vote no"). Leave out anything the speaker said about other bills, other topics or their own other work.
 - Use the speaker's own terms. Words of the speaker's that characterize something go in quotation marks: a label for the measure, for people or groups (for example a term for immigrants, workers or the other party), a judgment, or a prediction in vivid terms. Plain descriptions (amounts, programs, agencies, what a provision does) need no quotation marks.
 - Keep numbers, amounts, dates and names exactly as the speaker stated them. Do not round, total, convert or correct them.
 
@@ -63,7 +64,7 @@ Spanish:
 
 Reply with JSON only, no other text: {"summary_en": "...", "summary_es": "..."}`;
 
-export const CHECK_SYSTEM = `You check an AI-written summary of a member of Congress's floor statement against the statement itself, from the Congressional Record, for a nonpartisan public reference website. The summary should be 2 or 3 sentences, 45 to 75 words, each attributed to the speaker with "said" or "also said", reporting the main points the speaker made about the measure in the speaker's own terms.
+export const CHECK_SYSTEM = `You check an AI-written summary of a member of Congress's floor statement against the statement itself, from the Congressional Record, for a nonpartisan public reference website. The summary should be 2 or 3 sentences, 45 to 75 words (40 to 80 at most), each attributed to the speaker with "said" or "also said", reporting the main points the speaker made about the measure in the speaker's own terms.
 
 List every problem you find. Look for:
 - anything the summary says the speaker said that the statement does not say, or says differently; numbers, amounts, dates or names that differ from the statement;
@@ -74,7 +75,8 @@ List every problem you find. Look for:
 - added background, context or facts that are not in the statement;
 - leaving out the speaker's main point about the measure, or making the speaker's position on the measure seem different from what the statement says;
 - remarks aimed at other members, parties, officials or administrations as persons, thanks, or procedure included in the summary;
-- the form: not 2 or 3 sentences, fewer than 40 or more than 85 words, or a sentence that does not begin with the given reference form + "said" (first sentence) or the surname + "also said" (later sentences).
+- anything the speaker said about other bills, other topics or their own other work, rather than about this measure;
+- the form: not 2 or 3 sentences, fewer than 40 or more than 80 words, or a sentence that does not begin with the given reference form + "said" (first sentence) or the surname + "also said" (later sentences).
 
 Then check that the Spanish says the same as the English, with nothing added or missing, using the Spanish reference form + "dijo que" and the surname + "también dijo que".
 
@@ -145,6 +147,13 @@ export function rewritePrompt(st, bill, problems) {
 
 export const stKey = (r) => `${r.vote_id}|${r.party}`;
 
+// The AI checker's verdict combined with the code lint (floorLint.mjs): either failing fails.
+export function combinedCheck(modelCheck, summary, st) {
+  const lint = lintSummary(summary, referenceForms(st));
+  const problems = [...(modelCheck?.problems ?? []), ...lint.map((p) => `[lint] ${p}`)];
+  return { ok: !!modelCheck?.ok && lint.length === 0, problems, lint };
+}
+
 // What to send. statements: rows; stored: Map key -> summary row; inFlight: Set of keys.
 export function planWork({ statements, stored, inFlight = new Set(), redo = false, newSummaries = true }) {
   const plan = { summarize: [], check: [], rewrite: [], skipped: { tooLong: 0 } };
@@ -203,7 +212,10 @@ async function sample(statements, bills) {
   };
   const check = async (items) => {
     const res = await runBatch(items.map((it, i) => ({ custom_id: `c${i}`, params: checkParams(checkPrompt(it.st, bills.get(it.st.vote_id), it.summary)) })));
-    return items.map((it, i) => ({ ...it, check: parseCheck(replyText(res[`c${i}`])) }));
+    return items.map((it, i) => {
+      const model = parseCheck(replyText(res[`c${i}`]));
+      return { ...it, check: model ? combinedCheck(model, it.summary, it.st) : null };
+    });
   };
   let items = await write(statements.map((st) => ({ st, prompt: userPrompt(st, bills.get(st.vote_id)) })));
   for (const it of items.filter((x) => !x.summary)) console.log(`unusable reply for ${tag(it.st)}: ${JSON.stringify(String(it.raw).slice(0, 1200))}`);
@@ -255,7 +267,9 @@ async function collect(db) {
         published: false, status: "unchecked", attempts: item.attempts ?? 1, check_notes: item.kind === "r" ? item.problems : null, check_model: null });
     }
     await upsertBatches(db, "floor_statement_summaries", summaries, KEYS.join(","), 200);
-    await mapLimit(checks, 8, async ({ item, ok, problems }) => {
+    await mapLimit(checks, 8, async (c) => {
+      const { item } = c;
+      const { ok, problems } = combinedCheck(c, item.summary, item.ref);
       const status = ok ? "passed" : (item.attempts ?? 1) >= 2 ? "held" : "flagged";
       let q = db.from("floor_statement_summaries").update({ status, published: status === "passed", check_notes: problems.length ? problems : null, check_model: b.model });
       for (const k of KEYS) q = q.eq(k, item[k]);
@@ -308,7 +322,11 @@ async function send(db, { newSummaries }) {
   const add = (kind, item, params) => { const id = `${kind}${requests.length}`; items[id] = { kind, ...item }; requests.push({ custom_id: id, params }); };
   const base = ({ st, hash }) => ({ ...pick(st, KEYS), source_hash: hash, ref: pick(st, ["printed_name", "last_name", "chamber", "state"]) });
   for (const w of plan.summarize) { if (requests.length >= MAX_REQUESTS) break; add("s", { ...base(w), attempts: 1 }, summaryParams(userPrompt(w.st, bills.get(w.st.vote_id)))); }
-  for (const w of plan.check) { if (requests.length >= MAX_REQUESTS) break; add("c", { ...base(w), attempts: w.row.attempts, summary_batch: w.row.batch_id }, checkParams(checkPrompt(w.st, bills.get(w.st.vote_id), w.row))); }
+  for (const w of plan.check) {
+    if (requests.length >= MAX_REQUESTS) break;
+    // The summary rides along so the lint can run on it when the check comes back.
+    add("c", { ...base(w), attempts: w.row.attempts, summary_batch: w.row.batch_id, summary: pick(w.row, ["summary_en", "summary_es"]) }, checkParams(checkPrompt(w.st, bills.get(w.st.vote_id), w.row)));
+  }
   for (const w of plan.rewrite) { if (requests.length >= MAX_REQUESTS) break; const problems = w.row.check_notes ?? []; add("r", { ...base(w), attempts: (w.row.attempts ?? 1) + 1, problems }, summaryParams(rewritePrompt(w.st, bills.get(w.st.vote_id), problems))); }
   console.log(`${statements.length} statements; ${requests.length} requests: ${plan.summarize.length} summaries, ${plan.check.length} checks, ${plan.rewrite.length} rewrites; ${plan.skipped.tooLong} too long to summarize`);
   if (!requests.length) return { sent: 0 };
@@ -328,7 +346,7 @@ if (isMain) {
     // A floor-debates dry run's statements: price them, or (print-only) sample them. No writes.
     const { statements } = JSON.parse(readFileSync(FROM_FILE, "utf8"));
     let db = null;
-    try { db = getClient(); } catch { db = null; }
+    try { db = getClient({ readOnly: true }); } catch { db = null; }
     const bills = await billMap(db, statements);
     const plan = planWork({ statements, stored: new Map() });
     console.log(`${statements.length} statements from ${FROM_FILE}; ${plan.skipped.tooLong} too long to summarize`);
