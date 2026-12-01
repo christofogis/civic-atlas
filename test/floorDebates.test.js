@@ -333,3 +333,11 @@ test("lint: Nov 30 additions are quote-only, for every side alike", async () => 
     assert.ok(!lintSummary({ summary_en: ok, summary_es: es }, ref).some((p) => p.includes(phrase.split(" ").pop())), `quoted ${phrase}`);
   }
 });
+
+test("lint: remarks about the other party are refused, paraphrased or quoted", async () => {
+  const { OTHER_SIDE_EN, OTHER_SIDE_ES } = await import("../scripts/ingest/floorLint.mjs");
+  for (const t of ["would prevent the other party from defunding", 'a "partisan power grab" by "MAGA, our colleagues"', "Democrats refuse", "Republicans are pushing", "colleagues across the aisle"]) assert.match(t, OTHER_SIDE_EN, t);
+  for (const t of ["the majority of Americans", "a two-thirds majority", "Democratic Republic of the Congo", "the Republic"]) assert.doesNotMatch(t, OTHER_SIDE_EN, t);
+  for (const t of ["el otro partido se niega", "los republicanos", "los demócratas"]) assert.match(t, OTHER_SIDE_ES, t);
+  assert.doesNotMatch("la mayoría de los estadounidenses", OTHER_SIDE_ES);
+});

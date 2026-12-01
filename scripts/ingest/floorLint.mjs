@@ -97,6 +97,13 @@ const words = (s) => String(s).split(/\s+/).filter(Boolean).length;
 export const MIN_WORDS = 40, MAX_WORDS = 80;
 
 // Problems in one summary, given the reference forms {en, es, surname}. Empty list = passes.
+// Remarks about other members or parties are left out of a summary entirely, quoted or not (CLAUDE.md:
+// "nothing about other members"). Checked on the whole text, quotations included, because the
+// backfill showed paraphrase ("the other party") and quotation ("MAGA, our colleagues who…")
+// both carrying such remarks past the loaded-terms rule. Same for every speaker.
+export const OTHER_SIDE_EN = /\b(?:(?:the )?other (?:party|side)|across the aisle|my (?:friends|colleagues) on the|members of the other|(?:the|our) (?:majority|minority)(?! of)|republicans?|democrats?|democratic (?:party|leaders?|members?|colleagues)|GOP|MAGA)\b/i;
+export const OTHER_SIDE_ES = /(?:^|[^\p{L}])(?:(?:el )?otro (?:partido|lado)|la (?:mayor[ií]a|minor[ií]a)(?! de)|republican[oa]s?|dem[oó]cratas?|MAGA)(?=$|[^\p{L}])/iu;
+
 export function lintSummary({ summary_en, summary_es }, ref) {
   const problems = [];
   const check = (lang, text, first, later, loaded, verbs) => {
@@ -106,6 +113,8 @@ export function lintSummary({ summary_en, summary_es }, ref) {
       const start = i === 0 ? first : later;
       if (!s.startsWith(start)) problems.push(`${lang}: sentence ${i + 1} must begin "${start}" — "${s.slice(0, 60)}"`);
     });
+    const other = text.match(lang === "en" ? OTHER_SIDE_EN : OTHER_SIDE_ES);
+    if (other) problems.push(`${lang}: "${other[0].trim()}" is about other members or a party; leave such remarks out, quoted or not`);
     const bare = unquoted(text);
     const v = bare.match(verbs);
     if (v) problems.push(`${lang}: reporting verb "${v[0].trim()}" outside quotation marks; use only "${lang === "en" ? "said" : "dijo"}"`);
