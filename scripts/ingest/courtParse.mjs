@@ -76,9 +76,8 @@ export const termYear = (yy) => 2000 + Number(yy);
 // ---------------------------------------------------------------------------------------------
 // PDF text
 
-// The preliminary prints' fi and fl ligatures come out of every text reader as a bare "f"
-// ("fled" for "filed", "frst" for "first"); see repairLigatures. The watermark on page proofs is
-// removed. Line-end hyphens are joined only when the next line starts lowercase.
+// Text as court_pdftext.py reads it (ligatures fixed there). The watermark on page proofs and the
+// running heads are removed; nothing else changes.
 export function cleanText(raw) {
   return String(raw)
     .replace(/\r/g, "")
@@ -102,43 +101,6 @@ export function isRunningHead(line) {
     || /^(?:[A-Z][A-Za-z'’-]+, (?:C\. )?J\., )(?:concurring|dissenting)[a-z ,]*$/i.test(l);
 }
 
-// Words broken by the dropped ligatures, put back with a word list: after an "f", try "fi" and
-// "fl"; keep a repair only when exactly one candidate is a known word and the broken form is not
-// itself a word (or is one of the few broken forms that are also words, listed in BROKEN_WORDS).
-// Words that can't be repaired with certainty are left as printed.
-export const BROKEN_WORDS = new Map([["fled", "filed"], ["fnal", "final"]]);
-export function repairLigatures(text, isWord) {
-  const cache = new Map();
-  const fix = (w) => {
-    if (cache.has(w)) return cache.get(w);
-    const lower = w.toLowerCase();
-    let out = w;
-    if (BROKEN_WORDS.has(lower)) out = matchCase(BROKEN_WORDS.get(lower), w);
-    else if (!isWord(lower)) {
-      const cands = new Set();
-      const walk = (s, from) => {
-        for (let i = s.indexOf("f", from); i >= 0; i = s.indexOf("f", i + 1)) {
-          for (const add of ["i", "l"]) {
-            const t = s.slice(0, i + 1) + add + s.slice(i + 1);
-            if (isWord(t)) cands.add(t);
-            if (cands.size < 3 && t.split("f").length <= 4) walk(t, i + 2);
-          }
-        }
-      };
-      walk(lower, 0);
-      if (cands.size === 1) out = matchCase([...cands][0], w);
-    }
-    cache.set(w, out);
-    return out;
-  };
-  return String(text).replace(/[A-Za-z]*f[A-Za-z]*/g, (w) => (w.length > 1 ? fix(w) : w));
-}
-function matchCase(word, like) {
-  if (like === like.toUpperCase()) return word.toUpperCase();
-  if (like[0] === like[0].toUpperCase()) return word[0].toUpperCase() + word.slice(1);
-  return word;
-}
-
 // ---------------------------------------------------------------------------------------------
 // The opinion line ("ROBERTS, C. J., delivered the opinion of the Court, in which ... joined.")
 
@@ -147,7 +109,6 @@ const STOP = new Set(["C", "J", "JJ", "Part", "Parts", "No", "Nos", "The", "Cour
 
 // Protect the abbreviations that contain periods so the line can be cut into sentences.
 const protect = (s) => s
-  .replace(/\bfled\b/g, "filed")
   .replace(/\bC\.\s*J\./g, "C· J·").replace(/\bJJ\./g, "JJ·").replace(/\bJ\./g, "J·")
   .replace(/\bpp?\.\s/g, (m) => m.replace(".", "·")).replace(/\bNos?\.\s/g, (m) => m.replace(".", "·"))
   .replace(/\bn\.\s(?=\d)/g, "n· ").replace(/\bU\.\s*S\./g, "U· S·");
@@ -431,19 +392,17 @@ export function isoDate(s) {
 // the text with page furniture (running heads, page numbers) removed, or null.
 export function extractSyllabus(text, line) {
   const t = String(text);
-  const at = t.search(/\bSyllabus\b/);
+  const at = t.search(/(^|\n)[ \t]*Syllabus[ \t]*\n/);
   if (at < 0) return null;
-  let end = line ? flatIndexOf(t, line.slice(0, 60)) : -1;
-  if (end < 0) {
+  let end = line ? flatIndexOf(t, line.slice(0, 80)) : -1;
+  if (end < 0 && !line) {
     const pc = t.search(/\n\s*(?:PER CURIAM|Per Curiam)\.\s*\n/);
     end = pc > at ? pc : -1;
   }
-  if (end < 0) return null;
-  const body = t.slice(at, end + (line ? 0 : 0));
-  const lines = body.split("\n").map((l) => l.trim()).filter((l) => l && !isFurniture(l));
-  // Paragraphs: join wrapped lines; a line ending a sentence followed by an indented start in the
-  // source is lost by trimming, so keep the PDF's blank lines as paragraph breaks.
-  return joinWrapped(lines).trim() + (line ? `\n\n${line}` : "");
+  if (end <= at) return null;
+  const lines = t.slice(at, end).split("\n").map((l) => l.trim()).filter((l) => l && !isFurniture(l) && !isRunningHead(l));
+  const body = joinWrapped(lines).trim();
+  return line ? `${body}\n\n${line}` : body;
 }
 function flatIndexOf(t, needle) {
   // Find needle in t allowing any whitespace (and line-end hyphens) between words.
@@ -494,4 +453,94 @@ export function constitutionRefs(text) {
     else if (a) refs.add(`art${a}`);
   }
   return [...refs].sort();
+}
+
+// ---------------------------------------------------------------------------------------------
+// The opinions in the body: the Court's opinion (or per curiam) and each separate opinion, cut at
+// the headings the Court prints at their start:
+//   "JUSTICE BARRETT delivered the opinion of the Court." / "Justice Barrett delivered ..."
+//   "PER CURIAM." / "Per Curiam."
+//   "JUSTICE KAGAN, with whom JUSTICE SOTOMAYOR and JUSTICE JACKSON join, dissenting."
+// A heading is one sentence at the start of a line, beginning with Justice / Chief Justice. Noted
+// votes without an opinion ("JUSTICE JACKSON would deny the application for stay.") are read too.
+
+const WHO = String.raw`(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF JUSTICE|Chief Justice|JUSTICE|Justice) [A-Z][A-Za-z'’-]+)`;
+const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,[^.\n]*(?:\n[^.\n]*){0,4}?(?:concurring|dissenting)[a-z ,–-]*(?:Part[s]? [^.]*?)?\.)[ \t]*(?=\n)`, "g");
+const COURT_RE = new RegExp(String.raw`(^|\n)[ \t]*(?:(${WHO})(?: announced the judgment of the Court and)?\s+delivered\s+(?:the|an)\s+opinion\b|(PER CURIAM|Per Curiam)\.[ \t]*\n)`, "g");
+const NOTED_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,? (would [^.]+|dissents?|concurs? in the judgment|took no part [^.]+)\.)`, "g");
+
+const flat1 = (s) => String(s).replace(/([a-z])-\n([a-z])/g, "$1$2").replace(/\s+/g, " ").trim();
+// Names in a heading: "THE CHIEF JUSTICE" is the Chief Justice on the roster.
+function headingNames(span, roster) {
+  const chief = roster.find((j) => j.title === "chief");
+  const s = span.replace(/\b(?:THE CHIEF JUSTICE|The Chief Justice)\b/g, chief ? `Justice ${chief.key}` : "");
+  return [...s.matchAll(/(?:CHIEF JUSTICE|Chief Justice|JUSTICE|Justice) ([A-Za-z][A-Za-z'’-]+)/g)].map((m) => m[1].toLowerCase().replace(/[’']/g, ""));
+}
+
+export function parseHeading(heading, roster) {
+  const h = flat1(heading).replace(/\.$/, "");
+  const known = new Set(roster.map((j) => j.key));
+  // "<authors>, with whom <joiners> join[s][ limit], <kind>" or "<authors>, <kind>"
+  const m = /^([^]*?),(?: with whom ([^]*?) joins?([^,]*))?, ((?:concurring|dissenting)[^]*)$/.exec(h);
+  if (!m) return null;
+  const authors = headingNames(m[1], roster);
+  const joiners = m[2] ? headingNames(m[2], roster) : [];
+  const limit = (m[3] ?? "").trim() || null;
+  const kind = opinionKind(m[4]);
+  if (!authors.length || !kind || [...authors, ...joiners].some((k) => !known.has(k))) return null;
+  return { kind, description: m[4], authors, joins: joiners.map((k) => ({ justice: k, limit })) };
+}
+
+// Opinions in the body, in order: [{ seq, kind, heading, authors, joins, text }]. The Court's
+// opinion is seq 1 (kind "court" or "per_curiam"); text runs to the next heading. problems lists
+// headings that matched the pattern but couldn't be read.
+export function segmentOpinions(text, roster) {
+  const t = String(text);
+  const problems = [];
+  const court = [...t.matchAll(COURT_RE)][0];
+  if (!court) return { opinions: [], noted: [], problems: ["no start of the Court's opinion found"] };
+  const courtAt = court.index + court[1].length;
+  const heads = [...t.matchAll(HEAD_RE)].filter((m) => m.index > courtAt);
+  const starts = [{ at: courtAt, court }].concat(heads.map((m) => ({ at: m.index + m[1].length, head: m })));
+  let end = t.length;
+  const note = t.search(/\n\s*Reporter[’']s Note\s*\n/);
+  if (note > courtAt) end = note;
+  const opinions = [];
+  starts.forEach((s, i) => {
+    const stop = i + 1 < starts.length ? starts[i + 1].at : end;
+    const body = t.slice(s.at, stop).trim();
+    if (s.court) {
+      const pc = !!s.court[3];
+      const first = flat1(body.split(/\n\s*\n/)[0]).slice(0, 600);
+      opinions.push({ seq: 1, kind: pc ? "per_curiam" : "court", heading: pc ? "PER CURIAM." : first.split(/(?<=\.)\s/)[0], authors: pc ? [] : headingNames(s.court[2], roster), joins: [], text: body });
+    } else {
+      const head = flat1(s.head[2]);
+      const p = parseHeading(head, roster);
+      if (!p) { problems.push(`unread heading: ${head}`); return; }
+      opinions.push({ seq: opinions.length + 1, kind: p.kind, heading: head, authors: p.authors, joins: p.joins, text: body.slice(s.head[2].length).trim() });
+    }
+  });
+  // Noted votes anywhere after the Court's opinion begins (per curiam orders print them at the end).
+  const noted = [];
+  for (const m of t.slice(courtAt).matchAll(NOTED_RE)) {
+    const s = flat1(m[2]);
+    if (/delivered|with whom|, (?:concurring|dissenting)/.test(s)) continue;
+    const names = headingNames(s.replace(/ (?:would|dissents?|concurs?|took no part)\b[^]*$/, ""), roster);
+    const what = /(would [^.]+|dissents?|concurs? in the judgment|took no part [^.]+)\.?$/.exec(s)?.[1];
+    for (const k of names) noted.push({ justice: k, text: what, printed: s });
+  }
+  return { opinions, noted, problems };
+}
+
+// A per curiam's line, built from its own printed headings and noted votes (it has no syllabus
+// line naming who joined): { court, writings, noPart, noted, problems } in parseOpinionLine's shape.
+export function perCuriamParsed(seg) {
+  const writings = seg.opinions.filter((o) => o.seq > 1).map((o) => ({ kind: o.kind, description: o.heading, authors: o.authors, joins: o.joins }));
+  const noPart = seg.noted.filter((n) => /^took no part/.test(n.text)).map((n) => ({ justice: n.justice, detail: n.text }));
+  const noted = seg.noted.filter((n) => !/^took no part/.test(n.text));
+  return { court: { authors: [], joins: [], unanimous: false, per_curiam: true }, writings, noPart, noted, problems: [...seg.problems] };
+}
+// The verbatim line shown for a per curiam: its headings and noted votes, as printed.
+export function perCuriamLine(seg) {
+  return [...seg.opinions.map((o) => o.heading), ...new Set(seg.noted.map((n) => n.printed))].join(" ");
 }
