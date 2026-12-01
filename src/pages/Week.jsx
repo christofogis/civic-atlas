@@ -10,7 +10,6 @@ import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
 import { myRepresentatives } from "../lib/myReps.js";
 import { FloorItems } from "../components/ComingUp.jsx";
 import SectionCard, { Stat, Stats, Empty } from "../components/SectionCard.jsx";
-import { PartyTag } from "../components/PartyTag.jsx";
 import CommitteeCalendar from "../components/CommitteeCalendar.jsx";
 import { tr } from "../lib/lang.js";
 import { Fold, useFolds } from "../components/Fold.jsx";
@@ -20,6 +19,11 @@ import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import LearnLink from "../components/LearnLink.jsx";
+import BillLink from "../components/BillLink.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import { LINK } from "../lib/linkText.js";
+import { loadCurrentPick, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -68,7 +72,7 @@ export default function Week() {
       const end = new Date(last[0].voted_at);
       const start = new Date(end.getTime() - 6 * DAY);
       const from = iso(start), to = iso(end);
-      const cols = "congress,bill_type,number,title,short_title,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date";
+      const cols = "congress,bill_type,number,title,short_title,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date";
       const [votes, laws, passed, vetoed] = await Promise.all([
         db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,amendment_ref,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number")
           .gte("voted_at", `${from}T00:00:00Z`).order("voted_at", { ascending: false }).limit(500),
@@ -89,16 +93,20 @@ export default function Week() {
           .in("vote_id", votes.data.map((v) => v.vote_id)).in("bioguide_id", [...mine]);
         positions = data ?? [];
       }
-      setState({ status: "done", from, to, votes: votes.data, laws: laws.data, passed: passed.data, vetoed: vetoed.data, positions, myCommittees });
+      // Sponsors of the bills listed, named in one read.
+      const sponsorIds = [...new Set([...laws.data, ...passed.data].map((b) => b.sponsor_bioguide_id).filter(Boolean))];
+      const sp = sponsorIds.length ? (await db.from("member_directory").select("bioguide_id,name,chamber,state,district,party").in("bioguide_id", sponsorIds)).data ?? [] : [];
+      setState({ status: "done", from, to, votes: votes.data, laws: laws.data, passed: passed.data, vetoed: vetoed.data, positions, myCommittees, sponsors: new Map(sp.map((x) => [x.bioguide_id, x])) });
     })().catch(() => setState({ status: "error" }));
   }, [mine]);
 
 
   if (state.status === "error") return <main className="page"><h1>{tr("This week in Congress", "Esta semana en el Congreso")}</h1><p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p></main>;
   const loading = state.status === "loading";
-  const { votes = [], laws = [], passed = [], vetoed = [], positions = [], myCommittees = new Set() } = state;
+  const { votes = [], laws = [], passed = [], vetoed = [], positions = [], myCommittees = new Set(), sponsors = new Map() } = state;
   const shown = votes.filter((v) => allVotes || isFinal(v));
-  const billLink = (b) => <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{billLabel(b)}</Link>;
+  const billLink = (b) => <BillLink b={b} />;
+  const sponsorOf = (b) => { const p = sponsors.get(b.sponsor_bioguide_id); return p && <span className="fine item-meta">{tr("Sponsor", "Patrocinador")}: <MemberLink p={p} withTag /></span>; };
   const passedWhere = (b) => [b.passed_house_date >= state.from && b.passed_house_date <= state.to && tr(`House (${date(b.passed_house_date)})`, `Cámara (${date(b.passed_house_date)})`),
     b.passed_senate_date >= state.from && b.passed_senate_date <= state.to && tr(`Senate (${date(b.passed_senate_date)})`, `Senado (${date(b.passed_senate_date)})`)].filter(Boolean).join(tr(" and ", " y "));
 
@@ -176,6 +184,7 @@ export default function Week() {
                 <li key={`${b.bill_type}${b.number}`}>
                   {billLink(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
                   <span className="fine item-meta">{b.law_number} · {tr("signed", "firmado el")} {date(b.became_law_date)}</span>
+                  {sponsorOf(b)}
                   <PlainLead map={plain} bill={b} />
                 </li>
               ))}</ul>
@@ -191,6 +200,7 @@ export default function Week() {
                   <li key={`${b.bill_type}${b.number}`}>
                     {billLink(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
                     <span className="fine item-meta">{tr("passed the", "aprobado por:")} {passedWhere(b)}</span>
+                    {sponsorOf(b)}
                     <PlainLead map={plain} bill={b} />
                   </li>
                 ))}</ul>
@@ -204,7 +214,7 @@ export default function Week() {
                 <button type="button" aria-pressed={!allVotes} className={allVotes ? "" : "on"} onClick={() => setAllVotes(false)}>{tr(`Final votes (${finals})`, `Votos finales (${finals})`)}</button>
                 <button type="button" aria-pressed={allVotes} className={allVotes ? "on" : ""} onClick={() => setAllVotes(true)}>{tr(`All ${votes.length} votes`, `Los ${votes.length} votos`)}</button>
               </div>
-              {mine.size === 0 && <p className="fine"><Link to="/">{tr("Look up your address", "Busque su dirección")}</Link> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</p>}
+              {mine.size === 0 && <p className="fine"><Link to="/">{tr(...LINK.home)}</Link> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</p>}
               {shown.length === 0 ? <Empty>{tr("No final votes that week.", "No hay votos finales esa semana.")}</Empty> : (
                 <table className="vote-table">
                   <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Vote", "Votación")}</th><th>{tr("Result", "Resultado")}</th>{mine.size > 0 && <th>{tr("Your representatives", "Sus representantes")}</th>}</tr></thead>
@@ -215,10 +225,11 @@ export default function Week() {
                         <td className="vt-q">
                           <VoteMeaning v={v} />
                           <KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
+                          <VoteBreakdownToggle voteId={v.vote_id} showMine={false} />
                           <div className="fine">{v.bill_type ? billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }) : <LinkedText text={v.description} congress={congressOn(new Date(v.voted_at))} />}</div>
                         </td>
                         <td><VoteResult v={v} /><div className="fine">{v.yea_total}–{v.nay_total}</div></td>
-                        {mine.size > 0 && <td className="fine vt-q" data-label={tr("Your representatives:", "Sus representantes:")}>{positions.filter((p) => p.vote_id === v.vote_id).map((p) => <div key={p.bioguide_id}><Link to={`/member/${p.bioguide_id}`}>{p.name}</Link>: <Position v={v} position={p.position} /></div>)}</td>}
+                        {mine.size > 0 && <td className="fine vt-q" data-label={tr("Your representatives:", "Sus representantes:")}>{positions.filter((p) => p.vote_id === v.vote_id).map((p) => <div key={p.bioguide_id}><MemberLink p={p} />: <Position v={v} position={p.position} /></div>)}</td>}
                       </tr>
                     ))}
                   </tbody>
@@ -237,7 +248,7 @@ export default function Week() {
             <ul className="dots">
               {people.map((m) => (
                 <li key={m.bioguide_id}>
-                  <Link to={`/member/${m.bioguide_id}`}>{m.name}</Link> <PartyTag p={m} />
+                  <MemberLink p={m} withTag />
                   <span className="item-meta">{memberLine(m)}</span>
                 </li>
               ))}
@@ -250,7 +261,24 @@ export default function Week() {
           </p>
         </SectionCard>
       )}
+      <WeekRelated />
       <NotesList />
     </main>
+  );
+}
+
+// Where to go next: this week's bill, which has its own story page.
+function WeekRelated() {
+  const [pick, setPick] = useState(null);
+  useEffect(() => { loadCurrentPick().then((r) => setPick(r.current), () => {}); }, []);
+  if (!pick?.pick) return null;
+  const b = pick.pick.bill;
+  return (
+    <SectionCard title={tr("Related", "Relacionado")}>
+      <p>
+        <Link to="/bill-of-the-week">{tr(...LINK.billOfWeek)}</Link>: <Link to={storyPath(b)}><span lang="en">{b.short_title ?? b.title}</span></Link>{" "}
+        <span className="fine">{billLabel(b)} · {tr(`from the week of ${weekSpan(pick.week)}: it ${tierText(pick.pick)}`, `de la semana del ${weekSpan(pick.week)}: ${tierText(pick.pick)}`)}</span>
+      </p>
+    </SectionCard>
   );
 }
