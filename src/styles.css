@@ -439,9 +439,13 @@ h2.week-head { font-size: 1.4rem; margin-top: 44px; }
 .cal-count { align-self: flex-start; font-size: 0.78rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--text); color: var(--bg); }
 .cal-daylist { margin-top: 18px; }
 .cal-week-mobile { display: none; }
-@media (max-width: 640px) {
-  .cal-week { display: none; }
+/* The week's time grid needs room: a busy morning has eight meetings side by side. Below desktop width
+   (phones, large phones, tablets) the same week shows as a day-by-day list. */
+@media (max-width: 1000px) {
+  .cal-week, .cal-grid-note { display: none; }
   .cal-week-mobile { display: block; }
+}
+@media (max-width: 640px) {
   .cal-cell { min-height: 56px; padding: 4px; }
   .cal-count-label { display: none; }
 }

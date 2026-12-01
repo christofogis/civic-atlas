@@ -144,7 +144,7 @@ function WeekGrid({ start, mine, onGoTo }) {
           </div>
         ))}
       </div>}
-      {/* Phones: the same week as a day-by-day list (a time grid is unreadable that narrow). */}
+      {/* Below desktop width: the same week as a day-by-day list (a time grid is unreadable that narrow). */}
       <div className="cal-week-mobile">
         {days.filter((d) => rows.some((m) => m.day === d)).map((d) => (
           <div key={d}>
@@ -164,7 +164,7 @@ function WeekGrid({ start, mine, onGoTo }) {
           </div>
         ))}
       </div>
-      {rows.some((m) => m.min === 0) && <p className="fine">{tr("Some meetings have no time posted yet; they appear in the list view.", "Algunas reuniones aún no tienen hora publicada; aparecen en la vista de lista.")}</p>}
+      {rows.some((m) => m.min === 0) && <p className="fine cal-grid-note">{tr("Some meetings have no time posted yet; they appear in the list view.", "Algunas reuniones aún no tienen hora publicada; aparecen en la vista de lista.")}</p>}
     </>
   );
 }
