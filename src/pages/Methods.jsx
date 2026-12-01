@@ -410,7 +410,7 @@ export default function Methods() {
         attributed to its author ("Justice X wrote that…", "X also wrote that…"; "wrote" is the only verb), with the
         opinion's own characterizing words in quotation marks, and nothing about other justices or their opinions. The
         same instructions are used for every opinion and every justice; a program refuses other reporting verbs, rating
-        words, ideological and party labels, and any other justice's name. Same check and rewrite flow as above.
+        words, ideological and party labels, and any other justice's name. Same check and rewrite flow as above. A case page shows these summaries only when every opinion in the case has one that passed, so one side's opinion is never summarized while another's is not.
       </p>
       <p>
         <strong>Each justice's record.</strong> For each justice, counts of the opinions they wrote (by kind) and of each

@@ -139,6 +139,10 @@ if (isMain) {
       const byDocket = new Map();
       for (const r of parseOpinionList(html, url)) if (!byDocket.has(r.docket) || (r.list_number ?? 0) > (byDocket.get(r.docket).list_number ?? 0)) byDocket.set(r.docket, r);
       const rows = [...byDocket.values()];
+      // Guard against the site serving another term's list (seen once, Dec 1, 2026): every decision
+      // must fall in the term (October of the term year to the next October).
+      const outside = rows.filter((r) => r.decided < `${term}-10-01` || r.decided > `${term + 1}-10-15`);
+      if (outside.length > rows.length / 2) { console.log(`${url}: ${outside.length} of ${rows.length} rows are outside OT${term}; skipped this run`); t.skipped += rows.length; continue; }
       console.log(`OT${term}: ${rows.length} opinions listed`);
       t.listed += rows.length;
       for (const row of rows) {

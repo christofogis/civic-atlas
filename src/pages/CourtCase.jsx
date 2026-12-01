@@ -100,6 +100,9 @@ export default function CourtCase() {
   const { kase: c, opinions, positions, summary, opSummaries } = state;
   if (!c) return <main className="page"><h1>{tr("Case not found", "Caso no encontrado")}</h1><p><Link to="/court">{tr("All Supreme Court rulings", "Todos los fallos de la Corte Suprema")}</Link></p></main>;
   const split = splitLabel(c);
+  // Opinion summaries are shown only when every opinion in the case has one that passed its check,
+  // so one side's opinion is never summarized while another's is not.
+  const allSummarized = opinions.length > 0 && opinions.every((o) => opSummaries.has(o.seq));
   const order = [...roster.keys()];
   const sortedPos = [...positions].sort((a, b) => order.indexOf(a.justice) - order.indexOf(b.justice));
 
@@ -143,9 +146,10 @@ export default function CourtCase() {
         {c.opinion_line && <p className="fine">{c.per_curiam ? tr("Headings and noted votes as printed: ", "Encabezados y votos anotados, tal como se imprimieron: ") : tr("As the Court prints it: ", "Tal como lo imprime la Corte: ")}<span lang="en">“{c.opinion_line}”</span></p>}
         {opinions.length > 0 ? (
           <ol className="plain court-opinions">
-            {opinions.map((o) => <Opinion key={o.seq} op={o} sum={opSummaries.get(o.seq)} roster={roster} />)}
+            {opinions.map((o) => <Opinion key={o.seq} op={o} sum={allSummarized ? opSummaries.get(o.seq) : null} roster={roster} />)}
           </ol>
         ) : <p className="fine">{tr("The opinions could not be read from the PDF; see the PDF.", "No se pudieron leer las opiniones del PDF; vea el PDF.")}</p>}
+        {opinions.length > 0 && !allSummarized && opSummaries.size > 0 && <p className="fine">{tr("Short summaries of the opinions are shown only when every opinion in the case has one that passed its check; not all do yet.", "Los resúmenes breves de las opiniones se muestran solo cuando cada opinión del caso tiene uno que pasó su verificación; todavía no todas lo tienen.")}</p>}
       </section>
 
       <section className="section" aria-labelledby="pos-h">

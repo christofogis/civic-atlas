@@ -24,8 +24,8 @@ export const LOADED_EN = [
   /\bcorrect(?:ly)?\b/i, /\brightly\b/i, /\bwrongly\b/i, /\bmerely\b/i, /\bsimply\b/i,
 ];
 export const LOADED_ES = [
-  "hist[oó]ric[oa]s?", "trascendental(?:es)?", "emblem[aá]tic[oa]s?", "importantes?", "significativ[oa]s?", "polémic[oa]s?",
-  "controvertid[oa]s?", "contundentes?", "dur[oa]s?", "tajante(?:s|mente)?", "radical(?:es)?", "extrem[oa]s?",
+  "trascendental(?:es)?", "emblem[aá]tic[oa]s?", "importantes?", "significativ[oa]s?", "polémic[oa]s?",
+  "contundentes?", "dur[oa]s?", "tajante(?:s|mente)?", "radical(?:es)?", "extrem[oa]s?",
   "activistas?", "activismo", "conservador(?:a|es|as)?", "liberal(?:es)?", "progresistas?", "(?:bi|no )?partidist[ao]s?",
   "ideol[oó]gic[oa]s?", "republican[oa]s?", "dem[oó]cratas?", "sin precedentes", "peligros[oa]s?", "victorias?",
   "derrotas?", "reveses?", "claramente", "correctamente", "acertadamente",

@@ -422,7 +422,7 @@ export default function MethodsEs() {
         único verbo), con las palabras calificativas de la propia opinión entre comillas, y nada sobre otros magistrados
         o sus opiniones. Se usan las mismas instrucciones para cada opinión y cada magistrado; un programa rechaza otros
         verbos de atribución, palabras que califican, etiquetas ideológicas y de partido, y el nombre de cualquier otro
-        magistrado. El mismo proceso de verificación y reescritura de arriba.
+        magistrado. El mismo proceso de verificación y reescritura de arriba. La página de un caso muestra estos resúmenes solo cuando cada opinión del caso tiene uno que pasó, para que nunca se resuma la opinión de un lado y no la del otro.
       </p>
       <p>
         <strong>El historial de cada magistrado.</strong> Para cada magistrado, conteos de las opiniones que escribió (por

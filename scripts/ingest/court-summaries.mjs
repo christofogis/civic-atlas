@@ -59,7 +59,9 @@ Write four parts, in plain language, from the text you are given only:
 - "question": 1 or 2 sentences beginning "The question was" — the legal question the Court decided, in plain words.
 - "decision": 1 or 2 sentences beginning "The Court" — what the Court held, as the text states it (the "Held:" part of a syllabus).
 - "reasoning": 2 to 4 sentences, each beginning "The Court" (for example "The Court wrote that", "The Court said", "The Court concluded that") — the main steps of the Court's reasoning as the text states them, in order. Report them as the Court's; never as facts in your own voice, and never say whether they are right.
-- "next": 1 or 2 sentences — what happens to this case now, from the disposition the text states (for example "reversed and remanded"): what the Court did to the lower court's judgment and, if the case goes back, to which court, in plain words. Nothing about effects beyond the case.
+- "next": 1 or 2 sentences — what happens to this case now, using the words of the disposition the text states (for example "reversed and remanded", "affirmed", "application for stay granted") and explaining them in plain words: what the Court did to the lower court's judgment or order and, only if the disposition says the case is remanded, that it goes back to the lower court for further proceedings. Say nothing the disposition doesn't state. Nothing about effects beyond the case.
+- On an application (for example for a stay), the question is whether to grant the application, and the decision is the Court's ruling on it; keep the text's own qualifiers such as "likely".
+- "reasoning" has at most 4 sentences, each beginning "The Court"; choose the main steps rather than listing all of them.
 In all: 100 to 200 words (never fewer than 90 or more than 230).
 
 Words a program will refuse: any justice's name; "majority", "dissent", "concurrence", "justices"; a vote count; verbs that characterize or endorse (argued, claimed, contended, insisted, warned, explained, noted, emphasized, acknowledged, recognized, criticized, rejected outright...); rating words (landmark, historic, sweeping, major, significant, important, controversial, unprecedented, strongly, sharply, clearly, correctly, simply, merely) and ideological or party labels, unless inside quotation marks as the text's own words (a legal standard such as "important governmental objective" may be quoted). In "next", nothing about impact, consequences, what could or might or will likely happen beyond the case.
@@ -90,7 +92,8 @@ export const OP_SYSTEM = `You summarize one opinion in a United States Supreme C
 
 What to write:
 - 2 to 4 sentences, 60 to 100 words in all (never fewer than 50 or more than 110), reporting the main points the opinion makes, in the order it makes them: what it concludes and the main reasons it gives.
-- Every sentence is attributed to the author(s). The first sentence begins exactly with the English reference form you are given (for example "Justice Lee wrote that" or "Justice Lee wrote for the Court that"); each later sentence begins exactly with the later form you are given (for example "Lee also wrote that"). Use the verb "wrote" only; never "argued", "said", "claimed", "insisted", "warned", "explained", "noted", "emphasized", "criticized" or any other verb.
+- Every sentence is attributed to the author(s). The first sentence begins exactly with the English reference form you are given (for example "Justice Lee wrote that" or "Justice Lee wrote for the Court that"); EVERY later sentence begins exactly with the later form you are given (for example "Lee also wrote that") — never "She wrote", "He wrote", "Lee further wrote", "Lee added" or "The opinion". Use the verb "wrote" only; never "argued", "said", "claimed", "insisted", "warned", "explained", "noted", "stressed", "emphasized", "criticized" or any other verb.
+- Keep the opinion's own qualifiers and hedges ("often", "likely", "may", "in some cases", "at least") and the conditions it attaches; never state a hedged point as certain or a qualified rule as absolute. When the opinion adopts another opinion's reasons, report its conclusion without naming that opinion.
 - Report only what this opinion says. Leave out everything it says about other justices or their opinions (no "the majority", "the dissent", "the concurrence", "colleagues", "Justices", and no justice's name other than the author's), even when the opinion answers them; report instead what this opinion itself concludes and why.
 - Use the opinion's own terms. Words of the opinion that characterize something — a label for the ruling, for a party or group, a judgment, a prediction in vivid terms — go in quotation marks. Plain descriptions of the law and facts need no quotation marks.
 - Keep names, numbers, dates, statutes and citations exactly as printed.
@@ -99,7 +102,9 @@ Words a program will refuse outside quotation marks: any verb other than "wrote"
 
 ${NEUTRAL}
 
-Spanish: give a faithful Spanish version in neutral Latin American Spanish: the same sentences with the same content and nothing added, beginning with the Spanish reference form you are given and each later sentence with the later Spanish form. Put the Spanish rendering of quoted words in quotation marks too.
+Spanish: give a faithful Spanish version in neutral Latin American Spanish: the same sentences with the same content and nothing added, beginning with the Spanish reference form you are given and EVERY later sentence with the later Spanish form (never "Escribió que" alone or "Añadió"). Words in quotation marks in the English are in quotation marks in the Spanish, and nothing else is.
+
+Before replying, count the English words (60 to 100) and check that every sentence begins with the given forms.
 
 Reply with JSON only, no other text: {"summary_en": "...", "summary_es": "..."}`;
 
@@ -140,8 +145,8 @@ export function opinionPrompt(c, op, text, roster) {
   return [
     `Case: ${c.case_name}, No. ${c.docket}, October Term ${c.term}; decided ${c.decided}`,
     `This opinion: ${op.heading} (${KIND_LABEL[op.kind] ?? op.kind})`,
-    `English reference form: "${ref.en}" (later sentences: "${ref.enLater}")`,
-    `Spanish reference form: "${ref.es}" (later sentences: "${ref.esLater}")`,
+    `English reference form: "${ref.en}" (every later sentence begins: "${ref.enLater}")`,
+    `Spanish reference form: "${ref.es}" (every later sentence begins: "${ref.esLater}")`,
     "",
     "Opinion text:",
     text,
