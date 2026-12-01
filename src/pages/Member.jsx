@@ -278,12 +278,12 @@ function MoneyShares({ finance, bySize, chamber, home, medians }) {
       </p>
       <table className="money-shares">
         <caption className="visually-hidden">{tr(`Where the money came from, ${range}`, `De dónde vino el dinero, ${range}`)}</caption>
-        <thead><tr><th scope="col">{tr("From", "De")}</th><th scope="col">{tr("Amount", "Monto")}</th><th scope="col">{tr("Share", "Proporción")}</th><th scope="col">{chamberMedian}</th></tr></thead>
+        <thead><tr><th scope="col">{tr("From", "De")}</th><th scope="col">{tr("Amount and share", "Monto y proporción")}</th><th scope="col">{chamberMedian}</th></tr></thead>
         <tbody>
           {rows.map(([label, v, mk]) => (
-            <tr key={label}><th scope="row" className="row-head">{label}</th><td>{amt(v)}</td><td>{shareOf(v)}</td><td>{mk && med ? pctOrNone(med[mk]) : "—"}</td></tr>
+            <tr key={label}><th scope="row" className="row-head">{label}</th><td>{amt(v)}{v > 0 && r > 0 && <span className="fine share-line">{tr(`${shareOf(v)} of money raised`, `${shareOf(v)} de lo recaudado`)}</span>}</td><td>{mk && med ? pctOrNone(med[mk]) : "—"}</td></tr>
           ))}
-          <tr><th scope="row" className="row-head">{tr("Debts owed at end of period", "Deudas al cierre del período")}</th><td>{amt(g.debt)}</td><td>—</td><td>{med?.debt != null ? money(med.debt) : "—"}</td></tr>
+          <tr><th scope="row" className="row-head">{tr("Debts owed at end of period", "Deudas al cierre del período")}</th><td>{amt(g.debt)}</td><td>{med?.debt != null ? money(med.debt) : "—"}</td></tr>
         </tbody>
       </table>
       <p className="fine">

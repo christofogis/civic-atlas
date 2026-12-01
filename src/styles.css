@@ -1420,6 +1420,12 @@ main table.money-table { display: table; max-width: none; overflow: visible; fon
 .money-table .median-row th, .money-table .median-row td { background: var(--accent-soft); font-weight: 600; }
 .money-table .median-row th .fine { font-weight: 400; }
 .money-table button.sort { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: right; text-decoration: underline; text-underline-offset: 3px; }
-.money-shares td:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.money-shares td { text-align: right; font-variant-numeric: tabular-nums; }
+.money-shares thead th:nth-child(n+2) { text-align: right; }
 .money-table td.nowrap { white-space: nowrap; }
 .money-table thead th.num { white-space: normal; }
+/* Member page "Where the money came from": three columns so it fits a phone without scrolling. */
+main table.money-shares { display: table; overflow: visible; }
+.money-shares td { white-space: nowrap; vertical-align: top; }
+.money-shares .share-line { display: block; color: var(--muted); }
+.money-shares th.row-head { white-space: normal; }
