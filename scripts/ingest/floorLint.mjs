@@ -57,8 +57,14 @@ export const LOADED_ES = [
 ].map(es);
 
 // Reporting verbs other than "said" (English and Spanish), refused outside quotation marks.
-export const VERBS_EN = /\b(?:urg(?:e|es|ed|ing)|call(?:s|ed|ing)?\s+(?:it|them|him|her|this|that|these|those|the\s+\w+|for\s+(?:colleagues|members|senators|a\s+(?:yes|no)))|claim(?:s|ed|ing)?|argu(?:e|es|ed|ing)|warn(?:s|ed)?|insist(?:s|ed|ing)?|admit(?:s|ted|ting)?|slam(?:s|med|ming)?|blast(?:s|ed|ing)?|prais(?:e|es|ed|ing)|criticiz(?:e|es|ed|ing)|accus(?:e|es|ed|ing))\b/i;
-export const VERBS_ES = es("inst[oó]|insta|instaba|pidi[oó]|calific[oó]|llam[oó]|afirm[oó]|sostuvo|argument[oó]|advirti[oó]|insisti[oó]|admiti[oó]|critic[oó]|acus[oó]|elogi[oó]|arremeti[oó]|reclam[oó]");
+export const VERBS_EN = /\b(?:urg(?:e|es|ed|ing)|call(?:s|ed|ing)?\s+(?:it|them|him|her|this|that|these|those|the\s+\w+|for\s+(?:colleagues|members|senators|a\s+(?:yes|no)))|claim(?:s|ed|ing)?|argu(?:e|es|ed|ing)|warn(?:s|ed)?|insist(?:s|ed|ing)?|admit(?:s|ted|ting)?\s+that|slam(?:s|med|ming)?|blast(?:s|ed|ing)?|prais(?:e|es|ed|ing)|criticiz(?:e|es|ed|ing)|accus(?:e|es|ed|ing))\b/i;
+export const VERBS_ES = es("inst[oó]|insta|instaba|urge|urgi[oó]|pide|pidi[oó]|calific[oó]|llam[oó]|afirm[oó]|sostuvo|argument[oó]|advirti[oó]|insisti[oó]|admiti[oó]|critic[oó]|acus[oó]|elogi[oó]|arremeti[oó]|reclam[oó]");
+
+// The same rules in words, for the writer's instructions (so the writer is told exactly what the
+// code will refuse).
+export const LOADED_TERMS_TEXT = "illegal immigrant(s), illegal alien(s), alien(s), undocumented, extreme, radical, reckless, dangerous, fear-mongering, class warfare, socialist, MAGA, woke, giveaway, handout, scam, sham, Medicare/Medicaid/Social Security cuts or cuts to Medicare/Medicaid/Social Security, tax cuts (or breaks) for the rich/wealthy/billionaires, job-killing, common-sense/commonsense";
+export const LOADED_TERMS_TEXT_ES = "inmigrante(s) o extranjero(s) ilegal(es), indocumentado(s), extremo, radical, imprudente, peligroso, alarmismo, guerra de clases, socialista, MAGA, woke, dádiva, regalo, estafa, farsa, recortes a Medicare/Medicaid/Seguridad Social, recortes de impuestos para los ricos/millonarios, que destruye empleos, sentido común";
+export const VERBS_TEXT = "urge, call (\"called it\"), claim, argue, warn, insist, admit that, slam, blast, praise, criticize, accuse; in Spanish instar, pedir, calificar, llamar, afirmar, sostener, argumentar, advertir, insistir, admitir, criticar, acusar, elogiar, arremeter, reclamar";
 
 // Text with everything inside quotation marks blanked out ("...", “...”, «...»).
 export function unquoted(s) {

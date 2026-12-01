@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { parseCheck } from "./section-summaries.mjs";
 import { textHash } from "./floor-debates.mjs";
-import { lintSummary } from "./floorLint.mjs";
+import { lintSummary, LOADED_TERMS_TEXT, LOADED_TERMS_TEXT_ES, VERBS_TEXT } from "./floorLint.mjs";
 
 const args = process.argv.slice(2);
 const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
@@ -50,6 +50,10 @@ What to write:
 - Report only what the speaker said about this measure: what the speaker said it does or would do, whom the speaker said it would affect, and the reasons the speaker gave for supporting or opposing it. If the speaker said how they would vote or asked others to vote a certain way, you may include it, with "said" ("Rep. Lee said members should vote no"). Leave out anything the speaker said about other bills, other topics or their own other work.
 - Use the speaker's own terms. Words of the speaker's that characterize something go in quotation marks: a label for the measure, for people or groups (for example a term for immigrants, workers or the other party), a judgment, or a prediction in vivid terms. Plain descriptions (amounts, programs, agencies, what a provision does) need no quotation marks.
 - Keep numbers, amounts, dates and names exactly as the speaker stated them. Do not round, total, convert or correct them.
+
+Words a program will refuse outside quotation marks (the same list for every speaker):
+- Reporting verbs other than "said", anywhere in the summary, even inside a clause after "said": ${VERBS_TEXT}. Write "Lee also said members should vote no", never "Lee also said he urges a no vote" or "Lee urged". Also avoid "cited", "noted" and "called for".
+- Terms that characterize people, a measure or its effects: ${LOADED_TERMS_TEXT}. In Spanish: ${LOADED_TERMS_TEXT_ES}. If the speaker used one, either quote the speaker's exact word in quotation marks or describe the point without it.
 
 Neutrality:
 - Every claim is the speaker's. Never state a claim as fact in your own voice, and never say or suggest whether a claim is true, false, disputed or misleading.

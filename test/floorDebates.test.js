@@ -313,3 +313,10 @@ test("sides: D and R always; an Independent only when one made a statement", () 
   assert.deepEqual(sidesShown(["D", "I", "R"], { D: {}, R: {}, I: {} }), ["D", "I", "R"]);
   assert.deepEqual(sidesShown(["D", "R"], {}), ["D", "R"]);
 });
+
+test("lint: legal wording from a bill ('admitted to', 'calls for') is not mistaken for a reporting verb", () => {
+  const s = ok(`Sen. Lee said the bill covers people arrested for, charged with, or admitted to ${pad(20)}.`, `Lee also said the plan calls for ${pad(15)}.`);
+  assert.deepEqual(lintSummary(s, REF), []);
+  assert.match(lintSummary(ok(`Sen. Lee said ${pad(25)}.`, `Lee also said he admitted that ${pad(15)}.`), REF).join(), /admitted that/);
+  assert.match(lintSummary(ok(`Sen. Lee said ${pad(25)}.`, `Lee also said ${pad(20)}.`, "La senadora Lee dijo que sí.", "Lee también dijo que urge la derrota del proyecto."), REF).join(), /"urge"/);
+});
