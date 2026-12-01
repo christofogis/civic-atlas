@@ -9,7 +9,7 @@ import sys
 import time
 import urllib.request
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "pikepdf"], check=False)
+print(subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "pypdf"], capture_output=True, text=True).stderr[-800:])
 sys.path.insert(0, "scripts/ingest")
 from court_pdftext import text_of  # noqa: E402
 

@@ -8,45 +8,53 @@ characters from the glyph names instead, and then folds the ligature characters 
 Nothing else in the text changes; slip opinions (which have no such fonts) pass through as is.
 
   python3 scripts/ingest/court_pdftext.py IN.pdf OUT.txt    (prints how many fonts it fixed)
-Needs pikepdf (pip install pikepdf) and pdftotext (poppler-utils).
+Needs pypdf (pip install pypdf; pure Python) and pdftotext (poppler-utils).
 """
 import subprocess
 import sys
 import tempfile
 import unicodedata
 
-import pikepdf
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import ArrayObject, DictionaryObject, NameObject
 
 LIGATURES = {"/fi", "/fl", "/ff", "/ffi", "/ffl"}
 FOLD = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl"}
 
 
-def fix_fonts(pdf):
+def fix_fonts(writer):
     fixed = 0
     seen = set()
-    for page in pdf.pages:
-        fonts = page.obj.get("/Resources", {}).get("/Font", {})
-        for _, font in fonts.items():
-            if font.objgen in seen:
+    for page in writer.pages:
+        res = page.get("/Resources")
+        res = res.get_object() if res is not None else {}
+        fonts = res.get("/Font")
+        fonts = fonts.get_object() if fonts is not None else {}
+        for _, ref in fonts.items():
+            font = ref.get_object()
+            key = id(font)
+            if key in seen:
                 continue
-            seen.add(font.objgen)
+            seen.add(key)
             enc = font.get("/Encoding")
-            if not isinstance(enc, pikepdf.Dictionary):
+            enc = enc.get_object() if enc is not None else None
+            if not isinstance(enc, DictionaryObject):
                 continue
-            diffs = enc.get("/Differences", [])
-            names = {str(x) for x in diffs if isinstance(x, pikepdf.Name)}
+            diffs = enc.get("/Differences")
+            diffs = diffs.get_object() if diffs is not None else ArrayObject()
+            names = {str(x) for x in diffs if isinstance(x, NameObject)}
             if names & LIGATURES and "/ToUnicode" in font:
-                del font["/ToUnicode"]
+                del font[NameObject("/ToUnicode")]
                 fixed += 1
     return fixed
 
 
 def text_of(path):
-    with pikepdf.open(path) as pdf:
-        fixed = fix_fonts(pdf)
-        with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
-            pdf.save(tmp.name)
-            out = subprocess.run(["pdftotext", "-enc", "UTF-8", tmp.name, "-"], capture_output=True, text=True, check=True).stdout
+    writer = PdfWriter(clone_from=PdfReader(path))
+    fixed = fix_fonts(writer)
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
+        writer.write(tmp.name)
+        out = subprocess.run(["pdftotext", "-enc", "UTF-8", tmp.name, "-"], capture_output=True, text=True, check=True).stdout
     for k, v in FOLD.items():
         out = out.replace(k, v)
     return unicodedata.normalize("NFC", out), fixed
