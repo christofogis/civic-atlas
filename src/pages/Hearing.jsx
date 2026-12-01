@@ -8,6 +8,7 @@ import { itemsLabel } from "../lib/meetingLabels.js";
 import { meetingTime } from "../components/MeetingList.jsx";
 import CommitteeRoster from "../components/CommitteeRoster.jsx";
 import { tr } from "../lib/lang.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 const videoLabel = (url) => /youtube\.com|youtu\.be/.test(url) ? "Video (YouTube)"
   : /senate\.gov\/isvp/.test(url) ? tr("Video (Senate)", "Video (Senado)") : /congress\.gov\/event/.test(url) ? tr("Video and record (Congress.gov)", "Video y registro (Congress.gov)") : "Video";
@@ -69,15 +70,13 @@ export default function Hearing() {
       )}
 
       {m.videos.length > 0 && (
-        <section className="section">
-          <h2>{tr("Watch", "Ver")}</h2>
+        <SectionCard title={tr("Watch", "Ver")}>
           <ul className="plain">{m.videos.map((v) => <li key={v.url}><a href={v.url}>{videoLabel(v.url)}</a></li>)}</ul>
-        </section>
+        </SectionCard>
       )}
 
       {(m.witnesses.length > 0 || (m.chamber === "senate" && isHearing)) && (
-        <section className="section">
-          <h2>{tr("Witnesses", "Testigos")}</h2>
+        <SectionCard title={tr("Witnesses", "Testigos")}>
           {m.witnesses.length > 0 ? (
             <ul className="plain">
               {m.witnesses.map((w, i) => {
@@ -97,12 +96,11 @@ export default function Hearing() {
             </p>
           )}
           {m.witnesses.length > 0 && m.statements.length > 0 && <p className="fine">{tr("Biographies and disclosure forms are on the", "Las biografías y los formularios de divulgación están en la")} <a href={m.source_url}>{tr("Congress.gov page", "página de Congress.gov")}</a>.</p>}
-        </section>
+        </SectionCard>
       )}
 
       {(refs.length > 0 || m.nomination_refs.length > 0) && (
-        <section className="section">
-          <h2>{tr("On the agenda", "En la agenda")}</h2>
+        <SectionCard title={tr("On the agenda", "En la agenda")}>
           <ul className="plain">
             {refs.map((r) => {
               const b = billFor(r);
@@ -116,21 +114,20 @@ export default function Hearing() {
             })}
             {m.nomination_refs.length > 0 && <li>{tr("Nominations", "Nominaciones")}: {m.nomination_refs.join(", ")} (<Link to={`/nominations?congress=${m.congress}`}>{tr("Senate votes on nominations", "Votaciones del Senado sobre nominaciones")}</Link>)</li>}
           </ul>
-        </section>
+        </SectionCard>
       )}
 
       {/* The subcommittee's roster for a subcommittee meeting, otherwise the full committee's. */}
       <CommitteeRoster committeeIds={[...m.committee_ids.filter((c) => c.length > 4), ...m.committee_ids.filter((c) => c.length === 4)]} congress={m.congress} />
 
       {m.documents.length > 0 && (
-        <section className="section">
-          <h2>{tr("Documents", "Documentos")}</h2>
+        <SectionCard title={tr("Documents", "Documentos")}>
           <ul className="plain">
             {m.documents.map((d, i) => (
               <li key={i}>{d.url ? <a href={d.url}>{d.name ?? d.type ?? tr("Document", "Documento")}</a> : (d.name ?? d.type)}{d.type && d.name && d.type !== d.name && <span className="fine"> · {d.type}</span>}</li>
             ))}
           </ul>
-        </section>
+        </SectionCard>
       )}
 
       {m.has_transcript && <p>{tr("A printed transcript has been published; it's linked from the", "Se publicó una transcripción impresa; está enlazada desde la")} <a href={m.source_url}>{tr("Congress.gov page", "página de Congress.gov")}</a>.</p>}

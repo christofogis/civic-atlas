@@ -13,6 +13,7 @@ import { assembleBallot } from "../../lib/myBallot.js";
 import { electionNameEs } from "../../lib/measures.js";
 import { TERM_CALENDARS } from "../../lib/stateleg.js";
 import { VOTE_GOV } from "../../lib/firstVoter.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 // "Your 2028 ballot": every contest and statewide measure on the visitor's 2028 ballots, by election,
 // from the districts of their last lookup on this device (never an address, and nothing in the URL).
@@ -105,10 +106,9 @@ export default function MyBallot() {
             </section>
           ))}
           {ballot.notes.length > 0 && (
-            <section className="section">
-              <h2>{tr("Also for your address", "También para su dirección")}</h2>
+            <SectionCard title={tr("Also for your address", "También para su dirección")}>
               <ul className="plain">{ballot.notes.map((n, i) => <li key={i}><Note n={n} /></li>)}</ul>
-            </section>
+            </SectionCard>
           )}
         </>
       )}
@@ -123,19 +123,17 @@ export default function MyBallot() {
 function Deadlines({ ballot, official, county }) {
   if (!ballot.california || !official) {
     return (
-      <section className="section ballot-deadlines">
-        <h2>{tr("Deadlines", "Fechas límite")}</h2>
+      <SectionCard className="ballot-deadlines" title={tr("Deadlines", "Fechas límite")}>
         <p>{tr(`Registration deadlines, voting by mail and early voting are set by each state. vote.gov links to ${stateName(ballot.state)}'s official election office.`, `Las fechas de inscripción, el voto por correo y la votación anticipada los fija cada estado. vote.gov enlaza a la oficina electoral oficial de ${stateName(ballot.state)}.`)}</p>
         <p><a className="button-primary" href={getLang() === "es" ? VOTE_GOV.es : VOTE_GOV.en}>{tr("Register or check your state's rules at vote.gov", "Inscríbase o consulte las reglas de su estado en vote.gov")}</a></p>
-      </section>
+      </SectionCard>
     );
   }
   const mine = (x) => !x.county || x.county === county;
   const ROWS = [["registration_deadline", "Registration deadline", "Fecha límite de inscripción"], ["vote_by_mail_mailing", "Vote-by-mail ballots mailed", "Envío de boletas de voto por correo"], ["early_voting", "Early voting", "Votación anticipada"]];
   const dateText = (v) => (v ? <>{v.until ? `${date(v.date)}–${date(v.until)}` : date(v.date)} (<a href={v.source}>{tr("source", "fuente")}</a>)</> : <span className="ballot-unpublished">{tr("not published yet", "aún no publicada")}</span>);
   return (
-    <section className="section ballot-deadlines" aria-labelledby="deadlines-head">
-      <h2 id="deadlines-head">{tr("Deadlines and how to vote", "Fechas límite y cómo votar")}</h2>
+    <SectionCard className="ballot-deadlines" id="deadlines-head" title={tr("Deadlines and how to vote", "Fechas límite y cómo votar")}>
       {ballot.elections.every((e) => ROWS.every(([k]) => !official.dates?.[e.date]?.[k])) ? (
         <p>{tr(`Registration deadline, when vote-by-mail ballots are mailed, and early voting dates, for ${ballot.elections.map((e) => date(e.date)).join(tr(" and ", " y "))}: `, `Fecha límite de inscripción, envío de las boletas de voto por correo y fechas de votación anticipada, para el ${ballot.elections.map((e) => date(e.date)).join(" y el ")}: `)}<span className="ballot-unpublished">{tr("not published yet", "aún no publicadas")}</span>.</p>
       ) : (
@@ -155,7 +153,7 @@ function Deadlines({ ballot, official, county }) {
         {official.rules.filter(mine).map((r) => <li key={r.id}>{tr(r.en, r.es)} <a href={r.source} className="fine">({tr(r.source_title, r.source_title_es)})</a></li>)}
       </ul>
       <p className="ballot-links">{official.links.filter(mine).map((l, i) => <span key={l.id}>{i ? " · " : ""}<a href={(getLang() === "es" && l.url_es) || l.url}>{tr(l.en, l.es)}</a></span>)}</p>
-    </section>
+    </SectionCard>
   );
 }
 

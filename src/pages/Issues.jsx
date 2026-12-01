@@ -16,6 +16,7 @@ import { billTrack, trackShort } from "../../lib/billTrack.js";
 import { congressOn } from "../../lib/congress.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import { Disclosure } from "../components/Fold.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 const STAGE = "congress,bill_type,number,title,short_title,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
 const LIST = 5;
@@ -114,8 +115,7 @@ function IssueSection({ issue, mine }) {
   const line = state.status === "done" ? summaryLine(state.counts) : null;
 
   return (
-    <section className="section issue-section">
-      <h2>{tr(issue.en, issue.es)}</h2>
+    <SectionCard className="issue-section" title={tr(issue.en, issue.es)}>
       <p className="fine">{tr("Official topic: ", "Tema oficial: ")}{issue.areas.map((a, i) => <span key={a}>{i > 0 && ", "}<Link to={`/topic/${topicSlug(a)}`}>{areaName(a)}</Link></span>)}</p>
       {state.status === "loading" && <p>{tr("Loading…", "Cargando…")}</p>}
       {state.status === "error" && <p className="notice">{tr("Couldn't load this issue right now.", "No se pudo cargar este tema en este momento.")}</p>}
@@ -175,6 +175,6 @@ function IssueSection({ issue, mine }) {
           <Link key={a} to={`/topic/${topicSlug(a)}`}>{issue.areas.length > 1 ? tr(`See everything on ${areaName(a)} →`, `Ver todo sobre ${areaName(a)} →`) : tr("See everything on this topic →", "Ver todo sobre este tema →")}</Link>
         ))}
       </p>
-    </section>
+    </SectionCard>
   );
 }

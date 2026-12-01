@@ -627,7 +627,7 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .budget-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
 .budget-figures > div { display: flex; flex-direction: column; gap: 0.2rem; border-top: 2px solid var(--text); padding-top: 0.5rem; }
 .budget-figures .fig { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.budget section { margin: 2rem 0; }
+.budget section:not(.sec-card) { margin: 2rem 0; }
 .hbars { list-style: none; padding: 0; margin: 0.5rem 0; }
 .hbars li { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr minmax(9rem, auto); gap: 0.25rem 0.75rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
 .hbar-track { display: block; height: 0.9rem; }
@@ -642,7 +642,7 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .legend .swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; margin: 0 0.3rem 0 0.8rem; vertical-align: -1px; }
 .legend .swatch:first-child { margin-left: 0; }
 
-.meetings-block { margin: 1.5rem 0; }
+.meetings-block:not(.sec-card) { margin: 1.5rem 0; }
 .local-meetings { margin: 0.5rem 0 1rem; }
 .local-meetings ul { margin: 0.25rem 0; }
 

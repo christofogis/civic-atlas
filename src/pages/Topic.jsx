@@ -11,6 +11,7 @@ import Clamp from "../components/Clamp.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 const CURRENT = congressOn();
 const BILL = "congress,bill_type,number,title,short_title,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
@@ -68,15 +69,13 @@ export default function Topic() {
           </p>
           <p><Link to={`/bills?congress=${congress}&issue=${encodeURIComponent(area)}`}>{tr("Browse every bill on this topic →", "Ver todos los proyectos sobre este tema →")}</Link></p>
 
-          <section className="section">
-            <h2>{tr("Became law", "Se convirtieron en ley")}</h2>
+          <SectionCard title={tr("Became law", "Se convirtieron en ley")}>
             {state.laws.length === 0 ? <p>{tr("None yet.", "Ninguno todavía.")}</p> : (
               <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.law_number}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{b.short_title ?? b.title}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
             )}
-          </section>
+          </SectionCard>
 
-          <section className="section">
-            <h2>{tr("Passed one chamber or more, not yet law", "Aprobados por una o más cámaras, todavía no son ley")}</h2>
+          <SectionCard title={tr("Passed one chamber or more, not yet law", "Aprobados por una o más cámaras, todavía no son ley")}>
             {state.passed.length === 0 ? <p>{tr("None.", "Ninguno.")}</p> : (
               <ul className="plain">{state.passed.map((b) => (
                 <li key={b.number + b.bill_type} className="item">{link(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
@@ -85,18 +84,16 @@ export default function Topic() {
               ))}</ul>
             )}
             {state.passed.length === 50 && <p className="fine">{tr("Showing the 50 with the most recent action.", "Se muestran los 50 con la acción más reciente.")}</p>}
-          </section>
+          </SectionCard>
 
-          <section className="section">
-            <h2>{tr("Bills the most organizations lobbied on", "Proyectos con más organizaciones haciendo cabildeo")}</h2>
+          <SectionCard title={tr("Bills the most organizations lobbied on", "Proyectos con más organizaciones haciendo cabildeo")}>
             {state.lobbied.length === 0 ? <p>{tr("No lobbying reports name bills on this topic yet.", "Ningún informe de cabildeo menciona todavía proyectos sobre este tema.")}</p> : (
               <ul className="bare items">{state.lobbied.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.lobbying_clients.toLocaleString()} {tr("organizations", "organizaciones")}</span></span><Clamp lines={2}>{b.short_title ?? b.title}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
             )}
             <p className="fine">{tr("From LD-2 lobbying reports that name the bill. A listing doesn't say whether the organization supported or opposed it. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "De informes de cabildeo LD-2 que mencionan el proyecto. La mención no dice si la organización lo apoyaba o se oponía. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")}</p>
-          </section>
+          </SectionCard>
 
-          <section className="section">
-            <h2>{tr("Recent roll-call votes", "Votaciones nominales recientes")}</h2>
+          <SectionCard title={tr("Recent roll-call votes", "Votaciones nominales recientes")}>
             {state.votes.length === 0 ? <p>{tr("None recorded.", "Ninguna registrada.")}</p> : (
               <table>
                 <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Vote", "Votación")}</th><th>{tr("Result", "Resultado")}</th></tr></thead>
@@ -112,7 +109,7 @@ export default function Topic() {
                 </tbody>
               </table>
             )}
-          </section>
+          </SectionCard>
         </>
       )}
       <NotesList />

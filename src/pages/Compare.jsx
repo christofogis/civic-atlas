@@ -10,6 +10,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const pct = (n, d) => (d ? `${Math.round((1000 * n) / d) / 10}%` : "—");
@@ -85,8 +86,7 @@ export default function Compare() {
           ? <p className="notice">{tr("These two members haven't voted on any of the same roll calls since 2023. Members can only be compared within the same chamber.", "Estos dos miembros no han votado en las mismas votaciones desde 2023. Solo se pueden comparar miembros de la misma cámara.")}</p>
           : (
             <>
-              <section className="section">
-                <h2>{ma?.name} {tr("and", "y")} {mb?.name}</h2>
+              <SectionCard title={<>{ma?.name} {tr("and", "y")} {mb?.name}</>}>
                 <table>
                   <thead><tr><th>{tr("Congress", "Congreso")}</th><th>{tr("Both voted Yea or Nay", "Ambos votaron sí o no")}</th><th>{tr("Same vote", "Mismo voto")}</th><th>{tr("Different vote", "Voto distinto")}</th></tr></thead>
                   <tbody>
@@ -104,9 +104,8 @@ export default function Compare() {
                   {tr("Counts every roll call where both voted Yea or Nay, including procedural votes. Votes where either was absent or voted Present aren't counted.", "Cuenta cada votación en que ambos votaron sí (Yea) o no (Nay), incluidas las de procedimiento. No se cuentan las votaciones en que alguno estuvo ausente o votó Present.")}{" "}
                   <Link to="/methods#compare">{tr("More on this comparison", "Más sobre esta comparación")}</Link>.
                 </p>
-              </section>
-              <section className="section">
-                <h2>{tr("Votes where they differed", "Votaciones en que votaron distinto")}</h2>
+              </SectionCard>
+              <SectionCard title={tr("Votes where they differed", "Votaciones en que votaron distinto")}>
                 {result.differed.length === 0 ? <p>{tr("None.", "Ninguna.")}</p> : (
                   <>
                     <table className="vote-table">
@@ -144,7 +143,7 @@ export default function Compare() {
                     {result.differed.length === 500 && <p className="fine">{tr("Showing the 500 most recent.", "Se muestran las 500 más recientes.")}</p>}
                   </>
                 )}
-              </section>
+              </SectionCard>
             </>
           )
       )}

@@ -9,6 +9,7 @@ import { partyClass } from "../components/PartyTag.jsx";
 import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { OfficeFacts } from "../components/OfficeLine.jsx";
 import LevelsDiagram from "../components/LevelsDiagram.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Who does what: every office a resident can vote for, compared (how many, term, chosen by, what
 // they decide), from src/lib/offices.js with each row's sources. With a lookup remembered on this
@@ -109,25 +110,22 @@ export default function WhoDoesWhat() {
 
       <LevelsDiagram mine={diagramMine} stateLabel={stateName(st)} />
 
-      <section aria-labelledby="wdw-federal">
-        <h2 id="wdw-federal">{t("Federal", "Federal")}</h2>
+      <SectionCard id="wdw-federal" title={t("Federal", "Federal")}>
         <OfficeTable keys={LEVEL_ROWS.federal} place={place} mine={mine} caption={t("Federal offices", "Cargos federales")} />
         <p className="fine">{t("The federal rows come from the U.S. Constitution; ", "Las filas federales vienen de la Constitución de EE. UU.; ")}<Link to="/constitution">{t("read its full text", "lea su texto completo")}</Link>.</p>
         <p className="fine">{t("Washington, D.C., and five territories elect a delegate or resident commissioner to the House instead of a representative.", "Washington D.C. y cinco territorios eligen un delegado o comisionado residente en la Cámara en lugar de un representante.")} {[officeInfo("delegate").sources[0], officeInfo("resident_commissioner").sources[0]].map((s, i) => <span key={s.url}>{i ? " · " : ""}<a href={s.url} rel="noopener">{t(...s.label)}</a></span>)}</p>
-      </section>
+      </SectionCard>
 
-      <section aria-labelledby="wdw-state-h">
-        <h2 id="wdw-state-h">{t(`State: ${stateName(st)}`, `Estatal: ${stateName(st)}`)}</h2>
+      <SectionCard id="wdw-state-h" title={t(`State: ${stateName(st)}`, `Estatal: ${stateName(st)}`)}>
         {!isCA && (
           <p className="notice">{t(`Civic Atlas has checked the details of state offices for California only so far. The rows below use wording that holds in every state; ${stateName(st)}'s constitution and laws set its numbers and terms. `,
             `Civic Atlas ha verificado los detalles de los cargos estatales solo para California por ahora. Las filas siguientes usan una redacción válida en todos los estados; la constitución y las leyes de ${stateName(st)} fijan sus cifras y períodos. `)}
             {legislatureLinks(st).map((s, i) => <span key={s.url}>{i ? " · " : ""}<a href={s.url} rel="noopener">{t(...s.label)}</a></span>)}</p>
         )}
         <OfficeTable keys={isCA ? LEVEL_ROWS.stateCA : LEVEL_ROWS.stateGeneric} place={place} mine={mine} caption={t("State offices", "Cargos estatales")} />
-      </section>
+      </SectionCard>
 
-      <section aria-labelledby="wdw-local">
-        <h2 id="wdw-local">{t("County and city", "Condado y ciudad")}</h2>
+      <SectionCard id="wdw-local" title={t("County and city", "Condado y ciudad")}>
         {isCA ? (
           <>
             <h3>{t("Orange County", "Condado de Orange")}</h3>
@@ -141,10 +139,9 @@ export default function WhoDoesWhat() {
         ) : (
           <p>{t("County and city offices are on Civic Atlas for Orange County, California only, so far.", "Por ahora, los cargos de condado y ciudad están en Civic Atlas solo para el Condado de Orange, California.")}</p>
         )}
-      </section>
+      </SectionCard>
 
-      <section aria-labelledby="wdw-senators">
-        <h2 id="wdw-senators">{t("Same title, different government: U.S. senator vs. state senator", "Mismo título, otro gobierno: senador de EE. UU. y senador estatal")}</h2>
+      <SectionCard id="wdw-senators" title={t("Same title, different government: U.S. senator vs. state senator", "Mismo título, otro gobierno: senador de EE. UU. y senador estatal")}>
         <p>{t("Both are called senators. A U.S. senator is a member of Congress and votes on federal laws for the whole state. A state senator is a member of the state legislature and votes on state laws for one district.",
           "Ambos se llaman senadores. Un senador de EE. UU. es miembro del Congreso y vota las leyes federales por todo el estado. Un senador estatal es miembro de la legislatura estatal y vota las leyes estatales por un distrito.")}</p>
         <div className="senator-compare">
@@ -157,7 +154,7 @@ export default function WhoDoesWhat() {
             </div>
           ))}
         </div>
-      </section>
+      </SectionCard>
 
       <p className="fine">{t("How these explanations are written and checked: ", "Cómo se redactan y verifican estas explicaciones: ")}<Link to="/methods#offices">{t("How this site works", "Cómo funciona este sitio")}</Link>. <Link to="/government">{t("The three branches of the federal government", "Los tres poderes del gobierno federal")}</Link>. <Link to="/constitution">{t("The full text of the U.S. Constitution", "El texto completo de la Constitución de EE. UU.")}</Link>.</p>
     </main>

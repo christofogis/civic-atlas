@@ -4,6 +4,7 @@ import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { Disclosure } from "../components/Fold.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Federal money in and out, from the Treasury's Monthly Treasury Statement (Table 9) and Debt to
 // the Penny, built monthly into /data/budget.json by scripts/data/budget.mjs. Category names are
@@ -502,20 +503,17 @@ export default function Budget() {
       </div>
 
       <div className="budget-two">
-      <section>
-        <h2>{tr("Where the money went", "En qué se gastó")}<Ref id="functions" /></h2>
+      <SectionCard title={<>{tr("Where the money went", "En qué se gastó")}<Ref id="functions" /></>}>
         <Bars rows={outlayGroups(year)} perHundred total={year.outlays_total} color={OUT} last="Everything else" />
-      </section>
+      </SectionCard>
 
-      <section>
-        <h2>{tr("Where the money came from", "De dónde vino el dinero")}<Ref id="payroll" /></h2>
+      <SectionCard title={<>{tr("Where the money came from", "De dónde vino el dinero")}<Ref id="payroll" /></>}>
         <Bars rows={year.receipts.map((r) => (r.parts ? { ...r, children: r.parts } : r))} perHundred total={year.receipts_total} color={IN} />
-      </section>
+      </SectionCard>
 
       </div>
 
-      <section>
-        <h2>{tr("Year by year", "Año por año")}</h2>
+      <SectionCard title={tr("Year by year", "Año por año")}>
         <h3>{tr("Spending by category", "Gasto por categoría")}</h3>
         <Stacked years={data.years} />
         <h3>{tr("Receipts and spending", "Ingresos y gasto")}</h3>
@@ -531,27 +529,24 @@ export default function Budget() {
             </tbody>
           </table>
         </Disclosure>
-      </section>
+      </SectionCard>
 
       {history && (
-        <section>
-          <h2>{tr(`Surplus or deficit since ${history.years[0].fiscal_year}`, `Superávit o déficit desde ${history.years[0].fiscal_year}`)}<Ref id="omb" /></h2>
+        <SectionCard title={<>{tr(`Surplus or deficit since ${history.years[0].fiscal_year}`, `Superávit o déficit desde ${history.years[0].fiscal_year}`)}<Ref id="omb" /></>}>
           <History data={history} control={control} />
-        </section>
+        </SectionCard>
       )}
 
       <div className="budget-two">
-      <section>
-        <h2>{tr("Debt", "Deuda")}</h2>
+      <SectionCard title={tr("Debt", "Deuda")}>
         <p>
           {tr(`Total public debt outstanding on ${date(debt.latest.record_date)}: ${T(debt.latest.total)}. Of that, ${T(debt.latest.held_by_public)} is held by the public (investors, including foreign governments and the Federal Reserve) and ${T(debt.latest.intragovernmental)} is owed to government accounts such as the Social Security trust funds.`,
             `Deuda pública total al ${date(debt.latest.record_date)}: ${T(debt.latest.total)}. De esa cantidad, ${T(debt.latest.held_by_public)} está en manos del público (inversionistas, incluidos gobiernos extranjeros y la Reserva Federal) y ${T(debt.latest.intragovernmental)} se debe a cuentas del gobierno como los fondos fiduciarios del Seguro Social.`)}
         </p>
-      </section>
+      </SectionCard>
 
       {current && (
-        <section>
-          <h2>{tr(`This fiscal year so far (FY${current.fiscal_year})`, `Este año fiscal hasta ahora (AF${current.fiscal_year})`)}</h2>
+        <SectionCard title={tr(`This fiscal year so far (FY${current.fiscal_year})`, `Este año fiscal hasta ahora (AF${current.fiscal_year})`)}>
           <p>
             {tr(`Through ${date(current.record_date)}: receipts ${B(current.receipts_total)}, outlays ${B(current.outlays_total)}.`,
               `Hasta el ${date(current.record_date)}: ingresos ${B(current.receipts_total)}, gastos ${B(current.outlays_total)}.`)}
@@ -559,7 +554,7 @@ export default function Budget() {
               ` Los mismos meses un año antes: ingresos ${B(current.prior_same_period.receipts_total)}, gastos ${B(current.prior_same_period.outlays_total)}.`)}
           </p>
           <p className="fine">{tr("Monthly figures swing with tax deadlines and payment timing, so part of a year doesn't predict the whole year.", "Las cifras mensuales varían según las fechas de impuestos y de pagos, así que una parte del año no predice el año completo.")}</p>
-        </section>
+        </SectionCard>
       )}
       </div>
 

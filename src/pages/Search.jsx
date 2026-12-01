@@ -9,6 +9,7 @@ import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 const BILL_COLUMNS = "congress,bill_type,number,title,short_title,latest_action_date,policy_area,sponsor_name";
 
@@ -65,8 +66,7 @@ export default function Search() {
       {state.status === "error" && <p className="notice">{tr("Search isn't working right now. Try again shortly.", "La búsqueda no funciona en este momento. Inténtelo de nuevo en un momento.")}</p>}
       {state.status === "done" && (
         <>
-          <section className="section">
-            <h2>{tr("Members", "Miembros")}</h2>
+          <SectionCard title={tr("Members", "Miembros")}>
             {state.members.length === 0 ? <p className="fine">{tr("No members match.", "Ningún miembro coincide.")}</p> : (
               <ul className="plain">
                 {state.members.map((m) => (
@@ -77,9 +77,8 @@ export default function Search() {
                 ))}
               </ul>
             )}
-          </section>
-          <section className="section">
-            <h2>{tr("Bills", "Proyectos de ley")}</h2>
+          </SectionCard>
+          <SectionCard title={tr("Bills", "Proyectos de ley")}>
             {state.bills.length === 0 ? <p className="fine">{state.byNumber ? tr("No bills match that number since the 118th Congress (2023).", "Ningún proyecto coincide con ese número desde el 118.º Congreso (2023).") : tr("No bills match.", "Ningún proyecto coincide.")}</p> : (
               <ul className="plain">
                 {state.bills.map((b) => (
@@ -93,7 +92,7 @@ export default function Search() {
               </ul>
             )}
             {!state.byNumber && state.bills.length === 30 && <p className="fine">{tr("Showing the 30 with the most recent action. Add words to narrow the search.", "Se muestran los 30 con la acción más reciente. Agregue palabras para afinar la búsqueda.")}</p>}
-          </section>
+          </SectionCard>
         </>
       )}
     </main>

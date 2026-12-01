@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { STATE_NAMES, stateName, money, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 // "PADILLA, ALEX" -> "Alex Padilla"; the name as filed is kept in the FEC link's title.
 export function displayName(filed) {
@@ -77,16 +78,14 @@ export default function Elections() {
           {state && (
             <>
               {senate.length > 0 && (
-                <section className="section">
-                  <h2>{tr("Senate", "Senado")}</h2>
+                <SectionCard title={tr("Senate", "Senado")}>
                   <CandidateTable list={senate} />
-                </section>
+                </SectionCard>
               )}
               {districts.map((d) => (
-                <section className="section" key={d}>
-                  <h2>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</h2>
+                <SectionCard key={d} title={<>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</>}>
                   <CandidateTable list={here.filter((r) => r.office === "H" && r.district === d)} />
-                </section>
+                </SectionCard>
               ))}
               {here.length === 0 && <p>{tr(`No candidates have filed in ${stateName(state)} yet.`, `Todavía no se ha inscrito ningún candidato en ${stateName(state)}.`)}</p>}
             </>

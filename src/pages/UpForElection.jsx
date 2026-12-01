@@ -16,6 +16,7 @@ import { byElection, electionNameEs } from "../../lib/measures.js";
 import { shareOn, pctText } from "../../lib/electionResults.js";
 import { ballotOutcome, outcomeKnownFor, generalElectionDate, nextElectionYear, onBallot, senateClassFor, isGubernatorialYear, localOnBallot, yearOfLabel } from "../../lib/upForElection.js";
 import { Disclosure } from "../components/Fold.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Which seats are on the ballot in a given general-election year, and who holds each one now.
 // Worked out from term end dates, not from who is running: a seat on the ballot may have no
@@ -160,8 +161,7 @@ export default function UpForElection() {
       {seats === false ? <p className="notice">{tr("Couldn't load seats right now.", "No se pudieron cargar los escaños en este momento.")}</p> : !seats ? <p>{tr("Loading…", "Cargando…")}</p> : (
         <>
           {(yours.length > 0 || my.get("st")) && (
-            <section className="section" id="yours">
-              <h2>{tr("Your members of Congress", "Sus miembros del Congreso")}</h2>
+            <SectionCard id="yours" title={tr("Your members of Congress", "Sus miembros del Congreso")}>
               {yours.length > 0 && <ul className="plain">{yours.map((x) => <li key={x.bioguide_id}>{seatLabel(x)}: <Holder x={x} /></li>)}</ul>}
               {/* Every House seat is on every ballot; before the new Congress the holder isn't known yet. */}
               {my.get("cd") && house.length === 0 && (
@@ -173,7 +173,7 @@ export default function UpForElection() {
                 {my.get("co") === "ca-orange" && local && (supervisors.length > 0 || councils.length > 0) && <><a href="#orange-county">{tr("Orange County", "Condado de Orange")}</a>{" · "}</>}
                 <Link to="/first-time-voter">{tr("How to register", "Cómo inscribirse")}</Link>
               </p>
-            </section>
+            </SectionCard>
           )}
 
           {!my.get("st") && yours.length === 0 && (
@@ -183,15 +183,13 @@ export default function UpForElection() {
           )}
 
           {year % 4 === 0 && (
-            <section className="section">
-              <h2>{tr("President and Vice President", "Presidente y Vicepresidente")}</h2>
+            <SectionCard title={tr("President and Vice President", "Presidente y Vicepresidente")}>
               <p>{tr(`Elected every four years, in this election. The new term begins on January 20, ${year + 1} `, `Se eligen cada cuatro años, en esta elección. El nuevo período comienza el 20 de enero de ${year + 1} `)}
                 (<a href="https://constitution.congress.gov/constitution/amendment-20/">{tr("20th Amendment", "Enmienda 20")}</a>).</p>
-            </section>
+            </SectionCard>
           )}
 
-          <section className="section">
-            <h2>{tr(`U.S. Senate: ${senate.length} seats`, `Senado de EE. UU.: ${senate.length} escaños`)}</h2>
+          <SectionCard title={tr(`U.S. Senate: ${senate.length} seats`, `Senado de EE. UU.: ${senate.length} escaños`)}>
             <p className="fine">{tr(`Senators serve six-year terms; about a third of the seats (class ${senateClassFor(year)}) are on each ballot. A seat filled by appointment can also be on the ballot in a special election.`, `Los senadores tienen períodos de seis años; cerca de un tercio de los escaños (clase ${senateClassFor(year)}) está en cada boleta. Un escaño ocupado por designación también puede estar en la boleta en una elección especial.`)}</p>
             {senate.length === 0 ? <p>{tr("No current senator's term ends after this election. The seats will be listed once the senators elected before it take office.", "El período de ningún senador actual termina después de esta elección. Los escaños se mostrarán cuando asuman los senadores elegidos antes.")}</p> : (
               <>
@@ -210,10 +208,9 @@ export default function UpForElection() {
               </>
             )}
             <p className="fine"><Link to="/elections">{tr("Candidates who have filed with the FEC", "Candidatos inscritos ante la FEC")}</Link></p>
-          </section>
+          </SectionCard>
 
-          <section className="section">
-            <h2>{tr("U.S. House: every seat", "Cámara de EE. UU.: todos los escaños")}</h2>
+          <SectionCard title={tr("U.S. House: every seat", "Cámara de EE. UU.: todos los escaños")}>
             <p className="fine">{tr("All 435 House seats and the delegates' seats are on the ballot every two years.", "Los 435 escaños de la Cámara y los de los delegados están en la boleta cada dos años.")}</p>
             {house.length === 0 ? (
               <p>{tr(`The members whose seats are on the ${year} ballot haven't taken office yet. They'll be listed here once the new Congress begins.`, `Los miembros cuyos escaños estarán en la boleta de ${year} aún no asumen el cargo. Se mostrarán aquí cuando comience el nuevo Congreso.`)}</p>
@@ -228,10 +225,9 @@ export default function UpForElection() {
                 <ul className="plain">{houseShown.map((x) => <li key={x.bioguide_id}>{seatLabel(x)}: <Holder x={x} />{results && fecIds && shareOn(fecIds.get(x.bioguide_id), results, generalElectionDate(year), "H") && <> · <Share x={x} /></>}{outcomeKnown && <> · <Outcome x={x} /></>}</li>)}</ul>
               </>
             )}
-          </section>
+          </SectionCard>
 
-          <section className="section" id="california">
-            <h2>{tr("California", "California")}</h2>
+          <SectionCard id="california" title={tr("California", "California")}>
             <ul className="plain">
               {isGubernatorialYear(year) && <li>{tr("Governor, Lieutenant Governor, Attorney General, Secretary of State, Controller, Treasurer, Insurance Commissioner, Superintendent of Public Instruction, and the Board of Equalization: four-year terms, elected in these years.", "Gobernador(a), Vicegobernador(a), Procurador(a) General, Secretario(a) de Estado, Contralor(a), Tesorero(a), Comisionado(a) de Seguros, Superintendente de Instrucción Pública y la Junta de Igualación: períodos de cuatro años, elegidos en estos años.")}</li>}
               <li>{tr("State Assembly: all 80 seats, every two years.", "Asamblea estatal: los 80 escaños, cada dos años.")}</li>
@@ -241,11 +237,10 @@ export default function UpForElection() {
             </ul>
             {measures && <CaMeasures groups={byElection(measures).filter((e) => e.date.startsWith(`${year}-`))} />}
             {caResults && caResults.election.startsWith(`${year}-`) && <CaResultsBlock data={caResults} />}
-          </section>
+          </SectionCard>
 
           {local && (supervisors.length > 0 || councils.length > 0) && (
-            <section className="section" id="orange-county">
-              <h2>{tr("Orange County", "Condado de Orange")}</h2>
+            <SectionCard id="orange-county" title={tr("Orange County", "Condado de Orange")}>
               {supervisors.length > 0 && (
                 <>
                   <h3>{tr("Board of Supervisors", "Junta de Supervisores")}</h3>
@@ -260,7 +255,7 @@ export default function UpForElection() {
                 </div>
               ))}
               <p className="fine">{tr("County officers and other cities' councils will be added as their term dates are recorded.", "Los funcionarios del condado y los concejos de otras ciudades se agregarán cuando se registren las fechas de sus períodos.")} <a href={local.results_url}>{tr("Orange County Registrar of Voters", "Registro de Votantes del Condado de Orange")}</a></p>
-            </section>
+            </SectionCard>
           )}
         </>
       )}

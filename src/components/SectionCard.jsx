@@ -3,11 +3,11 @@ import { useId } from "react";
 // One block of a page: a bold heading, an optional short line under it, then the content, on a
 // card. The same frame on every list-heavy page (Chris, Nov 28, 2026), so a reader always knows
 // which section they're in. `level` keeps the page's heading order (h2 under the page's h1).
-export default function SectionCard({ id, title, sub, level = 2, className = "", headExtra, children }) {
+export default function SectionCard({ id, title, sub, level = 2, className = "", headExtra, children, ...rest }) {
   const hid = useId();
   const H = `h${level}`;
   return (
-    <section id={id} className={`section sec-card ${className}`.trim()} aria-labelledby={hid}>
+    <section id={id} className={`section sec-card ${className}`.trim()} aria-labelledby={hid} {...rest}>
       <div className="sec-head">
         <H id={hid}>{title}{headExtra}</H>
         {sub && <p className="sec-sub">{sub}</p>}

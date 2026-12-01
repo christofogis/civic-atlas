@@ -11,6 +11,7 @@ import {
 import { officialsToSync, officialKey, billKey, billPath, cleanDistricts, districtsState, emailChoice, exportFileName, looksLikeEmail, cleanCode } from "../lib/account.js";
 import { myRepresentatives, rememberRepresentatives } from "../lib/myReps.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Optional account: sign in with an email link (or Google, once set up), keep saved officials and
 // bills across devices, choose emails. Nothing on the site needs it.
@@ -133,7 +134,7 @@ function SignedIn({ account }) {
       <SavedBills account={account} />
       <Districts prefs={prefs} change={change} />
 
-      <h2 id="emails">{t("Email updates", "Actualizaciones por correo")}</h2>
+      <SectionCard id="emails" title={t("Email updates", "Actualizaciones por correo")}>
       <p className="notice">{t("Email updates start soon; you can choose them now. Nothing is sent yet.", "Las actualizaciones por correo comenzarán pronto; puede elegirlas ahora. Todavía no se envía nada.")}</p>
       {prefsError && <p className="notice" role="alert">{t("Your email choices couldn't be loaded. Please try again later.", "No se pudieron cargar sus opciones de correo. Inténtelo más tarde.")}</p>}
       {prefs && (
@@ -161,6 +162,7 @@ function SignedIn({ account }) {
           {saved && <p className="fine" role="status">{saved}</p>}
         </fieldset>
       )}
+      </SectionCard>
 
       <YourData />
     </>
@@ -192,8 +194,7 @@ function SavedOfficials({ account }) {
   const canUseHere = accountMembers.length > 0 && accountMembers.some((id) => !onDevice.has(id)) && localMembers.length === 0;
 
   return (
-    <>
-      <h2>{t("Saved officials", "Funcionarios guardados")}</h2>
+    <SectionCard title={t("Saved officials", "Funcionarios guardados")}>
       {toSync.length > 0 && (
         <p className="notice">
           {t(`Your last lookup on this device found ${toSync.length} official${toSync.length === 1 ? "" : "s"} not saved to your account. `,
@@ -221,7 +222,7 @@ function SavedOfficials({ account }) {
           ))}
         </ul>
       )}
-    </>
+    </SectionCard>
   );
 }
 
@@ -238,8 +239,7 @@ function SavedBills({ account }) {
   }, [ids]);
   const label = (b) => `${{ hr: "H.R.", s: "S.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res.", hres: "H.Res.", sres: "S.Res." }[b.bill_type]} ${b.number}`;
   return (
-    <>
-      <h2>{t("Saved bills", "Proyectos de ley guardados")}</h2>
+    <SectionCard title={t("Saved bills", "Proyectos de ley guardados")}>
       {account.bills.length === 0 ? (
         <p className="fine-plain">{t("None yet. Use “Save” on a bill's page.", "Ninguno todavía. Use “Guardar” en la página de un proyecto de ley.")}</p>
       ) : (
@@ -253,7 +253,7 @@ function SavedBills({ account }) {
           ))}
         </ul>
       )}
-    </>
+    </SectionCard>
   );
 }
 
@@ -265,8 +265,7 @@ function Districts({ prefs, change }) {
   const here = cleanDistricts(savedDistricts());
   const there = cleanDistricts(prefs.districts);
   return (
-    <>
-      <h2>{t("Saved districts", "Distritos guardados")}</h2>
+    <SectionCard title={t("Saved districts", "Distritos guardados")}>
       <p className="fine-plain">{t("Only the state and district numbers from a lookup, never the address.", "Solo el estado y los números de distrito de una búsqueda, nunca la dirección.")}</p>
       {there ? (
         <p>
@@ -280,7 +279,7 @@ function Districts({ prefs, change }) {
         <p><button type="button" className="link" onClick={() => change({ districts: here, ...(prefs.election_state ? {} : { election_state: districtsState(here) }) })}>
           {t(`Save this device's districts (${stateName(districtsState(here))}) to my account`, `Guardar en mi cuenta los distritos de este dispositivo (${stateName(districtsState(here))})`)}</button></p>
       )}
-    </>
+    </SectionCard>
   );
 }
 
@@ -306,8 +305,7 @@ function YourData() {
   }
 
   return (
-    <>
-      <h2>{t("Your data", "Sus datos")}</h2>
+    <SectionCard title={t("Your data", "Sus datos")}>
       <p><button type="button" className="link" onClick={download}>{t("Download my data", "Descargar mis datos")}</button>
         <span className="fine-plain"> {t("(everything stored for this account, as a JSON file)", "(todo lo guardado para esta cuenta, en un archivo JSON)")}</span></p>
       {!confirming ? (
@@ -323,6 +321,6 @@ function YourData() {
         </div>
       )}
       {status && <p className="fine" role="status">{status}</p>}
-    </>
+    </SectionCard>
   );
 }

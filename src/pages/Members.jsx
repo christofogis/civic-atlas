@@ -6,6 +6,7 @@ import DownloadCsv from "../components/DownloadCsv.jsx";
 import { STATE_NAMES, stateName, partyTag, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Every member since 2023, by state. Defaults to those serving now.
 export default function Members() {
@@ -81,8 +82,7 @@ export default function Members() {
         ["Bioguide ID", (m) => m.bioguide_id], ["Page", (m) => `${window.location.origin}/member/${m.bioguide_id}`],
       ]} />
       {groups.map(([st, list]) => (
-        <section key={st} className="section">
-          <h2>{stateName(st)}</h2>
+        <SectionCard key={st} title={stateName(st)}>
           <ul className="plain columns">
             {list.map((m) => (
               <li key={m.bioguide_id}>
@@ -90,7 +90,7 @@ export default function Members() {
               </li>
             ))}
           </ul>
-        </section>
+        </SectionCard>
       ))}
       <NotesList />
     </main>

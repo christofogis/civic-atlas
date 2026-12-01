@@ -11,6 +11,7 @@ import { tr } from "../lib/lang.js";
 import { congressOn } from "../../lib/congress.js";
 import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerElections, todayEastern } from "../../lib/leadership.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 const CURRENT = congressOn();
 const photo = (id) => `https://unitedstates.github.io/images/congress/225x275/${id}.jpg`;
@@ -69,11 +70,11 @@ export default function Leadership() {
         "Who holds each leadership post in the House and Senate, how the House elected its Speaker, and who chairs each committee and is its ranking member.",
         "Quién ocupa cada cargo de liderazgo en la Cámara y el Senado, cómo eligió la Cámara a su Presidente (Speaker) y quién preside cada comité y es su miembro de mayor rango de la minoría.")}</p>
 
-      <h2>{tr(`Leaders in the ${ordinal(CURRENT)} Congress`, `Líderes en el ${ordinal(CURRENT)} Congreso`)}<Ref id="src-leaders" text={<>
+      <SectionCard title={<>{tr(`Leaders in the ${ordinal(CURRENT)} Congress`, `Líderes en el ${ordinal(CURRENT)} Congreso`)}<Ref id="src-leaders" text={<>
         {tr("Source: ", "Fuente: ")}<a href="https://github.com/unitedstates/congress-legislators">unitedstates/congress-legislators</a>
         {tr(" (public domain), which lists each member's leadership posts with start and end dates. Titles are shown as published there. Official lists: ",
           " (dominio público), que lista los cargos de liderazgo de cada miembro con fechas de inicio y fin. Los títulos se muestran como allí se publican, en inglés. Listas oficiales: ")}
-        <a href="https://www.house.gov/leadership">house.gov/leadership</a>, <a href="https://www.senate.gov/senators/leadership.htm">senate.gov</a>.</>} /></h2>
+        <a href="https://www.house.gov/leadership">house.gov/leadership</a>, <a href="https://www.senate.gov/senators/leadership.htm">senate.gov</a>.</>} /></>}>
       {!roles ? <p className="notice">{tr("Leadership posts aren't available right now.", "Los cargos de liderazgo no están disponibles en este momento.")}</p> : (
         CHAMBERS.map(([chamber, label]) => {
           const list = roles.filter((r) => r.chamber === chamber);
@@ -98,19 +99,21 @@ export default function Leadership() {
           );
         })
       )}
+      </SectionCard>
 
-      <h2 id="speaker-elections">{tr("Speaker elections", "Elecciones del Presidente de la Cámara (Speaker)")}<Ref id="src-speaker" text={<>{tr(
+      <SectionCard id="speaker-elections" title={<>{tr("Speaker elections", "Elecciones del Presidente de la Cámara (Speaker)")}<Ref id="src-speaker" text={<>{tr(
         "Source: House Clerk roll-call records, question “Election of the Speaker”, since 2023. Members vote by calling out a name; positions and the result are shown as the Clerk recorded them. A Speaker is elected by a majority of the votes cast for a person by name; “Present” and “Not Voting” do not count toward it. The majority line is worked out from the recorded counts.",
-        "Fuente: registros de votaciones nominales del Secretario de la Cámara, pregunta “Election of the Speaker”, desde 2023. Los miembros votan diciendo un nombre; las posiciones y el resultado se muestran como los registró el Secretario. Se elige Presidente con la mayoría de los votos emitidos por una persona por su nombre; “Present” y “Not Voting” no cuentan. La línea de mayoría se calcula a partir de los conteos registrados.")}</>} /></h2>
+        "Fuente: registros de votaciones nominales del Secretario de la Cámara, pregunta “Election of the Speaker”, desde 2023. Los miembros votan diciendo un nombre; las posiciones y el resultado se muestran como los registró el Secretario. Se elige Presidente con la mayoría de los votos emitidos por una persona por su nombre; “Present” y “Not Voting” no cuentan. La línea de mayoría se calcula a partir de los conteos registrados.")}</>} /></>}>
       {!elections ? <p className="notice">{tr("Speaker elections aren't available right now.", "Las elecciones del Presidente no están disponibles en este momento.")}</p>
         : elections.length === 0 ? <p className="fine">{tr("No Speaker elections on record.", "No hay elecciones del Presidente registradas.")}</p>
         : <div className="folds">{elections.map((e, i) => <SpeakerElection key={e.ballots[0].vote_id} election={e} open={i === 0} />)}</div>}
+      </SectionCard>
 
-      <h2 id="committee-leaders">{committeeCongress
+      <SectionCard id="committee-leaders" title={<>{committeeCongress
         ? tr(`Committee leaders in the ${ordinal(committeeCongress)} Congress`, `Líderes de comités en el ${ordinal(committeeCongress)} Congreso`)
         : tr("Committee leaders", "Líderes de comités")}<Ref id="src-committees" text={<>{tr(
         "Source: committee rosters from unitedstates/congress-legislators, compiled from the House and Senate committee websites. Full committees only; titles (Chair, Chairman, Ranking Member) as published.",
-        "Fuente: listas de comités de unitedstates/congress-legislators, compiladas de los sitios web de los comités de la Cámara y el Senado. Solo comités en pleno; títulos (Chair, Chairman, Ranking Member) tal como se publican.")}</>} /></h2>
+        "Fuente: listas de comités de unitedstates/congress-legislators, compiladas de los sitios web de los comités de la Cámara y el Senado. Solo comités en pleno; títulos (Chair, Chairman, Ranking Member) tal como se publican.")}</>} /></>}>
       {committees && committeeCongress && committeeCongress < CURRENT && (
         <p className="notice">{tr(`The ${ordinal(CURRENT)} Congress began on ${date(congressStart(CURRENT))}. Its committee assignments aren't in the source data yet, so these are the ${ordinal(committeeCongress)} Congress's committee leaders.`,
           `El ${ordinal(CURRENT)} Congreso comenzó el ${date(congressStart(CURRENT))}. Sus asignaciones a comités aún no están en los datos de la fuente, así que estos son los líderes de comités del ${ordinal(committeeCongress)} Congreso.`)}</p>
@@ -118,6 +121,7 @@ export default function Leadership() {
       {!committees ? <p className="notice">{tr("Committee leaders aren't available right now.", "Los líderes de comités no están disponibles en este momento.")}</p> : (
         <CommitteeLeaders committees={committees} posts={committeePosts} people={people} />
       )}
+      </SectionCard>
       <NotesList />
     </main>
   );

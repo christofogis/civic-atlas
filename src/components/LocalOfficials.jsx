@@ -86,7 +86,7 @@ export default function LocalOfficials({ local, approximate }) {
       {approximate && sup && <p className="notice">{tr("The supervisor district is based on the center of this location. A full street address gives an exact match.", "El distrito de supervisor se basa en el centro de este lugar. Una dirección completa da un resultado exacto.")}</p>}
       {(city || otherCity) && (
         <>
-          <h2>{tr(`City: ${(city ?? otherCity).name}`, `Ciudad: ${(city ?? otherCity).name}`)}</h2>
+          <h3>{tr(`City: ${(city ?? otherCity).name}`, `Ciudad: ${(city ?? otherCity).name}`)}</h3>
           {/* What the council is: on the council member's card, or here when no card is shown. */}
           {!member && <OfficeLine o={{ council: true }} place={{ state: "CA", city: city?.id }} className="level-what" />}
           {city && <ul className="cards">{member && <CouncilCard m={member} city={city} />}</ul>}
@@ -106,13 +106,13 @@ export default function LocalOfficials({ local, approximate }) {
       )}
       {!city && !otherCity && place?.type === "unincorporated" && (
         <>
-          <h2>{tr("No city government", "Sin gobierno municipal")}</h2>
+          <h3>{tr("No city government", "Sin gobierno municipal")}</h3>
           <p className="level-what">{place.name
             ? tr(`This address is in ${place.name}, an unincorporated community. It has no city council; the county Board of Supervisors makes local decisions here.`, `Esta dirección está en ${place.name}, una comunidad no incorporada. No tiene concejo municipal; la Junta de Supervisores del condado toma las decisiones locales aquí.`)
             : tr("This address is in an unincorporated area. It has no city council; the county Board of Supervisors makes local decisions here.", "Esta dirección está en una zona no incorporada. No tiene concejo municipal; la Junta de Supervisores del condado toma las decisiones locales aquí.")}</p>
         </>
       )}
-      <h2>{tr(`County: ${data.county}`, `Condado: ${data.county.replace(/ County$/, "")}`)}</h2>
+      <h3>{tr(`County: ${data.county}`, `Condado: ${data.county.replace(/ County$/, "")}`)}</h3>
       <ul className="cards">
         {sup && <SupervisorCard s={sup} county={data.county} minutes={minutes} />}
         {data.officers.map((o) => <OfficerCard key={o.office} o={o} county={data.county} />)}
@@ -120,7 +120,7 @@ export default function LocalOfficials({ local, approximate }) {
       <p className="fine">
         <Link to={`/local/${local.id}`}>{tr(`All ${data.county} officials`, `Todos los funcionarios del ${countyEs(data.county)}`)}</Link>
       </p>
-      <LocalMeetings data={data} city={city} count={2} />
+      <LocalMeetings data={data} city={city} count={2} level={3} />
     </>
   );
 }

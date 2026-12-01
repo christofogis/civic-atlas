@@ -11,6 +11,7 @@ import { myRepresentatives } from "../lib/myReps.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import { DistrictFacts, placeList } from "../components/DistrictFacts.jsx";
 import { partyTag } from "../lib/format.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Interactive map: states, congressional districts (current lines, or the lines that take effect
 // with the next Congress), zooming down to streets. Districts are drawn in one neutral color;
@@ -318,8 +319,7 @@ export default function MapPage() {
       {myDistrict && <p className="fine"><span className="swatch-mine" aria-hidden="true" /> {tr("Outlined in yellow: your district, from your last lookup on this device.", "Contorno amarillo: su distrito, según su última búsqueda en este dispositivo.")}</p>}
 
       {sel?.st && (
-        <section className="section map-panel" aria-live="polite">
-          <h2>{sel.cd != null ? districtName(sel.st, sel.cd) : stateName(sel.st)}</h2>
+        <SectionCard className="map-panel" aria-live="polite" title={sel.cd != null ? districtName(sel.st, sel.cd) : stateName(sel.st)}>
           {future ? (
             <>
               <p>{tr(`Members elected in November take office on January 3. Their records appear here once they're sworn in.`, `Los miembros elegidos en noviembre asumen el cargo el 3 de enero. Sus registros aparecerán aquí cuando juren el cargo.`)}</p>
@@ -360,7 +360,7 @@ export default function MapPage() {
               )}
             </>
           )}
-        </section>
+        </SectionCard>
       )}
 
       <p className="fine">
