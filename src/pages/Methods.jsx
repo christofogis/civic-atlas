@@ -625,6 +625,23 @@ export default function Methods() {
       </ul>
       <p>No individual donor is named here, and FEC rules bar using donor names for soliciting contributions or commercial purposes.</p>
 
+      <h3 id="money-rules">Rules for money figures</h3>
+      <ul className="plain">
+        <li><strong>Money is never placed next to a vote.</strong> Campaign money and votes are shown in separate sections, and no page or sentence links a contribution to a vote, a bill or a position ("received X before voting on Y"). The records show when money was given and how a member voted; they don't show why, and the site doesn't suggest a reason.</li>
+        <li><strong>Shares and medians, not just totals.</strong> A total alone is hard to read: Senate races cost more than House races, and some seats are contested more than others. So the figures are also given as a share of all money the campaign raised, beside the median for the member's chamber. The median is the middle value among voting members with totals on file; delegates and the resident commissioner are listed but not counted, and a member without data in a column is left out of that column's median.</li>
+        <li><strong>One cycle, one campaign, the same way for everyone.</strong> The member comparison on the <Link to="/money">campaign money page</Link> and the "Where the money came from" table on member pages use the latest two-year cycle whose general election has passed. Each member is shown with their campaign for the chamber they serve in. A campaign for another office in the same cycle (for example, a House member running for Senate) is noted, not added in, because money can move between a candidate's committees and would be counted twice. When the FEC lists one committee under two candidate IDs with identical totals, it is counted once.</li>
+        <li><strong>Categories are the FEC's.</strong> Donors' employers are shown as written on the forms, and committees by the names and categories the FEC records. The site doesn't sort donors into industries of its own or from other organizations.</li>
+        <li><strong>Sorting is offered, not chosen for you.</strong> The comparison table opens in alphabetical order; any column can be sorted, and filters for chamber, state and party apply the same way to everyone.</li>
+        <li><strong>Empty is labeled.</strong> "None reported" means the reports show nothing on that line. "Not collected" means the site doesn't have that detail for the campaign yet.</li>
+      </ul>
+      <p><strong>Figures on member pages and the comparison table:</strong></p>
+      <ul className="plain">
+        <li><strong>Raised</strong> is the campaign committee's total receipts, including transfers from its joint fundraising committees and any loans. <strong>From PACs</strong> is contributions from political action committees and other non-party committees; <strong>from party committees</strong> is contributions from party committees (coordinated party spending is not a contribution and isn't included). <strong>Candidate's own contributions</strong> are gifts from the candidate's personal funds; <strong>loans from the candidate</strong> and <strong>other loans</strong> are listed separately once collected. <strong>Debts owed</strong> is what the campaign reported owing at the end of its latest report. All come from the FEC's candidate totals.</li>
+        <li><strong>Gifts of $200 or less</strong> are unitemized contributions from individuals, from the FEC's receipts by size. <strong>Itemized gifts from home state</strong> is the share of itemized individual money (donors giving over $200 in the cycle) with an address in the member's state.</li>
+        <li><strong>Outside spending</strong> totals independent expenditures for and against the candidate from the FEC's processed Schedule E data, which can trail the 24- and 48-hour reports filed in the weeks before an election.</li>
+      </ul>
+      <p><strong>What these figures can't show:</strong> who gave $200 or less; who funds groups that don't disclose their donors, such as 501(c)(4) and 501(c)(6) organizations; who funds an LLC or nonprofit that gives to a super PAC; a member's leadership PAC (a separate committee, not yet on this site); party coordinated spending; and anything filed after each row's "through" date. The comparison is rebuilt weekly after the FEC jobs run. <Link to="/money#not-disclosed">More on what isn't disclosed</Link>.</p>
+
       <h2 id="budget">Federal budget</h2>
       <p>
         The budget page uses the Treasury's Monthly Treasury Statement, Table 9 ("Summary of Receipts by
