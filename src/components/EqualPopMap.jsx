@@ -20,6 +20,9 @@ const across = (c, r, i) => {
 export default function EqualPopMap({ layout, congress, style, label, selected, mine, onSelect }) {
   const set = layout?.congresses?.[congress];
   const [focusKey, setFocusKey] = useState(null);
+  // On narrow screens the whole country fits the width (tiles too small for labels); "Larger tiles"
+  // switches to labeled tiles that scroll sideways.
+  const [zoomed, setZoomed] = useState(false);
   const refs = useRef(new Map());
   const tiles = useMemo(() => (set ? [...set.tiles, ...set.delegates.map((d) => ({ ...d, delegate: true }))] : []), [set]);
   const at = useMemo(() => new Map(tiles.filter((t) => !t.delegate).map((t) => [`${t.col},${t.row}`, t])), [tiles]);
@@ -66,7 +69,13 @@ export default function EqualPopMap({ layout, congress, style, label, selected, 
   const delegateLabelY = pos(0, set.delegates[0]?.row ?? layout.delegateRow)[1] - R - 3;
 
   return (
-    <div className="hexmap-scroll">
+    <>
+    <div className="hexmap-zoom">
+      <button type="button" className="link fine" aria-pressed={zoomed} onClick={() => setZoomed((z) => !z)}>
+        {zoomed ? tr("Fit the whole map on screen", "Ajustar todo el mapa a la pantalla") : tr("Larger tiles with labels (scroll sideways)", "Casillas más grandes con etiquetas (desplácese hacia los lados)")}
+      </button>
+    </div>
+    <div className={`hexmap-scroll${zoomed ? " zoomed" : ""}`}>
       <svg className="hexmap" viewBox={`0 0 ${width.toFixed(1)} ${height.toFixed(1)}`} role="group"
         aria-label={tr("Equal-population map: one tile per House district. Use the arrow keys to move between districts and Enter to open one.",
           "Mapa de población igual: una casilla por distrito de la Cámara. Use las flechas para moverse entre distritos y Enter para abrir uno.")}>
@@ -103,5 +112,9 @@ export default function EqualPopMap({ layout, congress, style, label, selected, 
         )}
       </svg>
     </div>
+    {set.delegates.length > 0 && !zoomed && (
+      <p className="fine hexmap-deleg-note">{tr("Bottom row: non-voting delegates (seats not apportioned by population).", "Fila inferior: delegados sin voto (escaños no asignados según la población).")}</p>
+    )}
+    </>
   );
 }

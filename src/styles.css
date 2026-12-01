@@ -1429,6 +1429,13 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 .hexmap-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
 .hexmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .hexmap { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; }
+.hexmap-zoom, .hexmap-deleg-note { display: none; margin: 6px 10px; }
+@media (max-width: 920px) {
+  .hexmap-zoom, .hexmap-deleg-note { display: block; }
+  .hexmap-scroll:not(.zoomed) .hexmap { min-width: 0; }
+  .hexmap-scroll:not(.zoomed) .hex-st, .hexmap-scroll:not(.zoomed) .hex-cd, .hexmap-scroll:not(.zoomed) .hexmap-note { display: none; }
+  .hexmap-scroll:not(.zoomed) .hexmap-borders { stroke-width: 2.4; }
+}
 .hexmap .hex { cursor: pointer; outline: none; }
 .hexmap .hex-shape { stroke: var(--surface); stroke-width: 1; }
 .hexmap .hex:hover .hex-shape { stroke: var(--text); stroke-width: 1.5; }
@@ -1439,5 +1446,3 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 .hexmap .hex-outline-selected { fill: none; stroke: var(--accent); stroke-width: 3; pointer-events: none; }
 .hexmap .hex-outline-mine { fill: none; stroke: #f4d35e; stroke-width: 3; pointer-events: none; }
 .hexmap-note { font-size: 8px; fill: var(--muted); }
-.hexmap-hint { display: none; margin: 6px 10px 0; }
-@media (max-width: 920px) { .hexmap-hint { display: block; } }

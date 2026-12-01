@@ -355,8 +355,8 @@ export default function MapPage() {
           {[["d", tr("D: Democrat", "D: Demócrata")], ["r", tr("R: Republican", "R: Republicano")], ["other", tr("Independent or other (letter as on the badge)", "Independiente u otro (letra como en la insignia)")], ["vacant", tr("Vacant, or updating (new term began; data updating)", "Vacante, o actualizándose (comenzó un nuevo período; datos en actualización)")]].map(([k, label]) => (
             <span key={k} className="map-legend-item"><span className="swatch" style={{ background: k === "vacant" ? colors.current.vacant : PARTY_FILL[k] }} aria-hidden="true" />{label}</span>
           ))}
-          <p className="fine">{tr("Shows who holds each seat today, not vote margins. Tiles show the party letter; on the geographic map, hover or tap a district for its representative's name and party letter.",
-            "Muestra quién ocupa cada escaño hoy, no márgenes de votación. Las casillas muestran la letra del partido; en el mapa geográfico, pase el cursor o toque un distrito para ver el nombre y la letra del partido de su representante.")}</p>
+          <p className="fine">{tr("Shows who holds each seat today, not vote margins. Tiles show the party letter (on a phone, choose larger tiles); on the geographic map, hover or tap a district for its representative's name and party letter.",
+            "Muestra quién ocupa cada escaño hoy, no márgenes de votación. Las casillas muestran la letra del partido (en un teléfono, elija casillas más grandes); en el mapa geográfico, pase el cursor o toque un distrito para ver el nombre y la letra del partido de su representante.")}</p>
           {repsLoaded && reps.current.size === 0 && (
             <p className="notice">{tr(`No House member is listed as serving today. The ${ordinal(CURRENT)} Congress's members are colored in once the official member list adds their new terms.`,
               `Hoy no figura ningún miembro de la Cámara en el cargo. Los miembros del ${ordinal(CURRENT)} Congreso se colorean cuando la lista oficial de miembros agregue sus nuevos períodos.`)}</p>
@@ -396,7 +396,6 @@ export default function MapPage() {
       </div>
       {view === "equal" && (
         <div className="hexmap-wrap">
-          <p className="fine hexmap-hint">{tr("Scroll sideways to see the whole map.", "Desplácese hacia los lados para ver todo el mapa.")}</p>
           {layout ? (
             <EqualPopMap layout={layout} congress={congress} style={tileStyle} label={tileLabel} selected={sel?.cd != null ? sel : null} mine={myDistrict}
               onSelect={(t) => setSel({ st: t.st, cd: t.cd, zoom: false })} />
