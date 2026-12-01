@@ -1,0 +1,38 @@
+name: Build campaign money table
+
+# Every current member's campaign money for one FEC cycle, with chamber medians, for the /money
+# table and the medians on member pages. Reads the public tables (no secret) after the weekly FEC
+# jobs: totals run Tuesday evening, detail Wednesday evening (~3 hours). Commits
+# public/data/money/congress.json and congress-medians.json.
+on:
+  schedule:
+    - cron: "37 13 * * 3"   # Wednesday 5:37am Pacific, after the totals
+    - cron: "37 13 * * 4"   # Thursday 5:37am Pacific, after the detail
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-money
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: node scripts/data/money-compare.mjs
+      - name: Commit
+        run: |
+          git config user.name "civic-atlas bot"
+          git config user.email "christofogis@users.noreply.github.com"
+          git add public/data/money/congress.json public/data/money/congress-medians.json
+          git diff --cached --quiet || (git commit -m "Campaign money table rebuilt from the FEC tables" && git pull --rebase -q && git push)
