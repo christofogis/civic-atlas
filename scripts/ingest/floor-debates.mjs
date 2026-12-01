@@ -19,14 +19,20 @@
 //
 //   node scripts/ingest/floor-debates.mjs                       (new votes)
 //   node scripts/ingest/floor-debates.mjs --bills 119-hr-1,119-s-5 --dry-run   (print, write nothing)
-//   options: --congress 119, --limit N, --redo, --votes house-119-1-145,...
+//   options: --congress 119, --limit N, --redo, --votes house-119-1-145,..., --show-members A000001,...
+//
+// Speaking-turn index ("Their words and their votes" on member pages): for every passage-type vote
+// (the votes above plus conference reports), every member's turns in the same debate that are on the
+// measure and pass the same 100-word substance rule: where they are, length and opening words as
+// printed (floor_turns; progress in floor_turn_votes). No summaries. Votes already read for
+// statements are read again once for the index (from the cache when it's warm).
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { getClient, upsertBatches, withRun } from "./lib.mjs";
+import { getClient, upsertBatches, withRun, fetchAll } from "./lib.mjs";
 import {
   parseMods, htmlToText, blocks, turns, turnText, wordCount, isDebateTitle, citeRe,
   headingNamesMeasure, openingNamesMeasure, controllers, matchController, selectStatements, rollMarker, isPassageQuestion,
-  granuleUrls, PARTY_LETTER, substantiveWords,
+  isPassageType, speakingTurns, turnIndexRow, granuleUrls, PARTY_LETTER, substantiveWords,
 } from "./floorRecord.mjs";
 
 const args = process.argv.slice(2);
@@ -38,6 +44,7 @@ const CONGRESS = Number(arg("--congress") ?? 119);
 const LIMIT = arg("--limit") ? parseInt(arg("--limit"), 10) : Infinity;
 const BILLS = arg("--bills")?.split(",").map((s) => s.trim()).filter(Boolean);
 const VOTES = arg("--votes")?.split(",").map((s) => s.trim()).filter(Boolean);
+const SHOW = (arg("--show-members") ?? "").split(",").map((s) => s.trim()).filter(Boolean);   // print these members' indexed turns
 const CACHE = process.env.CREC_CACHE || "/tmp/crec-cache";
 const UA = { headers: { "User-Agent": "civic-atlas (github.com/christofogis/civic-atlas)" } };
 const TYPES = ["hr", "s", "hjres", "sjres", "hconres", "sconres"];
@@ -169,17 +176,17 @@ export async function debateFor(v, bill, prevDay) {
     const ctl = controllers(d.text);
     const managers = new Set(ctl.map((c) => matchController(c, d.g.speakers, STATE_NAMES)?.bioguide).filter(Boolean));
     if (ctl.length && managers.size < Math.min(2, ctl.length)) notes.push(`control sentence names ${ctl.map((c) => c.surname).join(", ")}; matched ${managers.size}`);
-    const items = parts.flatMap((p) => p.turns.map((turn) => ({ turn, day: p.day, g: p.g, onMeasure: true, controller: managers.has(turn.speaker?.bioguide) })));
+    const items = parts.flatMap((p) => p.turns.map((turn, seq) => ({ turn, seq, day: p.day, g: p.g, onMeasure: true, controller: managers.has(turn.speaker?.bioguide) })));
     return { status: "found", items, window: { start: d.day, end: d.day }, debateGranule: d.g.id, notes };
   }
 
   // Senate: turns in sections about the measure.
   const items = [];
   for (const p of parsed) {
-    for (const turn of p.turns) {
+    for (const [seq, turn] of p.turns.entries()) {
       const heading = turn.section === 0 ? p.g.title : turn.heading;
       const onMeasure = headingNamesMeasure(heading, bill) || openingNamesMeasure(turnText(turn), bill);
-      items.push({ turn, day: p.day, g: p.g, onMeasure, controller: false });
+      items.push({ turn, seq, day: p.day, g: p.g, onMeasure, controller: false });
     }
   }
   if (EXPLAIN) {
@@ -209,6 +216,20 @@ async function sidesFor(db, voteId) {
   return [...new Set(data.map((r) => PARTY_LETTER[r.party_at_vote] ?? String(r.party_at_vote)[0]))].sort();
 }
 
+// Counts for the turn index: turns, members, bills, by chamber and party (the Record's letter).
+export function turnTallies(turns, turnVotes = []) {
+  const count = (f) => { const o = {}; for (const r of turns) { const k = f(r); o[k] = (o[k] ?? 0) + 1; } return o; };
+  const membersBy = {};
+  for (const r of turns) (membersBy[r.party ?? "?"] ??= new Set()).add(r.bioguide_id);
+  return {
+    votes: turnVotes.length, votesFound: turnVotes.filter((r) => r.status === "found").length,
+    turns: turns.length, members: new Set(turns.map((r) => r.bioguide_id)).size,
+    bills: new Set(turns.map((r) => `${r.congress}-${r.bill_type}-${r.number}`)).size,
+    byChamber: count((r) => r.chamber), byParty: count((r) => r.party ?? "?"),
+    membersByParty: Object.fromEntries(Object.entries(membersBy).map(([k, v]) => [k, v.size])),
+  };
+}
+
 export function sidesShown(onRoll, picks) {
   return [...new Set(["D", "R", ...onRoll.filter((p) => picks[p])])].sort();
 }
@@ -226,31 +247,49 @@ export function statementRow(v, bill, side, sel) {
   };
 }
 
+// Previous vote on the same measure in the same chamber, among `votes` (oldest first).
+export function previousDays(votes) {
+  const prev = new Map(), last = new Map();
+  for (const v of votes) {
+    const k = `${v.chamber}|${v.bill_congress}|${v.bill_type}|${v.bill_number}`;
+    if (last.has(k)) prev.set(v.vote_id, easternDay(last.get(k).voted_at));
+    last.set(k, v);
+  }
+  return prev;
+}
+
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
   const db = getClient({ readOnly: DRY });
   const work = async () => {
-    const all = (await pagedVotes(db)).filter((v) => isPassageQuestion(v.chamber, v.question));
-    // The previous passage vote on the same measure in the same chamber bounds the window.
-    const prev = new Map();
-    const last = new Map();
-    for (const v of all) {
-      const k = `${v.chamber}|${v.bill_congress}|${v.bill_type}|${v.bill_number}`;
-      if (last.has(k)) prev.set(v.vote_id, easternDay(last.get(k).voted_at));
-      last.set(k, v);
-    }
-    let todo = all;
+    // Statements (bill pages): passage votes as before. Turn index (member pages): passage-type
+    // votes, which adds conference reports. Each set bounds its windows by its own earlier votes, so
+    // the statement selection is exactly what it was.
+    const wide = (await pagedVotes(db)).filter((v) => isPassageType(v.chamber, v.question));
+    const all = wide.filter((v) => isPassageQuestion(v.chamber, v.question));
+    const prev = previousDays(all);
+    const prevWide = previousDays(wide);
+    let pick = (list) => list;
     if (BILLS) {
       const want = new Set(BILLS.map((s) => { const [c, t, n] = s.toLowerCase().split("-"); return `${parseInt(c, 10)}|${t}|${parseInt(n, 10)}`; }));
-      todo = todo.filter((v) => want.has(`${v.bill_congress}|${v.bill_type}|${v.bill_number}`));
+      const before = pick;
+      pick = (list) => before(list).filter((v) => want.has(`${v.bill_congress}|${v.bill_type}|${v.bill_number}`));
     }
-    if (VOTES) todo = todo.filter((v) => VOTES.includes(v.vote_id));
+    if (VOTES) { const before = pick; pick = (list) => before(list).filter((v) => VOTES.includes(v.vote_id)); }
     const { data: done, error: de } = await db.from("floor_debates").select("vote_id,status");
     if (de && !DRY) throw new Error(`read floor_debates: ${de.message}`);
     const status = new Map((done ?? []).map((r) => [r.vote_id, r.status]));
-    if (!REDO) todo = todo.filter((v) => !["found", "none"].includes(status.get(v.vote_id)));
-    todo = todo.slice(0, LIMIT);
-    console.log(`${all.length} passage votes in the ${CONGRESS}th Congress; ${todo.length} to read`);
+    // The turn index has its own progress table; until its migration is applied, a write run keeps
+    // doing statements only, and a dry run reads every vote for it.
+    const tv = await fetchAll(db, "floor_turn_votes", "vote_id,status").then((data) => ({ data }), (error) => ({ error }));
+    const turnsReady = !tv.error;
+    if (!turnsReady) console.log(`floor_turn_votes not readable (${String(tv.error.message).slice(0, 120)}); ${DRY ? "dry run: indexing every vote" : "turn index skipped"}`);
+    const turnStatus = new Map((tv.data ?? []).map((r) => [r.vote_id, r.status]));
+    const finished = (st) => ["found", "none"].includes(st);
+    const stmtTodo = new Set(pick(all).filter((v) => REDO || !finished(status.get(v.vote_id))).map((v) => v.vote_id));
+    const turnTodo = new Set(turnsReady || DRY ? pick(wide).filter((v) => REDO || !finished(turnStatus.get(v.vote_id))).map((v) => v.vote_id) : []);
+    const todo = wide.filter((v) => stmtTodo.has(v.vote_id) || turnTodo.has(v.vote_id)).slice(0, LIMIT);
+    console.log(`${all.length} passage votes (${wide.length} with conference reports) in the ${CONGRESS}th Congress; ${todo.length} to read (${[...stmtTodo].filter((id) => todo.some((v) => v.vote_id === id)).length} for statements, ${[...turnTodo].filter((id) => todo.some((v) => v.vote_id === id)).length} for the turn index)`);
 
     const keys = [...new Set(todo.map((v) => `${v.bill_congress}|${v.bill_type}|${v.bill_number}`))];
     const bills = new Map();
@@ -262,13 +301,29 @@ if (isMain) {
     }
 
     const tally = { found: 0, none: 0, waiting: 0, statements: 0, missingSides: 0, byHow: {}, unknownTurns: 0, turns: 0 };
-    const debateRows = [], stmtRows = [];
+    const debateRows = [], stmtRows = [], turnRows = [], turnVoteRows = [];
     for (const v of todo) {
       const bill = bills.get(`${v.bill_congress}|${v.bill_type}|${v.bill_number}`)
         ?? { congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number, title: null, short_title: null };
+      const forStatements = stmtTodo.has(v.vote_id);
       let d;
-      try { d = await debateFor(v, bill, prev.get(v.vote_id)); }
+      // A passage vote's debate is read with the same window as for its statements; a conference
+      // report's with the window among all passage-type votes.
+      const narrow = isPassageQuestion(v.chamber, v.question);
+      try { d = await debateFor(v, bill, narrow ? prev.get(v.vote_id) : prevWide.get(v.vote_id)); }
       catch (e) { console.log(`${v.vote_id}: ${String(e.message).slice(0, 200)}`); continue; }
+      const label = `${v.vote_id} ${v.bill_type.toUpperCase()} ${v.bill_number} (${easternDay(v.voted_at)}, "${v.question}")`;
+      console.log(`\n${label}: ${d.status}${d.window ? ` ${d.window.start}..${d.window.end}` : ""}${d.debateGranule ? ` ${d.debateGranule}` : ""}${d.notes?.length ? ` [${d.notes.join("; ")}]` : ""}`);
+
+      if (turnTodo.has(v.vote_id)) {
+        const rows = d.status === "found" ? speakingTurns(d.items).map((it) => turnIndexRow(v, bill, it)) : [];
+        turnRows.push(...rows);
+        turnVoteRows.push({ vote_id: v.vote_id, congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number, chamber: v.chamber,
+          vote_date: easternDay(v.voted_at), status: d.status, turns: rows.length, checked_at: new Date().toISOString() });
+        console.log(`  turn index: ${rows.length} turns by ${new Set(rows.map((r) => r.bioguide_id)).size} members`);
+      }
+      if (!forStatements) continue;
+
       const onRoll = await sidesFor(db, v.vote_id);
       const picks = d.status === "found" ? selectStatements(d.items, onRoll) : {};
       // Shown sides: D and R always (a "no member spoke" line when absent); any other party on the
@@ -282,8 +337,6 @@ if (isMain) {
         window_start: d.window?.start ?? null, window_end: d.window?.end ?? null, debate_granule: d.debateGranule ?? null,
         notes: d.notes?.length ? d.notes.join("; ") : null, checked_at: new Date().toISOString(),
       });
-      const label = `${v.vote_id} ${v.bill_type.toUpperCase()} ${v.bill_number} (${easternDay(v.voted_at)}, "${v.question}")`;
-      console.log(`\n${label}: ${d.status}${d.window ? ` ${d.window.start}..${d.window.end}` : ""}${d.debateGranule ? ` ${d.debateGranule}` : ""}${d.notes?.length ? ` [${d.notes.join("; ")}]` : ""}`);
       for (const side of sides) {
         const sel = picks[side];
         if (!sel) { tally.missingSides++; if (d.status === "found") console.log(`  ${side}: no statement by a member of this party`); continue; }
@@ -295,9 +348,20 @@ if (isMain) {
         if (DRY) console.log(`     "${row.text.replace(/\s+/g, " ").slice(0, 260)}…"`);
       }
     }
+    // A turn read for two votes (overlapping windows) is stored once.
+    const uniqTurns = [...new Map(turnRows.map((r) => [`${r.granule_id}|${r.seq}|${r.congress}|${r.bill_type}|${r.number}`, r])).values()];
+    const turnTally = turnTallies(uniqTurns, turnVoteRows);
     console.log(`\n${JSON.stringify(tally)}; ${fetches} fetches`);
+    console.log(`turn index: ${JSON.stringify(turnTally)}`);
+    if (SHOW.length) {
+      for (const id of SHOW) {
+        const mine = uniqTurns.filter((r) => r.bioguide_id === id).sort((a, z) => a.record_date.localeCompare(z.record_date));
+        console.log(`\n== ${id}: ${mine.length} turns on ${new Set(mine.map((r) => `${r.bill_type}${r.number}`)).size} bills`);
+        for (const r of mine) console.log(`  ${r.record_date} ${r.bill_type.toUpperCase()} ${r.number} ${r.printed_name} p.${r.page} ${r.granule_id} #${r.seq} ${r.word_count}w/${r.substantive_words}s | ${r.excerpt.slice(0, 140)}`);
+      }
+    }
     // A dry run leaves what it would store in a file, so the summary step can price (or sample) it.
-    if (DRY && arg("--out")) writeFileSync(arg("--out"), JSON.stringify({ debates: debateRows, statements: stmtRows }));
+    if (DRY && arg("--out")) writeFileSync(arg("--out"), JSON.stringify({ debates: debateRows, statements: stmtRows, turns: uniqTurns, turnVotes: turnVoteRows }));
     if (!DRY) {
       // Statements for a vote are replaced whole, so a side that no longer qualifies disappears.
       const ids = debateRows.map((r) => r.vote_id);
@@ -307,8 +371,18 @@ if (isMain) {
       }
       await upsertBatches(db, "floor_debates", debateRows, "vote_id", 200);
       await upsertBatches(db, "floor_statements", stmtRows, "vote_id,party", 100);
+      if (turnsReady && turnVoteRows.length) {
+        // Same for the turn index: a vote's turns are replaced whole.
+        const tids = turnVoteRows.map((r) => r.vote_id);
+        for (let i = 0; i < tids.length; i += 100) {
+          const { error } = await db.from("floor_turns").delete().in("vote_id", tids.slice(i, i + 100));
+          if (error) throw new Error(`clear floor_turns: ${error.message}`);
+        }
+        await upsertBatches(db, "floor_turn_votes", turnVoteRows, "vote_id", 200);
+        await upsertBatches(db, "floor_turns", uniqTurns, "granule_id,seq,congress,bill_type,number", 200);
+      }
     }
-    return { rows_inserted: stmtRows.length, rows_updated: debateRows.length };
+    return { rows_inserted: stmtRows.length + uniqTurns.length, rows_updated: debateRows.length + turnVoteRows.length };
   };
   if (DRY) await work();
   else await withRun(db, "floor-debates", work);
