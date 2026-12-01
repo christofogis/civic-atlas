@@ -130,6 +130,7 @@ if (isMain) {
     }
     const t = { listed: 0, read: 0, ok: 0, review: 0, opinions: 0, skipped: 0 };
     const out = [];
+    let rawLast = "";
     for (const term of TERMS) {
       const url = `${BASE}/opinions/slipopinion/${String(term).slice(2)}`;
       const html = await get(url);
@@ -147,12 +148,18 @@ if (isMain) {
         const pdf = await get(row.pdf_url, true);
         if (!pdf) { console.log(`${row.docket}: PDF not found (${row.pdf_url})`); continue; }
         t.read++;
-        const r = readCase(row, term, pdfText(pdf), roster);
+        rawLast = pdfText(pdf);
+        const r = readCase(row, term, rawLast, roster);
         r.kase.pdf_hash = createHash("sha256").update(pdf).digest("hex");
         t[r.kase.parse_status]++;
         t.opinions += r.opinions.length;
         const split = r.kase.vote_majority != null ? `${r.kase.vote_majority}–${r.kase.vote_dissent + r.kase.vote_partial}` : "—";
         console.log(`  ${row.docket} ${row.case_name.slice(0, 50)} | ${r.kase.parse_status} ${split} | opinions: ${r.opinions.map((o) => `${o.kind}(${o.authors.join("+") || "PC"}, ${o.word_count}w)`).join(" ")}${r.problems.length ? `\n      problems: ${r.problems.join(" ; ")}` : ""}`);
+        if (DRY && args.includes("--dump-review") && r.problems.length) {
+          const ct = cleanText(rawLast);
+          const i = Math.max(0, ct.search(/delivered the opinion|PER CURIAM|Per Curiam\./));
+          console.log(`      --- text near the line:\n${ct.slice(Math.max(0, i - 400), i + 1600)}\n      --- lines starting with Justice:\n${ct.split("\n").filter((l) => /^\s*(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF )?JUSTICE|(?:Chief )?Justice) /.test(l)).slice(0, 12).join("\n")}`);
+        }
         if (DRY && args.includes("--verbose")) {
           const k = r.kase;
           console.log(`      argued ${k.argued} decided ${k.decided} | ${k.proceeding}\n      disposition: ${k.disposition} | refs: ${k.constitution_refs.join(",")}\n      line: ${k.opinion_line}\n      syllabus (${k.syllabus?.length ?? 0} chars): ${(k.syllabus ?? "").slice(0, 300).replace(/\n/g, " / ")} ... ${(k.syllabus ?? "").slice(-300).replace(/\n/g, " / ")}\n      positions: ${r.positions.map((p) => `${p.justice}:${p.position}${p.detail ? `(${p.detail})` : ""}`).join(" ")}`);

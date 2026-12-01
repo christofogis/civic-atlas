@@ -19,6 +19,7 @@ export function courtRoster(file) {
     seated: j.seated,
     left: j.left ?? null,
     nominated_by: j.nominated_by,
+    es_noun: j.es_noun ?? null,
   }));
 }
 export function surnameKey(name) {
@@ -466,7 +467,7 @@ export function constitutionRefs(text) {
 
 const WHO = String.raw`(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF JUSTICE|Chief Justice|JUSTICE|Justice) [A-Z][A-Za-z'’-]+)`;
 const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,[^.\n]*(?:\n[^.\n]*){0,4}?(?:concurring|dissenting)[a-z ,–-]*(?:Part[s]? [^.]*?)?\.)[ \t]*(?=\n)`, "g");
-const COURT_RE = new RegExp(String.raw`(^|\n)[ \t]*(?:(${WHO})(?: announced the judgment of the Court and)?\s+delivered\s+(?:the|an)\s+opinion\b|(PER CURIAM|Per Curiam)\.[ \t]*\n)`, "g");
+const COURT_RE = new RegExp(String.raw`(^|\n)[ \t]*(?:(${WHO.replace(/ /g, "\\s+")})(?:\s+announced\s+the\s+judgment\s+of\s+the\s+Court\s+and)?\s+delivered\s+(?:the|an)\s+opinion\b|(PER CURIAM|Per Curiam)\.[ \t]*\n)`, "g");
 const NOTED_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,? (would [^.]+|dissents?|concurs? in the judgment|took no part [^.]+)\.)`, "g");
 
 const flat1 = (s) => String(s).replace(/([a-z])-\n([a-z])/g, "$1$2").replace(/\s+/g, " ").trim();
@@ -481,7 +482,7 @@ export function parseHeading(heading, roster) {
   const h = flat1(heading).replace(/\.$/, "");
   const known = new Set(roster.map((j) => j.key));
   // "<authors>, with whom <joiners> join[s][ limit], <kind>" or "<authors>, <kind>"
-  const m = /^([^]*?),(?: with whom ([^]*?) joins?([^,]*))?, ((?:concurring|dissenting)[^]*)$/.exec(h);
+  const m = /^([^]*?)(?:, with whom ([^]*?) joins?([^,]*))?, ((?:concurring|dissenting)[^]*)$/.exec(h);
   if (!m) return null;
   const authors = headingNames(m[1], roster);
   const joiners = m[2] ? headingNames(m[2], roster) : [];

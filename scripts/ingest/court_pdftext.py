@@ -6,6 +6,8 @@ the fonts' ToUnicode tables, so every text reader prints "fled" for "filed" and 
 whose encoding names those glyphs, this drops the faulty ToUnicode table, so pdftotext reads the
 characters from the glyph names instead, and then folds the ligature characters to plain letters.
 Nothing else in the text changes; slip opinions (which have no such fonts) pass through as is.
+Text comes in the order the PDF draws it (-raw), which keeps the page-proof watermark ("Page Proof
+Pending Publication") in one piece instead of interleaved with the lines it overlaps.
 
   python3 scripts/ingest/court_pdftext.py IN.pdf OUT.txt    (prints how many fonts it fixed)
 Needs pypdf (pip install pypdf; pure Python) and pdftotext (poppler-utils).
@@ -54,7 +56,7 @@ def text_of(path):
     fixed = fix_fonts(writer)
     with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
         writer.write(tmp.name)
-        out = subprocess.run(["pdftotext", "-enc", "UTF-8", tmp.name, "-"], capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", tmp.name, "-"], capture_output=True, text=True, check=True).stdout
     for k, v in FOLD.items():
         out = out.replace(k, v)
     return unicodedata.normalize("NFC", out), fixed
