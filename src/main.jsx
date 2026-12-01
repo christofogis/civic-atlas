@@ -44,6 +44,7 @@ const Compare = lazy(() => import("./pages/Compare.jsx"));
 const Committees = lazy(() => import("./pages/Committees.jsx"));
 const Committee = lazy(() => import("./pages/Committee.jsx"));
 const Week = lazy(() => import("./pages/Week.jsx"));
+const WeeklyBill = lazy(() => import("./pages/WeeklyBill.jsx"));
 const Issues = lazy(() => import("./pages/Issues.jsx"));
 const Glossary = lazy(() => import("./pages/Glossary.jsx"));
 const Quiz = lazy(() => import("./pages/Quiz.jsx"));
@@ -87,6 +88,8 @@ createRoot(document.getElementById("root")).render(
         <Route path="/bills" element={<Bills />} />
         <Route path="/compare" element={<Compare />} />
         <Route path="/week" element={<Week />} />
+        <Route path="/bill-of-the-week" element={<WeeklyBill />} />
+        <Route path="/bill-of-the-week/:congress/:type/:number" element={<WeeklyBill />} />
         <Route path="/glossary" element={<Glossary />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/topics" element={<Topics />} />

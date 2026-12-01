@@ -9,7 +9,8 @@ import { MineRep } from "./Mine.jsx";
 
 // How each member voted on one roll call: counts by party, then everyone by position.
 // Members the visitor looked up on the home page (kept only in this browser tab) are marked.
-export default function VoteBreakdown({ voteId }) {
+// showMine=false leaves out the "Your representatives" line, for a page that lists them itself.
+export default function VoteBreakdown({ voteId, showMine = true }) {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(false);
   const [stateFilter, setStateFilter] = useState("");
@@ -40,7 +41,7 @@ export default function VoteBreakdown({ voteId }) {
 
   return (
     <div className="breakdown">
-      {myRows.length > 0 && (
+      {showMine && myRows.length > 0 && (
         <p><strong>{tr("Your representatives", "Sus representantes")}:</strong> {myRows.map((r, i) => (
           <span key={r.bioguide_id}>{i ? "; " : ""}<Link to={`/member/${r.bioguide_id}`}>{r.name}</Link> — {r.position}</span>
         ))}</p>

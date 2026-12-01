@@ -397,6 +397,44 @@ export default function MethodsEs() {
         completa de acciones en Congress.gov.
       </p>
 
+      <h2 id="weekly-bill">El proyecto de la semana</h2>
+      <p>
+        Cada semana se cuenta la historia completa de un proyecto: qué hace, en qué etapa está, la votación registrada y
+        quién informó cabildeo sobre él. Nadie lo elige. Una regla fija lo selecciona del registro oficial,
+        y el navegador de cada visitante calcula la misma selección con los mismos registros de proyectos
+        y votaciones.
+      </p>
+      <p>
+        Las semanas van de sábado a viernes, con las fechas que registra el Congreso (la fecha de una votación nominal es su
+        fecha en Washington). El Congreso rara vez vota los fines de semana, así que la selección de una semana está lista el
+        sábado por la mañana y tiene como máximo unos ocho días. Solo una semana que ya terminó tiene selección, así que no
+        cambia mientras la semana está en curso. Solo pueden elegirse proyectos de
+        ley y resoluciones conjuntas (H.R., S., H.J.Res., S.J.Res.), porque son las medidas que pueden convertirse en ley; se
+        omiten las resoluciones simples y concurrentes, en parte porque la Cámara adopta sus "reglas" de debate por votación
+        nominal casi cada semana. Además, el proyecto debe tener al menos una votación nominal registrada sobre su aprobación
+        antes del fin de la semana, para que haya un voto registrado que mostrar. Muchos proyectos, incluidos muchos que se
+        convierten en ley, se aprueban a viva voz o por consentimiento unánime y nunca se eligen.
+      </p>
+      <p>
+        Los proyectos se ordenan por lo que les pasó esa semana: primero, uno que se convirtió en ley o fue vetado; luego uno
+        aprobado por su segunda cámara; luego uno aprobado por su primera cámara en votación nominal esa semana; luego uno
+        rechazado en una votación de aprobación esa semana. En caso de empate gana el proyecto con más votaciones nominales
+        esa semana (de cualquier tipo, como cloture o enmiendas), luego el tipo (H.R., S., H.J.Res., S.J.Res.) y luego el
+        número menor. Si ningún proyecto cumple la regla en una semana (por ejemplo, durante un receso), la página lo dice y
+        muestra la selección más reciente. Un proyecto que ya fue elegido en una semana anterior se omite, y se elige el
+        siguiente en el orden; si no hay otro, esa semana no tiene selección. Por eso la selección de cada semana se calcula
+        en orden desde la primera semana de cobertura (la semana del 3 de enero de 2023).
+      </p>
+      <p>
+        La votación que se muestra es la votación nominal de aprobación más reciente del proyecto hasta el fin de esa semana.
+        Usted puede decir cómo habría votado antes de ver el resultado; su respuesta se queda en la página, no se envía ni se
+        guarda, y no se calcula ningún puntaje. El resumen de cabildeo cuenta los informes trimestrales que mencionan el
+        proyecto y los clientes para quienes se presentaron; no muestra montos, porque los ingresos de un informe cubren
+        todos sus temas. El resumen en lenguaje sencillo es el mismo resumen hecho por IA de la página del proyecto, con la
+        misma etiqueta. Las fechas de los proyectos pueden llegar de GovInfo con unos días de retraso, así que la selección de
+        una semana pasada puede cambiar una vez, cuando llega un registro tardío.
+      </p>
+
       <h2 id="photos">Fotos</h2>
       <p>
         Los miembros del Congreso aparecen con su retrato oficial, de la colección de dominio público que mantiene el

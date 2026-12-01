@@ -389,6 +389,40 @@ export default function Methods() {
         full list of actions at Congress.gov.
       </p>
 
+      <h2 id="weekly-bill">This week's bill</h2>
+      <p>
+        Each week one bill is told start to finish: what it does, where it stands, the recorded vote and who reported
+        lobbying on it. No one chooses it. A fixed rule picks it from the official record, and every
+        visitor's browser computes the same pick from the same bill and vote records.
+      </p>
+      <p>
+        Weeks run Saturday to Friday, using the dates Congress records (a roll call's date is its date in Washington).
+        Congress rarely votes on weekends, so a week's pick is ready on Saturday morning and is at most about eight days old.
+        Only a week that has ended gets a pick, so the pick doesn't change while a week is under way. Only bills and joint resolutions (H.R., S., H.J.Res., S.J.Res.) are eligible,
+        because they are the measures that can become law; simple and concurrent resolutions are left out, partly because the
+        House adopts its "rules" for debate by roll call nearly every week. A bill must also have at least one recorded roll
+        call on its passage by the end of the week, so there is a recorded vote to show. Many bills, including many that
+        become law, pass by voice vote or unanimous consent and are never picked.
+      </p>
+      <p>
+        Eligible bills are ranked by what happened to them that week: first, one that became law or was vetoed; then one
+        that passed its second chamber; then one that passed its first chamber on a roll-call vote that week; then one that
+        failed a passage vote that week. Ties go to the bill with more roll-call votes on it that week (of any kind, such as
+        cloture or amendments), then by type (H.R., S., H.J.Res., S.J.Res.), then to the lower number. If no bill qualifies
+        in a week (a recess, for example), the page says so and shows the most recent pick. A bill that was already picked in
+        an earlier week is skipped, and the next bill in the order is picked instead; if there is none, that week has no pick.
+        Because of this, every week's pick is worked out in order from the first week of coverage (the week of January 3,
+        2023).
+      </p>
+      <p>
+        The vote shown is the bill's most recent passage roll call by the end of that week. You can say how you would have
+        voted before seeing the result; your answer stays on the page and isn't sent or saved, and nothing is scored. The
+        lobbying summary counts quarterly reports that name the bill and the clients they were filed for; it shows no dollar
+        amounts, because a report's income covers every issue on it. The plain-language summary is the same AI summary shown on
+        the bill page, labeled the same way. Bill dates can arrive a few days late from GovInfo, so a past week's pick can
+        change once, when a late record arrives.
+      </p>
+
       <h2 id="photos">Photos</h2>
       <p>
         Members of Congress are shown with their official portraits, from the public-domain collection kept by the

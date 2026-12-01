@@ -13,7 +13,7 @@ const TITLES = {
   "/": ["Who represents you?", "¿Quién le representa?"],
   "/search": ["Search", "Buscar"], "/members": ["Members of Congress", "Miembros del Congreso"],
   "/bills": ["Bills", "Proyectos de ley"], "/compare": ["Compare two members", "Comparar dos miembros"],
-  "/week": ["This week in Congress", "Esta semana en el Congreso"], "/glossary": ["Glossary", "Glosario"],
+  "/week": ["This week in Congress", "Esta semana en el Congreso"], "/bill-of-the-week": ["This week's bill", "El proyecto de la semana"], "/glossary": ["Glossary", "Glosario"],
   "/quiz": ["Quiz", "Cuestionario"], "/topics": ["Topics", "Temas"], "/topic": ["Topic", "Tema"],
   "/issues": ["Issues you care about", "Los temas que le importan"],
   "/elections": ["2028 candidates", "Candidatos de 2028"], "/on-the-ballot": ["On the ballot", "En la boleta"], "/my-ballot": ["Your 2028 ballot", "Su boleta de 2028"], "/corrections": ["Corrections", "Correcciones"],
@@ -33,8 +33,8 @@ const TITLES = {
 // The menu: the three things most visitors come for, then everything else in a few groups that open
 // and close. The group holding the current page starts open.
 const MENU_GROUPS = [
-  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/topic/"], links: [
-    ["/members", "Members", "Miembros"], ["/bills", "Bills", "Proyectos de ley"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
+  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/topic/", "/bill-of-the-week/"], links: [
+    ["/members", "Members", "Miembros"], ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
     ["/committees", "Committees", "Comités"], ["/leadership", "Leadership", "Liderazgo"], ["/nominations", "Nominations", "Nominaciones"],
     ["/compare", "Compare two members", "Comparar dos miembros"], ["/map", "Map", "Mapa"]] },
   { id: "elections", title: ["Elections", "Elecciones"], links: [
