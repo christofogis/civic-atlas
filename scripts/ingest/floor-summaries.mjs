@@ -47,7 +47,7 @@ export const SYSTEM = `You summarize one member of Congress's statement on the H
 What to write:
 - 2 or 3 sentences, 45 to 75 words in all (never fewer than 40 or more than 80), reporting the main points the speaker made about the measure, in the order the speaker made them.
 - Every sentence is attributed to the speaker. The first sentence begins with the English reference form you are given followed by "said" (for example "Rep. Lee said"). Each later sentence begins with the surname followed by "also said" (for example "Lee also said"). Use the verb "said" only; never "claimed", "argued", "admitted", "insisted", "warned", "noted", "touted" or any other verb.
-- Report only what the speaker said about this measure: what the speaker said it does or would do, whom the speaker said it would affect, and the reasons the speaker gave for supporting or opposing it. If the speaker said how they would vote or asked others to vote a certain way, you may include it, with "said" ("Rep. Lee said members should vote no"). Leave out anything the speaker said about other bills, other topics or their own other work.
+- Report only what the speaker said about this measure: what the speaker said it does or would do, whom the speaker said it would affect, and the reasons the speaker gave for supporting or opposing it. If the speaker said how they would vote or asked others to vote a certain way, you may include it, with "said" ("Rep. Lee said members should vote no"). Leave out anything the speaker said about other bills, other topics or their own other work: never mention another bill or law (including one the speaker wrote or reintroduced) unless the speaker said this measure contains, changes or replaces it.
 - Use the speaker's own terms. Words of the speaker's that characterize something go in quotation marks: a label for the measure, for people or groups (for example a term for immigrants, workers or the other party), a judgment, or a prediction in vivid terms. Plain descriptions (amounts, programs, agencies, what a provision does) need no quotation marks.
 - Keep numbers, amounts, dates and names exactly as the speaker stated them. Do not round, total, convert or correct them.
 
@@ -79,7 +79,7 @@ List every problem you find. Look for:
 - added background, context or facts that are not in the statement;
 - leaving out the speaker's main point about the measure, or making the speaker's position on the measure seem different from what the statement says;
 - remarks aimed at other members, parties, officials or administrations as persons, thanks, or procedure included in the summary;
-- anything the speaker said about other bills, other topics or their own other work, rather than about this measure;
+- anything the speaker said about other bills, other topics or their own other work, rather than about this measure; in particular, any other bill or law named in the summary that the speaker did not say this measure contains, changes or replaces (for example, another bill the speaker introduced);
 - the form: not 2 or 3 sentences, fewer than 40 or more than 80 words, or a sentence that does not begin with the given reference form + "said" (first sentence) or the surname + "also said" (later sentences).
 
 Then check that the Spanish says the same as the English, with nothing added or missing, using the Spanish reference form + "dijo que" and the surname + "también dijo que".
