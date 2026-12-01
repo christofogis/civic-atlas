@@ -110,6 +110,9 @@ export function blocks(text, startPage = null) {
 
 // Presiding officers and clerks: "The SPEAKER pro tempore (Mr. Simpson).", "The PRESIDING OFFICER."
 const OFFICER = /^(The (?:[A-Z][a-z]+ )?[A-Z]{3,}(?: [A-Z]{2,})*(?: pro tempore)?(?: \([^)]{0,60}\))?)\.\s/;
+// The Record's own narration between turns ("The Clerk read the title of the bill.", "The text of the
+// bill is as follows:"): it ends the turn before it, so a bill's text is never part of a statement.
+const NARRATION = /^(The (?:Clerk|clerk|legislative clerk|assistant legislative clerk|senior assistant legislative clerk|bill clerk|Acting CHAIR|Chair announced) |The text of the (?:bill|joint resolution|concurrent resolution|resolution|amendment|motion|Senate amendment|House amendment)s? (?:is|are|was) as follows|The (?:question|vote) was taken|The yeas and nays were ordered|The result was announced|There was no objection|A motion to reconsider was laid on the table|The SPEAKER pro tempore announced)/;
 // Any member-like turn start, so a name missing from the MODS still ends the turn before it.
 const MEMBERISH = /^((?:Mr|Ms|Mrs|Miss)\. (?:[A-Z][a-z]{0,2})?[A-Z][A-Z'\-]+(?: [A-Z][A-Z'\-]+)*(?: of [A-Z][a-z]+(?: [A-Z][a-z]+)*)?)\.\s/;
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -130,6 +133,7 @@ export function turns(blockList, speakers = []) {
     let m, speaker = null, officer = false, label = null;
     if (known && (m = b.text.match(known))) { label = m[1]; speaker = printed.find((s) => s.printed === label); }
     else if ((m = b.text.match(OFFICER))) { label = m[1]; officer = true; }
+    else if (NARRATION.test(b.text)) { m = [""]; label = "(Record)"; officer = true; }
     else if ((m = b.text.match(MEMBERISH))) { label = m[1]; }
     if (label) {
       cur = { label, speaker, officer, paras: [b.text.slice(m[0].length).trim()], page: b.page, heading, section };

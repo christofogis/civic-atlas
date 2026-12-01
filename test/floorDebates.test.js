@@ -232,3 +232,12 @@ test("planWork: new, changed (text hash), check, rewrite; held and passed are le
   assert.deepEqual(plan.check.map((w) => w.st.vote_id), ["c"]);
   assert.deepEqual(plan.rewrite.map((w) => w.st.vote_id), ["d"]);
 });
+
+test("the Record's narration (clerk, text of the bill) ends a turn, so bill text is never counted as a statement", () => {
+  const text = `  Mr. GARBARINO. Madam Speaker, I move to suspend the rules and pass the bill (H.R. 1608) to require a report.\n  The Clerk read the title of the bill.\n  The text of the bill is as follows:\n\n                                H.R. 1608\n\n       Be it enacted by the Senate and House of Representatives ${words(200, "text")}.\n  The SPEAKER pro tempore. Pursuant to the rule, the gentleman from New York (Mr. Garbarino) and the gentleman from Puerto Rico (Mr. Hernandez) each will control 20 minutes.\n  Mr. GARBARINO. Madam Speaker, I yield myself such time as I may consume. Madam Speaker, ${words(150, "speech")}.\n`;
+  const sp = [{ printed: "Mr. GARBARINO", bioguide: "G000597", party: "R" }];
+  const ts = turns(blocks(text), sp);
+  assert.deepEqual(ts.map((t) => t.label), ["Mr. GARBARINO", "(Record)", "(Record)", "The SPEAKER pro tempore", "Mr. GARBARINO"]);
+  const pick = selectStatements(ts.map((t) => item(t, { controller: t.speaker?.bioguide === "G000597" })), ["R"]);
+  assert.match(turnText(pick.R.item.turn), /speech/);
+});
