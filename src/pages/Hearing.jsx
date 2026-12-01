@@ -9,6 +9,10 @@ import { meetingTime } from "../components/MeetingList.jsx";
 import CommitteeRoster from "../components/CommitteeRoster.jsx";
 import { tr } from "../lib/lang.js";
 import SectionCard from "../components/SectionCard.jsx";
+import BillLink from "../components/BillLink.jsx";
+import { LINK } from "../lib/linkText.js";
+import { committeePath, hearingPath, nominationsPath } from "../lib/paths.js";
+import { date } from "../lib/format.js";
 
 const videoLabel = (url) => /youtube\.com|youtu\.be/.test(url) ? "Video (YouTube)"
   : /senate\.gov\/isvp/.test(url) ? tr("Video (Senate)", "Video (Senado)") : /congress\.gov\/event/.test(url) ? tr("Video and record (Congress.gov)", "Video y registro (Congress.gov)") : "Video";
@@ -55,7 +59,7 @@ export default function Hearing() {
       <p className="fine">
         {tr(`${chamberName} committee ${typeLower}`, `${TYPE_ES[typeLower] ?? typeLower} de comité del ${m.chamber === "house" ? "la Cámara" : "Senado"}`.replace(/^./, (c) => c.toUpperCase()))} · {ordinal(m.congress)} {tr("Congress", "Congreso")}
       </p>
-      <h1>{heading}<Ref id="src" text={<>{tr("Source", "Fuente")}: <a href={m.source_url}>{tr("Congress.gov committee meeting record", "registro de reunión de comité en Congress.gov")}</a>. {tr("Times are Eastern.", "Horas en la zona del Este.")} <Link to="/methods#hearings">{tr("About this data", "Sobre estos datos")}</Link>.</>} /></h1>
+      <h1>{heading}<Ref id="src" text={<>{tr("Source", "Fuente")}: <a href={m.source_url}>{tr("Congress.gov committee meeting record", "registro de reunión de comité en Congress.gov")}</a>. {tr("Times are Eastern.", "Horas en la zona del Este.")} <Link to="/methods#hearings">{tr(...LINK.aboutData)}</Link>.</>} /></h1>
       {agenda && <ul className="plain agenda">{agenda.map((l, i) => <li key={i}>{l}</li>)}</ul>}
       <p>
         {meetingTime(m)}{m.location && <> · {m.location}</>}
@@ -64,7 +68,7 @@ export default function Hearing() {
       {committees.length > 0 && (
         <p>
           {committees.map((c, i) => (
-            <span key={c.committee_id}>{i > 0 && " · "}<Link to={`/committee/${c.committee_id}`}>{c.parent ? `${c.parent.name}: ${c.name}` : /^(House|Senate|Joint)\b/.test(c.name) ? c.name : `${chamberName} ${c.name}`}</Link></span>
+            <span key={c.committee_id}>{i > 0 && " · "}<Link to={committeePath(c.committee_id)}>{c.parent ? `${c.parent.name}: ${c.name}` : /^(House|Senate|Joint)\b/.test(c.name) ? c.name : `${chamberName} ${c.name}`}</Link></span>
           ))}
         </p>
       )}
@@ -107,12 +111,12 @@ export default function Hearing() {
               const label = billLabel(r);
               return (
                 <li key={`${r.congress}-${r.bill_type}-${r.number}`}>
-                  {b ? <Link to={`/bill/${r.congress}/${r.bill_type}/${r.number}`}>{label}</Link> : label}
+                  {b ? <BillLink b={r} /> : label}
                   {b && <> · <span lang="en">{b.short_title ?? b.title}</span></>}
                 </li>
               );
             })}
-            {m.nomination_refs.length > 0 && <li>{tr("Nominations", "Nominaciones")}: {m.nomination_refs.join(", ")} (<Link to={`/nominations?congress=${m.congress}`}>{tr("Senate votes on nominations", "Votaciones del Senado sobre nominaciones")}</Link>)</li>}
+            {m.nomination_refs.length > 0 && <li>{tr("Nominations", "Nominaciones")}: {m.nomination_refs.map((n, i) => <span key={n}>{i ? ", " : ""}<Link to={nominationsPath({ congress: m.congress, q: n.split("-")[0] })}>{n}</Link></span>)} (<Link to={nominationsPath({ congress: m.congress })}>{tr("Senate votes on nominations", "Votaciones del Senado sobre nominaciones")}</Link>)</li>}
           </ul>
         </SectionCard>
       )}
@@ -132,7 +136,41 @@ export default function Hearing() {
 
       {m.has_transcript && <p>{tr("A printed transcript has been published; it's linked from the", "Se publicó una transcripción impresa; está enlazada desde la")} <a href={m.source_url}>{tr("Congress.gov page", "página de Congress.gov")}</a>.</p>}
 
+      <HearingRelated m={m} />
       <NotesList />
     </main>
+  );
+}
+
+// The same committee's next and previous meetings, three each, and the calendar they sit in.
+function HearingRelated({ m }) {
+  const [rows, setRows] = useState(null);
+  useEffect(() => {
+    let live = true;
+    const ids = m.committee_ids.length ? m.committee_ids : null;
+    if (!ids || !m.meeting_at) { setRows({ next: [], prev: [] }); return; }
+    const base = () => db.from("committee_meetings").select("event_id,meeting_at,title,meeting_type,committee_ids").overlaps("committee_ids", ids).neq("event_id", m.event_id);
+    Promise.all([
+      base().gt("meeting_at", m.meeting_at).order("meeting_at").limit(3),
+      base().lt("meeting_at", m.meeting_at).order("meeting_at", { ascending: false }).limit(3),
+    ]).then(([n, p]) => live && setRows({ next: n.data ?? [], prev: p.data ?? [] }), () => live && setRows({ next: [], prev: [] }));
+    return () => { live = false; };
+  }, [m.event_id]);
+  const list = (items) => (
+    <ul className="plain">{items.map((x) => {
+      const h = meetingHeading(x.title, x.meeting_type, itemsLabel).heading;
+      return <li key={x.event_id}><span className="fine">{date(x.meeting_at)} · </span><Link to={hearingPath(x.event_id)}>{h}</Link></li>;
+    })}</ul>
+  );
+  const parent = m.committee_ids.find((c) => c.length === 4) ?? m.committee_ids[0]?.slice(0, 4);
+  return (
+    <SectionCard className="related" title={tr("Related", "Relacionado")}>
+      {rows?.next.length > 0 && <><h3 className="small">{tr("Next meetings of this committee", "Próximas reuniones de este comité")}</h3>{list(rows.next)}</>}
+      {rows?.prev.length > 0 && <><h3 className="small">{tr("Previous meetings of this committee", "Reuniones anteriores de este comité")}</h3>{list(rows.prev)}</>}
+      <p className="fine">
+        {parent && <><Link to={committeePath(parent)}>{tr("The committee's page", "La página del comité")}</Link> · </>}
+        <Link to="/week#committees">{tr(...LINK.committeeCalendar)}</Link>
+      </p>
+    </SectionCard>
   );
 }

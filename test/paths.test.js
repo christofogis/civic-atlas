@@ -57,3 +57,9 @@ test("scheduled events match meeting records by House ID, or by committee and da
   assert.equal(m.get("senate-meeting-5"), "330001");
   assert.equal(m.has("senate-meeting-6"), false);
 });
+
+import { supervisorAnchor, councilAnchor } from "../src/lib/paths.js";
+test("county page anchors", () => {
+  assert.equal(supervisorAnchor(3), "supervisor-3");
+  assert.equal(councilAnchor("irvine", 2), "council-irvine-2");
+});
