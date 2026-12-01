@@ -354,7 +354,7 @@ dl.gl-list { margin: 0; }
 .gl-term dd { margin: 3px 0 0; max-width: var(--measure); }
 .gl-term dd p { margin: 0; }
 .gl-term .gl-links { margin-top: 5px; }
-.gl-links button.link { font-size: inherit; padding-block: 3px; }
+.gl-links button.link { font-size: inherit; padding-block: 3px; color: inherit; text-align: left; }
 /* In a term pop-up: "Full definition" opens the rest under the simple line. */
 .explain-pop .gloss-more { align-self: flex-start; font-size: 0.84rem; padding-block: 3px; }
 .explain-pop .gloss-full { padding-top: 4px; border-top: 1px solid var(--border); }
