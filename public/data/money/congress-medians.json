@@ -1,0 +1,35 @@
+{
+ "cycle": 2026,
+ "builtAt": "2026-12-01T15:23:52.030Z",
+ "hasLoans": false,
+ "medians": {
+  "house": {
+   "members": 419,
+   "receipts": 2036642.7,
+   "smallShare": 0.0677,
+   "pacShare": 0.374,
+   "partyShare": 0,
+   "inStateShare": 0.5629,
+   "selfFunding": 0,
+   "loansFromCandidate": null,
+   "partyMoney": 0,
+   "debt": 0,
+   "outsideFor": 99.28,
+   "outsideAgainst": 0
+  },
+  "senate": {
+   "members": 99,
+   "receipts": 2978134.8,
+   "smallShare": 0.2533,
+   "pacShare": 0.1452,
+   "partyShare": 0,
+   "inStateShare": 0.2956,
+   "selfFunding": 0,
+   "loansFromCandidate": null,
+   "partyMoney": 0,
+   "debt": 0,
+   "outsideFor": 0,
+   "outsideAgainst": 0
+  }
+ }
+}

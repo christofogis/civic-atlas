@@ -15,7 +15,8 @@ const PAUSE_MS = 3800; // ~950 calls/hour
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const money = (v) => (v == null || v === "" ? null : Number(v));
 
-export function mapTotals(r, bioguide) {
+// withLoans: the loans columns exist (migration 20261201000200_finance_loans.sql applied).
+export function mapTotals(r, bioguide, { withLoans = false } = {}) {
   return {
     fec_candidate_id: r.candidate_id,
     cycle: r.cycle,
@@ -28,6 +29,7 @@ export function mapTotals(r, bioguide) {
     pac_contributions: money(r.other_political_committee_contributions),
     party_contributions: money(r.political_party_committee_contributions),
     candidate_self_funding: money(r.candidate_contribution),
+    ...(withLoans ? { loans_from_candidate: money(r.loans_made_by_candidate), other_loans: money(r.all_other_loans) } : {}),
     coverage_end_date: r.coverage_end_date ? String(r.coverage_end_date).slice(0, 10) : null,
     source_url: `https://www.fec.gov/data/candidate/${r.candidate_id}/?cycle=${r.cycle}`,
     fetched_at: new Date().toISOString(),
@@ -62,6 +64,9 @@ async function main() {
       .flatMap((m) => m.fec_candidate_ids.map((id) => [id, m.bioguide_id]))
       .slice(0, limit);
     console.log(`candidate IDs to refresh: ${pairs.length}`);
+    // Write loans only once their columns exist, so the job keeps working before the migration.
+    const withLoans = !(await db.from("finance_summaries").select("loans_from_candidate").limit(1)).error;
+    console.log(withLoans ? "loans columns present" : "loans columns not in the database yet: loans not written");
 
     // Saved every 50 candidates, so a failure late in the hour-long run keeps earlier work.
     let rows = [];
@@ -80,11 +85,12 @@ async function main() {
       if (dryRun && n === 0 && results[0]) {
         const expected = ["receipts", "disbursements", "last_cash_on_hand_end_period", "last_debts_owed_by_committee",
           "individual_contributions", "other_political_committee_contributions",
-          "political_party_committee_contributions", "candidate_contribution", "coverage_end_date"];
+          "political_party_committee_contributions", "candidate_contribution", "coverage_end_date",
+          "loans_made_by_candidate", "all_other_loans"];
         const missing = expected.filter((f) => !(f in results[0]));
         console.log(missing.length ? `MISSING expected fields: ${missing.join(", ")}` : "all expected fields present");
       }
-      const mapped = results.map((r) => mapTotals(r, bioguide));
+      const mapped = results.map((r) => mapTotals(r, bioguide, { withLoans }));
       if (dryRun && n === 0) console.log("sample:", JSON.stringify(mapped[0] ?? null));
       rows.push(...mapped);
       if (++n % 50 === 0) { await flush(); console.log(`  ${n}/${pairs.length}`); }

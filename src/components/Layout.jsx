@@ -21,7 +21,7 @@ const TITLES = {
   "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/story": ["Look up a news story", "Buscar una noticia"],
   "/hearing": ["Hearing", "Audiencia"], "/map": ["Map", "Mapa"],
   "/government": ["Three branches of government", "Los tres poderes del gobierno"], "/constitution": ["The Constitution", "La Constitución"], "/who-does-what": ["Who does what", "Quién hace qué"], "/learn": ["Learn", "Aprender"],
-  "/budget": ["Federal budget", "Presupuesto federal"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
+  "/budget": ["Federal budget", "Presupuesto federal"], "/money": ["Campaign money", "Dinero de campaña"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
   "/officials": ["Elected officials", "Funcionarios electos"], "/local": ["Local officials", "Funcionarios locales"],
   "/state": ["State official", "Funcionario estatal"], "/committees": ["Committees", "Comités"],
   "/committee": ["Committee", "Comité"], "/member": ["Member of Congress", "Miembro del Congreso"],
@@ -44,7 +44,7 @@ const MENU_GROUPS = [
     ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] },
   { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], links: [
     ["/learn", "How government works: start here", "Cómo funciona el gobierno: empiece aquí"],
-    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/budget", "Federal budget", "Presupuesto federal"],
+    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"],
     ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
     ["/story", "Look up a news story", "Buscar una noticia"]] },
   { id: "about", title: ["About this site", "Sobre este sitio"], links: [
