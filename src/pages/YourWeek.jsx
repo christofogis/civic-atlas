@@ -6,7 +6,8 @@ import { savedDistricts } from "../lib/savedDistricts.js";
 import { rest } from "../../lib/rest.js";
 import { clock, weekIcs, weekItems } from "../../lib/yourWeek.js";
 import MyReps from "../components/MyReps.jsx";
-import { StatePartyTag, statePersonPath } from "../components/StateOfficialCard.jsx";
+import { statePersonPath } from "../components/StateOfficialCard.jsx";
+import { PartyBadge } from "../components/PartyTag.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { nextElection } from "../../lib/measures.js";
 import SectionCard from "../components/SectionCard.jsx";
@@ -123,7 +124,7 @@ export default function YourWeek() {
         {legislators.length > 0 && (
           <SectionCard title={tr(`Your ${stateName(result.state)} legislators`, `Sus legisladores de ${stateName(result.state)}`)}>
             <ul className="dots">
-              {legislators.map((o) => <li key={o.id ?? o.name}>{o.id ? <Link to={statePersonPath(o.id)}>{o.name}</Link> : o.name}{o.party && <> <StatePartyTag party={o.party} /></>}</li>)}
+              {legislators.map((o) => <li key={o.id ?? o.name}>{o.id ? <Link to={statePersonPath(o.id)}>{o.name}</Link> : o.name}{o.party && <> <PartyBadge party={o.party} /></>}</li>)}
             </ul>
             <p className="fine">{tr("State legislators' votes and bills aren't on Civic Atlas yet.", "Los votos y proyectos de los legisladores estatales aún no están en Civic Atlas.")}</p>
           </SectionCard>

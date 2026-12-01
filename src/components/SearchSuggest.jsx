@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLang } from "../lib/i18n.jsx";
-import { PartyTag } from "./PartyTag.jsx";
+import { PartyBadge, PartyTag } from "./PartyTag.jsx";
 import { billLabel, ordinal } from "../lib/format.js";
 import { POLICY_AREAS, areaName, topicSlug } from "../lib/policyAreas.js";
 import { matchMembers, matchByWords, pickRows, highlightParts, parseBillQuery } from "../lib/suggest.js";
 import { loadDirectory, loadCommittees, fetchBills, fetchStatePeople } from "../lib/suggestData.js";
-import { StatePartyTag, statePersonPath } from "./StateOfficialCard.jsx";
+import { statePersonPath } from "./StateOfficialCard.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
 
 // The header search box with suggestions underneath, like Wikipedia's: members, bills, committees,
@@ -154,7 +154,7 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
           <span className="suggest-meta"> ({ordinal(opt.b.congress)})</span>
         </>}
         {opt.kind === "state" && <>
-          <span className="suggest-main"><Marked text={opt.p.name} q={q} /></span> <StatePartyTag party={opt.p.party} />{" "}
+          <span className="suggest-main"><Marked text={opt.p.name} q={q} /></span> <PartyBadge party={opt.p.party} />{" "}
           <span className="suggest-meta">{opt.p.role ? stateOfficeLabel(opt.p.role, opt.p.state) : opt.p.state}</span>
         </>}
         {opt.kind === "committee" && <>

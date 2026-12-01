@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { STATE_NAMES, stateName, seatLabel, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { PartyName, partyClass } from "../components/PartyTag.jsx";
+import { PartyBadge, PartyName, partyClass } from "../components/PartyTag.jsx";
 import { partyName } from "../lib/format.js";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { myRepresentatives } from "../lib/myReps.js";
@@ -316,7 +316,6 @@ function CaResultsBlock({ data }) {
   );
 }
 
-const partyLetter = (party) => (party === "Democrat" ? "D" : party === "Republican" ? "R" : partyName(party).slice(0, 1));
 const PARTY_ORDER = ["Democrat", "Republican"];
 
 // Senate seats on each year's ballot, by the party of the senator who holds each seat now: one cluster
@@ -332,7 +331,7 @@ function SeatChart({ years, year, counts, onPick }) {
     <figure className="seat-chart">
       <figcaption>
         <strong>{tr("Senate seats on the ballot, by party of the senator who holds each seat now", "Escaños del Senado en la boleta, según el partido de quien ocupa cada escaño ahora")}</strong>
-        <span className="seat-legend">{parties.map((p) => <span key={p}><span className={partyClass(p)}>{partyLetter(p)}</span> {partyName(p)}</span>)}</span>
+        <span className="seat-legend">{parties.map((p) => <span key={p}><PartyBadge party={p} /> {partyName(p)}</span>)}</span>
       </figcaption>
       {/* A group of buttons, one per election year (an image role here would hide the buttons from
           screen readers). Each count carries its party name, hidden, so a button reads

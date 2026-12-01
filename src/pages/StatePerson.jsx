@@ -7,7 +7,6 @@ import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import OfficeLine from "../components/OfficeLine.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
-import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { calendarChecks, calendarStale, isCurrentStateRole, rosterFor } from "../../lib/stateleg.js";
 import SaveToggle from "../components/SaveToggle.jsx";

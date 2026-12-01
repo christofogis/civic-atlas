@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import Portrait from "../components/Portrait.jsx";
 import Seat from "../components/Seat.jsx";
 import { PartyName } from "../components/PartyTag.jsx";
-import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { date, dateRange, stateName } from "../lib/format.js";
 import { tr, getLang } from "../lib/lang.js";
@@ -177,7 +176,7 @@ function Holder({ h, presidentSource }) {
       <p className="meta">{tr("Holds the seat now", "Ocupa el escaño ahora")}{h.level === "president" && presidentSource && <Ref id="president" text={<>{tr("Who holds the presidency: ", "Quién ocupa la presidencia: ")}<a href={presidentSource}>{tr("The White House, Presidents", "La Casa Blanca, Presidentes")}</a>.</>} />}</p>
       <h3>{name}</h3>
       <p className="meta">
-        {h.level === "state" ? (h.party && <><StatePartyTag party={h.party} /> {h.party}</>) : h.party ? <PartyName party={h.party} /> : tr("Nonpartisan office", "Cargo no partidista")}
+        {h.level === "state" ? (h.party && <><PartyName party={h.party} label={h.party} /></>) : h.party ? <PartyName party={h.party} /> : tr("Nonpartisan office", "Cargo no partidista")}
       </p>
     </div>
   );

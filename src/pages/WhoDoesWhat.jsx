@@ -5,8 +5,7 @@ import { stateName } from "../lib/format.js";
 import { LEGISLATURES, LEVEL_ROWS, OFFICES, legislatureLinks, officeInfo, officialsByOffice } from "../lib/offices.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { loadLocal } from "../lib/local.js";
-import { partyClass } from "../components/PartyTag.jsx";
-import { StatePartyTag } from "../components/StateOfficialCard.jsx";
+import { PartyBadge } from "../components/PartyTag.jsx";
 import { OfficeFacts } from "../components/OfficeLine.jsx";
 import LevelsDiagram from "../components/LevelsDiagram.jsx";
 import SectionCard from "../components/SectionCard.jsx";
@@ -15,13 +14,10 @@ import SectionCard from "../components/SectionCard.jsx";
 // they decide), from src/lib/offices.js with each row's sources. With a lookup remembered on this
 // device, each row also names the visitor's own officials (from the saved district numbers; no
 // address is stored or sent).
-const letter = (p) => (p === "Democrat" ? "D" : p === "Republican" ? "R" : p ? p[0] : "");
 
 function Person({ p }) {
   return (
-    <span className="who-name">{p.name}{p.party && <> {p.federal
-      ? <span className={partyClass(p.party)} title={p.party}>{letter(p.party)}</span>
-      : <StatePartyTag party={p.party} />}</>}</span>
+    <span className="who-name">{p.name}{p.party && <> <PartyBadge party={p.party} /></>}</span>
   );
 }
 

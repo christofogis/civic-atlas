@@ -88,10 +88,21 @@ export function ordinal(n) {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
+// A party's badge: its letter and color kind (D blue, R red, everyone else neutral grey). One rule
+// for every badge on the site: federal records ("Democrat"), parties as a state publishes them
+// ("Democratic-Farmer-Labor") and as the Secretary of State prints them on results ("Dem").
+export function partyBadge(party) {
+  if (!party) return null;
+  if (party === "Dem" || /^Democra/.test(party)) return { letter: "D", kind: "d" };
+  if (party === "Rep" || /^Republican/.test(party)) return { letter: "R", kind: "r" };
+  if (party === "Non" || party === "Nonpartisan") return { letter: "NP", kind: "other" };
+  return { letter: party[0].toUpperCase(), kind: "other" };
+}
+
 // "R-TX-19", "D-CA", "I-VT": party initial, state, and House district (none for senators,
 // delegates or at-large seats). Same form for everyone.
 export function partyTag(p) {
-  const party = { Democrat: "D", Republican: "R", Independent: "I", Libertarian: "L" }[p.party] ?? p.party?.[0] ?? "?";
+  const party = partyBadge(p.party)?.letter ?? "?";
   const district = p.chamber === "house" && p.district > 0 && !TERRITORIES.has(p.state) ? `-${p.district}` : "";
   return `${party}-${p.state}${district}`;
 }
