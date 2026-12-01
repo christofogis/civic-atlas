@@ -1552,3 +1552,19 @@ main table.money-shares { display: table; overflow: visible; table-layout: fixed
 .finance-detail { min-width: 0; }
 .money-shares .share-line { display: block; color: var(--muted); }
 .money-shares th.row-head { white-space: normal; }
+
+/* Trades by member on phones and narrow screens: each member is a small card (name, chamber and
+   state, then labelled figures) instead of a ten-column table that pushed the page sideways. */
+@media (max-width: 820px) {
+  table.trades-members { display: block; overflow: visible; font-size: 0.9rem; }
+  table.trades-members thead { display: none; }
+  table.trades-members tbody { display: grid; gap: 10px; }
+  table.trades-members tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  table.trades-members td { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border: 0; text-align: left; }
+  table.trades-members td::before { content: attr(data-label); color: var(--muted); }
+  table.trades-members td.tm-name { grid-column: 1 / -1; font-weight: 600; display: block; }
+  table.trades-members td.tm-name::before, table.trades-members td.tm-where::before { content: none; }
+  table.trades-members td.tm-where { display: inline; color: var(--muted); grid-column: span 1; }
+  table.trades-members td.tm-value { grid-column: 1 / -1; }
+  .trades table:not(.trades-members) { display: block; max-width: 100%; overflow-x: auto; }
+}
