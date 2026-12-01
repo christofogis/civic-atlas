@@ -82,6 +82,7 @@ export const termYear = (yy) => 2000 + Number(yy);
 export function cleanText(raw) {
   return String(raw)
     .replace(/\r/g, "")
+    .replace(/\f/g, "\n")
     .replace(/Page\s+Proof\s+Pending\s+Publication/g, " ")
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\u00ad/g, "-")
@@ -466,7 +467,8 @@ export function constitutionRefs(text) {
 // votes without an opinion ("JUSTICE JACKSON would deny the application for stay.") are read too.
 
 const WHO = String.raw`(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF JUSTICE|Chief Justice|JUSTICE|Justice) [A-Z][A-Za-z'’-]+)`;
-const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,[^.\n]*(?:\n[^.\n]*){0,4}?(?:concurring|dissenting)[a-z ,–-]*(?:Part[s]? [^.]*?)?\.)[ \t]*(?=\n)`, "g");
+// The heading may run over several lines and contain "No." (e.g. "as it applies to No. 22–1219").
+const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,?\s(?:and\s)?${WHO})*,(?:[^.]|\b(?:No|Nos|n)\.\s){0,500}?(?:concurring|dissenting)[a-z ,\s–-]*\.)[ \t]*(?=\n)`, "g");
 const COURT_RE = new RegExp(String.raw`(^|\n)[ \t]*(?:(${WHO.replace(/ /g, "\\s+")})(?:\s+announced\s+the\s+judgment\s+of\s+the\s+Court\s+and)?\s+delivered\s+(?:the|an)\s+opinion\b|(PER CURIAM|Per Curiam)\.[ \t]*\n)`, "g");
 const NOTED_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,? (would [^.]+|dissents?|concurs? in the judgment|took no part [^.]+)\.)`, "g");
 
@@ -481,15 +483,24 @@ function headingNames(span, roster) {
 export function parseHeading(heading, roster) {
   const h = flat1(heading).replace(/\.$/, "");
   const known = new Set(roster.map((j) => j.key));
-  // "<authors>, with whom <joiners> join[s][ limit], <kind>" or "<authors>, <kind>"
-  const m = /^([^]*?)(?:, with whom ([^]*?) joins?([^,]*))?, ((?:concurring|dissenting)[^]*)$/.exec(h);
-  if (!m) return null;
-  const authors = headingNames(m[1], roster);
-  const joiners = m[2] ? headingNames(m[2], roster) : [];
-  const limit = (m[3] ?? "").trim() || null;
-  const kind = opinionKind(m[4]);
-  if (!authors.length || !kind || [...authors, ...joiners].some((k) => !known.has(k))) return null;
-  return { kind, description: m[4], authors, joins: joiners.map((k) => ({ justice: k, limit })) };
+  // "<authors>[, with whom <joiners> join[s][ limit][, and with whom ...]], <kind>"
+  const k = /, ((?:concurring|dissenting)[^,]*(?:,? and (?:concurring|dissenting)[^,]*)*)$/.exec(h);
+  if (!k) return null;
+  const head = h.slice(0, k.index);
+  const w = head.indexOf(", with whom ");
+  const authors = headingNames(w < 0 ? head : head.slice(0, w), roster);
+  const joins = [];
+  if (w >= 0) {
+    for (const g of head.slice(w + 2).split(/,?\s+and\s+(?=with whom )/)) {
+      const m = /^with whom ([^]*?) joins?\b([^]*)$/.exec(g.trim());
+      if (!m) return null;
+      const limit = m[2].replace(/^[\s,]+|[\s,]+$/g, "") || null;
+      for (const j of headingNames(m[1], roster)) joins.push({ justice: j, limit });
+    }
+  }
+  const kind = opinionKind(k[1]);
+  if (!authors.length || !kind || [...authors, ...joins.map((j) => j.justice)].some((x) => !known.has(x))) return null;
+  return { kind, description: k[1], authors, joins };
 }
 
 // Opinions in the body, in order: [{ seq, kind, heading, authors, joins, text }]. The Court's
