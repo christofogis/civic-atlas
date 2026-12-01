@@ -229,10 +229,10 @@ export default function Constitution() {
         })}
         {q.trim() && !shown.length && <p className="notice">{t("No part matches. Try fewer words.", "Ninguna parte coincide. Pruebe con menos palabras.")}</p>}
         <p className="fine const-source">
-          {t("Text: National Archives transcriptions of the Constitution, the Bill of Rights and Amendments XI–XXVII (public domain). Dates as the National Archives gives them.",
-            "Texto: transcripciones de los Archivos Nacionales de la Constitución, la Carta de Derechos y las Enmiendas XI–XXVII (dominio público). Fechas según los Archivos Nacionales.")}{" "}
+          {t("Source: National Archives transcriptions of the Constitution, the Bill of Rights and Amendments XI–XXVII (public domain). Dates as the National Archives gives them.",
+            "Fuente: transcripciones de los Archivos Nacionales de la Constitución, la Carta de Derechos y las Enmiendas XI–XXVII (dominio público). Fechas según los Archivos Nacionales.")}{" "}
           <a href={data.sources.constitution}>{t("Constitution", "Constitución")}</a> · <a href={data.sources.billOfRights}>{t("Bill of Rights", "Carta de Derechos")}</a> · <a href={data.sources.amendments}>{t("Amendments XI–XXVII", "Enmiendas XI–XXVII")}</a>
-          {data.retrieved && <> · {t(`retrieved ${date(data.retrieved)}`, `obtenido el ${date(data.retrieved)}`)}</>}
+          .{data.retrieved && <> {t(`Retrieved ${date(data.retrieved)}.`, `Obtenido el ${date(data.retrieved)}.`)}</>}
         </p>
       </>}
     </main>

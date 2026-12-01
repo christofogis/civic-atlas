@@ -55,7 +55,7 @@ export default function CityAgendas({ only }) {
   if (!cities.length) return null;
   return (
     <section id="city-agendas" className="county-agenda">
-      <h3>{tr("Upcoming council meetings", "Próximas reuniones de concejos")}<Ref id="city-agenda-src" text={tr("From each city's agenda system (Legistar, CivicClerk or PrimeGov), read twice a day. Items are shown as each city titled them, in English. Only cities whose agenda systems allow automated reading are listed; for the others, see each city's website below.", "Del sistema de agendas de cada ciudad (Legistar, CivicClerk o PrimeGov), leído dos veces al día. Los asuntos se muestran como los tituló cada ciudad, en inglés. Solo se incluyen las ciudades cuyos sistemas permiten la lectura automática; para las demás, vea el sitio web de cada ciudad abajo.")} /></h3>
+      <h3>{tr("Upcoming council meetings", "Próximas reuniones de concejos")}<Ref id="city-agenda-src" text={tr("Source: each city's agenda system (Legistar, CivicClerk or PrimeGov). Updated twice a day. Items are shown as each city titled them, in English. Only cities whose agenda systems allow automated reading are listed; for the others, see each city's website below.", "Fuente: el sistema de agendas de cada ciudad (Legistar, CivicClerk o PrimeGov). Actualizado dos veces al día. Los asuntos se muestran como los tituló cada ciudad, en inglés. Solo se incluyen las ciudades cuyos sistemas permiten la lectura automática; para las demás, vea el sitio web de cada ciudad abajo.")} /></h3>
       {cities.map(([name, c]) => (
         <div key={name}>
           <h4>{tr(`${name} City Council`, `Concejo Municipal de ${name}`)}</h4>

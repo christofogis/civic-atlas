@@ -75,7 +75,7 @@ export default function ElectionResults({ fecIds }) {
                 : tr("Ranked-choice voting: figures as printed in the source.", "Voto preferencial: cifras tal como aparecen en la fuente.")}</p>
             )}
             <p className="fine">
-              {tr("Source", "Fuente")}: <a href={source.url}>{source.title}</a> ({source.publisher}){source.retrieved && tr(`, retrieved ${date(source.retrieved)}`, `, consultado el ${date(source.retrieved)}`)}.{" "}
+              {tr("Source", "Fuente")}: <a href={source.url}>{source.title}</a> ({source.publisher}).{source.retrieved && tr(` Retrieved ${date(source.retrieved)}.`, ` Obtenido el ${date(source.retrieved)}.`)}{" "}
               {percent === "calculated"
                 ? tr("This source prints votes only; percent is each line's votes over all votes printed for the race.", "Esta fuente solo da votos; el porcentaje son los votos de cada línea sobre todos los votos de la contienda.")
                 : tr("Percent as printed: share of all votes cast in the race.", "Porcentaje tal como aparece: proporción de todos los votos emitidos en la contienda.")}

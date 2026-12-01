@@ -51,7 +51,7 @@ export default function Members() {
 
   return (
     <main className="page wide">
-      <h1>{tr("Members of Congress", "Miembros del Congreso")}<Ref id="src" text={tr("Source: unitedstates/congress-legislators, updated daily.", "Fuente: unitedstates/congress-legislators, actualizado a diario.")} /></h1>
+      <h1>{tr("Members of Congress", "Miembros del Congreso")}<Ref id="src" text={<>{tr("Source", "Fuente")}: <a href="https://github.com/unitedstates/congress-legislators" rel="noopener">unitedstates/congress-legislators</a>. {tr("Updated daily.", "Actualizado a diario.")}</>} /></h1>
       <div className="filters">
         <label>{tr("State", "Estado")}{" "}
           <select value={state} onChange={(e) => set("state", e.target.value)}>

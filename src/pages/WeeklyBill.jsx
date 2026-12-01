@@ -145,7 +145,7 @@ function YourVote({ vote, votes }) {
   const ch = vote.chamber === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara");
   const label = { yes: tr("Yes", "Sí"), no: tr("No", "No"), unsure: tr("Not sure", "No estoy seguro") };
   return (
-    <SectionCard id="vote" title={<>{tr("How would you have voted?", "¿Cómo habría votado usted?")}<Ref id="src-votes" text={tr("House Clerk and Senate.gov roll-call records; party and state as the clerk recorded them at the time of the vote.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov; partido y estado tal como los registró el secretario al momento de la votación.")} /></>}
+    <SectionCard id="vote" title={<>{tr("How would you have voted?", "¿Cómo habría votado usted?")}<Ref id="src-votes" text={tr("Sources: House Clerk and Senate.gov roll-call records; party and state as the clerk recorded them at the time of the vote.", "Fuentes: registros de votaciones del Secretario de la Cámara y de Senate.gov; partido y estado tal como los registró el secretario al momento de la votación.")} /></>}
       sub={tr("Choose before you see the result. Your answer stays on this page; it isn't sent or saved.", "Elija antes de ver el resultado. Su respuesta se queda en esta página; no se envía ni se guarda.")}>
       <p className="fine">{ch} · {date(vote.voted_at)}</p>
       <p><VoteQuestion v={vote} /></p>
@@ -272,7 +272,7 @@ export default function WeeklyBill() {
       <SectionCard id="what-it-does" title={tr("What it does", "Qué hace")}>
         {plain && b.crs_summary && <PlainSummary row={plain} simple={simple} bill={b} />}
         <div id="crs-summary">
-          <h3 className="small">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}<Ref id="src-crs" text={<>{tr("Congressional Research Service, via GovInfo Bill Status.", "Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>} /></h3>
+          <h3 className="small">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}<Ref id="src-crs" text={<>{tr("Source: Congressional Research Service, via GovInfo Bill Status.", "Fuente: Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>} /></h3>
           {b.crs_summary
             ? <p lang="en"><Clamp lines={plain ? 4 : 8}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p>
             : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto.")}</p>}

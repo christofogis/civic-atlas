@@ -56,7 +56,7 @@ export default function Elections() {
 
   return (
     <main className="page wide">
-      <h1>{year ? tr(`${year} elections: who has filed`, `Elecciones ${year}: quién se ha inscrito`) : tr("Upcoming elections: who has filed", "Próximas elecciones: quién se ha inscrito")}<Ref id="src" text={<>{tr("Source: Federal Election Commission (OpenFEC), updated weekly.", "Fuente: Comisión Federal de Elecciones (OpenFEC), actualizada cada semana.")}</>} /></h1>
+      <h1>{year ? tr(`${year} elections: who has filed`, `Elecciones ${year}: quién se ha inscrito`) : tr("Upcoming elections: who has filed", "Próximas elecciones: quién se ha inscrito")}<Ref id="src" text={<>{tr("Source: Federal Election Commission (OpenFEC). Updated weekly.", "Fuente: Comisión Federal de Elecciones (OpenFEC). Actualizado cada semana.")}</>} /></h1>
       <p className="lede">{tr("Candidates for Congress who have registered with the Federal Election Commission.", "Candidatos al Congreso que se han inscrito ante la Comisión Federal de Elecciones.")}{" "}
         <Link to={`/on-the-ballot${year ? `?year=${year}` : ""}`}>{tr("Which seats are on the ballot", "Qué escaños están en la boleta")}</Link></p>
       <p className="fine">
