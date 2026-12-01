@@ -22,6 +22,10 @@ Two goals; every feature should serve at least one. More data sources are not a 
 - Every fact on a page links to its primary source (Congress.gov, FEC, House/Senate clerks).
 - AI-generated text (bill summaries) is labeled as such, links to the official text, and never
   characterizes intent or impact. Prefer CRS summaries from Congress.gov when they exist.
+- Floor statements (Chris, Nov 30, 2026): an AI summary may report what a member said on the floor about a
+  bill, attributed to them ("Rep. X said…", "X also said…"; "said" only), their own characterizing words in
+  quotation marks, nothing about other members, and nothing added. Speeches are chosen by a fixed rule that is the
+  same for every party, never for quotability.
 - Treat every party and official identically in layout, wording, and data coverage.
 
 ## Scope
