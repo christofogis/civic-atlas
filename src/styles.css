@@ -1489,3 +1489,8 @@ h1 + .learn-link { margin: -6px 0 16px; }
 .sort-btn:hover { color: var(--text); text-decoration: underline; }
 .trades button.link { text-align: left; }
 .trades-open > td { background: var(--surface, transparent); padding: 0.5rem 0 1rem; }
+/* Your say block on member pages */
+.your-say h3 { font-size: 1rem; margin: 16px 0 4px; }
+.your-say > h2 + div > h3 { margin-top: 0; }
+.your-say p { margin: 4px 0; }
+.your-say-line { margin: 4px 0; }

@@ -6,6 +6,7 @@ import LeadershipLine from "./LeadershipLine.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { PartyName } from "./PartyTag.jsx";
 import OfficeLine from "./OfficeLine.jsx";
+import { YourSayLine } from "./YourSay.jsx";
 
 // One official in the lookup results. Identical layout for every party.
 export default function OfficialCard({ official }) {
@@ -27,6 +28,7 @@ export default function OfficialCard({ official }) {
       <p className="meta">{t("Current term began", "Período actual desde el")} {date(official.start_date)}</p>
       <LeadershipLine bioguideId={official.bioguide_id} className="meta" />
       <OfficeLine o={official} />
+      <YourSayLine official={official} />
       {official.phone && <p className="fine card-phone"><a href={`tel:${official.phone.replace(/[^\d+]/g, "")}`}>{official.phone}</a> <span className="print-only">· {official.url}</span></p>}
     </li>
   );
