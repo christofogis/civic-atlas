@@ -19,9 +19,7 @@ import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteMeaning, Explain } from "../components/Explain.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import { PartyTag } from "../components/PartyTag.jsx";
-// "What each side said on the floor" is being built separately (src/components/FloorDebate.jsx).
-// When it lands, import it here and render it in the marked slot below:
-// import FloorDebate from "../components/FloorDebate.jsx";
+import FloorDebate from "../components/FloorDebate.jsx";
 
 const TYPES = new Set(["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"]);
 const filingUrl = (uuid) => `https://lda.gov/filings/public/filing/${uuid}/print/`;
@@ -281,8 +279,7 @@ export default function WeeklyBill() {
         </div>
       </SectionCard>
 
-      {/* SLOT: "What each side said on the floor". Render <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
-          here once src/components/FloorDebate.jsx exists (see the import note at the top of this file). */}
+      <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} level={2} />
 
       <div className="story-track section sec-card">
         <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
