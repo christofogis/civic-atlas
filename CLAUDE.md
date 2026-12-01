@@ -31,6 +31,10 @@ Two goals; every feature should serve at least one. More data sources are not a 
   classification of our own or a third party's. Cross-member money tables are sortable but default to alphabetical
   order. Money is never placed next to a specific vote, and no wording links a donation to a vote. Members' personal
   finances (annual disclosures) come later.
+- Approval polls (Chris, Dec 1, 2026): shown side by side, each with pollster, dates, sample, margin and link; never
+  averaged or combined by us. Only pollsters meeting a fixed rule written in Methods (e.g. AAPOR Transparency
+  Initiative members), the latest result per pollster within 12 months. Every official's page has the same polling
+  block; when no qualifying poll exists it says so. Polls measure opinion, not the record, and are labeled that way.
 
 ## Scope
 - **Milestone 1 is federal**: 535 members of Congress, keyed on `bioguide_id`.
