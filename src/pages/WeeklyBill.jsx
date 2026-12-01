@@ -207,7 +207,8 @@ export default function WeeklyBill() {
     let live = true;
     setState({ status: "loading" });
     (async () => {
-      const r = await loadWeeklyPicks();
+      // A named bill's story doesn't need the picks file; it then just isn't marked as a pick.
+      const r = await loadWeeklyPicks().catch((e) => { if (asked) return { latest: null, picks: [], current: null }; throw e; });
       if (!live) return;
       setPicks({ latest: r.latest, picks: r.picks });
       const target = asked ?? r.current?.pick.bill;

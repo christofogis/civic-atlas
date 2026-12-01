@@ -392,8 +392,9 @@ export default function Methods() {
       <h2 id="weekly-bill">This week's bill</h2>
       <p>
         Each week one bill is told start to finish: what it does, where it stands, the recorded vote and who reported
-        lobbying on it. No one chooses it. A fixed rule picks it from the official record, and every
-        visitor's browser computes the same pick from the same bill and vote records.
+        lobbying on it. No one chooses it. A fixed rule picks it from the official record. The picks are worked out
+        from the bill and vote records each time those records are updated (twice a day, after the bills and votes
+        updates), and every visitor sees the same picks.
       </p>
       <p>
         Weeks run Saturday to Friday, using the dates Congress records (a roll call's date is its date in Washington).
