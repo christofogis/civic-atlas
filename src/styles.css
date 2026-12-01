@@ -1260,6 +1260,9 @@ a.stat-link span::after { content: " ›"; color: var(--accent); }
 /* Topics that open in place. On the page: one card each, with space between. Inside a section
    card: rows of that card, set off by a light line inside its padding. */
 .folds { border: 0; display: grid; gap: 12px; margin-top: 16px; }
+/* Grid items default to their content's min width, so one wide table (which scrolls on its own) would
+   widen every section past a phone screen. */
+.folds > * { min-width: 0; }
 .fold { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
 .fold > summary { padding: 14px 44px 14px 18px; border-radius: 14px; }
 .fold > summary::after { right: 20px; top: 21px; }
@@ -1425,7 +1428,10 @@ main table.money-table { display: table; max-width: none; overflow: visible; fon
 .money-table td.nowrap { white-space: nowrap; }
 .money-table thead th.num { white-space: normal; }
 /* Member page "Where the money came from": three columns so it fits a phone without scrolling. */
-main table.money-shares { display: table; overflow: visible; }
-.money-shares td { white-space: nowrap; vertical-align: top; }
+main table.money-shares { display: table; overflow: visible; table-layout: fixed; width: 100%; }
+.money-shares th:first-child { width: 42%; } .money-shares th:nth-child(2) { width: 33%; }
+.money-shares th, .money-shares td { vertical-align: top; overflow-wrap: anywhere; }
+.money-shares td { padding-left: 6px; }
+.finance-detail { min-width: 0; }
 .money-shares .share-line { display: block; color: var(--muted); }
 .money-shares th.row-head { white-space: normal; }

@@ -273,7 +273,7 @@ function MoneyShares({ finance, bySize, chamber, home, medians }) {
     <div className="finance-detail">
       <h3>{tr(`Where the money came from, ${range}`, `De dónde vino el dinero, ${range}`)}</h3>
       <p className="fine">
-        {tr(`Raised ${money(r)} through ${date(f.coverage_end_date)}. Shares are of all money raised; the ${chamberMedian.toLowerCase()} is the middle value among members of the chamber (`, `Recaudó ${money(r)} hasta el ${date(f.coverage_end_date)}. Las proporciones son sobre todo lo recaudado; la ${chamberMedian.toLowerCase()} es el valor del medio entre los miembros de la cámara (`)}
+        {tr(`Raised ${money(r)} through ${date(f.coverage_end_date)}. Shares are of all money raised; the ${chamberMedian} is the middle value among members of the chamber (`, `Recaudó ${money(r)} hasta el ${date(f.coverage_end_date)}. Las proporciones son sobre todo lo recaudado; la ${chamberMedian.replace("Mediana", "mediana")} es el valor del medio entre los miembros de la cámara (`)}
         <Link to="/money#compare">{tr("compare all members", "comparar a todos los miembros")}</Link>).
       </p>
       <table className="money-shares">
