@@ -23,6 +23,7 @@ import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
+import StageVotes from "../components/StageVotes.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 
@@ -226,6 +227,7 @@ export default function Bill() {
       </div>
 
       <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
+      <StageVotes votes={votes} />
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">

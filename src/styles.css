@@ -1428,6 +1428,24 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 .floor-text { font-size: 0.92rem; line-height: 1.55; max-height: 28rem; overflow: auto; }
 .floor-text p { margin: 0 0 0.6rem; }
 
+/* Their words and their votes (member pages); How members voted at each stage (bill pages). Dated
+   records listed plainly; no colors or marks that set one row against another. */
+.wv-bills > li.wv-bill { padding: 0.8rem 0; border-top: 1px solid var(--border); }
+.wv-bill h4 { margin: 0 0 0.35rem; font-size: 1rem; }
+.wv-title { font-weight: 400; }
+.wv-label { margin: 0.45rem 0 0.15rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.wv-list > li { margin: 0.2rem 0; font-size: 0.92rem; }
+.wv-date { font-weight: 600; }
+.wv-excerpt summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); }
+.wv-excerpt blockquote { margin: 0.3rem 0 0.4rem; padding-left: 0.7rem; border-left: 3px solid var(--border); font-size: 0.9rem; }
+.stage-pick { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; margin: 0.6rem 0; }
+.stage-search { display: flex; flex-direction: column; gap: 0.2rem; position: relative; min-width: 12rem; }
+.stage-search label { font-size: 0.85rem; color: var(--muted); }
+.stage-hits { margin: 0.2rem 0 0; }
+.stage-hits li { margin: 0.15rem 0; }
+.stage-who { margin: 0.3rem 0; font-size: 0.92rem; }
+.stage-pick .toggle { flex-wrap: wrap; border-radius: 12px; margin-bottom: 0; }
+
 /* Learn: the hub, the explainers, and the "How this works" line on data pages. Plain text first;
    "See it live" examples sit on cards like the rest of the site. */
 .learn-list { list-style: none; counter-reset: learn; padding: 0; margin: 0 0 32px; max-width: var(--measure); display: grid; gap: 8px; }

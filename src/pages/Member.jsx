@@ -30,6 +30,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import SaveToggle from "../components/SaveToggle.jsx";
+import WordsAndVotes from "../components/WordsAndVotes.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 import { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
@@ -542,6 +543,8 @@ export default function Member() {
         )}
         <LearnLink topic="how-to-read-a-vote" />
       </Section>
+
+      <WordsAndVotes bioguide={m.bioguide_id} />
 
       </Fold>
       <Fold id="bills" title={tr("Bills", "Proyectos de ley")} open={open.has("bills")} onToggle={toggle} status={sectionStatus("bills")} summary={sum.bills}>
