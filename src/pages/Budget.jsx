@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
+import { Disclosure } from "../components/Fold.jsx";
 
 // Federal money in and out, from the Treasury's Monthly Treasury Statement (Table 9) and Debt to
 // the Penny, built monthly into /data/budget.json by scripts/data/budget.mjs. Category names are
@@ -428,8 +429,7 @@ function History({ data, control }) {
         })()}
       </p>
       {control && <p className="fine">{tr("D: Democratic. R: Republican. A fiscal year runs from October to September, so a president or Congress that takes office in January starts partway through one.", "D: demócrata. R: republicano. Un año fiscal va de octubre a septiembre, así que un presidente o un Congreso que asume en enero empieza a mitad de uno.")}<Ref id="control" /></p>}
-      <details>
-        <summary>{tr("Show as a table", "Ver como tabla")}</summary>
+      <Disclosure title={tr("Show as a table", "Ver como tabla")}>
         <div className="table-scroll">
           <table>
             <thead><tr><th>{tr("Fiscal year", "Año fiscal")}</th><th>{tr("Receipts", "Ingresos")}</th><th>{tr("Outlays", "Gastos")}</th><th>{tr("Surplus or deficit (−)", "Superávit o déficit (−)")}</th><th>{tr("% of GDP", "% del PIB")}</th><th>{tr(`In ${data.constant_year} dollars`, `En dólares de ${data.constant_year}`)}</th></tr></thead>
@@ -440,7 +440,7 @@ function History({ data, control }) {
             </tbody>
           </table>
         </div>
-      </details>
+      </Disclosure>
     </div>
   );
 }
@@ -520,8 +520,7 @@ export default function Budget() {
         <Stacked years={data.years} />
         <h3>{tr("Receipts and spending", "Ingresos y gasto")}</h3>
         <Trend years={data.years} />
-        <details>
-          <summary>{tr("Show as a table", "Ver como tabla")}</summary>
+        <Disclosure title={tr("Show as a table", "Ver como tabla")}>
           <table>
             <thead><tr><th>{tr("Fiscal year", "Año fiscal")}</th><th>{tr("Receipts", "Ingresos")}</th><th>{tr("Outlays", "Gastos")}</th><th>{tr("Receipts minus outlays", "Ingresos menos gastos")}</th><th>{tr("Total debt, Sep 30", "Deuda total, 30 sep.")}</th><th>{tr("Held by the public", "En manos del público")}</th></tr></thead>
             <tbody>
@@ -531,7 +530,7 @@ export default function Budget() {
               })}
             </tbody>
           </table>
-        </details>
+        </Disclosure>
       </section>
 
       {history && (

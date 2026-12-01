@@ -5,6 +5,7 @@ import { db } from "../lib/db.js";
 import { date } from "../lib/format.js";
 import { Explain } from "./Explain.jsx";
 import { tr } from "../lib/lang.js";
+import { Disclosure } from "./Fold.jsx";
 
 const LISTED = 30;
 const readUrl = (v) => v.version_code === "law"
@@ -59,18 +60,16 @@ export default function TextVersions({ congress, type, number, inFold = false })
               {c && (c.added_count + c.removed_count + c.changed_count === 0
                 ? <div className="fine">{tr("Compared with", "Comparado con")} {name[c.from_code] ?? c.from_code}: {tr("no section's text changed.", "no cambió el texto de ninguna sección.")}</div>
                 : (
-                <details>
-                  <summary>
-                    {tr("Compared with", "Comparado con")} {name[c.from_code] ?? c.from_code}: {tr("sections", "secciones")}{" "}
+                <Disclosure title={<>{tr("Compared with", "Comparado con")} {name[c.from_code] ?? c.from_code}</>}
+                  summary={<>{tr("Sections", "Secciones")}{" "}
                     {[c.added_count && tr(`${fmt(c.added_count)} added`, `${fmt(c.added_count)} agregadas`), c.removed_count && tr(`${fmt(c.removed_count)} removed`, `${fmt(c.removed_count)} eliminadas`), c.changed_count && tr(`${fmt(c.changed_count)} changed`, `${fmt(c.changed_count)} modificadas`)].filter(Boolean).join(", ")}
-                    {" "}· {fmt(c.words_from)} → {fmt(c.words_to)} {tr("words", "palabras")}
-                  </summary>
+                    {" "}· {fmt(c.words_from)} → {fmt(c.words_to)} {tr("words", "palabras")}</>}>
                   <SectionList title={tr("Added", "Agregadas")} rows={c.added} total={c.added_count} />
                   <SectionList title={tr("Removed", "Eliminadas")} rows={c.removed} total={c.removed_count} />
                   <SectionList title={tr("Changed", "Modificadas")} rows={c.changed} total={c.changed_count}
                     extra={(s) => s.words_to !== s.words_from && <> ({s.words_to > s.words_from ? "+" : "−"}{fmt(Math.abs(s.words_to - s.words_from))} {tr("words", "palabras")})</>} />
                   <p className="fine">{tr(`${plural(c.unchanged_count, "section")} unchanged.`, `${fmt(c.unchanged_count)} ${c.unchanged_count === 1 ? "sección sin cambios" : "secciones sin cambios"}.`)}</p>
-                </details>
+                </Disclosure>
               ))}
             </li>
           );

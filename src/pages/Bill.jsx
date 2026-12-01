@@ -1,6 +1,6 @@
 import { topicSlug } from "../lib/policyAreas.js";
 import LinkedText from "../components/LinkedText.jsx";
-import { Fold, useFolds } from "../components/Fold.jsx";
+import { Disclosure, Fold, useFolds } from "../components/Fold.jsx";
 import { Fragment, useEffect, useState, lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 import { loadBill } from "../lib/billPage.js";
@@ -44,8 +44,7 @@ function Section({ title, source, children }) {
 function FormerOfficials({ rows }) {
   const people = new Set(rows.map((r) => r.lobbyist_name)).size;
   return (
-    <details className="former-officials">
-      <summary>{tr(`${people.toLocaleString()} lobbyist${people === 1 ? "" : "s"} on these reports listed a former government job`, `${people.toLocaleString()} cabilder${people === 1 ? "o" : "os"} en estos informes indic${people === 1 ? "ó" : "aron"} un cargo público anterior`)}</summary>
+    <Disclosure className="former-officials" title={tr(`${people.toLocaleString()} lobbyist${people === 1 ? "" : "s"} on these reports listed a former government job`, `${people.toLocaleString()} cabilder${people === 1 ? "o" : "os"} en estos informes indic${people === 1 ? "ó" : "aron"} un cargo público anterior`)}>
       <p className="fine">{tr("The law requires lobbyists to list executive or legislative branch jobs held in the past 20 years. Positions are shown as the lobbyist filed them.", "La ley exige que los cabilderos indiquen cargos en el poder ejecutivo o legislativo de los últimos 20 años. Los cargos se muestran tal como se presentaron.")}</p>
       <table>
         <thead><tr><th>{tr("Lobbyist", "Cabildero")}</th><th>{tr("Former position, as filed", "Cargo anterior, tal como se presentó")}</th><th>{tr("For", "Para")}</th><th>{tr("Report", "Informe")}</th></tr></thead>
@@ -61,7 +60,7 @@ function FormerOfficials({ rows }) {
         </tbody>
       </table>
       {rows.length >= 500 && <p className="fine">{tr("Showing the first 500. Search every report at", "Se muestran los primeros 500. Busque todos los informes en")} <a href="https://lda.gov/filings/public/filing/search/">LDA.gov</a>.</p>}
-    </details>
+    </Disclosure>
   );
 }
 

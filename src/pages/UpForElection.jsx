@@ -15,6 +15,7 @@ import { resultsFor } from "../lib/results.js";
 import { byElection, electionNameEs } from "../../lib/measures.js";
 import { shareOn, pctText } from "../../lib/electionResults.js";
 import { ballotOutcome, outcomeKnownFor, generalElectionDate, nextElectionYear, onBallot, senateClassFor, isGubernatorialYear, localOnBallot, yearOfLabel } from "../../lib/upForElection.js";
+import { Disclosure } from "../components/Fold.jsx";
 
 // Which seats are on the ballot in a given general-election year, and who holds each one now.
 // Worked out from term end dates, not from who is running: a seat on the ballot may have no
@@ -310,12 +311,11 @@ function CaResultsBlock({ data }) {
       <div className="results-grid">
         {data.measures.map((m) => <MeasureResult key={m.number} m={m} />)}
       </div>
-      <details>
-        <summary>{tr(`U.S. House: California's ${data.house.length} districts (new maps in 2026)`, `Cámara de EE. UU.: los ${data.house.length} distritos de California (mapas nuevos en 2026)`)}</summary>
+      <Disclosure title={tr("U.S. House: California's districts (new maps in 2026)", "Cámara de EE. UU.: distritos de California (mapas nuevos en 2026)")} count={data.house.length}>
         <div className="results-grid">
           {data.house.map((r) => <RaceResult key={r.district} race={r} title={tr(`District ${r.district}`, `Distrito ${r.district}`)} />)}
         </div>
-      </details>
+      </Disclosure>
       <p className="fine">{tr("No U.S. Senate seat from California was on the 2026 ballot. Civic Atlas shows the counts as published and doesn't call races.", "Ningún escaño de California en el Senado de EE. UU. estuvo en la boleta de 2026. Civic Atlas muestra los conteos tal como se publican y no declara ganadores.")}</p>
     </div>
   );

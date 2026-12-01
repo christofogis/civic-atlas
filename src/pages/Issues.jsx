@@ -15,6 +15,7 @@ import { ISSUES, MORE_TOPICS, MAX_PICKS, issueById, togglePick, readPicks, saveP
 import { billTrack, trackShort } from "../../lib/billTrack.js";
 import { congressOn } from "../../lib/congress.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { Disclosure } from "../components/Fold.jsx";
 
 const STAGE = "congress,bill_type,number,title,short_title,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
 const LIST = 5;
@@ -50,12 +51,11 @@ export default function Issues() {
         {full ? tr(`You've picked ${MAX_PICKS}. Tap one to remove it before adding another.`, `Ya eligió ${MAX_PICKS}. Toque uno para quitarlo antes de agregar otro.`)
           : tr("Saved on this device only.", "Se guarda solo en este dispositivo.")}
       </p>
-      <details className="more-topics">
-        <summary>{tr("More topics (official names)", "Más temas (nombres oficiales)")}</summary>
+      <Disclosure className="more-topics" title={tr("More topics (official names)", "Más temas (nombres oficiales)")} count={MORE_TOPICS.length}>
         <ul className="bare more-topics-list">
           {MORE_TOPICS.map((a) => <li key={a}><Link to={`/topic/${topicSlug(a)}`}>{areaName(a)}</Link></li>)}
         </ul>
-      </details>
+      </Disclosure>
 
       {picks.length > 0 && mine.size === 0 && (
         <p className="notice">{tr("To see how your own members of Congress voted, ", "Para ver cómo votaron sus propios miembros del Congreso, ")}<Link to="/">{tr("look up your address", "busque su dirección")}</Link>{tr(" on the home page. Only member IDs are kept on this device, never the address.", " en la página principal. Solo se guardan en este dispositivo los identificadores de los miembros, nunca la dirección.")}</p>

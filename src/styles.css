@@ -256,7 +256,6 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent); tex
 .facts dt { color: var(--faint); font-size: 0.8rem; padding-top: 2px; }
 .facts dd { margin: 0; }
 .split-aside .notice-box { margin-top: 16px; }
-.embed-code { margin-top: 18px; }
 
 .scale { margin: 8px 0 12px; max-width: 460px; }
 .scale-track { position: relative; height: 6px; background: var(--surface); border-radius: 3px; }
@@ -625,9 +624,6 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .share-bar { height: 0.75rem; background: var(--border); border-radius: 2px; overflow: hidden; margin: 0.4rem 0 0.6rem; max-width: 28rem; }
 .share-bar .share-in { display: block; height: 100%; background: var(--text); }
 
-.former-officials { margin: 1rem 0; }
-.former-officials summary { cursor: pointer; font-weight: 600; }
-
 /* Federal budget page */
 .budget .fy-pick { display: inline-flex; gap: 0.5rem; align-items: center; margin: 0.5rem 0 1rem; }
 .budget-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
@@ -907,7 +903,6 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .parts-ai { margin: 0 0 0.6rem; padding: 0.5rem 0.75rem; border-left: 3px solid var(--border-strong); background: var(--surface, transparent); font-size: 0.92rem; line-height: 1.5; }
 .parts-ai p { margin: 0.2rem 0; }
 .parts-ai ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
-.parts-ai-more summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
 .parts-ai-label { display: block; font-size: 0.78rem; color: var(--muted); }
 .parts-ai-note { margin-top: 0.25rem; }
 .parts-text { margin: 0 0 0.8rem; font-size: 0.92rem; line-height: 1.55; max-height: 24rem; overflow: auto; }
@@ -975,8 +970,6 @@ ol.bare { list-style: none; padding: 0; margin: 0; }
 .cards.compact { max-width: 60rem; }
 .cards.compact > li.card { width: 100%; box-sizing: border-box; }
 .recent-meetings { margin-top: 1.4rem; } .recent-meetings li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
-.board-actions { margin: 0.4rem 0 0.2rem; }
-.board-actions summary { cursor: pointer; color: var(--accent); }
 .board-action { margin-top: 0.35rem; padding-left: 0.6rem; border-left: 2px solid var(--border-strong); }
 .board-action .vote-kind { font-weight: 600; }
 .board-actions .clamp2-inline { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -985,7 +978,6 @@ ol.bare { list-style: none; padding: 0; margin: 0; }
 .supervisor-record h4 { margin: 0 0 0.2rem; font-size: 0.95rem; }
 .supervisor-record .record-counts { margin: 0.2rem 0; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
 .supervisor-record .fine { margin: 0.3rem 0; }
-.supervisor-record summary { cursor: pointer; font-size: 0.88rem; margin-top: 0.3rem; }
 .record-items li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
 .record-items .clamp2-inline { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -1021,8 +1013,6 @@ ol.bare { list-style: none; padding: 0; margin: 0; }
 .race-result h4 { margin: 14px 0 4px; font-size: 0.95rem; }
 .results-table td, .results-table th { padding-top: 6px; padding-bottom: 6px; }
 .results-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ca-results details { margin: 14px 0; }
-.ca-results summary { cursor: pointer; font-weight: 600; }
 
 /* Roll-call tables on phones: each vote is a card. Date, vote and result on one line, then the
    plain sentence and the official question full width. */
@@ -1052,8 +1042,6 @@ ol.bare { list-style: none; padding: 0; margin: 0; }
 .issue-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .issue-chip[aria-pressed="true"]::before { content: "✓ "; }
 .issue-chip[aria-disabled="true"] { color: var(--faint); border-style: dashed; cursor: default; }
-.more-topics { margin: 0.6rem 0 1rem; }
-.more-topics summary { cursor: pointer; color: var(--accent); }
 .more-topics-list { columns: 2 16rem; margin: 0.5rem 0 0; }
 .more-topics-list li { padding: 0.2rem 0; break-inside: avoid; }
 .issue-section h2 { margin-bottom: 0.2rem; }
@@ -1142,7 +1130,6 @@ button.term:hover, button.term[aria-expanded="true"] { text-decoration-color: va
 .term-pop a { font-size: 0.84rem; }
 .plain-lead { display: block; font-size: 0.88rem; line-height: 1.45; color: var(--muted); margin-top: 0.15rem; }
 .ai-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; padding: 0 0.3em; border: 1px solid var(--border-strong); border-radius: 3px; color: var(--muted); text-decoration: none; vertical-align: 0.08em; }
-.crs-official > summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); }
 .bill-in-short { max-width: var(--measure); margin-top: -12px; }
 .bill-in-short h2 { font-size: 0.95rem; margin: 0 0 0.35rem; }
 /* ---- Account (optional sign-in). Neutral colors only: red and blue mean party on this site. */

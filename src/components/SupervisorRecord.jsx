@@ -1,6 +1,7 @@
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { KINDS, supervisorRecord, surname } from "../../lib/boardVotes.js";
+import { Disclosure } from "./Fold.jsx";
 
 // One supervisor's votes as recorded in the Clerk of the Board's summary action minutes: counts by
 // kind, and the items behind every vote that wasn't Aye, each with its meeting date and a link to
@@ -33,8 +34,7 @@ export default function SupervisorRecord({ minutes, name }) {
       <p className="fine">{tr(`From the Clerk of the Board's minutes of ${r.meetings} meetings, ${date(r.from)} to ${date(r.to)}. Each count is a vote line that names ${last}.`, `De las actas de la Secretaría de la Junta de ${r.meetings} reuniones, del ${date(r.from)} al ${date(r.to)}. Cada conteo es una línea de votación que nombra a ${last}.`)}</p>
       {r.unnamed > 0 && <p className="fine">{tr(`On ${r.unnamed} ${r.unnamed === 1 ? "motion" : "motions"}, the vote lines list only part of the Board and don't name ${last}; ${r.unnamed === 1 ? "it isn't" : "they aren't"} counted here.`, `En ${r.unnamed} ${r.unnamed === 1 ? "moción" : "mociones"}, las líneas de votación mencionan solo a parte de la Junta y no nombran a ${last}; no se ${r.unnamed === 1 ? "cuenta" : "cuentan"} aquí.`)}</p>}
       {r.other.length > 0 && (
-        <details>
-          <summary>{tr(`Votes other than Aye (${r.other.length})`, `Votos distintos de a favor (${r.other.length})`)}</summary>
+        <Disclosure title={tr("Votes other than Aye", "Votos distintos de a favor")} count={r.other.length}>
           <ul className="bare record-items">
             {r.other.map((o, k) => (
               <li key={k}>
@@ -44,18 +44,17 @@ export default function SupervisorRecord({ minutes, name }) {
               </li>
             ))}
           </ul>
-        </details>
+        </Disclosure>
       )}
       {r.inText.length > 0 && (
-        <details>
-          <summary>{tr(`Votes described in a paragraph, not counted (${r.inText.length})`, `Votos descritos en un párrafo, no contados (${r.inText.length})`)}</summary>
+        <Disclosure title={tr("Votes described in a paragraph, not counted", "Votos descritos en un párrafo, no contados")} count={r.inText.length}>
           <p className="fine">{tr("For these actions the minutes describe the vote in a sentence instead of vote lines, so they aren't in any supervisor's counts. Read each in the minutes.", "En estas acciones el acta describe la votación en una oración en lugar de líneas de votación, así que no están en los conteos de ningún supervisor. Lea cada una en el acta.")}</p>
           <ul className="bare record-items">
             {r.inText.map((o, k) => (
               <li key={k}><Ref o={o} /><div lang="en" className="clamp2-inline">{o.text}</div></li>
             ))}
           </ul>
-        </details>
+        </Disclosure>
       )}
     </div>
   );

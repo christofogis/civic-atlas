@@ -5,6 +5,7 @@ import { Ref } from "./Notes.jsx";
 import BoardActions from "./BoardActions.jsx";
 import SupervisorTallies from "./SupervisorTallies.jsx";
 import { loadMinutes } from "../lib/local.js";
+import { Disclosure } from "./Fold.jsx";
 
 // What the Board of Supervisors will take up at its next meeting, item by item, in the county's
 // own words (records stay in English as published). Items can be narrowed to those that name one
@@ -84,8 +85,7 @@ export default function CountyAgenda({ district }) {
           <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>{tr(`District ${district} and countywide`, `Distrito ${district} y todo el condado`)}</button>
         </div>
       )}
-      <details key={String(mine)} open={mine || undefined}>
-        <summary>{mine ? tr(`Show the ${shown.length} items`, `Ver los ${shown.length} asuntos`) : tr(`Show all ${shown.length} items`, `Ver los ${shown.length} asuntos`)}</summary>
+      <Disclosure key={String(mine)} defaultOpen={mine} title={mine ? tr("Items", "Asuntos") : tr("All items", "Todos los asuntos")} count={shown.length}>
         {sections.map((s) => (
           <div key={s}>
             <h3>{SECTION[s] ? tr(...SECTION[s]) : s}</h3>
@@ -105,7 +105,7 @@ export default function CountyAgenda({ district }) {
             </ul>
           </div>
         ))}
-      </details>
+      </Disclosure>
       {recent}
     </section>
   );

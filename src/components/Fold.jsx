@@ -26,9 +26,10 @@ export function Fold({ id, title, summary, count, level = 2, open, onToggle, sta
 
 // A smaller disclosure inside a card, left to the browser to open and close (no page state), with
 // its contents always in the page so find-in-page and printing see them. Same chevron and title.
-export function Disclosure({ title, count, summary, defaultOpen = false, className = "", children }) {
+// `id` keeps an anchor that other links point at.
+export function Disclosure({ id, title, count, summary, defaultOpen = false, className = "", children }) {
   return (
-    <details className={`fold fold-inline ${className}`.trim()} open={defaultOpen || undefined}>
+    <details id={id} className={`fold fold-inline ${className}`.trim()} open={defaultOpen || undefined}>
       <summary>
         <span className="fold-title">{title}{count != null && <span className="fold-count">{count}</span>}</span>
         {summary && <span className="fold-summary">{summary}</span>}

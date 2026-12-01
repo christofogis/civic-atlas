@@ -11,6 +11,7 @@ import Clamp from "../components/Clamp.jsx";
 import { PlainSummary } from "../components/PlainSummary.jsx";
 import { fetchPlainSummaries, fetchSimpleSummaries, plainKey, plainFilter } from "../lib/plainSummaries.js";
 import { Terms } from "../components/Terms.jsx";
+import { Disclosure } from "../components/Fold.jsx";
 
 const QUESTIONS = QUIZ_QUESTIONS;
 
@@ -66,10 +67,9 @@ function Summary({ q }) {
   return (
     <>
       <PlainSummary row={q.plain} simple={q.simple} bill={b} crsHref={`#${crsId}`} />
-      <details className="crs-official" id={crsId}>
-        <summary>{tr("Official summary (CRS)", "Resumen oficial (CRS, en inglés)")}</summary>
+      <Disclosure className="crs-official" id={crsId} title={tr("Official summary (CRS)", "Resumen oficial (CRS, en inglés)")}>
         <p lang="en"><Terms text={b.crs_summary} lang="en" /></p>
-      </details>
+      </Disclosure>
     </>
   );
 }
@@ -142,8 +142,8 @@ export default function Quiz() {
           <section className="section" key={ch}>
             <h2>{ch === "senate" ? tr("Senators you agreed with most", "Senadores con quienes más coincidió") : tr("House members you agreed with most", "Miembros de la Cámara con quienes más coincidió")}</h2>
             <ul className="plain">{results[ch].slice(0, 5).map(row)}</ul>
-            <details><summary className="fine">{ch === "senate" ? tr("Everyone in the Senate", "Todo el Senado") : tr("Everyone in the House", "Toda la Cámara")} ({results[ch].length})</summary>
-              <ul className="plain">{results[ch].map(row)}</ul></details>
+            <Disclosure title={ch === "senate" ? tr("Everyone in the Senate", "Todo el Senado") : tr("Everyone in the House", "Toda la Cámara")} count={results[ch].length}>
+              <ul className="plain">{results[ch].map(row)}</ul></Disclosure>
           </section>
         ))}
         <p className="fine">

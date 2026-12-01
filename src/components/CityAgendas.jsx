@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { Ref } from "./Notes.jsx";
+import { Disclosure } from "./Fold.jsx";
 
 // City council meetings coming up, for the Orange County cities that publish agendas through
 // Legistar's, CivicClerk's or PrimeGov's public data feed or portal: date, time, place, the agenda, and each item as the city titled it
@@ -20,8 +21,7 @@ function Meeting({ m }) {
         {m.meeting_url && <> · <a href={m.meeting_url} rel="noopener">{tr("Meeting page", "Página de la reunión")}</a></>}
       </div>
       {m.items.length > 0 && (
-        <details>
-          <summary>{m.items.length === 1 ? tr("1 item", "1 asunto") : tr(`${m.items.length} items`, `${m.items.length} asuntos`)}</summary>
+        <Disclosure title={tr("Agenda items", "Asuntos de la agenda")} count={m.items.length}>
           {groups.map((g) => (
             <div key={g}>
               {g && <h4>{g}</h4>}
@@ -41,7 +41,7 @@ function Meeting({ m }) {
               </ul>
             </div>
           ))}
-        </details>
+        </Disclosure>
       )}
     </li>
   );

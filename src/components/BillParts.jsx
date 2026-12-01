@@ -4,6 +4,7 @@ import { date } from "../lib/format.js";
 import { tr, getLang } from "../lib/lang.js";
 import { Link } from "react-router-dom";
 import { sectionsFromXml } from "../../lib/billtext.js";
+import { Disclosure } from "./Fold.jsx";
 
 // Every part of a bill, from its latest official text: the titles and sections in order, each
 // section's official heading and length, and its text on request. A search finds the sections
@@ -142,10 +143,9 @@ function AiSummary({ row }) {
       <span className="parts-ai-label">{tr("AI-generated summary", "Resumen generado por IA")}</span>
       {lead.map((l, i) => <p key={i}>{l}</p>)}
       {items.length > 0 && (
-        <details className="parts-ai-more">
-          <summary>{tr(`More detail (${items.length})`, `Más detalles (${items.length})`)}</summary>
+        <Disclosure className="parts-ai-more" title={tr("More detail", "Más detalles")} count={items.length}>
           <ul>{items.map((l, i) => <li key={i}>{l}</li>)}</ul>
-        </details>
+        </Disclosure>
       )}
     </div>
   );
