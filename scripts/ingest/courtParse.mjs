@@ -474,7 +474,7 @@ export function constitutionRefs(text) {
 
 const WHO = String.raw`(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF JUSTICE|Chief Justice|JUSTICE|Justice) [A-Z][A-Za-z'’-]+)`;
 // The heading may run over several lines and contain "No." (e.g. "as it applies to No. 22–1219").
-const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,?\s(?:and\s)?${WHO})*,(?:[^.]|\b(?:No|Nos|n)\.\s){0,500}?(?:concurring|dissenting)[a-z ,\s–-]*\.)[ \t]*(?=\n)`, "g");
+const HEAD_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,?\s(?:and\s)?${WHO})*,(?:[^.]|\b(?:No|Nos|n)\.\s){0,500}?(?:concurring|dissenting)[a-z ,\s–-]*\.)[*†‡\d]*[ \t]*(?=\n)`, "g");
 const COURT_RE = new RegExp(String.raw`(^|\n)[ \t]*(?:(${WHO.replace(/ /g, "\\s+")})(?:\s+announced\s+the\s+judgment\s+of\s+the\s+Court\s+and)?\s+delivered\s+(?:the|an)\s+opinion\b|(PER CURIAM|Per Curiam)\.[ \t]*\n)`, "g");
 const NOTED_RE = new RegExp(String.raw`(^|\n)[ \t]*(${WHO}(?:,? (?:and )?${WHO})*,? (would [^.]+|dissents?|concurs? in the judgment|took no part [^.]+)\.)`, "g");
 
@@ -487,7 +487,7 @@ function headingNames(span, roster) {
 }
 
 export function parseHeading(heading, roster) {
-  const h = flat1(heading).replace(/\.$/, "");
+  const h = flat1(heading).replace(/[*†‡]/g, "").replace(/\.$/, "");
   const known = new Set(roster.map((j) => j.key));
   // "<authors>[, with whom <joiners> join[s][ limit][, and with whom ...]], <kind>"
   const k = /, ((?:concurring|dissenting)[^,]*(?:,? and (?:concurring|dissenting)[^,]*)*)$/.exec(h);
@@ -532,7 +532,7 @@ export function segmentOpinions(text, roster) {
       const first = flat1(body.split(/\n\s*\n/)[0]).slice(0, 600);
       opinions.push({ seq: 1, kind: pc ? "per_curiam" : "court", heading: pc ? "PER CURIAM." : first.split(/(?<=\.)\s/)[0], authors: pc ? [] : headingNames(s.court[2], roster), joins: [], text: body });
     } else {
-      const head = flat1(s.head[2]);
+      const head = flat1(s.head[2]).replace(/[*†‡]/g, "");
       const p = parseHeading(head, roster);
       if (!p) { problems.push(`unread heading: ${head}`); return; }
       opinions.push({ seq: opinions.length + 1, kind: p.kind, heading: head, authors: p.authors, joins: p.joins, text: body.slice(s.head[2].length).trim() });
