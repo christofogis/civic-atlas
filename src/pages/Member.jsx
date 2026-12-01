@@ -3,6 +3,7 @@ import LinkedText from "../components/LinkedText.jsx";
 import Portrait from "../components/Portrait.jsx";
 import OfficeLine from "../components/OfficeLine.jsx";
 import LeadershipLine from "../components/LeadershipLine.jsx";
+import YourSay from "../components/YourSay.jsx";
 import { noPhoto } from "../lib/photo.js";
 import { Fold } from "../components/Fold.jsx";
 import { memberPage } from "../lib/memberPage.js";
@@ -30,6 +31,10 @@ import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import SaveToggle from "../components/SaveToggle.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
+import { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
+import { campaignFigures, pickCampaign } from "../../lib/moneyCompare.js";
+import { SRC } from "../lib/moneySources.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -101,13 +106,15 @@ const SECTION_DATA = {
     return { bills, sponsoredCount, cosponsoredCount, billMedians };
   },
   money: async (id) => {
-    const [byState, employers, pacs, outside] = await Promise.all([
+    const [byState, employers, pacs, outside, moneyMedians] = await Promise.all([
       one(db.from("finance_by_state").select("cycle,state,total,contributions").eq("bioguide_id", id)),
       one(db.from("finance_top_employers").select("*").eq("bioguide_id", id).order("rank")),
       one(db.from("finance_committee_contributions").select("*").eq("bioguide_id", id).order("rank")),
       one(db.from("outside_spending").select("*").eq("bioguide_id", id).order("total", { ascending: false })),
+      // Chamber medians for the /money cycle (public/data/money, built weekly). Missing file: no medians.
+      fetch("/data/money/congress-medians.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
-    return { byState, employers, pacs, outside };
+    return { byState, employers, pacs, outside, moneyMedians };
   },
   trades: async (id) => {
     const [trades, filings] = await Promise.all([
@@ -230,6 +237,65 @@ function FinanceDetail({ cycle, bySize, byState, home, employers, pacs, outside,
   );
 }
 
+// Where one cycle's money came from, as amounts and shares of all money raised, with the chamber
+// median beside each share. The cycle is the one on /money (the latest whose election has passed),
+// so every member's page shows the same cycle and the same rows; a line with nothing on it says
+// "None reported". The campaign is the one for the member's chamber (lib/moneyCompare.js).
+const pctOrNone = (x) => (x == null ? "—" : x === 0 ? "0%" : x < 0.005 ? tr("under 1%", "menos de 1%") : `${Math.round(x * 100)}%`);
+function MoneyShares({ finance, bySize, chamber, home, medians }) {
+  const cycle = medians?.cycle;
+  if (!cycle) return null;
+  const { main: f } = pickCampaign(finance.filter((x) => x.cycle === cycle), chamber);
+  const range = `${cycle - 1}–${cycle}`;
+  const med = medians.medians?.[chamber];
+  const chamberMedian = chamber === "senate" ? tr("Senate median", "Mediana del Senado") : tr("House median", "Mediana de la Cámara");
+  if (!f) return (
+    <div className="finance-detail">
+      <h3>{tr(`Where the money came from, ${range}`, `De dónde vino el dinero, ${range}`)}</h3>
+      <Empty>{tr(`No ${chamber === "senate" ? "Senate" : "House"} campaign totals for the ${range} cycle on file.`, `No hay totales de campaña para ${chamber === "senate" ? "el Senado" : "la Cámara"} del ciclo ${range}.`)}</Empty>
+    </div>
+  );
+  const hasLoans = f.loans_from_candidate !== undefined;
+  const g = campaignFigures({ f, bySize: bySize.filter((r) => r.fec_candidate_id === f.fec_candidate_id && r.cycle === cycle), byState: [], outside: [], home, hasLoans });
+  const r = Number(f.receipts) || 0;
+  const amt = (v) => (v == null ? tr("Not collected", "No recopilado") : v === 0 ? tr("None reported", "Nada declarado") : money(v));
+  const shareOf = (v) => (v == null || !(r > 0) ? "—" : pctOrNone(v / r));
+  const rows = [
+    [tr("Individuals", "Personas"), Number(f.individual_contributions) || 0, null],
+    [tr("… of which gifts of $200 or less", "… de ello, donaciones de $200 o menos"), g.small, "smallShare"],
+    [tr("PACs and other committees", "PAC y otros comités"), g.pac, "pacShare"],
+    [tr("Party committees", "Comités de partido"), g.partyMoney, "partyShare"],
+    [tr("Candidate's own contributions", "Contribuciones del propio candidato"), g.selfFunding, null],
+    ...(hasLoans ? [
+      [tr("Loans from the candidate", "Préstamos del candidato"), f.loans_from_candidate == null ? null : Number(f.loans_from_candidate), null],
+      [tr("Other loans", "Otros préstamos"), f.other_loans == null ? null : Number(f.other_loans), null],
+    ] : []),
+  ];
+  return (
+    <div className="finance-detail">
+      <h3>{tr(`Where the money came from, ${range}`, `De dónde vino el dinero, ${range}`)}</h3>
+      <p className="fine">
+        {tr(`Raised ${money(r)} through ${date(f.coverage_end_date)}. Shares are of all money raised; the ${chamberMedian} is the middle value among members of the chamber (`, `Recaudó ${money(r)} hasta el ${date(f.coverage_end_date)}. Las proporciones son sobre todo lo recaudado; la ${chamberMedian.replace("Mediana", "mediana")} es el valor del medio entre los miembros de la cámara (`)}
+        <Link to="/money#compare">{tr("compare all members", "comparar a todos los miembros")}</Link>).
+      </p>
+      <table className="money-shares">
+        <caption className="visually-hidden">{tr(`Where the money came from, ${range}`, `De dónde vino el dinero, ${range}`)}</caption>
+        <thead><tr><th scope="col">{tr("From", "De")}</th><th scope="col">{tr("Amount and share", "Monto y proporción")}</th><th scope="col">{chamberMedian}</th></tr></thead>
+        <tbody>
+          {rows.map(([label, v, mk]) => (
+            <tr key={label}><th scope="row" className="row-head">{label}</th><td>{amt(v)}{v > 0 && r > 0 && <span className="fine share-line">{tr(`${shareOf(v)} of money raised`, `${shareOf(v)} de lo recaudado`)}</span>}</td><td>{mk && med ? pctOrNone(med[mk]) : "—"}</td></tr>
+          ))}
+          <tr><th scope="row" className="row-head">{tr("Debts owed at end of period", "Deudas al cierre del período")}</th><td>{amt(g.debt)}</td><td>{med?.debt != null ? money(med.debt) : "—"}</td></tr>
+        </tbody>
+      </table>
+      <p className="fine">
+        {tr("Gifts of $200 or less aren't itemized, so their donors aren't named. Candidates may give or lend their own campaigns any amount. Party spending coordinated with the campaign isn't a contribution and isn't counted here. ", "Las donaciones de $200 o menos no se detallan, así que sus donantes no se nombran. Los candidatos pueden dar o prestar a su campaña cualquier monto. El gasto del partido coordinado con la campaña no es una contribución y no se cuenta aquí. ")}
+        <Link to="/money">{tr("How campaign money works", "Cómo funciona el dinero de campaña")}</Link> · <a href={SRC.fecByCandidate(f.fec_candidate_id, cycle)}>{tr("FEC.gov", "FEC.gov (en inglés)")}</a>
+      </p>
+    </div>
+  );
+}
+
 const SOCIAL = [
   ["social_x", "X", (h) => `https://x.com/${h}`],
   ["social_bluesky", "Bluesky", (h) => `https://bsky.app/profile/${h}`],
@@ -332,7 +398,7 @@ export default function Member() {
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
 
   const loaded = Object.assign({}, ...Object.values(more).filter((v) => typeof v === "object"));
-  const { member: m, terms, seat, memberships, votes = [], bills = [], sponsoredCount = 0, cosponsoredCount = 0, finance, freshness, voteStats: allVoteStats, medians, billStats, billMedians = [], trades = [], filings: scannedFilings = [], tradeSummary: ts, bySize, byState = [], employers = [], pacs = [], outside = [], laws, candidacies } = { ...state.data, ...loaded };
+  const { member: m, terms, seat, memberships, votes = [], bills = [], sponsoredCount = 0, cosponsoredCount = 0, finance, freshness, voteStats: allVoteStats, medians, billStats, billMedians = [], trades = [], filings: scannedFilings = [], tradeSummary: ts, bySize, byState = [], employers = [], pacs = [], outside = [], moneyMedians = null, laws, candidacies } = { ...state.data, ...loaded };
   // Only Congresses the member served in (see servedInCongress).
   const voteStats = allVoteStats.filter((s) => servedInCongress(terms, s.chamber, s.congress));
   const sectionStatus = (id) => (typeof more[id] === "string" ? more[id] : more[id] ? undefined : "loading");
@@ -409,6 +475,8 @@ export default function Member() {
       <AtAGlance terms={terms} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
         finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} />
 
+      <YourSay seat={seat} term={terms[0]} />
+
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">
       <Fold id="record" title={tr("Record by date", "Historial por fecha")} open={open.has("record")} onToggle={toggle}
@@ -424,7 +492,7 @@ export default function Member() {
       <Fold id="votes" title={tr("Votes", "Votos")} open={open.has("votes")} onToggle={toggle} status={sectionStatus("votes")} summary={sum.votes}>
 
       <Section title={tr("Voting record", "Historial de votos")} source={<>{tr("Calculated from House Clerk and Senate.gov roll-call records.", "Calculado a partir de los registros de votaciones nominales del Secretario de la Cámara y de Senate.gov.")} <Link to="/methods">{tr("How these are calculated", "Cómo se calculan")}</Link>.</>}>
-        {voteStats.length === 0 ? <p>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</p> : (
+        {voteStats.length === 0 ? <Empty>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</Empty> : (
           <>
             {delegate(latest) && (
               <p className="notice">
@@ -443,7 +511,7 @@ export default function Member() {
       </Section>
 
       <Section title={tr("Recent roll-call votes", "Votaciones nominales recientes")} source={<>{tr("House Clerk and Senate.gov roll-call records; positions as recorded.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no).")}{voteJob ? updated(voteJob) : ""} <Link to="/methods#vote-types">{tr("About vote types", "Sobre los tipos de votación")}</Link>.</>}>
-        {votes.length === 0 ? <p>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</p> : (
+        {votes.length === 0 ? <Empty>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</Empty> : (
           <>
           <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
             <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinalOnly(false)}>{tr("All votes", "Todos los votos")}</button>
@@ -468,10 +536,11 @@ export default function Member() {
               ))}
             </tbody>
           </table>
-          {finalOnly && votes.filter(isFinal).length === 0 && <p className="fine">{tr("No final votes among the most recent 120 roll calls.", "No hay votos finales entre las 120 votaciones más recientes.")}</p>}
+          {finalOnly && votes.filter(isFinal).length === 0 && <Empty>{tr("No final votes among the most recent 120 roll calls.", "No hay votos finales entre las 120 votaciones más recientes.")}</Empty>}
           <p><Link to={`/member/${m.bioguide_id}/votes`}>{tr("All votes, searchable by issue →", "Todos los votos, con búsqueda por tema (en inglés) →")}</Link></p>
           </>
         )}
+        <LearnLink topic="how-to-read-a-vote" />
       </Section>
 
       </Fold>
@@ -516,7 +585,7 @@ export default function Member() {
       </Fold>
       <Fold id="committees" title={tr("Committees", "Comités")} open={open.has("committees")} onToggle={toggle} summary={sum.committees}>
       <Section title={currentCongress ? tr(`Committees (${ordinal(currentCongress)} Congress)`, `Comités (${ordinal(currentCongress)} Congreso)`) : tr("Committees", "Comités")} source={`unitedstates/congress-legislators.${updated("committees")}`}>
-        {fullCommittees.length === 0 ? <p>{tr("No committee assignments on record.", "No hay asignaciones a comités registradas.")}</p> : (
+        {fullCommittees.length === 0 ? <Empty>{tr("No committee assignments on record.", "No hay asignaciones a comités registradas.")}</Empty> : (
           <ul className="plain">
             {fullCommittees.map((c) => (
               <li key={c.committee.committee_id}>
@@ -531,42 +600,45 @@ export default function Member() {
             ))}
           </ul>
         )}
+        <LearnLink topic="congress-day-to-day" />
       </Section>
 
       </Fold>
       <Fold id="money" title={tr("Campaign money", "Dinero de campaña")} open={open.has("money")} onToggle={toggle} status={sectionStatus("money")} summary={sum.money}>
 
       <Section title={tr("Campaign finance", "Finanzas de campaña")} source={<>{tr("Federal Election Commission (OpenFEC).", "Comisión Federal de Elecciones (OpenFEC).")}{updated("fec-summaries")} <Link to="/methods#money">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
-        {finance.length === 0 ? <p>{tr("No FEC filings on record for this member.", "No hay declaraciones ante la FEC registradas para este miembro.")}</p> : (
+        {finance.length === 0 ? <Empty>{tr("No FEC filings on record for this member.", "No hay declaraciones ante la FEC registradas para este miembro.")}</Empty> : (
           <table>
-            <thead><tr><th>{tr("Cycle", "Ciclo")}</th><th>{tr("Raised", "Recaudado")}</th><th>{tr("Spent", "Gastado")}</th><th>{tr("Cash on hand", "Efectivo disponible")}</th><th>{tr("Individuals", "Personas")}</th><th>PAC</th><th>{tr("Through", "Hasta")}</th></tr></thead>
+            <thead><tr><th>{tr("Cycle", "Ciclo")}</th><th>{tr("Raised", "Recaudado")}</th><th>{tr("Spent", "Gastado")}</th><th>{tr("Cash on hand", "Efectivo disponible")}</th><th>{tr("Debts owed", "Deudas")}</th><th>{tr("Through", "Hasta")}</th></tr></thead>
             <tbody>
               {finance.map((f) => (
                 <tr key={`${f.fec_candidate_id}-${f.cycle}`}>
-                  <td><a href={f.source_url}>{f.cycle}</a></td>
+                  <td><a href={f.source_url}>{f.cycle}</a>{f.fec_candidate_id[0] !== (latest?.chamber === "senate" ? "S" : "H") && <span className="fine"> {({ H: tr("House campaign", "campaña a la Cámara"), S: tr("Senate campaign", "campaña al Senado"), P: tr("presidential campaign", "campaña presidencial") })[f.fec_candidate_id[0]]}</span>}</td>
                   <td>{money(f.receipts)}</td>
                   <td>{money(f.disbursements)}</td>
                   <td>{money(f.cash_on_hand)}</td>
-                  <td>{money(f.individual_contributions)}</td>
-                  <td>{money(f.pac_contributions)}</td>
+                  <td>{money(f.debts_owed)}</td>
                   <td>{date(f.coverage_end_date)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
+        {finance.length > 0 && <MoneyShares finance={finance} bySize={bySize} chamber={latest?.chamber} home={latest?.state} medians={moneyMedians} />}
         {detailCycles.length > 1 && (
           <div className="toggle" role="group" aria-label={tr("Election cycle to show in detail", "Ciclo electoral a mostrar en detalle")}>
             {detailCycles.map((c) => <button key={c} type="button" aria-pressed={c === detailCycle} className={c === detailCycle ? "on" : ""} onClick={() => setPickedCycle(c)}>{tr(`${c} cycle`, `Ciclo ${c}`)}</button>)}
           </div>
         )}
         {detailCycle > 0 && <FinanceDetail cycle={detailCycle} bySize={inCycle(bySize)} byState={inCycle(byState)} home={latest?.state} employers={inCycle(employers)} pacs={inCycle(pacs)} outside={inCycle(outside)} fecId={finance.find((f) => f.cycle === detailCycle)?.fec_candidate_id} />}
+        <LearnLink topic="money-in-politics" />
       </Section>
       </Fold>
       <Fold id="trades" title={tr("Stock trades", "Compraventa de acciones")} open={open.has("trades")} onToggle={toggle} status={sectionStatus("trades")} summary={sum.trades}>
 
       <Section title={tr("Stock trades", "Compraventa de acciones")} source={<>{tr("Periodic Transaction Reports filed under the STOCK Act with the House Clerk and Senate, 2025 on.", "Informes periódicos de transacciones presentados según la Ley STOCK ante el Secretario de la Cámara y el Senado, desde 2025.")}{updated("trades")} <Link to="/methods#trades">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
-        {!ts ? <p>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</p> : (
+        <p className="fine"><Link to="/trades">{tr("Totals for all members", "Totales de todos los miembros")}</Link></p>
+        {!ts ? <Empty>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</Empty> : (
           <>
             <p>
               {tr(`${ts.filings} report${ts.filings === 1 ? "" : "s"} filed, listing ${ts.trades.toLocaleString()} transaction${ts.trades === 1 ? "" : "s"}.`, `${ts.filings} informe${ts.filings === 1 ? "" : "s"} presentado${ts.filings === 1 ? "" : "s"}, con ${ts.trades.toLocaleString()} transacci${ts.trades === 1 ? "ón" : "ones"}.`)}
@@ -724,7 +796,7 @@ function RaceFilers({ seat, upIn, mode }) {
   return (
     <div id="race-filers">
       <h3>{tr(`Filed with the FEC for this seat in ${upIn}`, `Inscritos ante la FEC para este escaño en ${upIn}`)}</h3>
-      {list.length === 0 ? <p>{tr("No one has filed yet.", "Nadie se ha inscrito todavía.")}</p> : <CandidateTable list={list} />}
+      {list.length === 0 ? <Empty>{tr("No candidates have filed yet.", "No hay candidatos inscritos todavía.")}</Empty> : <CandidateTable list={list} />}
       <p className="fine">
         {tr(`Anyone can file, and filing doesn't mean a campaign is active. ${self ? "" : "This member hasn't filed for the seat. "}Party is shown as filed.`, `Cualquiera puede inscribirse, y la inscripción no significa que haya una campaña activa. ${self ? "" : "Este miembro no se ha inscrito para el escaño. "}El partido aparece según la inscripción.`)}{" "}
         <Link to={`/elections?state=${seat.state}`}>{tr(`All races in ${stateName(seat.state)}`, `Todas las contiendas en ${stateName(seat.state)}`)}</Link>

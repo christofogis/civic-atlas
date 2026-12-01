@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { date } from "../lib/format.js";
 import { tr, locale } from "../lib/lang.js";
+import { PartyName } from "./PartyTag.jsx";
 
 // California's November 3, 2026 results from the Secretary of State, built by scripts/data/ca_results.py.
 // Counts, percent, names and party exactly as published. No winner is marked: the SOS doesn't mark one,
@@ -28,16 +29,12 @@ export const OFFICE_TITLES = {
   "superintendent-of-public-instruction": ["Superintendent of Public Instruction", "Superintendente de Instrucción Pública"],
 };
 
-// Party as the SOS prints it, with the site's letter badge: D blue, R red, others grey. A nonpartisan
-// office ("Non") gets no badge.
-const D = new Set(["Dem", "Democratic"]);
-const R = new Set(["Rep", "Republican"]);
+// Party as the SOS prints it, with the site's letter badge (PartyName). A nonpartisan office ("Non")
+// gets no badge.
 function PrintedParty({ party }) {
   if (!party) return null;
   if (party === "Non") return <span className="fine">{tr("Nonpartisan", "No partidista")}</span>;
-  const cls = D.has(party) ? "party-d" : R.has(party) ? "party-r" : "party-other";
-  const letter = D.has(party) ? "D" : R.has(party) ? "R" : party.slice(0, 1).toUpperCase();
-  return <span className="party-name"><span className={`party ${cls}`} aria-hidden="true">{letter}</span> {party}</span>;
+  return <PartyName party={party} label={party} />;
 }
 
 const pct = (p) => `${p.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;

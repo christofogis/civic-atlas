@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import LookupResults from "../components/LookupResults.jsx";
 import { useLang } from "../lib/i18n.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // Officials for a saved or shared set of districts (/officials?st=CA&cd=45&...). The link holds
 // district numbers only; nothing here knows an address.
@@ -22,6 +23,7 @@ export default function Officials() {
   return (
     <main className="page wide">
       <h1>{t("Elected officials", "Funcionarios electos")}</h1>
+      <LearnLink topic="state-and-local" />
       <p className="fine">{t("For the districts saved in this link. ", "Para los distritos guardados en este enlace. ")}<Link to="/">{t("Look up another address", "Buscar otra dirección")}</Link></p>
       {error && <p className="notice">{error}</p>}
       {!result && !error && <p className="fine">{t("Loading…", "Cargando…")}</p>}

@@ -4,6 +4,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { STATE_NAMES, stateName, money, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // "PADILLA, ALEX" -> "Alex Padilla"; the name as filed is kept in the FEC link's title.
 export function displayName(filed) {
@@ -56,14 +58,15 @@ export default function Elections() {
 
   return (
     <main className="page wide">
-      <h1>{year ? tr(`${year} elections: who has filed`, `Elecciones ${year}: quién se ha inscrito`) : tr("Upcoming elections: who has filed", "Próximas elecciones: quién se ha inscrito")}<Ref id="src" text={<>{tr("Source: Federal Election Commission (OpenFEC), updated weekly.", "Fuente: Comisión Federal de Elecciones (OpenFEC), actualizada cada semana.")}</>} /></h1>
+      <h1>{year ? tr(`${year} elections: who has filed`, `Elecciones ${year}: quién se ha inscrito`) : tr("Upcoming elections: who has filed", "Próximas elecciones: quién se ha inscrito")}<Ref id="src" text={<>{tr("Source: Federal Election Commission (OpenFEC). Updated weekly.", "Fuente: Comisión Federal de Elecciones (OpenFEC). Actualizado cada semana.")}</>} /></h1>
       <p className="lede">{tr("Candidates for Congress who have registered with the Federal Election Commission.", "Candidatos al Congreso que se han inscrito ante la Comisión Federal de Elecciones.")}{" "}
         <Link to={`/on-the-ballot${year ? `?year=${year}` : ""}`}>{tr("Which seats are on the ballot", "Qué escaños están en la boleta")}</Link></p>
+      <LearnLink topic="elections-and-voting" />
       <p className="fine">
         {tr(`Anyone can file, and filing doesn't mean a campaign is active; money raised shows which campaigns are reporting activity. Listed alphabetically. House districts are as filed; ${year} House races use the district maps adopted for 2026.`,
           `Cualquiera puede inscribirse, y la inscripción no significa que haya una campaña activa; el dinero recaudado muestra qué campañas informan actividad. En orden alfabético. Los distritos de la Cámara son los indicados en la inscripción; las contiendas de ${year} usan los mapas adoptados para 2026.`)}
       </p>
-      {rows === false ? <p className="notice">{tr("Couldn't load candidates right now.", "No se pudieron cargar los candidatos en este momento.")}</p> : !rows ? <p>{tr("Loading…", "Cargando…")}</p> : inYear.length === 0 ? <p>{tr("No candidates have filed yet.", "Todavía no se ha inscrito ningún candidato.")}</p> : (
+      {rows === false ? <p className="notice">{tr("Couldn't load candidates right now.", "No se pudieron cargar los candidatos en este momento.")}</p> : !rows ? <p>{tr("Loading…", "Cargando…")}</p> : inYear.length === 0 ? <Empty>{tr("No candidates have filed yet.", "No hay candidatos inscritos todavía.")}</Empty> : (
         <>
           <div className="filters">
             <label>{tr("State", "Estado")}{" "}
@@ -77,16 +80,14 @@ export default function Elections() {
           {state && (
             <>
               {senate.length > 0 && (
-                <section className="section">
-                  <h2>{tr("Senate", "Senado")}</h2>
+                <SectionCard title={tr("Senate", "Senado")}>
                   <CandidateTable list={senate} />
-                </section>
+                </SectionCard>
               )}
               {districts.map((d) => (
-                <section className="section" key={d}>
-                  <h2>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</h2>
+                <SectionCard key={d} title={<>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</>}>
                   <CandidateTable list={here.filter((r) => r.office === "H" && r.district === d)} />
-                </section>
+                </SectionCard>
               ))}
               {here.length === 0 && <p>{tr(`No candidates have filed in ${stateName(state)} yet.`, `Todavía no se ha inscrito ningún candidato en ${stateName(state)}.`)}</p>}
             </>

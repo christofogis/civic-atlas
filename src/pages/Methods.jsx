@@ -453,6 +453,27 @@ export default function Methods() {
         full list of actions at Congress.gov.
       </p>
 
+      <h2 id="learn">Learn: the explainers and their live examples</h2>
+      <p>
+        The <Link to="/learn">Learn</Link> pages explain one idea each in plain language, with links to the Constitution, House
+        and Senate rules and other official sources, then show it with real records from this site under "See it live."
+        No one picks those records. Each is the most recent record of its kind by a fixed rule printed next to it, which looks
+        only at dates, procedure and counts, never at party, sponsor or subject:
+      </p>
+      <ul className="plain">
+        <li><strong>Most recent law:</strong> the latest date a bill became law; among laws signed the same day, the highest public law number.</li>
+        <li><strong>Passed one chamber, then stopped:</strong> a bill or joint resolution that passed one chamber at least 90 days ago, hasn't passed or been rejected in the other, wasn't sent to the President, and whose latest action is within 14 days of passing (the other chamber receiving it and referring it to a committee). The most recent such passage is shown.</li>
+        <li><strong>Votes:</strong> the most recent roll call of each kind, using the same labels as the vote tables: simple-majority passage of a bill, House suspension (two-thirds), Senate cloture at three-fifths, Senate confirmation and veto override.</li>
+        <li><strong>Passed without a roll call:</strong> the most recent bill that passed the House with no House roll call on its passage in our records.</li>
+        <li><strong>Lobbying:</strong> the bill in the current Congress that the most organizations reported lobbying on (the previous Congress in a new Congress's first weeks).</li>
+        <li><strong>Committee meeting:</strong> the most recent committee meeting that has taken place. <strong>Leaders:</strong> the five core posts of each chamber held today.</li>
+      </ul>
+      <p>
+        The examples are worked out from the database twice a day, after the bills, votes, lobbying, committee meeting and
+        members updates, and published as one small file, so every visitor sees the same ones. Data pages link back to the
+        matching explainer with a "How this works" line.
+      </p>
+
       <h2 id="weekly-bill">This week's bill</h2>
       <p>
         Each week one bill is told start to finish: what it does, where it stands, the recorded vote and who reported
@@ -629,7 +650,7 @@ export default function Methods() {
         District lines come from the Census Bureau: its cartographic boundary file for the current Congress, and its
         2026 TIGER/Line files for the next one, trimmed to the coastline. Lines are simplified so the map loads quickly,
         so near a boundary the map can be off by a block or so; the address lookup uses exact lines. Districts are all
-        drawn in one color; party appears only beside names. The street map is from OpenFreeMap, built on
+        drawn in one color unless you choose a shading (below); otherwise party appears only beside names. The street map is from OpenFreeMap, built on
         OpenStreetMap data; it needs no account, and we don't send it anything about you, though like any website it
         sees requests for the map tiles your browser shows.
       </p>
@@ -641,6 +662,34 @@ export default function Methods() {
         district that lies inside one big city (most of Manhattan, for example) instead shows the city that covers most
         of its land, marked as part. The Census Bureau hasn't published figures for the new lines in states that
         redrew, so those districts show none yet.
+      </p>
+      <p>
+        <strong>Two views.</strong> The geographic map shows land area, so a district covering thousands of square
+        miles looks far bigger than a city district with about as many people. The equal-population view draws every
+        House district as the same size hexagon, because each has roughly the same number of people: after the 2020
+        Census, each member represents{" "}
+        <a href="https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html">761,169 people on average</a>{" "}
+        (states' districts differ somewhat because seats are whole numbers; within a state, districts are drawn to
+        nearly equal population). Tiles are grouped by state and placed roughly where the states are. The layout is our
+        own, made by a program (scripts/maps/tiles.mjs) from the Census boundary files: each state starts from a point in a fixed
+        grid of rough relative positions (Washington top left, Maine top right, Florida bottom right); the country is
+        drawn as one gap-free block of 432 tiles around those points; the tiles are then divided so each state gets
+        exactly as many as its seats, as close to its point as possible, in one connected piece, with Alaska and
+        Hawaii as separate blocks at the lower left. Within a state the districts are matched to tiles so that their order north to south and east to west follows the map. It is
+        approximate; neighbors on the tiles are not always neighbors on the ground. Non-voting delegates (the
+        District of Columbia and the territories) are shown in a separate row, since their seats are not apportioned
+        by population. Senate seats are per state (two each), not per person, so neither view applies to the Senate.
+      </p>
+      <p>
+        <strong>Shading.</strong> Off by default. "Party of current representative" colors each district by the party
+        of the member serving today (D blue, R red, independents and others grey, with the letter on each tile and in
+        the legend); it shows who holds each seat, not how close the vote was, and a seat whose new term has begun
+        before the member list updates is shown in light grey as updating. "People per square mile" divides each
+        district's population (the American Community Survey 5-year estimate above) by its land area (the ALAND field
+        of the Census boundary file the map is drawn from; water is not counted). It uses one green scale in six steps,
+        each about five times the one before, because district densities range from about one person per square mile
+        to tens of thousands. For the 120th Congress's new lines, where the Census Bureau hasn't published district
+        figures, each new district shows its state's population divided by its number of districts.
       </p>
 
       <h2 id="new-lines">Your district from Jan 3, 2027</h2>
@@ -688,6 +737,23 @@ export default function Methods() {
         <li><strong>Outside spending:</strong> money spent by groups such as super PACs to support or oppose the candidate without coordinating with the campaign, as reported to the FEC.</li>
       </ul>
       <p>No individual donor is named here, and FEC rules bar using donor names for soliciting contributions or commercial purposes.</p>
+
+      <h3 id="money-rules">Rules for money figures</h3>
+      <ul className="plain">
+        <li><strong>Money is never placed next to a vote.</strong> Campaign money and votes are shown in separate sections, and no page or sentence links a contribution to a vote, a bill or a position ("received X before voting on Y"). The records show when money was given and how a member voted; they don't show why, and the site doesn't suggest a reason.</li>
+        <li><strong>Shares and medians, not just totals.</strong> A total alone is hard to read: Senate races cost more than House races, and some seats are contested more than others. So the figures are also given as a share of all money the campaign raised, beside the median for the member's chamber. The median is the middle value among voting members with totals on file; delegates and the resident commissioner are listed but not counted, and a member without data in a column is left out of that column's median.</li>
+        <li><strong>One cycle, one campaign, the same way for everyone.</strong> The member comparison on the <Link to="/money">campaign money page</Link> and the "Where the money came from" table on member pages use the latest two-year cycle whose general election has passed. Each member is shown with their campaign for the chamber they serve in. A campaign for another office in the same cycle (for example, a House member running for Senate) is noted, not added in, because money can move between a candidate's committees and would be counted twice. When the FEC lists one committee under two candidate IDs with identical totals, it is counted once.</li>
+        <li><strong>Categories are the FEC's.</strong> Donors' employers are shown as written on the forms, and committees by the names and categories the FEC records. The site doesn't sort donors into industries of its own or from other organizations.</li>
+        <li><strong>Sorting is offered, not chosen for you.</strong> The comparison table opens in alphabetical order; any column can be sorted, and filters for chamber, state and party apply the same way to everyone.</li>
+        <li><strong>Empty is labeled.</strong> "None reported" means the reports show nothing on that line. "Not collected" means the site doesn't have that detail for the campaign yet.</li>
+      </ul>
+      <p><strong>Figures on member pages and the comparison table:</strong></p>
+      <ul className="plain">
+        <li><strong>Raised</strong> is the campaign committee's total receipts, including transfers from its joint fundraising committees and any loans. <strong>From PACs</strong> is contributions from political action committees and other non-party committees; <strong>from party committees</strong> is contributions from party committees (coordinated party spending is not a contribution and isn't included). <strong>Candidate's own contributions</strong> are gifts from the candidate's personal funds; <strong>loans from the candidate</strong> and <strong>other loans</strong> are listed separately once collected. <strong>Debts owed</strong> is what the campaign reported owing at the end of its latest report. All come from the FEC's candidate totals.</li>
+        <li><strong>Gifts of $200 or less</strong> are unitemized contributions from individuals, from the FEC's receipts by size. <strong>Itemized gifts from home state</strong> is the share of itemized individual money (donors giving over $200 in the cycle) with an address in the member's state.</li>
+        <li><strong>Outside spending</strong> totals independent expenditures for and against the candidate from the FEC's processed Schedule E data, which can trail the 24- and 48-hour reports filed in the weeks before an election.</li>
+      </ul>
+      <p><strong>What these figures can't show:</strong> who gave $200 or less; who funds groups that don't disclose their donors, such as 501(c)(4) and 501(c)(6) organizations; who funds an LLC or nonprofit that gives to a super PAC; a member's leadership PAC (a separate committee, not yet on this site); party coordinated spending; and anything filed after each row's "through" date. The comparison is rebuilt weekly after the FEC jobs run. <Link to="/money#not-disclosed">More on what isn't disclosed</Link>.</p>
 
       <h2 id="budget">Federal budget</h2>
       <p>
@@ -773,6 +839,19 @@ export default function Methods() {
         the date the report was filed; more than 45 is noted, since that is the law's outer limit. The
         records don't show whether a late fee was paid or waived. When a report lists a trade date after
         its own filing date, the dates are shown as filed and not counted either way.
+      </p>
+      <p>
+        The <Link to="/trades">stock trades page</Link> adds up the same filings for every member over a period
+        you choose, by member and by security. Because each trade is disclosed only as a range (for example
+        $1,001 to $15,000), every total is a range too: the sum of the lower bounds to the sum of the upper
+        bounds. A filed range with no upper limit ("Over $1,000,000") leaves the upper total unstated, and the
+        page says so. Purchases are "purchase"; sales are "sale" and "sale (partial)"; exchanges are counted
+        in transactions only. Periods use the transaction date as filed, and the ones that end at today leave
+        out dates after today, which are filing errors. A security is its ticker as filed or, when none was
+        filed, its asset name with spacing normalized; the same company filed under different names with no
+        ticker is therefore not combined. Members are listed A to Z by default and securities by number of
+        transactions, which ranks securities, not people. Nothing there prices a trade, measures a return, or
+        relates a trade to a vote, hearing or news item. The 45-day deadline is in the STOCK Act, 5 U.S.C. § 13105(l).
       </p>
       <p>
         Amended reports often repeat trades from an earlier report. Each trade is shown once, from the

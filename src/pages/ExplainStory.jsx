@@ -6,6 +6,7 @@ import { findMembers, findBills } from "../../lib/explain.js";
 import { congressOn } from "../../lib/congress.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const CURRENT = congressOn();
 const MAX_CHARS = 100_000;
@@ -70,8 +71,8 @@ export default function ExplainStory() {
       </p>
       {result && (
         <>
-          <h2>{tr("Members of Congress named", "Miembros del Congreso mencionados")}</h2>
-          {result.people.length === 0 ? <p>{tr("None found.", "No se encontró ninguno.")}</p> : (
+          <SectionCard title={tr("Members of Congress named", "Miembros del Congreso mencionados")}>
+          {result.people.length === 0 ? <Empty>{tr("No members of Congress named in this story.", "No hay miembros del Congreso mencionados en esta noticia.")}</Empty> : (
             <ul className="plain">
               {result.people.map((m) => (
                 <li key={m.bioguide_id}>
@@ -84,8 +85,9 @@ export default function ExplainStory() {
               ))}
             </ul>
           )}
-          <h2>{tr("Bills named", "Proyectos mencionados")}</h2>
-          {result.bills.length === 0 ? <p>{tr("None found. Stories often name a bill by its title instead; try ", "No se encontró ninguno. Las noticias suelen nombrar un proyecto por su título; pruebe la ")}<Link to="/search">{tr("search", "búsqueda")}</Link>.</p> : (
+          </SectionCard>
+          <SectionCard title={tr("Bills named", "Proyectos mencionados")}>
+          {result.bills.length === 0 ? <Empty>{tr("No bill numbers in this story. Stories often name a bill by its title instead; try ", "No hay números de proyecto en esta noticia. Las noticias suelen nombrar un proyecto por su título; pruebe la ")}<Link to="/search">{tr("search", "búsqueda")}</Link>.</Empty> : (
             <ul className="plain">
               {result.bills.map(({ ref, matches }) => (
                 <li key={`${ref.bill_type}${ref.number}`}>
@@ -101,6 +103,7 @@ export default function ExplainStory() {
             </ul>
           )}
           {result.bills.some((b) => b.matches.length > 1) && <p className="fine">{tr("Bill numbers restart each Congress, so a number can match a bill in each. Check which one the story means.", "Los números de proyecto se reinician en cada Congreso, así que un número puede coincidir con un proyecto en cada uno. Verifique a cuál se refiere la noticia.")}</p>}
+          </SectionCard>
         </>
       )}
     </main>

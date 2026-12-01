@@ -7,6 +7,7 @@ import { firstMondayOfDecember } from "../../lib/stateleg.js";
 import { tr } from "../lib/lang.js";
 import AccuracyStatus from "../components/AccuracyStatus.jsx";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Site status: when each kind of record was last updated, the latest automated checks, and dates
 // coming up when records need updating. Everything here is already public (the ingest log, the
@@ -176,30 +177,27 @@ function ComingUp() {
 
 export default function Status() {
   const notes = [
-    { id: "log", text: tr("From the site's public update log (the ingest_runs table). A record count is the rows added, changed or removed in that run. 'Late' means no successful update in more than 30 hours for twice-daily jobs, or eight and a half days for weekly ones.", "Del registro público de actualizaciones del sitio (la tabla ingest_runs). El conteo es de filas agregadas, cambiadas o eliminadas en esa ejecución. 'Atrasado' significa que no hubo una actualización correcta en más de 30 horas para los trabajos de dos veces al día, u ocho días y medio para los semanales.") },
-    { id: "gh", text: <>{tr("From the site's public job history on ", "Del historial público de trabajos del sitio en ")}<a href={`https://github.com/${REPO}/actions`}>GitHub</a>.</> },
+    { id: "log", text: tr("Source: the site's public update log (the ingest_runs table). A record count is the rows added, changed or removed in that run. 'Late' means no successful update in more than 30 hours for twice-daily jobs, or eight and a half days for weekly ones.", "Fuente: el registro público de actualizaciones del sitio (la tabla ingest_runs). El conteo es de filas agregadas, cambiadas o eliminadas en esa ejecución. 'Atrasado' significa que no hubo una actualización correcta en más de 30 horas para los trabajos de dos veces al día, u ocho días y medio para los semanales.") },
+    { id: "gh", text: <>{tr("Source: the site's public job history on ", "Fuente: el historial público de trabajos del sitio en ")}<a href={`https://github.com/${REPO}/actions`}>GitHub</a>.</> },
   ];
   return (
     <NotesProvider notes={notes}>
       <main className="page wide status-page">
         <h1>{tr("Site status", "Estado del sitio")}</h1>
         <p className="lede">{tr("When each kind of record was last updated from its source, how the latest automated checks went, and dates coming up when records change.", "Cuándo se actualizó cada tipo de registro desde su fuente, cómo salieron las últimas verificaciones automáticas y las fechas próximas en que cambian los registros.")} <Link to="/methods">{tr("How this site works", "Cómo funciona este sitio")}</Link>.</p>
-        <section>
-          <h2>{tr("Data updates", "Actualizaciones de datos")}<Ref id="log" /></h2>
+        <SectionCard title={<>{tr("Data updates", "Actualizaciones de datos")}<Ref id="log" /></>}>
           <DataJobs />
-        </section>
-        <section>
-          <h2>{tr("Automated checks", "Verificaciones automáticas")}<Ref id="gh" /></h2>
+        </SectionCard>
+        <SectionCard title={<>{tr("Automated checks", "Verificaciones automáticas")}<Ref id="gh" /></>}>
           <Checks />
           <h3>{tr("Facts checked against their sources", "Datos verificados contra sus fuentes")}</h3>
           <AccuracyStatus />
           <h3>{tr("Storage", "Almacenamiento")}</h3>
           <DatabaseSize />
-        </section>
-        <section>
-          <h2>{tr("Coming up", "Próximamente")}</h2>
+        </SectionCard>
+        <SectionCard title={tr("Coming up", "Próximamente")}>
           <ComingUp />
-        </section>
+        </SectionCard>
         <NotesList />
       </main>
     </NotesProvider>

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { Ref } from "./Notes.jsx";
+import { Disclosure } from "./Fold.jsx";
+import { Empty } from "./SectionCard.jsx";
 
 // City council meetings coming up, for the Orange County cities that publish agendas through
 // Legistar's, CivicClerk's or PrimeGov's public data feed or portal: date, time, place, the agenda, and each item as the city titled it
@@ -20,8 +22,7 @@ function Meeting({ m }) {
         {m.meeting_url && <> · <a href={m.meeting_url} rel="noopener">{tr("Meeting page", "Página de la reunión")}</a></>}
       </div>
       {m.items.length > 0 && (
-        <details>
-          <summary>{m.items.length === 1 ? tr("1 item", "1 asunto") : tr(`${m.items.length} items`, `${m.items.length} asuntos`)}</summary>
+        <Disclosure title={tr("Agenda items", "Asuntos de la agenda")} count={m.items.length}>
           {groups.map((g) => (
             <div key={g}>
               {g && <h4>{g}</h4>}
@@ -41,7 +42,7 @@ function Meeting({ m }) {
               </ul>
             </div>
           ))}
-        </details>
+        </Disclosure>
       )}
     </li>
   );
@@ -55,12 +56,12 @@ export default function CityAgendas({ only }) {
   if (!cities.length) return null;
   return (
     <section id="city-agendas" className="county-agenda">
-      <h3>{tr("Upcoming council meetings", "Próximas reuniones de concejos")}<Ref id="city-agenda-src" text={tr("From each city's agenda system (Legistar, CivicClerk or PrimeGov), read twice a day. Items are shown as each city titled them, in English. Only cities whose agenda systems allow automated reading are listed; for the others, see each city's website below.", "Del sistema de agendas de cada ciudad (Legistar, CivicClerk o PrimeGov), leído dos veces al día. Los asuntos se muestran como los tituló cada ciudad, en inglés. Solo se incluyen las ciudades cuyos sistemas permiten la lectura automática; para las demás, vea el sitio web de cada ciudad abajo.")} /></h3>
+      <h3>{tr("Upcoming council meetings", "Próximas reuniones de concejos")}<Ref id="city-agenda-src" text={tr("Source: each city's agenda system (Legistar, CivicClerk or PrimeGov). Updated twice a day. Items are shown as each city titled them, in English. Only cities whose agenda systems allow automated reading are listed; for the others, see each city's website below.", "Fuente: el sistema de agendas de cada ciudad (Legistar, CivicClerk o PrimeGov). Actualizado dos veces al día. Los asuntos se muestran como los tituló cada ciudad, en inglés. Solo se incluyen las ciudades cuyos sistemas permiten la lectura automática; para las demás, vea el sitio web de cada ciudad abajo.")} /></h3>
       {cities.map(([name, c]) => (
         <div key={name}>
           <h4>{tr(`${name} City Council`, `Concejo Municipal de ${name}`)}</h4>
           {c.meetings.length ? <ul className="bare">{c.meetings.map((m) => <Meeting key={m.date + m.time} m={m} />)}</ul>
-            : <p className="fine">{tr("No council meeting posted in the next 45 days.", "No hay reuniones del concejo publicadas en los próximos 45 días.")} <a href={c.source} rel="noopener">{tr("Calendar", "Calendario")}</a></p>}
+            : <Empty>{tr("No council meeting posted in the next 45 days.", "No hay reuniones del concejo publicadas en los próximos 45 días.")} <a href={c.source} rel="noopener">{tr("Calendar", "Calendario")}</a></Empty>}
         </div>
       ))}
     </section>

@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import Portrait from "../components/Portrait.jsx";
 import Seat from "../components/Seat.jsx";
 import { PartyName } from "../components/PartyTag.jsx";
-import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
-import { date, stateName } from "../lib/format.js";
+import { date, dateRange, stateName } from "../lib/format.js";
 import { tr, getLang } from "../lib/lang.js";
 import { stateOfficeParts } from "../lib/stateOffices.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
@@ -13,6 +12,8 @@ import { assembleBallot } from "../../lib/myBallot.js";
 import { electionNameEs } from "../../lib/measures.js";
 import { TERM_CALENDARS } from "../../lib/stateleg.js";
 import { VOTE_GOV } from "../../lib/firstVoter.js";
+import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // "Your 2028 ballot": every contest and statewide measure on the visitor's 2028 ballots, by election,
 // from the districts of their last lookup on this device (never an address, and nothing in the URL).
@@ -52,6 +53,7 @@ export default function MyBallot() {
         <h1>{tr(`Your ${YEAR} ballot`, `Su boleta de ${YEAR}`)}</h1>
         <p className="lede">{tr(`Look up your address once, and this page lists every contest and statewide measure you'll vote on in ${YEAR}, with who holds each seat now and the official deadlines.`,
           `Busque su dirección una vez y esta página mostrará cada contienda y medida estatal en la que votará en ${YEAR}, con quién ocupa cada escaño ahora y las fechas límite oficiales.`)}</p>
+        <LearnLink topic="elections-and-voting" />
         <p><Link className="button-primary" to="/">{tr("Look up your address", "Buscar su dirección")}</Link></p>
         <p className="fine">{tr("Only your district numbers are kept, on this device. Your address is never stored.", "Solo se guardan los números de sus distritos, en este dispositivo. Su dirección nunca se guarda.")}</p>
         <p className="fine"><Link to={`/on-the-ballot?year=${YEAR}`}>{tr(`Every seat on the ${YEAR} ballot nationwide`, `Todos los escaños en la boleta de ${YEAR} en el país`)}</Link></p>
@@ -71,6 +73,7 @@ export default function MyBallot() {
         {tr(`Every contest and statewide measure on your ${YEAR} ballots${where ? ` for ${where}` : ""}, in ballot order, with who holds each seat now. A seat on the ballot doesn't mean its holder is running.`,
           `Cada contienda y medida estatal en sus boletas de ${YEAR}${where ? ` para ${where}` : ""}, en el orden de la boleta, con quién ocupa cada escaño ahora. Que un escaño esté en la boleta no significa que su titular se presente.`)}
       </p>
+      <LearnLink topic="elections-and-voting" />
       <p className="fine no-print">
         {tr("From the districts of your last lookup on this device. Your address isn't stored. ", "Según los distritos de su última búsqueda en este dispositivo. Su dirección no se guarda. ")}
         <Link to="/">{tr("Look up a different address", "Buscar otra dirección")}</Link>
@@ -105,10 +108,9 @@ export default function MyBallot() {
             </section>
           ))}
           {ballot.notes.length > 0 && (
-            <section className="section">
-              <h2>{tr("Also for your address", "También para su dirección")}</h2>
+            <SectionCard title={tr("Also for your address", "También para su dirección")}>
               <ul className="plain">{ballot.notes.map((n, i) => <li key={i}><Note n={n} /></li>)}</ul>
-            </section>
+            </SectionCard>
           )}
         </>
       )}
@@ -123,19 +125,17 @@ export default function MyBallot() {
 function Deadlines({ ballot, official, county }) {
   if (!ballot.california || !official) {
     return (
-      <section className="section ballot-deadlines">
-        <h2>{tr("Deadlines", "Fechas límite")}</h2>
+      <SectionCard className="ballot-deadlines" title={tr("Deadlines", "Fechas límite")}>
         <p>{tr(`Registration deadlines, voting by mail and early voting are set by each state. vote.gov links to ${stateName(ballot.state)}'s official election office.`, `Las fechas de inscripción, el voto por correo y la votación anticipada los fija cada estado. vote.gov enlaza a la oficina electoral oficial de ${stateName(ballot.state)}.`)}</p>
         <p><a className="button-primary" href={getLang() === "es" ? VOTE_GOV.es : VOTE_GOV.en}>{tr("Register or check your state's rules at vote.gov", "Inscríbase o consulte las reglas de su estado en vote.gov")}</a></p>
-      </section>
+      </SectionCard>
     );
   }
   const mine = (x) => !x.county || x.county === county;
   const ROWS = [["registration_deadline", "Registration deadline", "Fecha límite de inscripción"], ["vote_by_mail_mailing", "Vote-by-mail ballots mailed", "Envío de boletas de voto por correo"], ["early_voting", "Early voting", "Votación anticipada"]];
-  const dateText = (v) => (v ? <>{v.until ? `${date(v.date)}–${date(v.until)}` : date(v.date)} (<a href={v.source}>{tr("source", "fuente")}</a>)</> : <span className="ballot-unpublished">{tr("not published yet", "aún no publicada")}</span>);
+  const dateText = (v) => (v ? <>{v.until ? dateRange(v.date, v.until) : date(v.date)} (<a href={v.source}>{tr("source", "fuente")}</a>)</> : <span className="ballot-unpublished">{tr("not published yet", "aún no publicada")}</span>);
   return (
-    <section className="section ballot-deadlines" aria-labelledby="deadlines-head">
-      <h2 id="deadlines-head">{tr("Deadlines and how to vote", "Fechas límite y cómo votar")}</h2>
+    <SectionCard className="ballot-deadlines" id="deadlines-head" title={tr("Deadlines and how to vote", "Fechas límite y cómo votar")}>
       {ballot.elections.every((e) => ROWS.every(([k]) => !official.dates?.[e.date]?.[k])) ? (
         <p>{tr(`Registration deadline, when vote-by-mail ballots are mailed, and early voting dates, for ${ballot.elections.map((e) => date(e.date)).join(tr(" and ", " y "))}: `, `Fecha límite de inscripción, envío de las boletas de voto por correo y fechas de votación anticipada, para el ${ballot.elections.map((e) => date(e.date)).join(" y el ")}: `)}<span className="ballot-unpublished">{tr("not published yet", "aún no publicadas")}</span>.</p>
       ) : (
@@ -155,7 +155,7 @@ function Deadlines({ ballot, official, county }) {
         {official.rules.filter(mine).map((r) => <li key={r.id}>{tr(r.en, r.es)} <a href={r.source} className="fine">({tr(r.source_title, r.source_title_es)})</a></li>)}
       </ul>
       <p className="ballot-links">{official.links.filter(mine).map((l, i) => <span key={l.id}>{i ? " · " : ""}<a href={(getLang() === "es" && l.url_es) || l.url}>{tr(l.en, l.es)}</a></span>)}</p>
-    </section>
+    </SectionCard>
   );
 }
 
@@ -179,7 +179,7 @@ function Holder({ h, presidentSource }) {
       <p className="meta">{tr("Holds the seat now", "Ocupa el escaño ahora")}{h.level === "president" && presidentSource && <Ref id="president" text={<>{tr("Who holds the presidency: ", "Quién ocupa la presidencia: ")}<a href={presidentSource}>{tr("The White House, Presidents", "La Casa Blanca, Presidentes")}</a>.</>} />}</p>
       <h3>{name}</h3>
       <p className="meta">
-        {h.level === "state" ? (h.party && <><StatePartyTag party={h.party} /> {h.party}</>) : h.party ? <PartyName party={h.party} /> : tr("Nonpartisan office", "Cargo no partidista")}
+        {h.level === "state" ? (h.party && <><PartyName party={h.party} label={h.party} /></>) : h.party ? <PartyName party={h.party} /> : tr("Nonpartisan office", "Cargo no partidista")}
       </p>
     </div>
   );

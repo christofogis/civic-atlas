@@ -6,6 +6,7 @@ import { tr } from "../lib/lang.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { PartyTag } from "./PartyTag.jsx";
 import { MineRep } from "./Mine.jsx";
+import SectionCard from "./SectionCard.jsx";
 
 const PREVIEW = 6;   // per side, before "show all"
 
@@ -45,8 +46,7 @@ export default function CommitteeRoster({ committeeIds = [], congress }) {
   const mineHere = rows.list.filter((r) => mine.has(r.bioguide_id));
 
   return (
-    <section className="section">
-      <h2>{tr("Committee members", "Miembros del comité")} <span className="fine">({rows.list.length})</span></h2>
+    <SectionCard title={<>{tr("Committee members", "Miembros del comité")} <span className="fine">({rows.list.length})</span></>}>
       {mineHere.length > 0 && (
         <p className="mine-note">{tr("Your representative on this committee:", "Su representante en este comité:")}{" "}
           {mineHere.map((r, i) => <span key={r.bioguide_id}>{i ? ", " : ""}<Link to={`/member/${r.bioguide_id}`}>{r.person.name}</Link></span>)}</p>
@@ -76,6 +76,6 @@ export default function CommitteeRoster({ committeeIds = [], congress }) {
           "Todos los que forman parte del comité, en el orden de rango del comité. El registro de la reunión no dice quién asistió; el video sí.")}
         <Ref id="src-roster" text={tr("Source: unitedstates/congress-legislators.", "Fuente: unitedstates/congress-legislators.")} />
       </p>
-    </section>
+    </SectionCard>
   );
 }

@@ -1,5 +1,5 @@
 import { tr } from "./lang.js";
-import { stateName } from "./format.js";
+import { partyBadge, stateName } from "./format.js";
 
 // Names of state offices and chambers, the same pattern for every state.
 const LOWER = {
@@ -37,10 +37,4 @@ export function stateOfficeParts(role, st) {
 export const stateOfficeLabel = (role, st) => stateOfficeParts(role, st).filter(Boolean).map((x, i) => (i ? x.replace(/^Distrito /, "distrito ") : x)).join(", ");
 
 // Party as published by the state ("Democratic-Farmer-Labor") -> badge letter and color class.
-export function stateParty(party) {
-  if (!party) return null;
-  if (/^Democratic/.test(party)) return { letter: "D", kind: "d" };
-  if (/^Republican/.test(party)) return { letter: "R", kind: "r" };
-  if (party === "Nonpartisan") return { letter: "NP", kind: "other" };
-  return { letter: party[0], kind: "other" };
-}
+export const stateParty = partyBadge;

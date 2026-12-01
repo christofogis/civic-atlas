@@ -1,6 +1,6 @@
 import { topicSlug } from "../lib/policyAreas.js";
 import LinkedText from "../components/LinkedText.jsx";
-import { Fold, useFolds } from "../components/Fold.jsx";
+import { Disclosure, Fold, useFolds } from "../components/Fold.jsx";
 import { Fragment, useEffect, useState, lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 import { loadBill } from "../lib/billPage.js";
@@ -23,6 +23,8 @@ import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -44,8 +46,7 @@ function Section({ title, source, children }) {
 function FormerOfficials({ rows }) {
   const people = new Set(rows.map((r) => r.lobbyist_name)).size;
   return (
-    <details className="former-officials">
-      <summary>{tr(`${people.toLocaleString()} lobbyist${people === 1 ? "" : "s"} on these reports listed a former government job`, `${people.toLocaleString()} cabilder${people === 1 ? "o" : "os"} en estos informes indic${people === 1 ? "ó" : "aron"} un cargo público anterior`)}</summary>
+    <Disclosure className="former-officials" title={tr(`${people.toLocaleString()} lobbyist${people === 1 ? "" : "s"} on these reports listed a former government job`, `${people.toLocaleString()} cabilder${people === 1 ? "o" : "os"} en estos informes indic${people === 1 ? "ó" : "aron"} un cargo público anterior`)}>
       <p className="fine">{tr("The law requires lobbyists to list executive or legislative branch jobs held in the past 20 years. Positions are shown as the lobbyist filed them.", "La ley exige que los cabilderos indiquen cargos en el poder ejecutivo o legislativo de los últimos 20 años. Los cargos se muestran tal como se presentaron.")}</p>
       <table>
         <thead><tr><th>{tr("Lobbyist", "Cabildero")}</th><th>{tr("Former position, as filed", "Cargo anterior, tal como se presentó")}</th><th>{tr("For", "Para")}</th><th>{tr("Report", "Informe")}</th></tr></thead>
@@ -61,7 +62,7 @@ function FormerOfficials({ rows }) {
         </tbody>
       </table>
       {rows.length >= 500 && <p className="fine">{tr("Showing the first 500. Search every report at", "Se muestran los primeros 500. Busque todos los informes en")} <a href="https://lda.gov/filings/public/filing/search/">LDA.gov</a>.</p>}
-    </details>
+    </Disclosure>
   );
 }
 
@@ -75,10 +76,9 @@ function BillGlance({ b, sponsor, cosponsors, votes, lobbyTotal }) {
   lines.push(tr(`${cosponsors} cosponsor${cosponsors === 1 ? "" : "s"}; ${votes} recorded roll-call vote${votes === 1 ? "" : "s"}.`, `${cosponsors} copatrocinador${cosponsors === 1 ? "" : "es"}; ${votes} votaci${votes === 1 ? "ón nominal registrada" : "ones nominales registradas"}.`));
   if (lobbyTotal != null) lines.push(tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on it.`, `${lobbyTotal.toLocaleString()} organizaci${lobbyTotal === 1 ? "ón informó" : "ones informaron"} cabildeo sobre este proyecto.`));
   return (
-    <section className="glance">
-      <h2>{tr("At a glance", "En resumen")}</h2>
+    <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
       <ul>{lines.map((l, k) => <li key={k}>{l}</li>)}</ul>
-    </section>
+    </SectionCard>
   );
 }
 
@@ -195,7 +195,7 @@ export default function Bill() {
         <Follow feed={`/api/feed/bill/${b.congress}/${b.bill_type}/${b.number}`} />
         <SaveToggle bill={{ congress: b.congress, type: b.bill_type, number: b.number }} />
       {scheduled.length > 0 && (
-        <div className="notice-box">
+        <div className="notice">
           <strong>{tr("Scheduled", "Programado")}</strong>
           <ul className="plain">
             {scheduled.map((e) => (
@@ -245,7 +245,7 @@ export default function Bill() {
         summary={current.length ? tr(`${current.length} cosponsor${current.length === 1 ? "" : "s"}`, `${current.length} copatrocinador${current.length === 1 ? "" : "es"}`) : tr("No cosponsors", "Sin copatrocinadores")}>
 
       <Section title={tr("Cosponsors", "Copatrocinadores")} source={tr(`GovInfo Bill Status (Library of Congress).${updated("bills")} Party and seat as of the day each member signed on.`, `GovInfo Bill Status (Biblioteca del Congreso).${updated("bills")} Partido y escaño a la fecha en que cada miembro se sumó.`)}>
-        {current.length === 0 ? <p>{tr("No cosponsors.", "Sin copatrocinadores.")}</p> : (
+        {current.length === 0 ? <Empty>{tr("No cosponsors on record.", "No hay copatrocinadores registrados.")}</Empty> : (
           <>
             <p>{tr(`${current.length} cosponsor${current.length === 1 ? "" : "s"}`, `${current.length} copatrocinador${current.length === 1 ? "" : "es"}`)}: {byParty.map(([p, k]) => `${k} ${partyName(p)}`).join(", ")}.</p>
             <ul className="plain columns">
@@ -299,6 +299,7 @@ export default function Bill() {
             </tbody>
           </table>
         )}
+        <LearnLink topic="how-to-read-a-vote" />
       </Section>
 
       </Fold>
@@ -310,7 +311,7 @@ export default function Bill() {
       <Section title={tr("Lobbying reports naming this bill", "Informes de cabildeo que mencionan este proyecto")}
         source={<>{tr("Quarterly lobbying reports (LD-2) filed under the Lobbying Disclosure Act, retrieved from LDA.gov.", "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov.")}{updated("lobbying")} {tr("The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
         {lobbying == null ? <p className="notice">{tr("Lobbying reports didn't load. Reload the page to try again.", "Los informes de cabildeo no se cargaron. Vuelva a cargar la página para intentarlo de nuevo.")}</p>
-          : lobbying.length === 0 ? <p>{tr("No lobbying reports on file name this bill.", "Ningún informe de cabildeo registrado menciona este proyecto.")}</p> : (
+          : lobbying.length === 0 ? <Empty>{tr("No lobbying reports on file name this bill.", "No hay informes de cabildeo registrados que mencionen este proyecto.")}</Empty> : (
           <>
             <p>
               {tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on this bill. A report lists the bill; it doesn't say whether the organization supported or opposed it.`,
@@ -348,6 +349,7 @@ export default function Bill() {
             )}
           </>
         )}
+        <LearnLink topic="lobbying" />
       </Section>
       </Fold>
       </div>

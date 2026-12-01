@@ -13,6 +13,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 import YAML from "yaml";
 import { getClient, fetchAll, upsertBatches, withRun, changed } from "./lib.mjs";
 
+// The source's official_full name, unless it doesn't contain the member's own last name: on
+// Dec 1, 2026 T000493 (Mark Tedford) carried "Kevin Hern" there, which made two "Kevin Hern"s on
+// the site. Then the name is built from first + last, as printed in the same record.
+export function officialName(n) {
+  const full = n.official_full ?? null;
+  const fold = (x) => (x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (full && n.last && !fold(full).includes(fold(n.last))) return [n.first, n.last, n.suffix].filter(Boolean).join(" ");
+  return full;
+}
+
 const BASE = "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/";
 const HISTORY_FROM = "2023-01-03"; // start of the 118th Congress
 
@@ -61,7 +71,7 @@ export function mapLegislators(legislators, social = new Map()) {
       last_name: m.name.last,
       suffix: m.name.suffix ?? null,
       nickname: m.name.nickname ?? null,
-      official_full_name: m.name.official_full ?? null,
+      official_full_name: officialName(m.name),
       birthday: m.bio?.birthday ?? null,
       gender: m.bio?.gender ?? null,
       source_url: `https://bioguide.congress.gov/search/bio/${id.bioguide}`,
@@ -103,6 +113,24 @@ export function mapPartyPeriods(bioguide_id, chamber, t) {
 }
 export const periodKey = (p) => `${p.bioguide_id}|${p.chamber}|${p.term_start_date}|${p.start_date}`;
 const PERIOD_FIELDS = ["end_date", "party", "caucus"];
+
+// Local offices from legislators-district-offices.yaml, one row per office, values as published.
+const OFFICE_FIELDS = ["address", "suite", "building", "city", "state", "zip", "phone", "fax", "hours", "latitude", "longitude"];
+export const officeKey = (o) => `${o.bioguide_id}|${o.office_id}`;
+export function mapOffices(entries) {
+  const rows = new Map();
+  for (const e of entries ?? []) {
+    const bioguide_id = e.id?.bioguide;
+    if (!bioguide_id) continue;
+    for (const o of e.offices ?? []) {
+      if (!o.id) continue;
+      const row = { bioguide_id, office_id: String(o.id) };
+      for (const f of OFFICE_FIELDS) row[f] = o[f] ?? null;
+      rows.set(officeKey(row), row);
+    }
+  }
+  return [...rows.values()];
+}
 
 // Leadership posts (Speaker, floor leaders, whips, conference officers), title verbatim.
 // The same title starting on the same day twice for one member is one row.
@@ -159,6 +187,8 @@ async function main() {
     .filter((m) => m.terms.at(-1).end >= HISTORY_FROM);
   const social = mapSocial(await load("legislators-social-media.yaml", arg("--dir")));
   const mapped = mapLegislators([...current, ...recentFormer], social);
+  // Optional: a missing file (e.g. an older --dir) just means no offices this run, and the table is left alone.
+  const offices = await load("legislators-district-offices.yaml", arg("--dir")).then(mapOffices).catch((e) => { console.warn(`district offices skipped: ${e.message}`); return null; });
   const { members, terms, periods } = mapped;
   const corrections = JSON.parse(readFileSync(new URL("../../data/corrections/leadership.json", import.meta.url), "utf8")).corrections;
   const { roles, retired } = applyLeadershipCorrections(mapped.roles, corrections);
@@ -195,14 +225,15 @@ async function main() {
 
     const leadership = await syncLeadership(db, roles);
     const party = await syncPartyPeriods(db, periods);
+    const local = offices ? await syncOffices(db, offices, new Set(members.map((m) => m.bioguide_id))) : { inserted: 0, written: 0, deleted: 0 };
 
     const inserted =
       memberWrites.filter((m) => !existingMembers.has(m.bioguide_id)).length +
-      termWrites.filter((t) => !existingTerms.has(termKey(t))).length + leadership.inserted + party.inserted;
+      termWrites.filter((t) => !existingTerms.has(termKey(t))).length + leadership.inserted + party.inserted + local.inserted;
     return {
       rows_inserted: inserted,
-      rows_updated: memberWrites.length + termWrites.length + leadership.written + party.written - inserted,
-      rows_deleted: leadership.deleted + party.deleted,
+      rows_updated: memberWrites.length + termWrites.length + leadership.written + party.written + local.written - inserted,
+      rows_deleted: leadership.deleted + party.deleted + local.deleted,
     };
   });
   console.log(`done: ${counts.rows_inserted} inserted, ${counts.rows_updated} updated`);
@@ -254,6 +285,31 @@ async function syncPartyPeriods(db, periods) {
   }
   const inserted = writes.filter((p) => !existing.has(periodKey(p))).length;
   console.log(`party periods: ${inserted} inserted, ${writes.length - inserted} updated, ${stale.length} deleted`);
+  return { inserted, written: writes.length, deleted: stale.length };
+}
+
+// Mirror the source's local offices (after members: each row references its member). An office the
+// source no longer lists is deleted. Members the source has no entry for keep nothing, same as the source.
+async function syncOffices(db, offices, known) {
+  const { error: missing } = await db.from("member_offices").select("bioguide_id").limit(1);
+  if (missing && !/schema cache|does not exist/i.test(missing.message)) throw new Error(`read member_offices: ${missing.message}`);
+  if (missing) {
+    console.warn(`member_offices skipped: ${String(missing.message).slice(0, 120)}`);
+    return { inserted: 0, written: 0, deleted: 0 };
+  }
+  const rows = offices.filter((o) => known.has(o.bioguide_id));
+  const existing = new Map((await fetchAll(db, "member_offices", ["bioguide_id", "office_id", ...OFFICE_FIELDS].join(","))).map((r) => [officeKey(r), r]));
+  const norm = (r) => ({ ...r, latitude: r.latitude == null ? null : Number(r.latitude), longitude: r.longitude == null ? null : Number(r.longitude) });
+  const writes = rows.filter((o) => !existing.has(officeKey(o)) || changed(norm(o), norm(existing.get(officeKey(o))), OFFICE_FIELDS));
+  await upsertBatches(db, "member_offices", writes, "bioguide_id,office_id");
+  const keep = new Set(rows.map(officeKey));
+  const stale = [...existing.values()].filter((r) => !keep.has(officeKey(r)));
+  for (const r of stale) {
+    const { error } = await db.from("member_offices").delete().eq("bioguide_id", r.bioguide_id).eq("office_id", r.office_id);
+    if (error) throw new Error(`delete member_offices: ${error.message}`);
+  }
+  const inserted = writes.filter((o) => !existing.has(officeKey(o))).length;
+  console.log(`member offices: ${inserted} inserted, ${writes.length - inserted} updated, ${stale.length} deleted`);
   return { inserted, written: writes.length, deleted: stale.length };
 }
 

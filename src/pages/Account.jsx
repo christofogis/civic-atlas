@@ -11,6 +11,7 @@ import {
 import { officialsToSync, officialKey, billKey, billPath, cleanDistricts, districtsState, emailChoice, exportFileName, looksLikeEmail, cleanCode } from "../lib/account.js";
 import { myRepresentatives, rememberRepresentatives } from "../lib/myReps.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Optional account: sign in with an email link (or Google, once set up), keep saved officials and
 // bills across devices, choose emails. Nothing on the site needs it.
@@ -31,7 +32,7 @@ export default function Account() {
     <main className="page account">
       <h1>{t("Your account", "Su cuenta")}</h1>
       {account.status === "signedIn" ? <SignedIn account={account} /> : account.status === "signedOut" ? <>
-        {account.deleted && <p className="notice-box" role="status">{t("Your account and everything saved with it were deleted.", "Su cuenta y todo lo guardado con ella se eliminaron.")}</p>}
+        {account.deleted && <p className="notice" role="status">{t("Your account and everything saved with it were deleted.", "Su cuenta y todo lo guardado con ella se eliminaron.")}</p>}
         <SignIn /></> : <p>{t("Loading…", "Cargando…")}</p>}
       <p className="fine">
         {t("What an account stores, and how to delete it: ", "Qué guarda una cuenta y cómo eliminarla: ")}
@@ -74,7 +75,7 @@ function SignIn() {
       <p className="lede">{t("An account is optional. Everything on this site works without one.", "La cuenta es opcional. Todo en este sitio funciona sin una.")}</p>
       <p>{t("With an account you can save officials and bills and see them on any device, and choose which email updates you want. It stores your email address and what you choose to save, never your street address.",
         "Con una cuenta puede guardar funcionarios y proyectos de ley y verlos en cualquier dispositivo, y elegir qué actualizaciones por correo desea. Guarda su correo electrónico y lo que usted decida guardar, nunca su dirección.")}</p>
-      {linkError && <p className="notice-box" role="alert">{t("That sign-in link didn't work (it may have expired). Please send a new one.", "Ese enlace de inicio de sesión no funcionó (puede haber vencido). Envíe uno nuevo.")}</p>}
+      {linkError && <p className="notice" role="alert">{t("That sign-in link didn't work (it may have expired). Please send a new one.", "Ese enlace de inicio de sesión no funcionó (puede haber vencido). Envíe uno nuevo.")}</p>}
 
       {step === "email" || step === "sending" ? (
         <form onSubmit={send} className="account-form">
@@ -96,7 +97,7 @@ function SignIn() {
           <p className="fine"><button type="button" className="link" onClick={() => { setStep("email"); setCode(""); }}>{t("Use a different email or send again", "Usar otro correo o enviar de nuevo")}</button></p>
         </form>
       )}
-      {error && <p className="notice-box" role="alert">{error}</p>}
+      {error && <p className="notice" role="alert">{error}</p>}
 
       {AUTH_GOOGLE_ENABLED && (
         <p className="account-google">
@@ -133,9 +134,9 @@ function SignedIn({ account }) {
       <SavedBills account={account} />
       <Districts prefs={prefs} change={change} />
 
-      <h2 id="emails">{t("Email updates", "Actualizaciones por correo")}</h2>
-      <p className="notice-box">{t("Email updates start soon; you can choose them now. Nothing is sent yet.", "Las actualizaciones por correo comenzarán pronto; puede elegirlas ahora. Todavía no se envía nada.")}</p>
-      {prefsError && <p className="notice-box" role="alert">{t("Your email choices couldn't be loaded. Please try again later.", "No se pudieron cargar sus opciones de correo. Inténtelo más tarde.")}</p>}
+      <SectionCard id="emails" title={t("Email updates", "Actualizaciones por correo")}>
+      <p className="notice">{t("Email updates start soon; you can choose them now. Nothing is sent yet.", "Las actualizaciones por correo comenzarán pronto; puede elegirlas ahora. Todavía no se envía nada.")}</p>
+      {prefsError && <p className="notice" role="alert">{t("Your email choices couldn't be loaded. Please try again later.", "No se pudieron cargar sus opciones de correo. Inténtelo más tarde.")}</p>}
       {prefs && (
         <fieldset className="account-prefs">
           <legend className="visually-hidden">{t("Choose email updates", "Elija actualizaciones por correo")}</legend>
@@ -161,6 +162,7 @@ function SignedIn({ account }) {
           {saved && <p className="fine" role="status">{saved}</p>}
         </fieldset>
       )}
+      </SectionCard>
 
       <YourData />
     </>
@@ -192,10 +194,9 @@ function SavedOfficials({ account }) {
   const canUseHere = accountMembers.length > 0 && accountMembers.some((id) => !onDevice.has(id)) && localMembers.length === 0;
 
   return (
-    <>
-      <h2>{t("Saved officials", "Funcionarios guardados")}</h2>
+    <SectionCard title={t("Saved officials", "Funcionarios guardados")}>
       {toSync.length > 0 && (
-        <p className="notice-box">
+        <p className="notice">
           {t(`Your last lookup on this device found ${toSync.length} official${toSync.length === 1 ? "" : "s"} not saved to your account. `,
             `Su última búsqueda en este dispositivo encontró ${toSync.length} funcionario${toSync.length === 1 ? "" : "s"} que no están en su cuenta. `)}
           <button type="button" className="link" disabled={busy} onClick={async () => { setBusy(true); await saveOfficials(toSync).catch(() => {}); setBusy(false); }}>
@@ -203,7 +204,7 @@ function SavedOfficials({ account }) {
         </p>
       )}
       {canUseHere && (
-        <p className="notice-box">
+        <p className="notice">
           {t("This device has no saved lookup. ", "Este dispositivo no tiene una búsqueda guardada. ")}
           <button type="button" className="link" onClick={() => { rememberRepresentatives(accountMembers); window.location.reload(); }}>
             {t("Show my saved members of Congress on this device", "Mostrar mis miembros del Congreso guardados en este dispositivo")}</button>
@@ -221,7 +222,7 @@ function SavedOfficials({ account }) {
           ))}
         </ul>
       )}
-    </>
+    </SectionCard>
   );
 }
 
@@ -238,8 +239,7 @@ function SavedBills({ account }) {
   }, [ids]);
   const label = (b) => `${{ hr: "H.R.", s: "S.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res.", hres: "H.Res.", sres: "S.Res." }[b.bill_type]} ${b.number}`;
   return (
-    <>
-      <h2>{t("Saved bills", "Proyectos de ley guardados")}</h2>
+    <SectionCard title={t("Saved bills", "Proyectos de ley guardados")}>
       {account.bills.length === 0 ? (
         <p className="fine-plain">{t("None yet. Use “Save” on a bill's page.", "Ninguno todavía. Use “Guardar” en la página de un proyecto de ley.")}</p>
       ) : (
@@ -253,7 +253,7 @@ function SavedBills({ account }) {
           ))}
         </ul>
       )}
-    </>
+    </SectionCard>
   );
 }
 
@@ -265,8 +265,7 @@ function Districts({ prefs, change }) {
   const here = cleanDistricts(savedDistricts());
   const there = cleanDistricts(prefs.districts);
   return (
-    <>
-      <h2>{t("Saved districts", "Distritos guardados")}</h2>
+    <SectionCard title={t("Saved districts", "Distritos guardados")}>
       <p className="fine-plain">{t("Only the state and district numbers from a lookup, never the address.", "Solo el estado y los números de distrito de una búsqueda, nunca la dirección.")}</p>
       {there ? (
         <p>
@@ -280,7 +279,7 @@ function Districts({ prefs, change }) {
         <p><button type="button" className="link" onClick={() => change({ districts: here, ...(prefs.election_state ? {} : { election_state: districtsState(here) }) })}>
           {t(`Save this device's districts (${stateName(districtsState(here))}) to my account`, `Guardar en mi cuenta los distritos de este dispositivo (${stateName(districtsState(here))})`)}</button></p>
       )}
-    </>
+    </SectionCard>
   );
 }
 
@@ -306,14 +305,13 @@ function YourData() {
   }
 
   return (
-    <>
-      <h2>{t("Your data", "Sus datos")}</h2>
+    <SectionCard title={t("Your data", "Sus datos")}>
       <p><button type="button" className="link" onClick={download}>{t("Download my data", "Descargar mis datos")}</button>
         <span className="fine-plain"> {t("(everything stored for this account, as a JSON file)", "(todo lo guardado para esta cuenta, en un archivo JSON)")}</span></p>
       {!confirming ? (
         <p><button type="button" className="link" onClick={() => setConfirming(true)}>{t("Delete my account", "Eliminar mi cuenta")}</button></p>
       ) : (
-        <div className="notice-box" role="alertdialog" aria-labelledby="delete-q">
+        <div className="notice" role="alertdialog" aria-labelledby="delete-q">
           <p id="delete-q">{t("This deletes your account, your saved officials, bills and districts, your email choices and their record. It can't be undone. What this device remembers on its own (your last lookup) stays until you clear it.",
             "Esto elimina su cuenta, sus funcionarios, proyectos y distritos guardados, sus opciones de correo y su registro. No se puede deshacer. Lo que este dispositivo recuerda por su cuenta (su última búsqueda) se queda hasta que usted lo borre.")}</p>
           <div className="row-inline">
@@ -323,6 +321,6 @@ function YourData() {
         </div>
       )}
       {status && <p className="fine" role="status">{status}</p>}
-    </>
+    </SectionCard>
   );
 }

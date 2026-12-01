@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { db } from "../lib/db.js";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import { Disclosure } from "./Fold.jsx";
 
 // The latest weekly accuracy check, with each fact and its source.
 export default function AccuracyStatus() {
@@ -15,8 +16,7 @@ export default function AccuracyStatus() {
   return (
     <>
       <p>{tr("Latest check", "Última verificación")}, {date(row.checked_at)}: <strong>{row.matched} {tr("of", "de")} {row.checked}</strong> {tr("facts matched their source.", "datos coincidieron con su fuente.")}</p>
-      <details>
-        <summary className="fine">{tr("Every fact checked", "Todos los datos verificados")}</summary>
+      <Disclosure title={tr("Every fact checked", "Todos los datos verificados")} count={row.details.length}>
         <table>
           <thead><tr><th>{tr("Fact", "Dato")}</th><th>{tr("This site", "Este sitio")}</th><th>{tr("Source", "Fuente")}</th></tr></thead>
           <tbody>
@@ -29,7 +29,7 @@ export default function AccuracyStatus() {
             ))}
           </tbody>
         </table>
-      </details>
+      </Disclosure>
     </>
   );
 }

@@ -3,6 +3,7 @@
 // published as a static file, so no visitor's browser reads the whole bill and vote record.
 import { tr } from "./lang.js";
 import { weekEnd } from "../../lib/weeklyBill.js";
+import { dateRange } from "./format.js";
 
 export const WEEKLY_BILL_URL = "/data/weekly-bill.json";
 
@@ -23,14 +24,7 @@ export const loadCurrentPick = loadWeeklyPicks;
 export const storyPath = (b) => `/bill-of-the-week/${b.congress}/${b.bill_type}/${b.number}`;
 
 // "Nov 16–22, 2026" (or "Nov 30 – Dec 6, 2026") for a week starting on a Monday.
-export function weekSpan(mon) {
-  const end = weekEnd(mon);
-  const d1 = new Date(`${mon}T12:00:00Z`), d2 = new Date(`${end}T12:00:00Z`);
-  const loc = tr("en-US", "es-US");
-  const m = (d) => d.toLocaleDateString(loc, { month: "short", timeZone: "UTC" });
-  const days = d1.getUTCMonth() === d2.getUTCMonth() ? `${m(d1)} ${d1.getUTCDate()}–${d2.getUTCDate()}` : `${m(d1)} ${d1.getUTCDate()} – ${m(d2)} ${d2.getUTCDate()}`;
-  return `${days}, ${d2.getUTCFullYear()}`;
-}
+export const weekSpan = (mon) => dateRange(mon, weekEnd(mon));
 
 // Why the rule picked it, in the words of the rule (lib/weeklyBill.js).
 export function tierText(pick) {

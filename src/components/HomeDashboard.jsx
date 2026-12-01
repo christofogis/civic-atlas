@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { date } from "../lib/format.js";
+import { date, weekdayDate } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { loadLocal } from "../lib/local.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { listedDates, ruleDates } from "../../lib/localMeetings.js";
 import { byElection } from "../../lib/measures.js";
+import SectionCard from "./SectionCard.jsx";
 
 // "At a glance" on the home page: what's coming up in Congress, the visitor's next local meetings
 // and ballot (from the districts saved by their last lookup, never an address), and the latest
@@ -14,7 +15,7 @@ import { byElection } from "../../lib/measures.js";
 // no arrows, no judgments.
 const todayLA = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const todayEastern = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(tr("en-US", "es-US"), { weekday: "short", month: "short", day: "numeric" });
+const day = (d) => weekdayDate(d, "short");
 const T = (n) => `$${(n / 1e12).toFixed(2)} ${tr("trillion", "billones")}`;
 
 // One fact per row, read left to right: the figure or date big on the left, a few words on what
@@ -163,14 +164,13 @@ export default function HomeDashboard() {
   const saved = savedDistricts();
   const params = new URLSearchParams(saved ?? "");
   return (
-    <section className="glance" aria-labelledby="glance-h">
-      <h2 id="glance-h">{tr("At a glance", "De un vistazo")}</h2>
+    <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
       <div className="glance-grid">
         {params.get("co") && <LocalTile params={params} />}
         <CongressTile />
         {params.get("st") === "CA" && <BallotTile />}
         <BudgetTile />
       </div>
-    </section>
+    </SectionCard>
   );
 }

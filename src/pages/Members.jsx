@@ -6,6 +6,7 @@ import DownloadCsv from "../components/DownloadCsv.jsx";
 import { STATE_NAMES, stateName, partyTag, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 // Every member since 2023, by state. Defaults to those serving now.
 export default function Members() {
@@ -51,7 +52,7 @@ export default function Members() {
 
   return (
     <main className="page wide">
-      <h1>{tr("Members of Congress", "Miembros del Congreso")}<Ref id="src" text={tr("Source: unitedstates/congress-legislators, updated daily.", "Fuente: unitedstates/congress-legislators, actualizado a diario.")} /></h1>
+      <h1>{tr("Members of Congress", "Miembros del Congreso")}<Ref id="src" text={<>{tr("Source", "Fuente")}: <a href="https://github.com/unitedstates/congress-legislators" rel="noopener">unitedstates/congress-legislators</a>. {tr("Updated daily.", "Actualizado a diario.")}</>} /></h1>
       <div className="filters">
         <label>{tr("State", "Estado")}{" "}
           <select value={state} onChange={(e) => set("state", e.target.value)}>
@@ -81,8 +82,7 @@ export default function Members() {
         ["Bioguide ID", (m) => m.bioguide_id], ["Page", (m) => `${window.location.origin}/member/${m.bioguide_id}`],
       ]} />
       {groups.map(([st, list]) => (
-        <section key={st} className="section">
-          <h2>{stateName(st)}</h2>
+        <SectionCard key={st} title={stateName(st)}>
           <ul className="plain columns">
             {list.map((m) => (
               <li key={m.bioguide_id}>
@@ -90,7 +90,7 @@ export default function Members() {
               </li>
             ))}
           </ul>
-        </section>
+        </SectionCard>
       ))}
       <NotesList />
     </main>

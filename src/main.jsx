@@ -56,6 +56,7 @@ const MyBallot = lazy(() => import("./pages/MyBallot.jsx"));
 const StyleTest = lazy(() => import("./pages/StyleTest.jsx"));
 const Corrections = lazy(() => import("./pages/Corrections.jsx"));
 const Nominations = lazy(() => import("./pages/Nominations.jsx"));
+const Trades = lazy(() => import("./pages/Trades.jsx"));
 const Leadership = lazy(() => import("./pages/Leadership.jsx"));
 const ExplainStory = lazy(() => import("./pages/ExplainStory.jsx"));
 const Hearing = lazy(() => import("./pages/Hearing.jsx"));
@@ -65,7 +66,10 @@ const Constitution = lazy(() => import("./pages/Constitution.jsx"));
 const Court = lazy(() => import("./pages/Court.jsx"));
 const CourtCase = lazy(() => import("./pages/CourtCase.jsx"));
 const CourtJustice = lazy(() => import("./pages/CourtJustice.jsx"));
+const Learn = lazy(() => import("./pages/Learn.jsx"));
+const LearnTopic = lazy(() => import("./pages/LearnTopic.jsx"));
 const Budget = lazy(() => import("./pages/Budget.jsx"));
+const Money = lazy(() => import("./pages/Money.jsx"));
 const Measures = lazy(() => import("./pages/Measures.jsx"));
 const FirstTimeVoter = lazy(() => import("./pages/FirstTimeVoter.jsx"));
 const Officials = lazy(() => import("./pages/Officials.jsx"));
@@ -105,6 +109,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/corrections" element={<Corrections />} />
         <Route path="/nominations" element={<Nominations />} />
         <Route path="/leadership" element={<Leadership />} />
+        <Route path="/trades" element={<Trades />} />
         <Route path="/story" element={<ExplainStory />} />
         <Route path="/hearing/:id" element={<Hearing />} />
         <Route path="/map" element={<MapPage />} />
@@ -114,7 +119,10 @@ createRoot(document.getElementById("root")).render(
         <Route path="/court" element={<Court />} />
         <Route path="/court/justice/:key" element={<CourtJustice />} />
         <Route path="/court/:term/:docket" element={<CourtCase />} />
+        <Route path="/learn" element={<Learn />} />
+        <Route path="/learn/:slug" element={<LearnTopic />} />
         <Route path="/budget" element={<Budget />} />
+        <Route path="/money" element={<Money />} />
         <Route path="/measures" element={<Measures />} />
         <Route path="/first-time-voter" element={<FirstTimeVoter />} />
         <Route path="/officials" element={<Officials />} />

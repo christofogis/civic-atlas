@@ -4,9 +4,12 @@ name: Build weekly bill
 # published as public/data/weekly-bill.json, instead of in each visitor's browser (which read every
 # bill milestone and roll call since 2023 on each visit and hit the database's statement timeout).
 # Runs after each bills or votes ingest, since the picks follow from those records.
+# Also builds public/data/learn-examples.json, the "See it live" examples on the Learn pages
+# (scripts/data/learn-examples.mjs, rules in lib/learnExamples.js), which also follow lobbying,
+# committee meetings and leadership posts; after those ingests only that step runs.
 on:
   workflow_run:
-    workflows: [Ingest bills, Ingest votes]
+    workflows: [Ingest bills, Ingest votes, Ingest lobbying reports, Ingest committee meetings, "Ingest members, committees, state officials and executive branch"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -39,15 +42,22 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.name == 'Ingest bills' || github.event.workflow_run.name == 'Ingest votes'
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then node scripts/data/weekly-bill.mjs --dry-run
           else node scripts/data/weekly-bill.mjs; fi
+      - name: Build Learn examples
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/data/learn-examples.mjs --dry-run
+          else node scripts/data/learn-examples.mjs; fi
       - name: Commit
         if: inputs.dry_run != true
         run: |
           git config user.name "civic-atlas bot"
           git config user.email "christofogis@users.noreply.github.com"
-          git add public/data/weekly-bill.json
-          git diff --cached --quiet || (git commit -m "Weekly bill picks updated from the bill and vote records" && git pull --rebase -q && git push)
+          git add public/data/weekly-bill.json public/data/learn-examples.json
+          git diff --cached --quiet || (git commit -m "Weekly bill picks and Learn examples updated from the records" && git pull --rebase -q && git push)

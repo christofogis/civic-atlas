@@ -4,15 +4,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { stateOfficeParts, stateParty } from "../lib/stateOffices.js";
+import { stateOfficeParts } from "../lib/stateOffices.js";
+import { PartyName } from "./PartyTag.jsx";
 import Seat from "./Seat.jsx";
 import OfficeLine from "./OfficeLine.jsx";
-
-export function StatePartyTag({ party }) {
-  const p = stateParty(party);
-  if (!p) return null;
-  return <span className={`party party-${p.kind}`} title={party}>{p.letter}</span>;
-}
 
 export const statePersonPath = (id) => `/state/person/${id.replace(/^ocd-person\//, "")}`;
 
@@ -45,7 +40,7 @@ export default function StateOfficialCard({ official, state }) {
       <h3><Link to={statePersonPath(official.id)}>{official.name}</Link></h3>
       <p className="meta">
         {/* The compact list has no portrait, so the party goes here, as in the rows below it. */}
-        {official.party && <span className="compact-party"><StatePartyTag party={official.party} /> {official.party}{official.start_date && " · "}</span>}
+        {official.party && <span className="compact-party"><PartyName party={official.party} label={official.party} />{official.start_date && " · "}</span>}
         {official.start_date && <>{tr("In this office since", "En este cargo desde el")} {date(official.start_date)}</>}
       </p>
       <OfficeLine o={official} place={{ state }} />
@@ -91,7 +86,7 @@ export function ExtraStatewideCards({ state, boe = [] }) {
         {seat}
         <h3><a href={data.boe.website} rel="noopener">{m.name}</a></h3>
         <p className="meta">
-          <StatePartyTag party={m.party} /> {m.party}
+          <PartyName party={m.party} label={m.party} />
           {m.start_date && <> · {tr("In this office since", "En este cargo desde el")} {date(m.start_date)}</>}
         </p>
         <OfficeLine o={{ boe: true }} place={{ state }} />
@@ -110,7 +105,7 @@ export function ExtraStatewideCards({ state, boe = [] }) {
         <Seat parts={[tr(o.title[0], o.title[1]), stateName(state)]} />
         <h3><a href={o.website} rel="noopener">{o.name}</a></h3>
         <p className="meta">
-          {o.nonpartisan ? tr("Nonpartisan office", "Cargo no partidista") : <><StatePartyTag party={o.party} /> {o.party}</>}
+          {o.nonpartisan ? tr("Nonpartisan office", "Cargo no partidista") : <><PartyName party={o.party} label={o.party} /></>}
           {o.start_date && <> · {tr("In this office since", "En este cargo desde el")} {date(o.start_date)}</>}
         </p>
         <OfficeLine o={{ office: o.office }} place={{ state }} />

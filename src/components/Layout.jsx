@@ -7,6 +7,7 @@ import ThemeSwitch from "./ThemeSwitch.jsx";
 import SearchSuggest from "./SearchSuggest.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { useAccount } from "../lib/auth.js";
+import { LEARN_TOPICS } from "../lib/learnTopics.js";
 
 // Site header on every page: name, main sections, and a search box for members and bills.
 const TITLES = {
@@ -17,10 +18,10 @@ const TITLES = {
   "/quiz": ["Quiz", "Cuestionario"], "/topics": ["Topics", "Temas"], "/topic": ["Topic", "Tema"],
   "/issues": ["Issues you care about", "Los temas que le importan"],
   "/elections": ["2028 candidates", "Candidatos de 2028"], "/on-the-ballot": ["On the ballot", "En la boleta"], "/my-ballot": ["Your 2028 ballot", "Su boleta de 2028"], "/corrections": ["Corrections", "Correcciones"],
-  "/nominations": ["Nominations", "Nominaciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/story": ["Look up a news story", "Buscar una noticia"],
+  "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/story": ["Look up a news story", "Buscar una noticia"],
   "/hearing": ["Hearing", "Audiencia"], "/map": ["Map", "Mapa"],
-  "/government": ["Three branches of government", "Los tres poderes del gobierno"], "/constitution": ["The Constitution", "La Constitución"], "/who-does-what": ["Who does what", "Quién hace qué"],
-  "/budget": ["Federal budget", "Presupuesto federal"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
+  "/government": ["Three branches of government", "Los tres poderes del gobierno"], "/constitution": ["The Constitution", "La Constitución"], "/who-does-what": ["Who does what", "Quién hace qué"], "/learn": ["Learn", "Aprender"],
+  "/budget": ["Federal budget", "Presupuesto federal"], "/money": ["Campaign money", "Dinero de campaña"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
   "/officials": ["Elected officials", "Funcionarios electos"], "/local": ["Local officials", "Funcionarios locales"],
   "/state": ["State official", "Funcionario estatal"], "/committees": ["Committees", "Comités"],
   "/committee": ["Committee", "Comité"], "/member": ["Member of Congress", "Miembro del Congreso"],
@@ -35,14 +36,15 @@ const TITLES = {
 const MENU_GROUPS = [
   { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/topic/", "/bill-of-the-week/"], links: [
     ["/members", "Members", "Miembros"], ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
-    ["/committees", "Committees", "Comités"], ["/leadership", "Leadership", "Liderazgo"], ["/nominations", "Nominations", "Nominaciones"],
+    ["/committees", "Committees", "Comités"], ["/leadership", "Leadership", "Liderazgo"], ["/nominations", "Nominations", "Nominaciones"], ["/trades", "Stock trades", "Compraventa de acciones"],
     ["/compare", "Compare two members", "Comparar dos miembros"], ["/map", "Map", "Mapa"]] },
   { id: "elections", title: ["Elections", "Elecciones"], links: [
     ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],
     ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/on-the-ballot", "On the ballot", "En la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
     ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] },
-  { id: "learn", title: ["Learn", "Aprender"], links: [
-    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/budget", "Federal budget", "Presupuesto federal"],
+  { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], links: [
+    ["/learn", "How government works: start here", "Cómo funciona el gobierno: empiece aquí"],
+    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"],
     ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
     ["/story", "Look up a news story", "Buscar una noticia"]] },
   { id: "about", title: ["About this site", "Sobre este sitio"], links: [
@@ -50,11 +52,12 @@ const MENU_GROUPS = [
     ["/status", "Site status", "Estado del sitio"]] },
 ];
 
-// Site pages the search box can suggest by title: the menu's links and the three at its top.
+// Site pages the search box can suggest by title: the menu's links, the three at its top, and the Learn explainers.
 const SITE_PAGES = [
   { to: "/", title: ["Find your officials", "Sus funcionarios"] }, { to: "/your-week", title: ["Your week", "Su semana"] },
   { to: "/week", title: ["This week in Congress", "Esta semana en el Congreso"] },
   ...MENU_GROUPS.flatMap((g) => g.links.map(([to, en, es]) => ({ to, title: [en, es] }))),
+  ...LEARN_TOPICS.map((x) => ({ to: `/learn/${x.slug}`, title: x.title })),
 ];
 
 export default function Layout() {

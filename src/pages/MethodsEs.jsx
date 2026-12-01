@@ -466,6 +466,27 @@ export default function MethodsEs() {
         completa de acciones en Congress.gov.
       </p>
 
+      <h2 id="learn">Aprender: las explicaciones y sus ejemplos en vivo</h2>
+      <p>
+        Las páginas de <Link to="/learn">Aprender</Link> explican una idea cada una en lenguaje sencillo, con enlaces a la Constitución,
+        las reglas de la Cámara y del Senado y otras fuentes oficiales, y luego la muestran con registros reales de este sitio en
+        "Véalo en vivo". Nadie elige esos registros. Cada uno es el registro más reciente de su tipo según una regla fija que se
+        muestra a su lado, y que solo mira fechas, procedimiento y cantidades, nunca el partido, el patrocinador ni el tema:
+      </p>
+      <ul className="plain">
+        <li><strong>Ley más reciente:</strong> la fecha más reciente en que un proyecto se convirtió en ley; entre las leyes firmadas el mismo día, el número de ley pública más alto.</li>
+        <li><strong>Aprobado en una cámara y luego detenido:</strong> un proyecto o resolución conjunta que se aprobó en una cámara hace al menos 90 días, no se ha aprobado ni rechazado en la otra, no se envió al Presidente y cuya última acción es de no más de 14 días después de aprobarse (la otra cámara lo recibe y lo remite a un comité). Se muestra la aprobación más reciente de este tipo.</li>
+        <li><strong>Votaciones:</strong> la votación nominal más reciente de cada tipo, con las mismas categorías que las tablas de votaciones: aprobación de un proyecto por mayoría simple, suspensión de las reglas en la Cámara (dos tercios), cloture en el Senado con tres quintos, confirmación en el Senado y anulación de un veto.</li>
+        <li><strong>Aprobado sin votación nominal:</strong> el proyecto más reciente que se aprobó en la Cámara sin votación nominal de la Cámara sobre su aprobación en nuestros registros.</li>
+        <li><strong>Cabildeo:</strong> el proyecto del Congreso actual sobre el que más organizaciones informaron cabildeo (el del Congreso anterior en las primeras semanas de un Congreso nuevo).</li>
+        <li><strong>Reunión de comité:</strong> la reunión de comité más reciente que ya se celebró. <strong>Líderes:</strong> los cinco cargos principales de cada cámara que se ocupan hoy.</li>
+      </ul>
+      <p>
+        Los ejemplos se calculan a partir de la base de datos dos veces al día, después de las actualizaciones de proyectos,
+        votaciones, cabildeo, reuniones de comité y miembros, y se publican en un solo archivo pequeño, así que todos los
+        visitantes ven los mismos. Las páginas de datos enlazan a la explicación correspondiente con una línea "Cómo funciona".
+      </p>
+
       <h2 id="weekly-bill">El proyecto de la semana</h2>
       <p>
         Cada semana se cuenta la historia completa de un proyecto: qué hace, en qué etapa está, la votación registrada y
@@ -662,8 +683,8 @@ export default function MethodsEs() {
         Las líneas de los distritos provienen de la Oficina del Censo: su archivo cartográfico de límites para el
         Congreso actual y sus archivos TIGER/Line de 2026 para el siguiente, recortados a la costa. Las líneas se
         simplifican para que el mapa cargue rápido, así que cerca de un límite el mapa puede diferir por una cuadra o
-        algo así; la búsqueda por dirección usa las líneas exactas. Todos los distritos se dibujan del mismo color; el
-        partido aparece solo junto a los nombres. El mapa de calles es de OpenFreeMap, basado en datos de
+        algo así; la búsqueda por dirección usa las líneas exactas. Todos los distritos se dibujan del mismo color salvo que
+        usted elija un sombreado (abajo); si no, el partido aparece solo junto a los nombres. El mapa de calles es de OpenFreeMap, basado en datos de
         OpenStreetMap; no necesita cuenta y no le enviamos nada sobre usted, aunque, como cualquier sitio web, recibe
         las solicitudes de las imágenes del mapa que muestra su navegador.
       </p>
@@ -676,6 +697,39 @@ export default function MethodsEs() {
         (como la mayor parte de Manhattan) muestra en cambio la ciudad que cubre la mayor parte de su territorio, marcada
         como parte. La Oficina del Censo aún no ha publicado cifras para las nuevas líneas de los estados que
         redibujaron sus distritos, así que esos distritos todavía no muestran ninguna.
+      </p>
+      <p>
+        <strong>Dos vistas.</strong> El mapa geográfico muestra superficie, así que un distrito que cubre miles de millas
+        cuadradas se ve mucho más grande que un distrito urbano con más o menos la misma cantidad de personas. La vista
+        de población igual dibuja cada distrito de la Cámara como un hexágono del mismo tamaño, porque cada uno tiene
+        aproximadamente la misma cantidad de personas: tras el Censo de 2020, cada miembro representa{" "}
+        <a href="https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html">761,169 personas en promedio</a>{" "}
+        (los distritos de distintos estados difieren algo porque los escaños son números enteros; dentro de un estado,
+        los distritos se trazan con población casi igual). Las casillas se agrupan por estado y se ubican
+        aproximadamente donde están los estados. El diseño es propio, hecho por un programa (scripts/maps/tiles.mjs) a
+        partir de los archivos de límites del Censo: cada estado parte de un punto en una cuadrícula fija de posiciones
+        relativas aproximadas (Washington arriba a la izquierda, Maine arriba a la derecha, Florida abajo a la derecha);
+        el país se dibuja como un solo bloque sin huecos de 432 casillas alrededor de esos puntos; luego las casillas se
+        reparten para que cada estado tenga exactamente tantas como escaños, lo más cerca posible de su punto y en una
+        sola pieza, con Alaska y Hawái como bloques aparte abajo a la izquierda. Dentro de un estado, los distritos se
+        asignan a las casillas de modo que su orden de norte a sur y de este a oeste siga el mapa. Es
+        aproximado; las casillas vecinas no siempre son vecinas en el terreno. Los delegados sin voto (el Distrito de
+        Columbia y los territorios) se muestran en una fila aparte, porque sus escaños no se asignan según la población.
+        Los escaños del Senado son por estado (dos cada uno), no por persona, así que ninguna de las dos vistas se aplica
+        al Senado.
+      </p>
+      <p>
+        <strong>Sombreado.</strong> Desactivado por omisión. «Partido del representante actual» colorea cada distrito
+        según el partido del miembro que ocupa el escaño hoy (D azul, R rojo, independientes y otros gris, con la letra
+        en cada casilla y en la leyenda); muestra quién ocupa cada escaño, no qué tan reñida fue la votación, y un escaño
+        cuyo nuevo período ya comenzó antes de que se actualice la lista de miembros se muestra en gris claro, como en
+        actualización. «Personas por milla cuadrada» divide la población de cada distrito (la estimación de 5 años de la
+        Encuesta sobre la Comunidad Estadounidense indicada arriba) por su superficie de tierra (el campo ALAND del
+        archivo de límites del Censo con que se dibuja el mapa; no se cuenta el agua). Usa una sola escala verde en seis
+        escalones, cada uno unas cinco veces el anterior, porque la densidad de los distritos va desde alrededor de una
+        persona por milla cuadrada hasta decenas de miles. Para las líneas nuevas del 120.º Congreso, donde la Oficina
+        del Censo no ha publicado cifras por distrito, cada distrito nuevo muestra la población de su estado dividida
+        por su número de distritos.
       </p>
 
       <h2 id="new-lines">Su distrito desde el 3 de enero de 2027</h2>
@@ -724,6 +778,23 @@ export default function MethodsEs() {
         <li><strong>Gasto externo:</strong> dinero que gastan grupos como los super PAC para apoyar al candidato u oponerse a él sin coordinar con la campaña, según lo informado a la FEC.</li>
       </ul>
       <p>Aquí no se nombra a ningún donante individual, y las reglas de la FEC prohíben usar los nombres de donantes para pedir contribuciones o con fines comerciales.</p>
+
+      <h3 id="money-rules">Reglas para las cifras de dinero</h3>
+      <ul className="plain">
+        <li><strong>El dinero nunca se coloca junto a un voto.</strong> El dinero de campaña y los votos aparecen en secciones separadas, y ninguna página ni frase vincula una contribución con un voto, un proyecto de ley o una postura ("recibió X antes de votar sobre Y"). Los registros muestran cuándo se dio el dinero y cómo votó un miembro; no muestran por qué, y el sitio no sugiere una razón.</li>
+        <li><strong>Proporciones y medianas, no solo totales.</strong> Un total por sí solo es difícil de interpretar: las campañas al Senado cuestan más que las de la Cámara, y algunos escaños se disputan más que otros. Por eso las cifras también se dan como proporción de todo lo que recaudó la campaña, junto a la mediana de la cámara del miembro. La mediana es el valor del medio entre los miembros con voto que tienen totales registrados; los delegados y el comisionado residente aparecen en la lista pero no se cuentan, y un miembro sin datos en una columna queda fuera de la mediana de esa columna.</li>
+        <li><strong>Un ciclo, una campaña, igual para todos.</strong> La comparación de miembros en la <Link to="/money">página de dinero de campaña</Link> y la tabla "De dónde vino el dinero" de las páginas de miembros usan el ciclo de dos años más reciente cuya elección general ya pasó. Cada miembro aparece con su campaña para la cámara en la que sirve. Una campaña a otro cargo en el mismo ciclo (por ejemplo, un miembro de la Cámara que se postula al Senado) se indica, sin sumarla, porque el dinero puede pasar entre los comités de un candidato y se contaría dos veces. Cuando la FEC registra un mismo comité bajo dos identificadores de candidato con totales idénticos, se cuenta una vez.</li>
+        <li><strong>Las categorías son las de la FEC.</strong> Los empleadores de los donantes se muestran tal como se escribieron en los formularios, y los comités con los nombres y categorías que registra la FEC. El sitio no clasifica a los donantes en industrias propias ni de otras organizaciones.</li>
+        <li><strong>El orden se ofrece, no se impone.</strong> La tabla de comparación se abre en orden alfabético; cualquier columna puede ordenarse, y los filtros por cámara, estado y partido se aplican igual para todos.</li>
+        <li><strong>Lo vacío se indica.</strong> "Nada declarado" significa que los informes no muestran nada en esa línea. "No recopilado" significa que el sitio aún no tiene ese detalle para la campaña.</li>
+      </ul>
+      <p><strong>Cifras en las páginas de miembros y en la tabla de comparación:</strong></p>
+      <ul className="plain">
+        <li><strong>Recaudado</strong> son los ingresos totales del comité de campaña, incluidas transferencias de sus comités conjuntos de recaudación y cualquier préstamo. <strong>De PAC</strong> son contribuciones de comités de acción política y otros comités que no son de partido; <strong>de comités de partido</strong> son contribuciones de comités de partido (el gasto coordinado del partido no es una contribución y no se incluye). Las <strong>contribuciones del propio candidato</strong> son donaciones de sus fondos personales; los <strong>préstamos del candidato</strong> y <strong>otros préstamos</strong> se muestran aparte una vez recopilados. <strong>Deudas</strong> es lo que la campaña declaró deber al cierre de su informe más reciente. Todo proviene de los totales por candidato de la FEC.</li>
+        <li><strong>Donaciones de $200 o menos</strong> son contribuciones no detalladas de personas, de los ingresos por monto de la FEC. <strong>Donaciones detalladas del propio estado</strong> es la proporción del dinero individual detallado (donantes que dieron más de $200 en el ciclo) con dirección en el estado del miembro.</li>
+        <li><strong>Gasto externo</strong> suma los gastos independientes a favor y en contra del candidato según los datos procesados del Anexo E de la FEC, que pueden ir por detrás de los informes de 24 y 48 horas presentados en las semanas previas a una elección.</li>
+      </ul>
+      <p><strong>Lo que estas cifras no pueden mostrar:</strong> quién dio $200 o menos; quién financia a grupos que no divulgan a sus donantes, como las organizaciones 501(c)(4) y 501(c)(6); quién financia una LLC o entidad sin fines de lucro que da a un super PAC; el PAC de liderazgo de un miembro (un comité aparte, aún no incluido en este sitio); el gasto coordinado de los partidos; y todo lo presentado después de la fecha "hasta" de cada fila. La comparación se reconstruye cada semana después de los trabajos de la FEC. <Link to="/money#not-disclosed">Más sobre lo que no se divulga</Link>.</p>
 
       <h2 id="budget">Presupuesto federal</h2>
       <p>
@@ -809,6 +880,20 @@ export default function MethodsEs() {
         de la ley. Los registros no muestran si se pagó o se perdonó una multa por demora. Cuando un informe indica una
         fecha de transacción posterior a su propia fecha de presentación, las fechas se muestran tal como se presentaron y
         no se cuentan en ningún sentido.
+      </p>
+      <p>
+        La <Link to="/trades">página de operaciones bursátiles</Link> suma los mismos informes de todos los miembros
+        en el período que usted elija, por miembro y por valor. Como cada operación se divulga solo como un rango
+        (por ejemplo, de $1,001 a $15,000), cada total también es un rango: la suma de los límites inferiores hasta
+        la suma de los superiores. Un rango presentado sin límite superior ("Más de $1,000,000") deja sin indicar el
+        total superior, y la página lo dice. Las compras son "purchase"; las ventas son "sale" y "sale (partial)"; los
+        intercambios se cuentan solo en las transacciones. Los períodos usan la fecha de la transacción tal como se
+        presentó, y los que terminan hoy omiten fechas posteriores a hoy, que son errores de presentación. Un valor es
+        su símbolo bursátil tal como se presentó o, si no hay, el nombre del activo con el espaciado normalizado; por
+        lo tanto, una misma empresa presentada con nombres distintos y sin símbolo no se combina. Los miembros se
+        listan de la A a la Z y los valores por número de transacciones, lo que ordena valores, no personas. Nada allí
+        pone precio a una operación, mide un rendimiento ni la relaciona con un voto, una audiencia o una noticia. El plazo
+        de 45 días está en la Ley STOCK, 5 U.S.C. § 13105(l).
       </p>
       <p>
         Los informes enmendados a menudo repiten transacciones de un informe anterior. Cada transacción se muestra una vez,

@@ -9,7 +9,7 @@ import { billLabel, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { Ref, NotesList } from "../components/Notes.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import VoteBreakdown from "../components/VoteBreakdown.jsx";
 import VoteResult from "../components/VoteResult.jsx";
@@ -78,7 +78,7 @@ function Lobbying({ congress, type, number }) {
       sub={tr("A report lists the bill; it doesn't say whether the organization supported or opposed it.", "Un informe menciona el proyecto; no dice si la organización lo apoyaba o se oponía.")}>
       {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p>
         : s.error ? <p className="fine">{tr("Lobbying reports didn't load.", "Los informes de cabildeo no se cargaron.")}</p>
-        : s.reports === 0 ? <p>{tr("No lobbying reports on file name this bill.", "Ningún informe de cabildeo registrado menciona este proyecto.")}</p>
+        : s.reports === 0 ? <Empty>{tr("No lobbying reports on file name this bill.", "No hay informes de cabildeo registrados que mencionen este proyecto.")}</Empty>
         : <>
           <p>{tr(`${s.reports.toLocaleString()} report${s.reports === 1 ? "" : "s"} for ${s.clients.toLocaleString()} client${s.clients === 1 ? "" : "s"} name this bill.`,
             `${s.reports.toLocaleString()} informe${s.reports === 1 ? "" : "s"} de ${s.clients.toLocaleString()} cliente${s.clients === 1 ? "" : "s"} mencionan este proyecto.`)}</p>
@@ -145,7 +145,7 @@ function YourVote({ vote, votes }) {
   const ch = vote.chamber === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara");
   const label = { yes: tr("Yes", "Sí"), no: tr("No", "No"), unsure: tr("Not sure", "No estoy seguro") };
   return (
-    <SectionCard id="vote" title={<>{tr("How would you have voted?", "¿Cómo habría votado usted?")}<Ref id="src-votes" text={tr("House Clerk and Senate.gov roll-call records; party and state as the clerk recorded them at the time of the vote.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov; partido y estado tal como los registró el secretario al momento de la votación.")} /></>}
+    <SectionCard id="vote" title={<>{tr("How would you have voted?", "¿Cómo habría votado usted?")}<Ref id="src-votes" text={tr("Sources: House Clerk and Senate.gov roll-call records; party and state as the clerk recorded them at the time of the vote.", "Fuentes: registros de votaciones del Secretario de la Cámara y de Senate.gov; partido y estado tal como los registró el secretario al momento de la votación.")} /></>}
       sub={tr("Choose before you see the result. Your answer stays on this page; it isn't sent or saved.", "Elija antes de ver el resultado. Su respuesta se queda en esta página; no se envía ni se guarda.")}>
       <p className="fine">{ch} · {date(vote.voted_at)}</p>
       <p><VoteQuestion v={vote} /></p>
@@ -227,7 +227,7 @@ export default function WeeklyBill() {
   const heading = tr("This week's bill", "El proyecto de la semana");
   if (!valid || state.status === "missing") return <main className="page"><h1>{heading}</h1><p>{tr("That bill isn't in our records.", "Ese proyecto no está en nuestros registros.")} <Link to="/bill-of-the-week">{tr("This week's bill", "El proyecto de la semana")}</Link></p></main>;
   if (state.status === "error") return <main className="page"><h1>{heading}</h1><p className="notice">{tr("Couldn't load this right now. Try again shortly.", "No se pudo cargar en este momento. Inténtelo de nuevo en un momento.")}</p></main>;
-  if (state.status === "none") return <main className="page"><h1>{heading}</h1><p>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></p></main>;
+  if (state.status === "none") return <main className="page"><h1>{heading}</h1><Empty>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></Empty></main>;
   if (state.status === "loading") return <main className="page"><h1>{heading}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
 
   const { votes, plain, simple, referrals, scheduled } = state.data;
@@ -273,7 +273,7 @@ export default function WeeklyBill() {
       <SectionCard id="what-it-does" title={tr("What it does", "Qué hace")}>
         {plain && b.crs_summary && <PlainSummary row={plain} simple={simple} bill={b} />}
         <div id="crs-summary">
-          <h3 className="small">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}<Ref id="src-crs" text={<>{tr("Congressional Research Service, via GovInfo Bill Status.", "Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>} /></h3>
+          <h3 className="small">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}<Ref id="src-crs" text={<>{tr("Source: Congressional Research Service, via GovInfo Bill Status.", "Fuente: Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>} /></h3>
           {b.crs_summary
             ? <p lang="en"><Clamp lines={plain ? 4 : 8}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p>
             : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto.")}</p>}

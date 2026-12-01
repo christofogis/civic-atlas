@@ -5,6 +5,8 @@ import { Ref } from "./Notes.jsx";
 import BoardActions from "./BoardActions.jsx";
 import SupervisorTallies from "./SupervisorTallies.jsx";
 import { loadMinutes } from "../lib/local.js";
+import { Disclosure } from "./Fold.jsx";
+import SectionCard from "./SectionCard.jsx";
 
 // What the Board of Supervisors will take up at its next meeting, item by item, in the county's
 // own words (records stay in English as published). Items can be narrowed to those that name one
@@ -70,8 +72,7 @@ export default function CountyAgenda({ district }) {
   const sections = [...new Set(shown.map((i) => i.section))];
   const own = district ? onlyDistrict(m.items, district).length : 0;
   return (
-    <section id="agenda" className="county-agenda">
-      <h2>{tr(`On the agenda: ${date(m.date)}`, `En la agenda: ${date(m.date)}`)}<Ref id="agenda-src" text={<>{tr("From the agenda the Clerk of the Board publishes, ", "De la agenda que publica la Secretaría de la Junta, ")}{m.agenda_updated && tr(`last updated ${date(m.agenda_updated)}, `, `actualizada por última vez el ${date(m.agenda_updated)}, `)}<a href={m.agenda_url}>{tr("agenda (PDF)", "agenda (PDF)")}</a>{tr(". Each item is shown as printed, in English. Agendas post on Wednesdays two weeks before the meeting, with changes the Friday before; checked twice a day.", ". Cada asunto se muestra como fue publicado, en inglés. Las agendas se publican los miércoles dos semanas antes de la reunión, con cambios el viernes anterior; se revisan dos veces al día.")}</>} /></h2>
+    <SectionCard id="agenda" className="county-agenda" title={<>{tr(`On the agenda: ${date(m.date)}`, `En la agenda: ${date(m.date)}`)}<Ref id="agenda-src" text={<>{tr("Source: ", "Fuente: ")}<a href={m.agenda_url}>{tr("the agenda the Clerk of the Board publishes (PDF)", "la agenda que publica la Secretaría de la Junta (PDF)")}</a>{m.agenda_updated && tr(`, as revised ${date(m.agenda_updated)}`, `, revisada el ${date(m.agenda_updated)}`)}{tr(". Updated twice a day. Each item is shown as printed, in English. Agendas post on Wednesdays two weeks before the meeting, with changes the Friday before.", ". Actualizado dos veces al día. Cada asunto se muestra como fue publicado, en inglés. Las agendas se publican los miércoles dos semanas antes de la reunión, con cambios el viernes anterior.")}</>} /></>}>
       <p>
         {tr(`${m.items.length} items`, `${m.items.length} asuntos`)}
         {district ? tr(`, ${own} naming District ${district} specifically.`, `, ${own} mencionan específicamente el Distrito ${district}.`) : "."}
@@ -84,8 +85,7 @@ export default function CountyAgenda({ district }) {
           <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>{tr(`District ${district} and countywide`, `Distrito ${district} y todo el condado`)}</button>
         </div>
       )}
-      <details key={String(mine)} open={mine || undefined}>
-        <summary>{mine ? tr(`Show the ${shown.length} items`, `Ver los ${shown.length} asuntos`) : tr(`Show all ${shown.length} items`, `Ver los ${shown.length} asuntos`)}</summary>
+      <Disclosure key={String(mine)} defaultOpen={mine} title={mine ? tr("Items", "Asuntos") : tr("All items", "Todos los asuntos")} count={shown.length}>
         {sections.map((s) => (
           <div key={s}>
             <h3>{SECTION[s] ? tr(...SECTION[s]) : s}</h3>
@@ -105,8 +105,8 @@ export default function CountyAgenda({ district }) {
             </ul>
           </div>
         ))}
-      </details>
+      </Disclosure>
       {recent}
-    </section>
+    </SectionCard>
   );
 }

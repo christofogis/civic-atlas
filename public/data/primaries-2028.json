@@ -1,0 +1,290 @@
+{
+ "cycle": 2028,
+ "note": "Primary dates for the 2028 congressional elections. A date goes in only once the state's election office (or the FEC's published congressional primary dates for the cycle) lists it; null means not set yet. The FEC had not published 2028 dates when last checked. 'source' is where the date was read, or the state's election office when there is no date yet. 'checked' is the day it was looked at.",
+ "fec_source": "https://www.fec.gov/help-candidates-and-committees/dates-and-deadlines/",
+ "states": {
+  "AL": {
+   "date": null,
+   "source": "https://www.sos.alabama.gov/alabama-votes",
+   "checked": "2026-12-01"
+  },
+  "AK": {
+   "date": null,
+   "source": "https://elections.alaska.gov/",
+   "checked": "2026-12-01"
+  },
+  "AZ": {
+   "date": null,
+   "source": "https://azsos.gov/elections",
+   "checked": "2026-12-01"
+  },
+  "AR": {
+   "date": null,
+   "source": "https://www.sos.arkansas.gov/elections",
+   "checked": "2026-12-01"
+  },
+  "CA": {
+   "date": "2028-03-07",
+   "source": "https://www.sos.ca.gov/elections/upcoming-elections",
+   "checked": "2026-12-01",
+   "type": "top-two"
+  },
+  "CO": {
+   "date": null,
+   "source": "https://www.sos.state.co.us/pubs/elections/",
+   "checked": "2026-12-01"
+  },
+  "CT": {
+   "date": null,
+   "source": "https://portal.ct.gov/sots/election-services",
+   "checked": "2026-12-01"
+  },
+  "DE": {
+   "date": null,
+   "source": "https://elections.delaware.gov/",
+   "checked": "2026-12-01"
+  },
+  "FL": {
+   "date": null,
+   "source": "https://dos.fl.gov/elections/",
+   "checked": "2026-12-01"
+  },
+  "GA": {
+   "date": null,
+   "source": "https://sos.ga.gov/elections-division",
+   "checked": "2026-12-01"
+  },
+  "HI": {
+   "date": null,
+   "source": "https://elections.hawaii.gov/",
+   "checked": "2026-12-01"
+  },
+  "ID": {
+   "date": null,
+   "source": "https://voteidaho.gov/",
+   "checked": "2026-12-01"
+  },
+  "IL": {
+   "date": null,
+   "source": "https://elections.il.gov/",
+   "checked": "2026-12-01"
+  },
+  "IN": {
+   "date": null,
+   "source": "https://www.in.gov/sos/elections/",
+   "checked": "2026-12-01"
+  },
+  "IA": {
+   "date": null,
+   "source": "https://sos.iowa.gov/elections/",
+   "checked": "2026-12-01"
+  },
+  "KS": {
+   "date": null,
+   "source": "https://sos.ks.gov/elections/elections.html",
+   "checked": "2026-12-01"
+  },
+  "KY": {
+   "date": null,
+   "source": "https://elect.ky.gov/",
+   "checked": "2026-12-01"
+  },
+  "LA": {
+   "date": null,
+   "source": "https://www.sos.la.gov/ElectionsAndVoting/PublishedDocuments/ElectionsCalendar2028.pdf",
+   "checked": "2026-12-01",
+   "note": "The Secretary of State's 2028 calendar lists party primary dates, but doesn't say which apply to congressional races and says the legislature may change dates; left as not set."
+  },
+  "ME": {
+   "date": null,
+   "source": "https://www.maine.gov/sos/cec/elec/",
+   "checked": "2026-12-01"
+  },
+  "MD": {
+   "date": null,
+   "source": "https://elections.maryland.gov/",
+   "checked": "2026-12-01"
+  },
+  "MA": {
+   "date": null,
+   "source": "https://www.sec.state.ma.us/divisions/elections/elections-and-voting.htm",
+   "checked": "2026-12-01"
+  },
+  "MI": {
+   "date": null,
+   "source": "https://www.michigan.gov/sos/elections",
+   "checked": "2026-12-01"
+  },
+  "MN": {
+   "date": null,
+   "source": "https://www.sos.mn.gov/elections-voting/",
+   "checked": "2026-12-01"
+  },
+  "MS": {
+   "date": null,
+   "source": "https://www.sos.ms.gov/elections-voting",
+   "checked": "2026-12-01"
+  },
+  "MO": {
+   "date": null,
+   "source": "https://www.sos.mo.gov/elections",
+   "checked": "2026-12-01"
+  },
+  "MT": {
+   "date": null,
+   "source": "https://sosmt.gov/elections/",
+   "checked": "2026-12-01"
+  },
+  "NE": {
+   "date": null,
+   "source": "https://sos.nebraska.gov/elections",
+   "checked": "2026-12-01"
+  },
+  "NV": {
+   "date": null,
+   "source": "https://www.nvsos.gov/sos/elections",
+   "checked": "2026-12-01"
+  },
+  "NH": {
+   "date": null,
+   "source": "https://www.sos.nh.gov/elections",
+   "checked": "2026-12-01"
+  },
+  "NJ": {
+   "date": null,
+   "source": "https://www.nj.gov/state/elections/",
+   "checked": "2026-12-01"
+  },
+  "NM": {
+   "date": null,
+   "source": "https://www.sos.nm.gov/voting-and-elections/",
+   "checked": "2026-12-01"
+  },
+  "NY": {
+   "date": null,
+   "source": "https://elections.ny.gov/",
+   "checked": "2026-12-01"
+  },
+  "NC": {
+   "date": null,
+   "source": "https://www.ncsbe.gov/",
+   "checked": "2026-12-01"
+  },
+  "ND": {
+   "date": null,
+   "source": "https://vip.sos.nd.gov/",
+   "checked": "2026-12-01"
+  },
+  "OH": {
+   "date": null,
+   "source": "https://www.ohiosos.gov/elections/",
+   "checked": "2026-12-01"
+  },
+  "OK": {
+   "date": null,
+   "source": "https://oklahoma.gov/elections.html",
+   "checked": "2026-12-01"
+  },
+  "OR": {
+   "date": null,
+   "source": "https://sos.oregon.gov/voting-elections/Pages/default.aspx",
+   "checked": "2026-12-01"
+  },
+  "PA": {
+   "date": null,
+   "source": "https://www.pa.gov/agencies/dos/elections",
+   "checked": "2026-12-01"
+  },
+  "RI": {
+   "date": null,
+   "source": "https://vote.sos.ri.gov/",
+   "checked": "2026-12-01"
+  },
+  "SC": {
+   "date": null,
+   "source": "https://scvotes.gov/",
+   "checked": "2026-12-01"
+  },
+  "SD": {
+   "date": null,
+   "source": "https://sdsos.gov/elections-voting/",
+   "checked": "2026-12-01"
+  },
+  "TN": {
+   "date": null,
+   "source": "https://sos.tn.gov/elections",
+   "checked": "2026-12-01"
+  },
+  "TX": {
+   "date": null,
+   "source": "https://www.sos.state.tx.us/elections/",
+   "checked": "2026-12-01"
+  },
+  "UT": {
+   "date": null,
+   "source": "https://elections.utah.gov/",
+   "checked": "2026-12-01"
+  },
+  "VT": {
+   "date": null,
+   "source": "https://sos.vermont.gov/elections/",
+   "checked": "2026-12-01"
+  },
+  "VA": {
+   "date": null,
+   "source": "https://www.elections.virginia.gov/",
+   "checked": "2026-12-01"
+  },
+  "WA": {
+   "date": null,
+   "source": "https://www.sos.wa.gov/elections/",
+   "checked": "2026-12-01",
+   "type": "top-two"
+  },
+  "WV": {
+   "date": null,
+   "source": "https://sos.wv.gov/elections/",
+   "checked": "2026-12-01"
+  },
+  "WI": {
+   "date": null,
+   "source": "https://elections.wi.gov/",
+   "checked": "2026-12-01"
+  },
+  "WY": {
+   "date": null,
+   "source": "https://sos.wyo.gov/Elections/",
+   "checked": "2026-12-01"
+  },
+  "DC": {
+   "date": null,
+   "source": "https://dcboe.org/",
+   "checked": "2026-12-01"
+  },
+  "PR": {
+   "date": null,
+   "source": "https://www.ceepur.org/",
+   "checked": "2026-12-01"
+  },
+  "GU": {
+   "date": null,
+   "source": "https://gec.guam.gov/",
+   "checked": "2026-12-01"
+  },
+  "VI": {
+   "date": null,
+   "source": "https://www.vivote.gov/",
+   "checked": "2026-12-01"
+  },
+  "AS": {
+   "date": null,
+   "source": "https://www.elections.as.gov/",
+   "checked": "2026-12-01"
+  },
+  "MP": {
+   "date": null,
+   "source": "https://www.votecnmi.gov.mp/",
+   "checked": "2026-12-01"
+  }
+ }
+}

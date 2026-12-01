@@ -9,6 +9,8 @@ import CountyAgenda from "../components/CountyAgenda.jsx";
 import CityAgendas from "../components/CityAgendas.jsx";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
+import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // A county's elected officials (pilot: Orange County, CA). Data: a small file kept from the
 // county's own pages, checked weekly against them; districts from the county's GIS layer.
@@ -40,24 +42,27 @@ export default function County() {
         {tr("A five-member Board of Supervisors, each elected by one district, sets the county budget and policy and runs county services, including in unincorporated areas. Six more officials are elected countywide. All county offices in California are nonpartisan.",
           "Una Junta de Supervisores de cinco miembros, cada uno elegido por un distrito, aprueba el presupuesto y las políticas del condado y administra sus servicios, incluso en las zonas no incorporadas. Otros seis funcionarios se eligen en todo el condado. En California, todos los cargos de condado son no partidistas.")}
       </p>
-      <h2>{tr("Board of Supervisors", "Junta de Supervisores")}</h2>
+      <LearnLink topic="state-and-local" />
+      <SectionCard title={tr("Board of Supervisors", "Junta de Supervisores")}>
       <ul className="cards">{data.supervisors.map((s) => <SupervisorCard key={s.district} s={s} county={data.county} minutes={minutes} />)}</ul>
       <p className="branch-links">
         <a href={data.meetings_url} rel="noopener">{tr("Meetings and agendas", "Reuniones y agendas")}</a>
         <a href={data.results_url} rel="noopener">{tr("Election results (Registrar of Voters)", "Resultados electorales (Registro de Votantes)")}</a>
       </p>
+      </SectionCard>
       <LocalMeetings data={data} />
       {id === "ca-orange" && <CountyAgenda district={(() => { const p = new URLSearchParams(savedDistricts() ?? ""); return p.get("co") === id ? Number(p.get("sd")) || null : null; })()} />}
-      <h2>{tr("Countywide elected officials", "Funcionarios elegidos en todo el condado")}</h2>
+      <SectionCard title={tr("Countywide elected officials", "Funcionarios elegidos en todo el condado")}>
       <ul className="cards">{data.officers.map((o) => <OfficerCard key={o.office} o={o} county={data.county} />)}</ul>
-      <h2>{tr("City councils", "Concejos municipales")}</h2>
+      </SectionCard>
+      <SectionCard title={tr("City councils", "Concejos municipales")}>
       <p className="fine">{tr(`Orange County has 34 cities, each with its own council. So far: ${(data.cities ?? []).map((c) => c.name).join(", ")}. More are being added.`, `El Condado de Orange tiene 34 ciudades, cada una con su propio concejo. Hasta ahora: ${(data.cities ?? []).map((c) => c.name).join(", ")}. Se están agregando más.`)}</p>
       {(data.cities ?? []).map((c) => (
         <section key={c.id} id={c.id}>
           <h3>{tr(`${c.name} City Council`, `Concejo Municipal de ${c.name}`)}</h3>
           <p className="fine">{tr("Five members, each elected by one district for four years. Each December the council chooses one member as mayor.", "Cinco miembros, cada uno elegido por un distrito por cuatro años. Cada diciembre el concejo elige a uno de sus miembros como alcalde.")} {tr("Meets:", "Se reúne:")} {tr(c.meetings.en, c.meetings.es)}.</p>
           <ul className="cards">{c.members.map((m) => <CouncilCard key={m.district} m={m} city={c} />)}</ul>
-          <LocalMeetings data={data} city={c} showBoard={false} heading={false} />
+          <LocalMeetings data={data} city={c} showBoard={false} heading={false} level={3} />
           <p className="branch-links">
             <a href={c.agendas_url} rel="noopener">{tr("Agendas and minutes", "Agendas y actas")}</a>
             <a href={c.website} rel="noopener">{tr("City Council page", "Página del Concejo Municipal")}</a>
@@ -77,6 +82,7 @@ export default function County() {
           </ul>
         </section>
       )}
+      </SectionCard>
       <p className="notice">{tr("City council votes, and campaign money for county and city officials, aren't on Civic Atlas yet.", "Los votos de los concejos municipales y los fondos de campaña de los funcionarios del condado y de la ciudad aún no están en Civic Atlas.")}</p>
       <NotesList />
     </main>

@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
+import { Disclosure } from "../components/Fold.jsx";
+import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // Federal money in and out, from the Treasury's Monthly Treasury Statement (Table 9) and Debt to
 // the Penny, built monthly into /data/budget.json by scripts/data/budget.mjs. Category names are
@@ -428,8 +431,7 @@ function History({ data, control }) {
         })()}
       </p>
       {control && <p className="fine">{tr("D: Democratic. R: Republican. A fiscal year runs from October to September, so a president or Congress that takes office in January starts partway through one.", "D: demócrata. R: republicano. Un año fiscal va de octubre a septiembre, así que un presidente o un Congreso que asume en enero empieza a mitad de uno.")}<Ref id="control" /></p>}
-      <details>
-        <summary>{tr("Show as a table", "Ver como tabla")}</summary>
+      <Disclosure title={tr("Show as a table", "Ver como tabla")}>
         <div className="table-scroll">
           <table>
             <thead><tr><th>{tr("Fiscal year", "Año fiscal")}</th><th>{tr("Receipts", "Ingresos")}</th><th>{tr("Outlays", "Gastos")}</th><th>{tr("Surplus or deficit (−)", "Superávit o déficit (−)")}</th><th>{tr("% of GDP", "% del PIB")}</th><th>{tr(`In ${data.constant_year} dollars`, `En dólares de ${data.constant_year}`)}</th></tr></thead>
@@ -440,7 +442,7 @@ function History({ data, control }) {
             </tbody>
           </table>
         </div>
-      </details>
+      </Disclosure>
     </div>
   );
 }
@@ -467,7 +469,7 @@ export default function Budget() {
   const yi = data.years.findIndex((y) => y.fiscal_year === fy);
   const first = data.years[0].fiscal_year, last = data.years.at(-1).fiscal_year;
   const notes = [
-    { id: "mts", text: <>{tr("Receipts and outlays: ", "Ingresos y gastos: ")}<a href={data.sources.mts}>{tr("Monthly Treasury Statement, Table 9", "Estado Mensual del Tesoro, Tabla 9")}</a>{tr(", Bureau of the Fiscal Service. Each fiscal year is the September statement's year-to-date total. Rebuilt monthly; last updated ", ", Oficina del Servicio Fiscal. Cada año fiscal es el total acumulado del estado de septiembre. Se actualiza cada mes; última actualización: ")}{date(data.built_at.slice(0, 10))}.</> },
+    { id: "mts", text: <>{tr("Receipts and outlays: ", "Ingresos y gastos: ")}<a href={data.sources.mts}>{tr("Monthly Treasury Statement, Table 9", "Estado Mensual del Tesoro, Tabla 9")}</a>{tr(", Bureau of the Fiscal Service. Each fiscal year is the September statement's year-to-date total. Updated monthly, most recently ", ", Oficina del Servicio Fiscal. Cada año fiscal es el total acumulado del estado de septiembre. Actualizado cada mes, la última vez el ")}{date(data.built_at.slice(0, 10))}.</> },
     { id: "spark", text: tr(`The small lines under each figure run from FY${first} to FY${last}; the dot marks the year chosen above. "Year by year" has the full chart and a table.`, `Las líneas pequeñas bajo cada cifra van del AF${first} al AF${last}; el punto marca el año elegido arriba. "Año por año" tiene la gráfica completa y una tabla.`) },
     { id: "debt", text: <>{tr("Debt: ", "Deuda: ")}<a href={data.sources.debt}>Debt to the Penny</a>{tr(", Bureau of the Fiscal Service: total public debt outstanding on the last business day of each fiscal year, and on the latest day published. Debt held by the public is owed to investors, including foreign governments and the Federal Reserve; intragovernmental holdings are owed to government accounts such as the Social Security trust funds.", ", Oficina del Servicio Fiscal: deuda pública total el último día hábil de cada año fiscal y el día más reciente publicado. La deuda en manos del público se debe a inversionistas, incluidos gobiernos extranjeros y la Reserva Federal; las tenencias intragubernamentales se deben a cuentas del gobierno como los fondos fiduciarios del Seguro Social.")}</> },
     { id: "functions", text: tr("Outlays are grouped by budget function, the categories the government uses to group spending by purpose. Category names are the Treasury's own. Outlays are money actually paid out, which differs from what Congress appropriates in a given year.", "Los gastos se agrupan por función presupuestaria, las categorías que el gobierno usa para agrupar el gasto según su propósito. Los nombres de las categorías son del Tesoro. Los gastos son el dinero realmente pagado, que difiere de lo que el Congreso asigna en un año dado.") },
@@ -486,6 +488,7 @@ export default function Budget() {
         {tr("Congress sets taxes and approves spending; the Treasury reports what actually came in and went out. These figures are the Treasury's, for each fiscal year (October through September).",
           "El Congreso fija los impuestos y aprueba el gasto; el Tesoro informa lo que realmente entró y salió. Estas cifras son del Tesoro, para cada año fiscal (de octubre a septiembre).")}<Ref id="mts" />
       </p>
+      <LearnLink topic="budget-and-spending" />
 
       <label className="fy-pick">
         {tr("Fiscal year ", "Año fiscal ")}
@@ -502,26 +505,22 @@ export default function Budget() {
       </div>
 
       <div className="budget-two">
-      <section>
-        <h2>{tr("Where the money went", "En qué se gastó")}<Ref id="functions" /></h2>
+      <SectionCard title={<>{tr("Where the money went", "En qué se gastó")}<Ref id="functions" /></>}>
         <Bars rows={outlayGroups(year)} perHundred total={year.outlays_total} color={OUT} last="Everything else" />
-      </section>
+      </SectionCard>
 
-      <section>
-        <h2>{tr("Where the money came from", "De dónde vino el dinero")}<Ref id="payroll" /></h2>
+      <SectionCard title={<>{tr("Where the money came from", "De dónde vino el dinero")}<Ref id="payroll" /></>}>
         <Bars rows={year.receipts.map((r) => (r.parts ? { ...r, children: r.parts } : r))} perHundred total={year.receipts_total} color={IN} />
-      </section>
+      </SectionCard>
 
       </div>
 
-      <section>
-        <h2>{tr("Year by year", "Año por año")}</h2>
+      <SectionCard title={tr("Year by year", "Año por año")}>
         <h3>{tr("Spending by category", "Gasto por categoría")}</h3>
         <Stacked years={data.years} />
         <h3>{tr("Receipts and spending", "Ingresos y gasto")}</h3>
         <Trend years={data.years} />
-        <details>
-          <summary>{tr("Show as a table", "Ver como tabla")}</summary>
+        <Disclosure title={tr("Show as a table", "Ver como tabla")}>
           <table>
             <thead><tr><th>{tr("Fiscal year", "Año fiscal")}</th><th>{tr("Receipts", "Ingresos")}</th><th>{tr("Outlays", "Gastos")}</th><th>{tr("Receipts minus outlays", "Ingresos menos gastos")}</th><th>{tr("Total debt, Sep 30", "Deuda total, 30 sep.")}</th><th>{tr("Held by the public", "En manos del público")}</th></tr></thead>
             <tbody>
@@ -531,28 +530,25 @@ export default function Budget() {
               })}
             </tbody>
           </table>
-        </details>
-      </section>
+        </Disclosure>
+      </SectionCard>
 
       {history && (
-        <section>
-          <h2>{tr(`Surplus or deficit since ${history.years[0].fiscal_year}`, `Superávit o déficit desde ${history.years[0].fiscal_year}`)}<Ref id="omb" /></h2>
+        <SectionCard title={<>{tr(`Surplus or deficit since ${history.years[0].fiscal_year}`, `Superávit o déficit desde ${history.years[0].fiscal_year}`)}<Ref id="omb" /></>}>
           <History data={history} control={control} />
-        </section>
+        </SectionCard>
       )}
 
       <div className="budget-two">
-      <section>
-        <h2>{tr("Debt", "Deuda")}</h2>
+      <SectionCard title={tr("Debt", "Deuda")}>
         <p>
           {tr(`Total public debt outstanding on ${date(debt.latest.record_date)}: ${T(debt.latest.total)}. Of that, ${T(debt.latest.held_by_public)} is held by the public (investors, including foreign governments and the Federal Reserve) and ${T(debt.latest.intragovernmental)} is owed to government accounts such as the Social Security trust funds.`,
             `Deuda pública total al ${date(debt.latest.record_date)}: ${T(debt.latest.total)}. De esa cantidad, ${T(debt.latest.held_by_public)} está en manos del público (inversionistas, incluidos gobiernos extranjeros y la Reserva Federal) y ${T(debt.latest.intragovernmental)} se debe a cuentas del gobierno como los fondos fiduciarios del Seguro Social.`)}
         </p>
-      </section>
+      </SectionCard>
 
       {current && (
-        <section>
-          <h2>{tr(`This fiscal year so far (FY${current.fiscal_year})`, `Este año fiscal hasta ahora (AF${current.fiscal_year})`)}</h2>
+        <SectionCard title={tr(`This fiscal year so far (FY${current.fiscal_year})`, `Este año fiscal hasta ahora (AF${current.fiscal_year})`)}>
           <p>
             {tr(`Through ${date(current.record_date)}: receipts ${B(current.receipts_total)}, outlays ${B(current.outlays_total)}.`,
               `Hasta el ${date(current.record_date)}: ingresos ${B(current.receipts_total)}, gastos ${B(current.outlays_total)}.`)}
@@ -560,7 +556,7 @@ export default function Budget() {
               ` Los mismos meses un año antes: ingresos ${B(current.prior_same_period.receipts_total)}, gastos ${B(current.prior_same_period.outlays_total)}.`)}
           </p>
           <p className="fine">{tr("Monthly figures swing with tax deadlines and payment timing, so part of a year doesn't predict the whole year.", "Las cifras mensuales varían según las fechas de impuestos y de pagos, así que una parte del año no predice el año completo.")}</p>
-        </section>
+        </SectionCard>
       )}
       </div>
 

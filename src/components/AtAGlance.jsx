@@ -2,6 +2,7 @@ import { Explain } from "./Explain.jsx";
 import { ordinal, money, date } from "../lib/format.js";
 import Scale from "./Scale.jsx";
 import { tr } from "../lib/lang.js";
+import SectionCard from "./SectionCard.jsx";
 
 const MIN_SPLIT_VOTES = 20;
 const pct = (n, d) => `${Math.round((100 * n) / d)}%`;
@@ -62,10 +63,9 @@ export default function AtAGlance({ terms, voteStats, medians, billStats, laws, 
     : <>{tr("No stock transaction reports on file since 2025.", "No hay informes de transacciones de acciones desde 2025.")}</>);
 
   return (
-    <section className="glance">
-      <h2>{tr("At a glance", "En resumen")}</h2>
+    <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
       <ul>{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
       <p className="fine">{note ?? tr("Filled in from the records below, in the same words for every member.", "Redactado a partir de los registros de abajo, con las mismas palabras para cada miembro.")}</p>
-    </section>
+    </SectionCard>
   );
 }

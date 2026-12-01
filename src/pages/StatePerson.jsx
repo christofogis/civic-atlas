@@ -7,10 +7,11 @@ import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import OfficeLine from "../components/OfficeLine.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
-import { StatePartyTag } from "../components/StateOfficialCard.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { calendarChecks, calendarStale, isCurrentStateRole, rosterFor } from "../../lib/stateleg.js";
 import SaveToggle from "../components/SaveToggle.jsx";
+import SectionCard from "../components/SectionCard.jsx";
+import LearnLink from "../components/LearnLink.jsx";
 
 // A state legislator or statewide official: current office, contact details, past roles.
 // Data: Open States (openstates/people, public domain), compiled from state legislature sites.
@@ -57,13 +58,14 @@ export default function StatePerson() {
         {tr(" (public domain), compiled from state legislature and government websites; the photo, where shown, is the official one it links to, loaded from that website. Sources it lists: ", " (dominio público), recopilado de los sitios web de las legislaturas y gobiernos estatales; la foto, cuando aparece, es la oficial que enlaza, cargada desde ese sitio. Fuentes que cita: ")}
         {[...new Map(p.sources.map((u) => [host(u), u])).values()].map((u, i) => <span key={u}>{i ? ", " : ""}<a href={u} rel="noopener">{host(u)}</a></span>)}.
       </>} /></h1>
+      <LearnLink topic="state-and-local" />
       {!p.active && <p className="meta">{tr("No longer in office", "Ya no ocupa el cargo")}</p>}
       {p.active && now.map((r) => <OfficeLine key={`what-${r.type}${r.district}`} o={r} place={{ state: p.state }} />)}
       <SaveToggle official={p.id} />
       </header>
       <div className="split">
         <div className="split-main">
-          <h2>{tr("Office", "Cargo")}</h2>
+          <SectionCard title={tr("Office", "Cargo")}>
           {now.length ? now.map((r) => {
             // Until we know whether Open States is current for the new term, say nothing about it.
             const stale = calendarStale(p.state, r, today, refreshed ?? new Set());
@@ -96,9 +98,10 @@ export default function StatePerson() {
             {tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site, linked here.",
               "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio, enlazado aquí.")}
           </p>
+          </SectionCard>
         </div>
         <aside className="split-aside">
-          <h2>{tr("Contact", "Contacto")}</h2>
+          <SectionCard title={tr("Contact", "Contacto")}>
           {p.email && <p><a href={`mailto:${p.email}`}>{p.email}</a></p>}
           {p.offices.map((o, i) => (
             <p key={i} className="fine">
@@ -112,6 +115,7 @@ export default function StatePerson() {
               <ul className="plain">{[...new Map(p.links.map((u) => [u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, ""), u])).values()].map((u) => <li key={u}><a href={u} rel="noopener">{host(u)}</a></li>)}</ul>
             </>
           )}
+          </SectionCard>
         </aside>
       </div>
       <NotesList />

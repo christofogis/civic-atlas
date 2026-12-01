@@ -1,5 +1,6 @@
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import { Disclosure } from "./Fold.jsx";
 
 // What the Board of Supervisors did on each item at one meeting, from the Clerk's summary action
 // minutes: the item as printed, each motion, and the vote lines exactly as recorded. The minutes
@@ -20,8 +21,7 @@ function sentenceCase(text, names) {
 export default function BoardActions({ meeting }) {
   const names = [...new Set(meeting.items.flatMap((i) => i.actions.flatMap((a) => Object.values(a.votes).flat())))];
   return (
-    <details className="board-actions">
-      <summary>{tr(`What the Board did on each of ${meeting.items.length} items`, `Lo que hizo la Junta en cada uno de los ${meeting.items.length} asuntos`)}</summary>
+    <Disclosure className="board-actions" title={tr("What the Board did on each item", "Lo que hizo la Junta en cada asunto")} count={meeting.items.length}>
       <ul className="bare agenda-items">
         {meeting.items.map((i) => {
           const dept = i.text.includes(" - ") ? i.text.split(" - ")[0] : null;
@@ -46,6 +46,6 @@ export default function BoardActions({ meeting }) {
         })}
       </ul>
       <p className="fine">{tr(`From the Clerk of the Board's summary action minutes for ${date(meeting.date)}, as recorded. Where the minutes list only some supervisors on a vote, only those are shown.`, `Del acta resumida de acciones de la Secretaría de la Junta del ${date(meeting.date)}, tal como se registró. Cuando el acta menciona solo a algunos supervisores en una votación, solo se muestran esos.`)} <a href={meeting.minutes_url} rel="noopener">{tr("Minutes (PDF)", "Acta (PDF)")}</a></p>
-    </details>
+    </Disclosure>
   );
 }

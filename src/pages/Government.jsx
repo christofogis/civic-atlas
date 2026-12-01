@@ -4,11 +4,12 @@ import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { date, partyName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { partyClass } from "../components/PartyTag.jsx";
+import { PartyBadge } from "../components/PartyTag.jsx";
 import { Capitol, WhiteHouse, SupremeCourt } from "../components/BranchDrawing.jsx";
 import { casePath, justicePath, splitLabel } from "../lib/court.js";
 
 const rosterKey = (j) => j.name.replace(/,?\s+Jr\.?$/, "").trim().split(/\s+/).pop().toLowerCase().replace(/[’']/g, "");
+import LearnLink from "../components/LearnLink.jsx";
 
 // The three branches of the federal government: what each does under the Constitution, who
 // serves now, and recent official actions. Facts only; each section links to its source.
@@ -21,7 +22,7 @@ function PartyCounts({ rows }) {
   const order = Object.entries(counts).sort((a, z) => z[1] - a[1]);
   return (
     <span className="party-counts">
-      {order.map(([party, n]) => <span key={party}><span className={partyClass(party)}>{party[0]}</span> {n} {partyName(party)}</span>)}
+      {order.map(([party, n]) => <span key={party}><PartyBadge party={party} /> {n} {partyName(party)}</span>)}
     </span>
   );
 }
@@ -98,8 +99,8 @@ export default function Government() {
           <p>{tr("Carries out and enforces federal laws, commands the armed forces, conducts foreign policy and runs federal departments and agencies. The Vice President presides over the Senate and breaks tie votes there.",
             "Ejecuta y hace cumplir las leyes federales, dirige las fuerzas armadas, conduce la política exterior y administra los departamentos y agencias federales. El Vicepresidente preside el Senado y desempata sus votaciones.")}</p>
           <h3 className="small">{tr("Who serves now", "Quiénes sirven ahora")}</h3>
-          {president && <p>{tr("President", "Presidente")}: <strong>{president.name}</strong> <span className={partyClass(president.party)}>{president.party?.[0]}</span> <span className="fine">{tr(`term ${date(president.start_date)} – ${date(president.end_date)}`, `período ${date(president.start_date)} – ${date(president.end_date)}`)}</span></p>}
-          {vp && <p>{tr("Vice President", "Vicepresidente")}: {vp.bioguide_id ? <Link to={`/member/${vp.bioguide_id}`}><strong>{vp.name}</strong></Link> : <strong>{vp.name}</strong>} <span className={partyClass(vp.party)}>{vp.party?.[0]}</span></p>}
+          {president && <p>{tr("President", "Presidente")}: <strong>{president.name}</strong> <PartyBadge party={president.party} /> <span className="fine">{tr(`term ${date(president.start_date)} – ${date(president.end_date)}`, `período ${date(president.start_date)} – ${date(president.end_date)}`)}</span></p>}
+          {vp && <p>{tr("Vice President", "Vicepresidente")}: {vp.bioguide_id ? <Link to={`/member/${vp.bioguide_id}`}><strong>{vp.name}</strong></Link> : <strong>{vp.name}</strong>} <PartyBadge party={vp.party} /></p>}
           <p className="fine">{tr("The Cabinet is made up of the heads of the 15 executive departments. ", "El Gabinete está formado por los jefes de los 15 departamentos ejecutivos. ")}<a href="https://www.usa.gov/agency-index" rel="noopener">{tr("Departments and agencies (USA.gov)", "Departamentos y agencias (USA.gov)")}</a></p>
           <h3 className="small">{tr("Recent executive orders", "Órdenes ejecutivas recientes")}</h3>
           {orderCount != null && president && <p className="fine">{tr(`${orderCount.toLocaleString()} signed since ${date(president.start_date)}.`, `${orderCount.toLocaleString("es-US")} firmadas desde el ${date(president.start_date)}.`)}</p>}
@@ -147,6 +148,7 @@ export default function Government() {
           <ul className="plain">
             <li>{tr("Can rule that a law or an executive action violates the Constitution.", "Puede decidir que una ley o una acción del ejecutivo viola la Constitución.")}</li>
           </ul>
+          <LearnLink topic="the-courts" />
           <p className="branch-links">
             <a href="https://www.supremecourt.gov/opinions/opinions.aspx" rel="noopener">{tr("Supreme Court opinions", "Opiniones de la Corte Suprema")}</a>{" "}
             <a href={court?.source ?? "https://www.supremecourt.gov/about/biographies.aspx"} rel="noopener">{tr("Justices' biographies", "Biografías de los magistrados")}</a>

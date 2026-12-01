@@ -11,6 +11,8 @@ import Clamp from "../components/Clamp.jsx";
 import { PlainSummary } from "../components/PlainSummary.jsx";
 import { fetchPlainSummaries, fetchSimpleSummaries, plainKey, plainFilter } from "../lib/plainSummaries.js";
 import { Terms } from "../components/Terms.jsx";
+import { Disclosure } from "../components/Fold.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 
 const QUESTIONS = QUIZ_QUESTIONS;
 
@@ -66,10 +68,9 @@ function Summary({ q }) {
   return (
     <>
       <PlainSummary row={q.plain} simple={q.simple} bill={b} crsHref={`#${crsId}`} />
-      <details className="crs-official" id={crsId}>
-        <summary>{tr("Official summary (CRS)", "Resumen oficial (CRS, en inglés)")}</summary>
+      <Disclosure className="crs-official" id={crsId} title={tr("Official summary (CRS)", "Resumen oficial (CRS, en inglés)")}>
         <p lang="en"><Terms text={b.crs_summary} lang="en" /></p>
-      </details>
+      </Disclosure>
     </>
   );
 }
@@ -122,7 +123,7 @@ export default function Quiz() {
   if (state.status === "loading") return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
   if (state.status === "error") return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><p className="notice">{tr("Couldn't load the questions right now.", "No se pudieron cargar las preguntas en este momento.")}</p></main>;
   const qs = state.qs;
-  if (qs.length === 0) return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><p>{tr("No contested final votes with summaries yet this Congress.", "Todavía no hay votaciones finales disputadas con resumen en este Congreso.")}</p></main>;
+  if (qs.length === 0) return <main className="page"><h1>{tr("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</h1><Empty>{tr("No contested final votes with summaries yet this Congress.", "Todavía no hay votaciones finales disputadas con resumen en este Congreso.")}</Empty></main>;
 
   if (results) {
     if (results.status === "loading") return <main className="page"><h1>{tr("Your results", "Sus resultados")}</h1><p>{tr("Comparing…", "Comparando…")}</p></main>;
@@ -132,19 +133,17 @@ export default function Quiz() {
       <main className="page">
         <h1>{tr("Your results", "Sus resultados")}</h1>
         <p className="lede">{tr(`You answered ${results.answered} of ${qs.length} questions with Yes or No.`, `Respondió ${results.answered} de ${qs.length} preguntas con Sí o No.`)}</p>
-        <section className="section">
-          <h2>{tr("Your representatives", "Sus representantes")}</h2>
+        <SectionCard title={tr("Your representatives", "Sus representantes")}>
           {mine.size === 0 ? <p><Link to="/">{tr("Look up your address", "Busque su dirección")}</Link>{tr(", then come back to compare with your own representatives.", " y luego vuelva para compararse con sus representantes.")}</p>
             : results.mine.length === 0 ? <p>{tr("Your representatives didn't vote Yea or Nay on the questions you answered.", "Sus representantes no votaron sí ni no en las preguntas que usted respondió.")}</p>
             : <ul className="plain">{results.mine.map(row)}</ul>}
-        </section>
+        </SectionCard>
         {["senate", "house"].map((ch) => results[ch].length > 0 && (
-          <section className="section" key={ch}>
-            <h2>{ch === "senate" ? tr("Senators you agreed with most", "Senadores con quienes más coincidió") : tr("House members you agreed with most", "Miembros de la Cámara con quienes más coincidió")}</h2>
+          <SectionCard key={ch} title={ch === "senate" ? tr("Senators you agreed with most", "Senadores con quienes más coincidió") : tr("House members you agreed with most", "Miembros de la Cámara con quienes más coincidió")}>
             <ul className="plain">{results[ch].slice(0, 5).map(row)}</ul>
-            <details><summary className="fine">{ch === "senate" ? tr("Everyone in the Senate", "Todo el Senado") : tr("Everyone in the House", "Toda la Cámara")} ({results[ch].length})</summary>
-              <ul className="plain">{results[ch].map(row)}</ul></details>
-          </section>
+            <Disclosure title={ch === "senate" ? tr("Everyone in the Senate", "Todo el Senado") : tr("Everyone in the House", "Toda la Cámara")} count={results[ch].length}>
+              <ul className="plain">{results[ch].map(row)}</ul></Disclosure>
+          </SectionCard>
         ))}
         <p className="fine">
           {tr(`This compares your answers with members' recorded votes on these ${qs.length} bills only, chosen by a fixed rule: the most recent contested final votes this Congress on bills with a Congressional Research Service summary. It isn't a measure of overall agreement. Your answers stay in your browser and aren't saved.`,
