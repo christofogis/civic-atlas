@@ -7,6 +7,8 @@ import { matchesQuery, roman } from "../../lib/constitution.js";
 import { Terms } from "../components/Terms.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import { Disclosure } from "../components/Fold.jsx";
+import { db } from "../lib/db.js";
+import { casePath } from "../lib/court.js";
 
 // The Constitution of the United States, part by part: the verbatim text from the National Archives
 // transcriptions (data/constitution/us.json, built to /data/constitution/us.json), an AI summary of
@@ -75,7 +77,21 @@ function NoteWithLink({ note, target, lang }) {
   return <>{note.slice(0, at)}<a href={`#${target.id}`}>{name}</a>{note.slice(at + name.length)}</>;
 }
 
-function PartCard({ part, byId }) {
+// Supreme Court cases on /court whose syllabus names this part (matched by the part's name, e.g.
+// "First Amendment" or "Art. I, § 8"; see /methods#court). A cross-reference, not a reading.
+function CourtCases({ cases }) {
+  const { t } = useLang();
+  if (!cases?.length) return null;
+  return (
+    <p className="fine const-cases">
+      {t(`Supreme Court decisions since October 2023 whose syllabus names this part (${cases.length}): `, `Decisiones de la Corte Suprema desde octubre de 2023 cuyo syllabus nombra esta parte (${cases.length}): `)}
+      {cases.slice(0, 8).map((c, i) => <span key={`${c.term}|${c.docket}`}>{i > 0 && "; "}<Link to={casePath(c)} lang="en">{c.case_name}</Link></span>)}
+      {cases.length > 8 && <>{"; "}<Link to="/court">{t(`and ${cases.length - 8} more`, `y ${cases.length - 8} más`)}</Link></>}
+    </p>
+  );
+}
+
+function PartCard({ part, byId, cases }) {
   const { t, lang } = useLang();
   const seen = new Set();
   const heading = part.heading[lang] ?? part.heading.en;
@@ -130,6 +146,7 @@ function PartCard({ part, byId }) {
         <a href={part.sources.annotated} rel="noopener">{t("Constitution Annotated", "Constitución Anotada (en inglés)")}</a>
         <span className="const-links-why"> — {t("it explains how courts have read this part.", "explica cómo han interpretado los tribunales esta parte.")}</span>
       </p>
+      <CourtCases cases={cases} />
     </SectionCard>
   );
 }
@@ -190,6 +207,16 @@ export default function Constitution() {
   }, []);
 
   const byId = useMemo(() => new Map((data?.parts ?? []).map((p) => [p.id, p])), [data]);
+  const [courtCases, setCourtCases] = useState([]);
+  useEffect(() => {
+    db.from("court_cases").select("term,docket,case_name,decided,constitution_refs").neq("constitution_refs", "{}").order("decided", { ascending: false }).limit(2000)
+      .then(({ data: rows }) => setCourtCases(rows ?? []));
+  }, []);
+  const courtByPart = useMemo(() => {
+    const m = new Map();
+    for (const c of courtCases) for (const id of c.constitution_refs ?? []) { if (!m.has(id)) m.set(id, []); m.get(id).push(c); }
+    return m;
+  }, [courtCases]);
   const shown = useMemo(() => (data?.parts ?? []).filter((p) => matchesQuery(p, q, lang)), [data, q, lang]);
   const withSummary = (data?.parts ?? []).filter((p) => p.summary).length;
 
@@ -223,7 +250,7 @@ export default function Constitution() {
           return (
             <section key={g.id} className="const-group" aria-labelledby={`g-${g.id}`}>
               <h2 id={`g-${g.id}`}>{t(...g.title)}</h2>
-              {parts.map((p) => <PartCard key={p.id} part={p} byId={byId} />)}
+              {parts.map((p) => <PartCard key={p.id} part={p} byId={byId} cases={courtByPart.get(p.id)} />)}
             </section>
           );
         })}

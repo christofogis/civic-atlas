@@ -152,12 +152,12 @@ export default function CourtCase() {
         <h2 id="pos-h">{tr("Each justice's position", "La posición de cada magistrado")}</h2>
         {c.parse_status === "ok" && sortedPos.length ? (
           <table>
-            <thead><tr><th>{tr("Justice", "Magistrado(a)")}</th><th>{tr("Position", "Posición")}</th></tr></thead>
+            <thead><tr><th>{tr("Justice", "Magistrado")}</th><th>{tr("Position", "Posición")}</th></tr></thead>
             <tbody>
               {sortedPos.map((p) => (
                 <tr key={p.justice}>
                   <td><Link to={justicePath(p.justice)}>{justiceTitle(roster.get(p.justice), p.justice)}</Link>
-                    {roster.get(p.justice)?.nominated_by && <div className="fine">{tr(`nominated by ${roster.get(p.justice).nominated_by}`, `nominado(a) por ${roster.get(p.justice).nominated_by}`)}</div>}</td>
+                    {roster.get(p.justice)?.nominated_by && <div className="fine">{tr(`nominated by ${roster.get(p.justice).nominated_by}`, `${/^la /.test(roster.get(p.justice).es_noun ?? "") ? "nominada" : "nominado"} por ${roster.get(p.justice).nominated_by}`)}</div>}</td>
                   <td>{positionLabel(p.position)}{p.wrote_court_opinion && <>{" · "}{tr("wrote the Court's opinion", "escribió la opinión de la Corte")}</>}
                     {p.detail && !p.wrote_court_opinion && <div className="fine" lang="en">{p.detail}</div>}</td>
                 </tr>

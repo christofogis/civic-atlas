@@ -118,7 +118,7 @@ const unprotect = (s) => s.replace(/·/g, ".");
 
 // Upper-case surnames (slip opinions print "ROBERTS, C. J.") to title case, so both printings
 // read the same.
-const titleCaseNames = (s) => s.replace(/\b([A-Z])([A-Z'’-]{2,})\b/g, (m, a, b) => (m === "JJ" ? m : a + b.toLowerCase()));
+const titleCaseNames = (s) => s.replace(/\b([A-Z])([A-Z'’-]{2,})\b/g, (m, a, b) => (m === "JJ" || /^[IVXLC]+$/.test(m) ? m : a + b.toLowerCase()));
 
 // The paragraph naming who wrote and joined: from the first "<Name>, J., delivered|announced"
 // sentence through the last sentence that names justices' writings. Text before (the syllabus)
@@ -268,7 +268,7 @@ export function parseOpinionLine(line, roster) {
       const who = m[1].replace(/,?\s*post,? (?:p·|at) [\d–-]+/g, "");
       const authors = take(who, "filed");
       const desc = m[3];
-      const plural = /^(?:concurring|dissenting) opinions\b|^opinions\b/.test(desc);
+      const plural = /^(?:concurring|dissenting) opinions\b|^opinions\b/.test(desc) || /\beach\s*$/.test(who);
       const descMain = desc.split(/,? (?:in )?which /)[0].replace(/,?\s*post,? (?:p·|at) [\d–-]+/g, "").trim();
       const kind = opinionKind(descMain);
       if (!kind) { problems.push(`unknown opinion kind: ${unprotect(descMain)}`); continue; }
@@ -430,12 +430,18 @@ function joinWrapped(lines) {
 export function disposition(syllabus, line) {
   const body = line ? String(syllabus).replace(line, "") : String(syllabus);
   const flat = body.replace(/\s+/g, " ").trim();
-  const m = /((?:affirmed|reversed|vacated|remanded|dismissed|granted|denied|so ordered|judgment[^.]*?)(?:(?:,|;| and| in part,?)\s*(?:affirmed|reversed|vacated|remanded|dismissed|granted|denied)(?: in part)?)*(?: in part)?[^.]*)\.\s*$/i.exec(flat);
-  if (!m) return null;
-  // Back up to the start of that last sentence or clause after a citation.
-  const tail = flat.slice(0, m.index + m[1].length + 1);
-  const last = tail.split(/(?<=\.)\s+(?=[A-Z0-9])/).pop();
-  return last.replace(/^\d+ [A-Z][\w. ]*? \d+(?:, \d+)?, /, "").replace(/\.$/, "").trim() || null;
+  const last = lastSentence(flat);
+  if (!/\b(?:affirm|revers|vacat|remand|dismiss|grant|denied|deny|so ordered)/i.test(last)) return null;
+  // Leading citations of the judgment below: "55 F. 4th 634, " / "No. 22–277, 34 F. 4th 1196; No. 22–555, 49 F. 4th 439, "
+  return last.replace(/^(?:(?:No\. [\d–-]+[A-Z]*, )?\d+ [A-Za-z0-9. ]+? \d+(?:, \d+)?(?: \([^)]*\))?[;,] ?)+/, "").replace(/\.$/, "").trim() || null;
+}
+// The last sentence of a text, not cutting at abbreviations ("F. 4th", "U. S.", "Supp.", "App.").
+const ABBR = /(?:\b[A-Z]|\b(?:Supp|App|Cir|No|Nos|Pp|Ct|Cal|Fed|Reg|Stat|ch|cl|Art|art|Inc|Co|Corp|Ltd|Jr|St|v|vs|id|Id|n|nn|al|ed|eds|Cl|Crim|Civ|Proc|Ann|Rev|Dept|Govt))\.$/;
+function lastSentence(flat) {
+  const parts = flat.split(/(?<=\.)\s+(?=[A-Z0-9])/);
+  let out = parts.pop() ?? "";
+  while (parts.length && ABBR.test(parts[parts.length - 1])) out = `${parts.pop()} ${out}`;
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------

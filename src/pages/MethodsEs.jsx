@@ -368,6 +368,75 @@ export default function MethodsEs() {
         deja a la Constitución Anotada (Biblioteca del Congreso), enlazada desde cada parte.
       </p>
 
+      <h2 id="court">Fallos de la Corte Suprema</h2>
+      <p>
+        <Link to="/court">Fallos de la Corte Suprema</Link> lista cada opinión de las propias listas de opiniones de la
+        Corte (supremecourt.gov, "Opinions of the Court") desde el período de octubre de 2023: decisiones en casos con
+        argumentos orales y las opiniones per curiam (sin firma) de la Corte, incluidas las de solicitudes de emergencia.
+        No se incluyen las listas de órdenes ni las órdenes sin opinión. Un proceso lee cada lista y cada PDF de
+        supremecourt.gov todos los días mientras la Corte publica opiniones (de octubre a principios de julio) y una vez
+        por semana el resto del año, una solicitud por segundo como pide el sitio. Cuando la Corte reemplaza una opinión
+        provisional (slip opinion) por su edición preliminar o el volumen encuadernado, la página se vuelve a leer del
+        archivo nuevo. Los PDF de las ediciones preliminares guardan las letras "fi" y "fl" como un solo carácter que los
+        lectores de texto comunes convierten en una "f" sola; leemos esos caracteres por sus nombres en las fuentes del
+        PDF, así que el texto queda exactamente como se imprimió.
+      </p>
+      <p>
+        <strong>El syllabus.</strong> Cada opinión comienza con un syllabus: un resumen del caso y de la decisión escrito
+        por el Relator de Decisiones de la Corte. No forma parte de la opinión de la Corte ni tiene fuerza legal; es de
+        dominio público. La página del caso lo muestra, tal como se imprimió (en inglés), en un panel cerrado.
+      </p>
+      <p>
+        <strong>Quién escribió y quién se unió.</strong> Al final del syllabus la Corte imprime una línea que nombra
+        quién emitió la opinión de la Corte, quién se unió a ella (en todo o en parte) y quién presentó cada opinión
+        concurrente y disidente y quién se unió a ellas. Guardamos esa línea tal cual y leemos de ella la posición de
+        cada magistrado con reglas fijas, las mismas para todos: <em>se unió a la opinión de la Corte</em> (la escribió o
+        se unió a ella, en todo o en parte); <em>se unió y concurrió</em> (además escribió o se unió a una opinión
+        concurrente); <em>concurrió solo en el fallo</em> (estuvo de acuerdo con el resultado sin unirse a la opinión de
+        la Corte); <em>disintió en parte</em> (escribió o se unió a una opinión disidente en parte); <em>disintió</em>;
+        <em> no participó</em>. Una opinión per curiam no tiene esa línea, así que las posiciones salen de los
+        encabezados que la Corte imprime en cada opinión separada y de los votos anotados ("Justice X would deny the
+        application"); cada magistrado que participó y que no aparece escribiendo o uniéndose a una disidencia o a una
+        concurrencia solo en el fallo se cuenta como unido a la per curiam. Si alguna parte de la línea no se puede leer
+        con estas reglas (un nombre que no es de un magistrado que participó, un magistrado omitido, una forma de
+        redacción que las reglas no conocen), o las opiniones que nombra no coinciden con los encabezados del texto, el
+        caso muestra la línea tal como se imprimió y ninguna posición, y queda fuera de todos los conteos, en vez de
+        adivinar. La votación que se muestra ("6–3") cuenta a los magistrados del lado del fallo de la Corte y a los que
+        disintieron en todo o en parte; las disidencias parciales se indican al lado. En casos decididos juntos, un
+        magistrado puede participar en uno y no en otro; la nota de la posición lo dice, como lo dice la línea.
+      </p>
+      <p>
+        <strong>Resumen del caso en lenguaje sencillo.</strong> Lo escribe una vez Claude Haiku a partir del syllabus (o,
+        para una opinión per curiam sin syllabus, de la opinión), en inglés y español, en cuatro partes: la pregunta, lo
+        que decidió la Corte, el razonamiento de la Corte según su opinión, y qué sigue para el caso (por ejemplo,
+        "reversed and remanded" explicado en palabras sencillas). Nunca describe efectos sobre personas o políticas, no
+        nombra a ningún magistrado, no da la votación y no usa palabras que califiquen ni etiquetas ideológicas. Una
+        segunda solicitud lo verifica contra el syllabus y un programa revisa su redacción; un resumen señalado se
+        reescribe una vez y se verifica de nuevo, y si vuelve a fallar no se muestra. Se muestra solo mientras el
+        syllabus del que se escribió no cambie.
+      </p>
+      <p>
+        <strong>Resumen de cada opinión.</strong> Cada opinión de un caso, la de la Corte y cada concurrente y disidente,
+        tiene su propio resumen breve del texto de esa opinión: de 2 a 4 oraciones, de 50 a 110 palabras para todas las
+        opiniones, atribuido a su autor ("El magistrado X escribió que…", "X también escribió que…"; "escribió" es el
+        único verbo), con las palabras calificativas de la propia opinión entre comillas, y nada sobre otros magistrados
+        o sus opiniones. Se usan las mismas instrucciones para cada opinión y cada magistrado; un programa rechaza otros
+        verbos de atribución, palabras que califican, etiquetas ideológicas y de partido, y el nombre de cualquier otro
+        magistrado. El mismo proceso de verificación y reescritura de arriba.
+      </p>
+      <p>
+        <strong>El historial de cada magistrado.</strong> Para cada magistrado, conteos de las opiniones que escribió (por
+        tipo) y de cada posición que tomó, cada conteo con enlace a sus casos. Las opiniones per curiam no llevan firma y
+        no se cuentan como escritas por nadie. No hay puntajes, clasificaciones ni etiquetas. Junto al nombre de cada
+        magistrado, la página da el Presidente que lo nominó, como en /government.
+      </p>
+      <p>
+        <strong>Enlaces a la Constitución.</strong> Un caso enlaza a una parte de <Link to="/constitution">la página de
+        la Constitución</Link> cuando su syllabus nombra esa parte: una enmienda por su nombre ("Fourteenth Amendment") o
+        un artículo con su sección ("Art. I, § 8"). Es una referencia cruzada por nombre, no una lectura de lo que el
+        caso decidió sobre esa parte. La Corte no publica etiquetas de tema para sus casos, así que no hay filtro por tema.
+      </p>
+
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
       <p>
         Las etapas en la parte superior de la página de un proyecto se construyen a partir de la lista oficial de acciones

@@ -361,6 +361,70 @@ export default function Methods() {
         Constitution Annotated (Library of Congress), linked from every part.
       </p>
 
+      <h2 id="court">Supreme Court rulings</h2>
+      <p>
+        <Link to="/court">Supreme Court rulings</Link> lists every opinion on the Court's own opinion lists
+        (supremecourt.gov, "Opinions of the Court") from October Term 2023 on: decisions in argued cases and the Court's
+        per curiam (unsigned) opinions, including those on emergency applications. Orders lists and orders without an
+        opinion are not included. A job reads each list and each opinion PDF from supremecourt.gov every day while the
+        Court is releasing opinions (October through early July) and once a week otherwise, one request a second as the
+        site asks. When the Court replaces a slip opinion with its preliminary print or the bound volume, the page is read
+        again from the new file. The preliminary prints' PDFs store the letters "fi" and "fl" as a single character
+        that ordinary text readers turn into a bare "f"; we read those characters by their names in the PDF's fonts, so
+        the text is exactly as printed.
+      </p>
+      <p>
+        <strong>The syllabus.</strong> Each opinion begins with a syllabus: a summary of the case and the decision written
+        by the Court's Reporter of Decisions. It is not part of the opinion of the Court and has no legal force; it is
+        public domain. The case page shows it, as printed, in a closed panel.
+      </p>
+      <p>
+        <strong>Who wrote and who joined.</strong> At the end of the syllabus the Court prints one line naming who
+        delivered the opinion of the Court, who joined it (in full or in part), and who filed each concurring and
+        dissenting opinion and who joined those. We store that line verbatim and read each justice's position from it
+        by fixed rules, the same for every justice: <em>joined the Court's opinion</em> (wrote or joined it, in full or in
+        part); <em>joined and concurred</em> (also wrote or joined a concurrence); <em>concurred in the judgment only</em>
+        (agreed with the result without joining the Court's opinion); <em>dissented in part</em> (wrote or joined an
+        opinion dissenting in part); <em>dissented</em>; <em>took no part</em>. A per curiam opinion has no such line, so
+        positions come from the headings the Court prints on each separate opinion and from noted votes ("Justice X would
+        deny the application"); every justice who sat and is not shown writing or joining a dissent or a concurrence in
+        the judgment only is counted as joining the per curiam. If any part of the line can't be read by these rules (a
+        name that isn't a justice who sat, a justice left out, a form of words the rules don't know), or the opinions
+        it names don't match the headings in the text, the case shows the line as printed and no positions, and it is
+        left out of every count, instead of guessing. The vote shown ("6–3") counts justices on the side of the Court's
+        judgment and those who dissented in whole or in part; partial dissents are noted beside it. In cases decided
+        together, a justice may take part in one and not another; the position's note says so, as the line does.
+      </p>
+      <p>
+        <strong>Plain-language summary of the case.</strong> Written once by Claude Haiku from the syllabus (or, for a
+        per curiam opinion without one, from the opinion), in English and Spanish, in four parts: the question, what the
+        Court decided, the Court's reasoning as its opinion states it, and what happens next for the case (for example,
+        "reversed and remanded" explained in plain words). It never describes effects on people or policy, names no
+        justice, gives no vote, and uses no rating or ideological words. A second request checks it against the syllabus
+        and a program checks its wording; a flagged summary is rewritten once and checked again, and if it still fails
+        it is not shown. It is shown only while the syllabus it was written from is unchanged.
+      </p>
+      <p>
+        <strong>Summary of each opinion.</strong> Each opinion in a case, the Court's and every concurrence and dissent,
+        gets its own short summary from that opinion's own text: 2 to 4 sentences, 50 to 110 words for every opinion,
+        attributed to its author ("Justice X wrote that…", "X also wrote that…"; "wrote" is the only verb), with the
+        opinion's own characterizing words in quotation marks, and nothing about other justices or their opinions. The
+        same instructions are used for every opinion and every justice; a program refuses other reporting verbs, rating
+        words, ideological and party labels, and any other justice's name. Same check and rewrite flow as above.
+      </p>
+      <p>
+        <strong>Each justice's record.</strong> For each justice, counts of the opinions they wrote (by kind) and of each
+        position they took, each count linking to its cases. Per curiam opinions are unsigned and are not counted as
+        written by anyone. There are no scores, rankings or labels. Next to each justice's name, the page gives the
+        President who nominated them, as /government does.
+      </p>
+      <p>
+        <strong>Constitution links.</strong> A case links to a part of <Link to="/constitution">the Constitution page</Link>
+        when its syllabus names that part: an amendment by name ("Fourteenth Amendment") or an article with a section
+        ("Art. I, § 8"). This is a cross-reference by name, not a reading of what the case decided about that part.
+        The Court publishes no subject tags for its cases, so there is no topic filter.
+      </p>
+
       <h2 id="bill-stage">Where a bill stands</h2>
       <p>
         The track at the top of a bill page is built from the bill's official action list in GovInfo Bill Status. Each

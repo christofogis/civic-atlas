@@ -158,6 +158,8 @@ if (isMain) {
         if (DRY && args.includes("--dump-review") && r.problems.length) {
           const ct = cleanText(rawLast);
           const i = Math.max(0, ct.search(/delivered the opinion|PER CURIAM|Per Curiam\./));
+          const ls = ct.split("\n");
+          ls.forEach((l, i) => { if (/(?:concurring|dissenting)[a-z ,]*\.\s*$/.test(l) && /Justice|JUSTICE/.test(ls.slice(Math.max(0, i - 3), i + 1).join(" "))) console.log(`      heading? ${JSON.stringify(ls.slice(Math.max(0, i - 3), i + 1))}`); });
           console.log(`      --- text near the line:\n${ct.slice(Math.max(0, i - 400), i + 1600)}\n      --- lines starting with Justice:\n${ct.split("\n").filter((l) => /^\s*(?:THE CHIEF JUSTICE|The Chief Justice|(?:CHIEF )?JUSTICE|(?:Chief )?Justice) /.test(l)).slice(0, 12).join("\n")}`);
         }
         if (DRY && args.includes("--verbose")) {
