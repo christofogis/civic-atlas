@@ -7,6 +7,7 @@ import { loadLocal } from "../lib/local.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { listedDates, ruleDates } from "../../lib/localMeetings.js";
 import { byElection } from "../../lib/measures.js";
+import SectionCard from "./SectionCard.jsx";
 
 // "At a glance" on the home page: what's coming up in Congress, the visitor's next local meetings
 // and ballot (from the districts saved by their last lookup, never an address), and the latest
@@ -163,14 +164,13 @@ export default function HomeDashboard() {
   const saved = savedDistricts();
   const params = new URLSearchParams(saved ?? "");
   return (
-    <section className="glance" aria-labelledby="glance-h">
-      <h2 id="glance-h">{tr("At a glance", "De un vistazo")}</h2>
+    <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
       <div className="glance-grid">
         {params.get("co") && <LocalTile params={params} />}
         <CongressTile />
         {params.get("st") === "CA" && <BallotTile />}
         <BudgetTile />
       </div>
-    </section>
+    </SectionCard>
   );
 }

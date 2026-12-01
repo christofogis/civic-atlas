@@ -119,7 +119,7 @@ export default function WhoDoesWhat() {
       <section aria-labelledby="wdw-state-h">
         <h2 id="wdw-state-h">{t(`State: ${stateName(st)}`, `Estatal: ${stateName(st)}`)}</h2>
         {!isCA && (
-          <p className="notice-box">{t(`Civic Atlas has checked the details of state offices for California only so far. The rows below use wording that holds in every state; ${stateName(st)}'s constitution and laws set its numbers and terms. `,
+          <p className="notice">{t(`Civic Atlas has checked the details of state offices for California only so far. The rows below use wording that holds in every state; ${stateName(st)}'s constitution and laws set its numbers and terms. `,
             `Civic Atlas ha verificado los detalles de los cargos estatales solo para California por ahora. Las filas siguientes usan una redacción válida en todos los estados; la constitución y las leyes de ${stateName(st)} fijan sus cifras y períodos. `)}
             {legislatureLinks(st).map((s, i) => <span key={s.url}>{i ? " · " : ""}<a href={s.url} rel="noopener">{t(...s.label)}</a></span>)}</p>
         )}

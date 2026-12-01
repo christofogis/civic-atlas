@@ -111,7 +111,7 @@ export default function NewDistrict({ result }) {
   );
 
   return (
-    <section className="new-district notice-box" aria-label={t("House district lines change Jan 3, 2027", "Las líneas de los distritos de la Cámara cambian el 3 de enero de 2027")}>
+    <section className="new-district notice" aria-label={t("House district lines change Jan 3, 2027", "Las líneas de los distritos de la Cámara cambian el 3 de enero de 2027")}>
       {info.kind === "known" && !info.same && (
         <p><strong>{t(`From ${when}, this address is in ${districtLabel(st, info.next)} (now ${now}).`, `Desde ${when}, esta dirección estará en el distrito ${districtLabel(st, info.next)} (ahora ${now}).`)}</strong></p>
       )}

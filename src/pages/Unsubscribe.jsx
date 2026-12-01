@@ -37,7 +37,7 @@ export default function Unsubscribe() {
             <button type="button" className="button-outline" disabled={status === "sending"} onClick={stop}>{t("Unsubscribe", "Cancelar suscripción")}</button>
             {p.kind !== "all" && <button type="button" className="link" onClick={() => navigate(`/unsubscribe?t=${p.token}&k=all`, { replace: true })}>{t("Stop all emails instead", "Dejar de recibir todos los correos")}</button>}
           </div>
-          {status === "error" && <p className="notice-box" role="alert">{t("That didn't work right now. Please try again later.", "No funcionó en este momento. Inténtelo más tarde.")}</p>}
+          {status === "error" && <p className="notice" role="alert">{t("That didn't work right now. Please try again later.", "No funcionó en este momento. Inténtelo más tarde.")}</p>}
         </>
       )}
       <p className="fine"><Link to="/account">{t("Your account", "Su cuenta")}</Link></p>

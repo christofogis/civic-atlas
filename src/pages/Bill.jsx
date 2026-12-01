@@ -23,6 +23,7 @@ import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
+import SectionCard from "../components/SectionCard.jsx";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -74,10 +75,9 @@ function BillGlance({ b, sponsor, cosponsors, votes, lobbyTotal }) {
   lines.push(tr(`${cosponsors} cosponsor${cosponsors === 1 ? "" : "s"}; ${votes} recorded roll-call vote${votes === 1 ? "" : "s"}.`, `${cosponsors} copatrocinador${cosponsors === 1 ? "" : "es"}; ${votes} votaci${votes === 1 ? "ón nominal registrada" : "ones nominales registradas"}.`));
   if (lobbyTotal != null) lines.push(tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on it.`, `${lobbyTotal.toLocaleString()} organizaci${lobbyTotal === 1 ? "ón informó" : "ones informaron"} cabildeo sobre este proyecto.`));
   return (
-    <section className="glance">
-      <h2>{tr("At a glance", "En resumen")}</h2>
+    <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
       <ul>{lines.map((l, k) => <li key={k}>{l}</li>)}</ul>
-    </section>
+    </SectionCard>
   );
 }
 
@@ -194,7 +194,7 @@ export default function Bill() {
         <Follow feed={`/api/feed/bill/${b.congress}/${b.bill_type}/${b.number}`} />
         <SaveToggle bill={{ congress: b.congress, type: b.bill_type, number: b.number }} />
       {scheduled.length > 0 && (
-        <div className="notice-box">
+        <div className="notice">
           <strong>{tr("Scheduled", "Programado")}</strong>
           <ul className="plain">
             {scheduled.map((e) => (
