@@ -9,6 +9,7 @@ import { PartyTag } from "../components/PartyTag.jsx";
 import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const pct = (n, d) => (d ? `${Math.round((1000 * n) / d) / 10}%` : "—");
@@ -118,7 +119,7 @@ export default function Compare() {
                               <td className="vt-q">
                                 <VoteMeaning v={v} />
                                 <KindLabel v={v} />
-                                <a href={v.source_url} lang="en">{v.question}</a>
+                                <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
                                 <div className="fine">
                                   {v.bill_type ? <Link to={`/bill/${v.bill_congress}/${v.bill_type}/${v.bill_number}`}>{billLabel({ bill_type: v.bill_type, number: v.bill_number })}</Link> : v.description}
                                   {" · "}<VoteResult v={v} />

@@ -14,6 +14,7 @@ import { ISSUES, MORE_TOPICS, MAX_PICKS, issueById, togglePick, readPicks, saveP
   movedFilter, summaryLine, WINDOW_DAYS } from "../lib/issues.js";
 import { billTrack, trackShort } from "../../lib/billTrack.js";
 import { congressOn } from "../../lib/congress.js";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const STAGE = "congress,bill_type,number,title,short_title,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
 const LIST = 5;
@@ -149,7 +150,7 @@ function IssueSection({ issue, mine }) {
                   <li key={v.vote_id}>
                     <div className="fine">{date(v.voted_at)} · {v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div>
                     <VoteMeaning v={v} />
-                    <div className="fine"><KindLabel v={v} /> <a href={v.source_url} lang="en">{v.question}</a>: {v.result}{v.yea_total != null && ` (${v.yea_total}–${v.nay_total})`}</div>
+                    <div className="fine"><KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>: {v.result}{v.yea_total != null && ` (${v.yea_total}–${v.nay_total})`}</div>
                     <div className="fine">{billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</div>
                     {v.mine.length > 0 && (
                       <ul className="bare my-votes" aria-label={tr("How your members voted", "Cómo votaron sus miembros")}>

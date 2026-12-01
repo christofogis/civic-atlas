@@ -4,6 +4,7 @@ import { GLOSSARY } from "../lib/glossary.js";
 import { markTerms } from "../lib/terms.js";
 import { useLang, tr } from "../lib/i18n.jsx";
 import { usePop } from "./Explain.jsx";
+import { voteUrl } from "../lib/voteUrl.js";
 
 // One glossary term inside a text, as a small dotted-underline button that opens its definition.
 // The word stays as printed (records keep their lang="en"); the definition follows the site's
@@ -63,7 +64,7 @@ export function VoteQuestion({ v }) {
   return (
     <>
       <span lang="en"><Terms text={v.question} lang="en" /></span>
-      {v.source_url && <>{" "}<a href={v.source_url} className="fine tap" aria-label={tr("Official record of this vote", "Registro oficial de esta votación (en inglés)")}>{tr("Record", "Registro")}</a></>}
+      {v.source_url && <>{" "}<a href={voteUrl(v.source_url)} className="fine tap" aria-label={tr("Official record of this vote", "Registro oficial de esta votación (en inglés)")}>{tr("Record", "Registro")}</a></>}
     </>
   );
 }

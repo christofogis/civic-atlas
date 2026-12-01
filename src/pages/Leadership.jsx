@@ -10,6 +10,7 @@ import { date, ordinal } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { congressOn } from "../../lib/congress.js";
 import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerElections, todayEastern } from "../../lib/leadership.js";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const CURRENT = congressOn();
 const photo = (id) => `https://unitedstates.github.io/images/congress/225x275/${id}.jpg`;
@@ -167,7 +168,7 @@ function Ballot({ b, of }) {
   const { candidates, others, cast, needed, majority } = b.tally;
   return (
     <li className="section">
-      <h4>{tr(`Ballot ${b.ballot} of ${of}`, `Votación ${b.ballot} de ${of}`)} · {date(b.voted_at)} · <a href={b.source_url}>{tr(`Roll call ${b.roll_number}`, `Votación nominal ${b.roll_number}`)}</a></h4>
+      <h4>{tr(`Ballot ${b.ballot} of ${of}`, `Votación ${b.ballot} de ${of}`)} · {date(b.voted_at)} · <a href={voteUrl(b.source_url)}>{tr(`Roll call ${b.roll_number}`, `Votación nominal ${b.roll_number}`)}</a></h4>
       <table>
         <thead><tr><th>{tr("Name as recorded", "Nombre registrado")}</th><th>{tr("Votes", "Votos")}</th></tr></thead>
         <tbody>

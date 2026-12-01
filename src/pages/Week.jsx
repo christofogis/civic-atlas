@@ -18,6 +18,7 @@ import Clamp from "../components/Clamp.jsx";
 import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -215,7 +216,7 @@ export default function Week() {
                         <td className="vt-date">{date(v.voted_at)}<div className="fine">{v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div></td>
                         <td className="vt-q">
                           <VoteMeaning v={v} />
-                          <KindLabel v={v} /> <a href={v.source_url} lang="en">{v.question}</a>
+                          <KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
                           <div className="fine">{v.bill_type ? billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }) : <LinkedText text={v.description} congress={congressOn(new Date(v.voted_at))} />}</div>
                         </td>
                         <td><VoteResult v={v} /><div className="fine">{v.yea_total}–{v.nay_total}</div></td>

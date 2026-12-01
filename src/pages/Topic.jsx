@@ -10,6 +10,7 @@ import { tr } from "../lib/lang.js";
 import Clamp from "../components/Clamp.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const CURRENT = congressOn();
 const BILL = "congress,bill_type,number,title,short_title,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
@@ -103,7 +104,7 @@ export default function Topic() {
                   {state.votes.map((v) => (
                     <tr key={v.vote_id}>
                       <td>{date(v.voted_at)}<div className="fine">{v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div></td>
-                      <td><VoteMeaning v={v} /><KindLabel v={v} /> <a href={v.source_url} lang="en">{v.question}</a>
+                      <td><VoteMeaning v={v} /><KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
                         <div className="fine">{link({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</div></td>
                       <td>{v.result}<div className="fine">{v.yea_total}–{v.nay_total}</div></td>
                     </tr>

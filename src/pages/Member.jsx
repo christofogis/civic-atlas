@@ -29,6 +29,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import SaveToggle from "../components/SaveToggle.jsx";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -457,7 +458,7 @@ export default function Member() {
                   <td className="vt-q">
                     <VoteMeaning v={v} />
                     <KindLabel v={v} />
-                    <a href={v.source_url} lang="en">{v.question}</a>
+                    <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
                     {(v.document_name || v.description) && <div className="fine"><LinkedText text={[v.document_name, v.description].filter(Boolean).join(" · ")} congress={congressOn(new Date(v.voted_at))} /></div>}
                     <PlainLead map={plain} bill={voteBill(v)} />
                   </td>

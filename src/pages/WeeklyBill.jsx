@@ -20,6 +20,7 @@ import { VoteMeaning, Explain } from "../components/Explain.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
 import { PartyTag } from "../components/PartyTag.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
+import { voteUrl } from "../lib/voteUrl.js";
 
 const TYPES = new Set(["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"]);
 const filingUrl = (uuid) => `https://lda.gov/filings/public/filing/${uuid}/print/`;
@@ -121,7 +122,7 @@ function YourMembers({ votes, mainVote }) {
             <li key={m.bioguide_id}>
               <Link to={`/member/${m.bioguide_id}`}>{m.name}</Link> <PartyTag p={m} />:{" "}
               {!v ? <span className="fine">{tr(`no ${chamberName(m.chamber)} roll call on its passage`, `sin votación nominal de ${chamberName(m.chamber).toLowerCase()} sobre su aprobación`)}</span>
-                : p ? <><strong>{p.position}</strong> <span className="fine">· {chamberName(m.chamber)}, {date(v.voted_at)} · <a href={v.source_url}>{tr("record", "registro")}</a></span></>
+                : p ? <><strong>{p.position}</strong> <span className="fine">· {chamberName(m.chamber)}, {date(v.voted_at)} · <a href={voteUrl(v.source_url)}>{tr("record", "registro")}</a></span></>
                 : <span className="fine">{tr(`not on the ${chamberName(m.chamber)} roll call of ${date(v.voted_at)}`, `no figura en la votación de ${chamberName(m.chamber).toLowerCase()} del ${date(v.voted_at)}`)}</span>}
             </li>
           );
