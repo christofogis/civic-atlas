@@ -1,17 +1,20 @@
 """Supreme Court PDFs, third look: the PDFs the opinion lists link to are the preliminary-print
-versions, and pdftotext drops their fi/fl ligatures ("fled" for "filed"). Compare text extractors
-on one of them, look for the original slip-opinion PDF on the docket page, and show where each
-separate opinion begins. Honors Crawl-delay: 1. Prints only; writes nothing."""
+versions, and pdftotext and mutool turn their fi/fl ligatures into a bare "f" ("fled" for
+"filed"). See whether the ligature glyphs carry names a reader can map exactly (mutool trace,
+pdfminer, pypdf), and show where each separate opinion begins in a preliminary print and in a
+current-term slip opinion. Honors Crawl-delay: 1. Prints only; writes nothing."""
 import re
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.request
+from urllib.parse import urljoin
 
 UA = {"User-Agent": "civic-atlas data check (github.com/christofogis/civic-atlas)"}
 BASE = "https://www.supremecourt.gov"
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pdfminer.six", "pypdf"], check=False)
+subprocess.run([sys.executable, "-m", "venv", "/tmp/venv"], check=False)
+subprocess.run(["/tmp/venv/bin/pip", "install", "-q", "pdfminer.six", "pypdf"], check=False)
 subprocess.run(["sudo", "apt-get", "install", "-y", "-qq", "mupdf-tools"], check=False, capture_output=True)
 
 
@@ -25,81 +28,60 @@ def get(url):
         return e.code, b""
 
 
-def show(name, text):
-    t = re.sub(r"\s+", " ", text)
-    i = t.find("delivered the opinion")
-    print(f"--- {name}: {len(text)} chars")
-    print("   ", t[max(0, i - 200): i + 500] if i >= 0 else t[:600])
-    for w in ("filed", "fled", "official", "offcial", "first", "frst", "benefit", "beneft"):
-        print(f"    {w}: {len(re.findall(r'\b' + w + r'\b', t))}", end="")
-    print()
+def counts(t):
+    return " ".join(f"{w}:{len(re.findall(r'(?<![A-Za-z])' + w + r'(?![A-Za-z])', t))}" for w in ("filed", "fled", "first", "frst", "official", "offcial", "influence", "infuence"))
 
 
-PDF = BASE + "/opinions/23pdf/603us1r59_4fci.pdf"  # Corner Post (22-1008), from the OT2023 list
-s, pdf = get(PDF)
-print("pdf", s, len(pdf))
-with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
-    f.write(pdf)
-    path = f.name
-for name, cmd in [("pdftotext -layout", ["pdftotext", "-layout", path, "-"]),
-                  ("pdftotext", ["pdftotext", path, "-"]),
-                  ("pdftotext -raw", ["pdftotext", "-raw", path, "-"]),
-                  ("mutool", ["mutool", "draw", "-F", "txt", path])]:
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    show(name, r.stdout or r.stderr)
-try:
-    from pdfminer.high_level import extract_text
-    show("pdfminer", extract_text(path))
-except Exception as e:  # noqa: BLE001
-    print("pdfminer failed", e)
-try:
-    from pypdf import PdfReader
-    show("pypdf", "\n".join(p.extract_text() or "" for p in PdfReader(path).pages))
-except Exception as e:  # noqa: BLE001
-    print("pypdf failed", e)
-r = subprocess.run(["pdffonts", path], capture_output=True, text=True)
-print(r.stdout[:2500])
+s, pdf = get(BASE + "/opinions/23pdf/603us1r59_4fci.pdf")  # Corner Post (22-1008)
+path = "/tmp/cp.pdf"
+open(path, "wb").write(pdf)
+r = subprocess.run(["mutool", "trace", path, "4"], capture_output=True, text=True)
+tr = r.stdout
+print("mutool trace page 4:", len(tr), "chars")
+gl = re.findall(r'<g unicode="([^"]*)" glyph="([^"]*)"', tr)
+odd = sorted({(u, g) for u, g in gl if len(g) > 1 and g not in ("space",) and not re.fullmatch(r"[A-Za-z]", g)})
+print("multi-letter glyph names (unicode, glyph):", odd[:60])
+code = r"""
+import sys, re
+from pdfminer.high_level import extract_text
+t = extract_text(sys.argv[1], maxpages=12)
+print('pdfminer', len(t))
+print(' '.join(t.split())[:300])
+import unicodedata
+t2 = unicodedata.normalize('NFKC', t)
+for w in ('filed','fled','first','frst','official','offcial','influence','infuence'):
+    print(w, len(re.findall(r'(?<![A-Za-z])'+w+r'(?![A-Za-z])', t2)), end='  ')
+print()
+from pypdf import PdfReader
+t = '\n'.join((p.extract_text() or '') for p in PdfReader(sys.argv[1]).pages[:12])
+t2 = unicodedata.normalize('NFKC', t)
+print('pypdf', len(t))
+for w in ('filed','fled','first','frst','official','offcial','influence','infuence'):
+    print(w, len(re.findall(r'(?<![A-Za-z])'+w+r'(?![A-Za-z])', t2)), end='  ')
+print()
+"""
+open("/tmp/x.py", "w").write(code)
+r = subprocess.run(["/tmp/venv/bin/python", "/tmp/x.py", path], capture_output=True, text=True)
+print(r.stdout[-3000:], r.stderr[-1500:])
+t = subprocess.run(["pdftotext", "-layout", "-l", "12", path, "-"], capture_output=True, text=True).stdout
+print("pdftotext first 12 pages:", counts(t))
 
-# The docket page: any other opinion PDFs (the original slip opinion)?
-for d in ("22-1008", "22-451", "24-1287"):
-    s, html = get(f"{BASE}/search.aspx?filename=/docket/docketfiles/html/public/{d}.html")
-    h = html.decode("utf8", "replace")
-    links = sorted(set(re.findall(r'href=["\']([^"\']*opinions[^"\']*)["\']', h, re.I)))
-    print(f"\n== docket {d}: {s}; opinion links: {links[:10]}")
-    print("   lower court lines:", re.findall(r"Lower Ct[^<]*<[^>]*>[^<]*", h)[:3])
+# Pages heads of a preliminary print with several opinions (Corner Post): where does each begin?
+t = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True).stdout
+for n, p in enumerate(t.split("\f")):
+    ls = [x.strip() for x in p.splitlines() if x.strip()]
+    heads = " / ".join(ls[:4])
+    starts = [x for x in ls if re.match(r"(?:Chief )?Justice [A-Z][a-z]+.*(?:concurring|dissenting|delivered|announced)", x) or re.match(r"(?:CHIEF )?JUSTICE [A-Z]+", x)]
+    print(f"--- p{n + 1}: {heads[:220]} || starts: {starts[:3]}")
 
-# Known slip-opinion file names (pattern {docket}_{code}.pdf) linked from elsewhere on the site?
-for page in ("/opinions/slipopinion/23", "/opinions/slipopinion/25", "/opinions/slipopinion/26"):
-    s, html = get(BASE + page)
-    h = html.decode("utf8", "replace")
-    allpdf = re.findall(r'href=["\']([^"\']+\.pdf)["\']', h, re.I)
-    print(f"\n== {page}: {len(allpdf)} pdf links; sample: {allpdf[:6]}")
-    print("   other link kinds:", sorted(set(re.sub(r"\d+", "N", x) for x in re.findall(r'href=["\']([^"\']+)["\']', h)))[:40])
-
-# OT2026 (current term, slip form): a full opinion's page heads, to see where opinions begin.
+# A current-term slip opinion (OT2026): page heads and opinion starts.
 s, html = get(BASE + "/opinions/slipopinion/26")
-first = re.findall(r'href=["\']([^"\']+\.pdf)["\']', html.decode("utf8", "replace"), re.I)
-for href in first[:2]:
-    s, pdf = get(BASE + href if href.startswith("/") else href)
-    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
-        f.write(pdf)
-        f.flush()
-        text = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout
-    print(f"\n== {href}: {len(text)} chars")
-    show("slip", text)
-    for n, p in enumerate(text.split("\f")):
-        print(f"--- page {n + 1}:", " / ".join(x.strip() for x in p.splitlines() if x.strip())[:400])
-
-# A long preliminary print with several opinions: page heads (first lines of each page).
-s, html = get(BASE + "/opinions/slipopinion/23")
-h = html.decode("utf8", "replace")
-m = re.search(r'href=["\']([^"\']+\.pdf)["\'][^>]*>\s*Loper', h)
-if m:
-    s, pdf = get(BASE + m.group(1))
-    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
-        f.write(pdf)
-        f.flush()
-        text = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout
-    print(f"\n== Loper Bright {m.group(1)}")
-    for n, p in enumerate(text.split("\f")):
-        print(f"--- page {n + 1}:", " / ".join(x.strip() for x in p.splitlines() if x.strip())[:300])
+hrefs = [h for h in re.findall(r'href=["\']([^"\']+\.pdf)["\']', html.decode("utf8", "replace"), re.I) if "/opinions/26pdf/" in h]
+for href in hrefs[:2]:
+    s, pdf = get(urljoin(BASE + "/opinions/slipopinion/26", href))
+    open("/tmp/slip.pdf", "wb").write(pdf)
+    t = subprocess.run(["pdftotext", "-layout", "/tmp/slip.pdf", "-"], capture_output=True, text=True).stdout
+    print(f"\n== {href}: {len(t)} chars; {counts(t)}")
+    for n, p in enumerate(t.split("\f")):
+        ls = [x.strip() for x in p.splitlines() if x.strip()]
+        print(f"--- p{n + 1}: {' / '.join(ls[:12])[:600]}")
