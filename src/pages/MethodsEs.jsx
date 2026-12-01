@@ -400,9 +400,9 @@ export default function MethodsEs() {
       <h2 id="weekly-bill">El proyecto de la semana</h2>
       <p>
         Cada semana se cuenta la historia completa de un proyecto: qué hace, en qué etapa está, la votación registrada y
-        quién informó cabildeo sobre él. Nadie lo elige. Una regla fija lo selecciona del registro oficial,
-        y el navegador de cada visitante calcula la misma selección con los mismos registros de proyectos
-        y votaciones.
+        quién informó cabildeo sobre él. Nadie lo elige. Una regla fija lo selecciona del registro oficial. Las selecciones se
+        calculan con los registros de proyectos y votaciones cada vez que esos registros se actualizan (dos veces al
+        día, después de las actualizaciones de proyectos y votaciones), y todos los visitantes ven las mismas selecciones.
       </p>
       <p>
         Las semanas van de sábado a viernes, con las fechas que registra el Congreso (la fecha de una votación nominal es su

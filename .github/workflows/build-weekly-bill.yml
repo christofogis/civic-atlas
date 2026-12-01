@@ -1,0 +1,53 @@
+name: Build weekly bill
+
+# "This week's bill": every week's pick, worked out once by the rule in lib/weeklyBill.js and
+# published as public/data/weekly-bill.json, instead of in each visitor's browser (which read every
+# bill milestone and roll call since 2023 on each visit and hit the database's statement timeout).
+# Runs after each bills or votes ingest, since the picks follow from those records.
+on:
+  workflow_run:
+    workflows: [Ingest bills, Ingest votes]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Work out the picks and print a summary; write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-weekly-bill
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # A cancelled ingest changed little or nothing; any other finish (even a failure partway) may have changed records.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/data/weekly-bill.mjs --dry-run
+          else node scripts/data/weekly-bill.mjs; fi
+      - name: Commit
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "civic-atlas bot"
+          git config user.email "christofogis@users.noreply.github.com"
+          git add public/data/weekly-bill.json
+          git diff --cached --quiet || (git commit -m "Weekly bill picks updated from the bill and vote records" && git pull --rebase -q && git push)
