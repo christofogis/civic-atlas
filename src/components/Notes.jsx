@@ -63,6 +63,8 @@ export function Ref({ id, text }) {
   const ctx = useContext(Ctx);
   const [open, setOpen] = useState(false);
   const box = useRef(null);
+  const pop = useRef(null);
+  const [shift, setShift] = useState(0);
   const uid = useId();
   const collect = Boolean(ctx?.register && text);
   if (collect) ctx.setText(id, text);
@@ -78,6 +80,18 @@ export function Ref({ id, text }) {
     document.addEventListener("keydown", close);
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
   }, [open]);
+  // The card opens centered under its mark; near either edge of the screen, slide it sideways
+  // so all of it stays in view (phones show it as a fixed card at the bottom instead).
+  useLayoutEffect(() => {
+    if (!open) { setShift(0); return; }
+    const el = pop.current;
+    if (!el || getComputedStyle(el).position === "fixed") return;
+    const r = el.getBoundingClientRect();
+    const left = r.left - shift, right = r.right - shift;
+    const room = document.documentElement.clientWidth, gap = 8;
+    const dx = left < gap ? gap - left : right > room - gap ? room - gap - right : 0;
+    if (dx !== shift) setShift(dx);
+  }, [open]);
   // Outside any provider, a note with text still shows as a plain small line.
   if (!ctx) return text ? <span className="fine ref-inline"> ({text})</span> : null;
   const i = ctx.list.findIndex((n) => n.id === id);
@@ -90,7 +104,8 @@ export function Ref({ id, text }) {
           aria-label={tr(`Note ${n}`, `Nota ${n}`)} onClick={() => setOpen((o) => !o)}>[{n}]</button>
       </sup>
       {open && (
-        <span className="ref-pop" id={`${uid}-pop`} role="note">
+        <span className="ref-pop" id={`${uid}-pop`} role="note" ref={pop}
+          style={shift ? { transform: `translateX(calc(-50% + ${shift}px))` } : undefined}>
           <span className="ref-pop-n">{n}.</span> {text ?? ctx.textOf(id)}
           <a className="ref-pop-all" href={`#note-${id}`} onClick={() => setOpen(false)}>{tr("All notes", "Todas las notas")}</a>
         </span>
