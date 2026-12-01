@@ -158,9 +158,9 @@ export async function debateFor(v, bill, prevDay) {
 
   if (v.chamber === "house") {
     // The latest granule that opens on this measure and has the chair's "each will control" sentence.
-    if (EXPLAIN) for (const p of parsed) console.log(`   cand ${p.day} ${p.g.id} "${p.g.title.slice(0, 60)}" control=${/each will control/.test(p.text)} first: ${p.blocks.filter((b) => b.kind === "para").slice(0, 2).map((b) => b.text.slice(0, 90)).join(" | ")}`);
-    const opens = (p) => cite.test(p.blocks.filter((b) => b.kind === "para").slice(0, 4).map((b) => b.text).join(" "));
-    const debates = parsed.filter((p) => /each will control/.test(p.text) && opens(p));
+    if (EXPLAIN) for (const p of parsed) console.log(`   cand ${p.day} ${p.g.id} "${p.g.title.slice(0, 60)}" control=${/each\s+will\s+control/.test(p.text)} first: ${p.blocks.filter((b) => b.kind === "para").slice(0, 2).map((b) => b.text.slice(0, 90)).join(" | ")}`);
+    const opens = (p) => cite.test(p.blocks.filter((b) => b.kind === "para").slice(0, 8).map((b) => b.text).join(" "));
+    const debates = parsed.filter((p) => /each\s+will\s+control/.test(p.text) && opens(p));
     const d = debates.at(-1);
     if (!d) return { status: "none", items: [], window, notes: [...notes, "no House debate with time control found"] };
     // Continuations of the same debate (same title, same day, after it).

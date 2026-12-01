@@ -205,8 +205,8 @@ test("summary prompt: same instructions for everyone, no party, reference forms 
   const p = userPrompt(st(), { short_title: "SAVE Act" });
   assert.doesNotMatch(p, /\b(D|R)-[A-Z]{2}\b|Democrat|Republican/);
   assert.match(p, /English reference form: Rep\. Lee/);
-  assert.match(p, /Spanish reference form: la representante Lee/);
-  assert.deepEqual(referenceForms(st({ chamber: "senate", printed_name: "Mr. KING", last_name: "King" })), { en: "Sen. King", es: "el senador King", surname: "King" });
+  assert.match(p, /Spanish reference form: La representante Lee/);
+  assert.deepEqual(referenceForms(st({ chamber: "senate", printed_name: "Mr. KING", last_name: "King" })), { en: "Sen. King", es: "El senador King", surname: "King" });
   assert.equal(referenceForms(st({ state: "DC", printed_name: "Ms. NORTON", last_name: "Norton" })).en, "Del. Norton");
 });
 
@@ -216,6 +216,7 @@ test("parseReply: attributed opening in both languages and a length near 45-75 w
   assert.ok(parseReply(JSON.stringify({ summary_en: en, summary_es: es }), st()));
   assert.equal(parseReply(JSON.stringify({ summary_en: en.replace("Rep. Lee said", "Lee argued"), summary_es: es }), st()), null);
   assert.equal(parseReply(JSON.stringify({ summary_en: en, summary_es: es.replace("La representante", "El representante") }), st()), null);
+  assert.ok(parseReply(JSON.stringify({ summary_en: en, summary_es: es.replace("La representante", "la representante") }), st()));   // capitalized on read
   assert.equal(parseReply(JSON.stringify({ summary_en: "Rep. Lee said yes.", summary_es: es }), st()), null);
 });
 

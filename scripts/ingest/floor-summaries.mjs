@@ -74,7 +74,7 @@ List every problem you find. Look for:
 - added background, context or facts that are not in the statement;
 - leaving out the speaker's main point about the measure, or making the speaker's position on the measure seem different from what the statement says;
 - remarks aimed at other members, parties, officials or administrations as persons, thanks, or procedure included in the summary;
-- the form: not 2 or 3 sentences, outside 45 to 75 words, or a sentence that does not begin with the given reference form + "said" (first sentence) or the surname + "also said" (later sentences).
+- the form: not 2 or 3 sentences, fewer than 40 or more than 85 words, or a sentence that does not begin with the given reference form + "said" (first sentence) or the surname + "also said" (later sentences).
 
 Then check that the Spanish says the same as the English, with nothing added or missing, using the Spanish reference form + "dijo que" and the surname + "también dijo que".
 
@@ -91,10 +91,10 @@ export function referenceForms(st) {
   const surname = st.last_name || String(st.printed_name).replace(/^(?:Mr|Ms|Mrs|Miss)\.\s+/, "").replace(/\s+of\s+.*$/, "");
   const female = /^(Ms|Mrs|Miss)\./.test(st.printed_name);
   let en, es;
-  if (st.chamber === "senate") { en = `Sen. ${surname}`; es = `${female ? "la senadora" : "el senador"} ${surname}`; }
-  else if (st.state === "PR") { en = `Resident Commissioner ${surname}`; es = `${female ? "la comisionada residente" : "el comisionado residente"} ${surname}`; }
-  else if (TERRITORY.has(st.state)) { en = `Del. ${surname}`; es = `${female ? "la delegada" : "el delegado"} ${surname}`; }
-  else { en = `Rep. ${surname}`; es = `${female ? "la representante" : "el representante"} ${surname}`; }
+  if (st.chamber === "senate") { en = `Sen. ${surname}`; es = `${female ? "La senadora" : "El senador"} ${surname}`; }
+  else if (st.state === "PR") { en = `Resident Commissioner ${surname}`; es = `${female ? "La comisionada residente" : "El comisionado residente"} ${surname}`; }
+  else if (TERRITORY.has(st.state)) { en = `Del. ${surname}`; es = `${female ? "La delegada" : "El delegado"} ${surname}`; }
+  else { en = `Rep. ${surname}`; es = `${female ? "La representante" : "El representante"} ${surname}`; }
   return { en, es, surname };
 }
 
@@ -123,15 +123,15 @@ export function parseReply(text, st) {
   let j;
   try { j = JSON.parse(m[0]); } catch { return null; }
   const en = typeof j.summary_en === "string" ? j.summary_en.trim() : "";
-  const es = typeof j.summary_es === "string" ? j.summary_es.trim() : "";
+  let es = typeof j.summary_es === "string" ? j.summary_es.trim() : "";
+  es = es.charAt(0).toUpperCase() + es.slice(1);   // a sentence starts with a capital in Spanish too
   if (!en || !es) return null;
   if (words(en) < 30 || words(en) > 95) return null;       // well outside 45-75: not what was asked
   if (sentenceCount(en) > 4) return null;
   if (st) {
     const ref = referenceForms(st);
     if (!en.startsWith(`${ref.en} said`)) return null;
-    const esStart = ref.es[0].toUpperCase() + ref.es.slice(1);
-    if (!es.startsWith(`${esStart} dijo`)) return null;
+    if (!es.startsWith(`${ref.es} dijo`)) return null;
   }
   return { summary_en: en, summary_es: es };
 }

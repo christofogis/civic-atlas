@@ -224,7 +224,7 @@ export const isStatement = (t) => !!t.speaker?.bioguide && !t.officer && substan
 // "the gentleman from Texas (Mr. Arrington) and the gentleman from Pennsylvania (Mr. Boyle) each
 // will control 30 minutes." -> [{honorific, surname, stateName}].
 export function controllers(text) {
-  const i = String(text).search(/each will control/);
+  const i = String(text).search(/each\s+will\s+control/);
   if (i < 0) return [];
   const before = String(text).slice(Math.max(0, i - 400), i).replace(/\s+/g, " ");
   const sentence = before.split(/(?<=minutes\.|remaining\.|expired\.|objection\.)\s/).pop();
