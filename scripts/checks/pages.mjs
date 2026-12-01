@@ -44,6 +44,8 @@ export const PAGES = [
   ["/measures?lang=es", ["Medidas en la boleta de California", "Argumentos a favor y en contra"]],
   ["/government", ["Three branches of government", "Legislative branch", "Executive Order", "Chief Justice", "Ketanji Brown Jackson"]],
   ["/budget", ["Federal budget", "Where the money went", "Social Security", "of every $100", "Debt to the Penny", "Notes and sources"]],
+  ["/money", ["Campaign money", "How campaign money works", "What the reports don't show", "House median", "Senate median", "What each column shows"]],
+  ["/money?lang=es", ["Dinero de campaña", "Cómo funciona el dinero de campaña", "Mediana de la Cámara", "Qué muestra cada columna"]],
   ["/budget?lang=es", ["Presupuesto federal", "En qué se gastó", "de cada $100", "Notas y fuentes"]],
   ["/government?lang=es", ["Los tres poderes del gobierno", "Poder judicial", "Orden Ejecutiva"]],
   ["/map?state=CA&district=12", ["About the district", "Median household income", "Oakland", "Alameda County"]],

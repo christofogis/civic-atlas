@@ -63,6 +63,7 @@ const Government = lazy(() => import("./pages/Government.jsx"));
 const WhoDoesWhat = lazy(() => import("./pages/WhoDoesWhat.jsx"));
 const Constitution = lazy(() => import("./pages/Constitution.jsx"));
 const Budget = lazy(() => import("./pages/Budget.jsx"));
+const Money = lazy(() => import("./pages/Money.jsx"));
 const Measures = lazy(() => import("./pages/Measures.jsx"));
 const FirstTimeVoter = lazy(() => import("./pages/FirstTimeVoter.jsx"));
 const Officials = lazy(() => import("./pages/Officials.jsx"));
@@ -109,6 +110,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/who-does-what" element={<WhoDoesWhat />} />
         <Route path="/constitution" element={<Constitution />} />
         <Route path="/budget" element={<Budget />} />
+        <Route path="/money" element={<Money />} />
         <Route path="/measures" element={<Measures />} />
         <Route path="/first-time-voter" element={<FirstTimeVoter />} />
         <Route path="/officials" element={<Officials />} />
