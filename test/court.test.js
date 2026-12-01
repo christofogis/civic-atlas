@@ -8,7 +8,7 @@ import {
 } from "../scripts/ingest/courtParse.mjs";
 import { readCase, currentTerm } from "../scripts/ingest/court-opinions.mjs";
 import { opinionRefs, lintOpinionSummary, lintCaseSummary } from "../scripts/ingest/courtLint.mjs";
-import { parseOpinionReply, parseCaseReply, workItems, CASE_SYSTEM, OP_SYSTEM } from "../scripts/ingest/court-summaries.mjs";
+import { parseOpinionReply, parseCaseReply, workItems, normalizeOpeners, CASE_SYSTEM, OP_SYSTEM } from "../scripts/ingest/court-summaries.mjs";
 import { justiceCounts, splitLabel, rosterMap, constitutionRefLabel, positionLabel } from "../src/lib/court.js";
 
 const file = JSON.parse(readFileSync("public/data/justices.json", "utf8"));
@@ -245,6 +245,8 @@ test("reply parsing and the prompts carry no party, president or ideology", () =
   assert.ok(parseOpinionReply(JSON.stringify(good), ref));
   assert.equal(parseOpinionReply(JSON.stringify({ ...good, summary_en: good.summary_en.replace("Justice Kagan", "Kagan") }), ref), null);
   assert.ok(parseCaseReply(JSON.stringify(caseSum)));
+  assert.equal(normalizeOpeners("Justice Kagan wrote that x. She wrote that y.", "Kagan also wrote that", "en"), "Justice Kagan wrote that x. Kagan also wrote that y.");
+  assert.equal(normalizeOpeners("La magistrada Kagan escribió que x. Escribió que y.", "Kagan también escribió que", "es"), "La magistrada Kagan escribió que x. Kagan también escribió que y.");
   for (const p of [CASE_SYSTEM, OP_SYSTEM]) {
     assert.doesNotMatch(p, /Trump|Biden|Obama|Bush/);
     assert.doesNotMatch(p.replace(/ideological or party labels \(conservative, liberal, progressive, Republican, Democratic\)/, ""), /\b(?:conservative|liberal)\b/i);

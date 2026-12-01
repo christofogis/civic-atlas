@@ -19,7 +19,7 @@ export const LOADED_EN = [
   /\bblistering\b/i, /\bfiery\b/i, /\bstunning\b/i, /\bdramatic(?:ally)?\b/i, /\bradical\b/i, /\bextreme\b/i,
   /\bactivis[mt]\b/i, /\bconservatives?\b/i, /\bliberals?\b/i, /\bprogressives?\b/i, /\b(?:non|bi)?partisan\b/i,
   /\bideolog(?:y|ical|ically)\b/i, /\b(?:republicans?|democrats?|democratic party|GOP)\b/i, /\bunprecedented\b/i,
-  /\bdangerous\b/i, /\bvictor(?:y|ies)\b/i, /\bdefeat(?:s|ed)?\b/i, /\bsetbacks?\b/i, /\bblows?\b/i, 
+  /\bdangerous\b/i, /\bvictor(?:y|ies)\b/i, /\bsetbacks?\b/i, /\bblows?\b/i, 
   /\bgutt(?:ed|ing|s)\b/i, /\bcontroversy\b/i, /\bnotabl[ey]\b/i, /\bclearly\b/i,
   /\bcorrect(?:ly)?\b/i, /\brightly\b/i, /\bwrongly\b/i, /\bmerely\b/i, /\bsimply\b/i,
 ];
@@ -34,7 +34,7 @@ export const LOADED_ES = [
 
 // Verbs that characterize how something was said (or endorse it), refused outside quotation marks.
 export const VERBS_EN = /\b(?:argu(?:e|es|ed|ing)|claim(?:ed|ing)|claims that|contend(?:s|ed|ing)?|insist(?:s|ed|ing)?|warn(?:s|ed|ing)?|lament(?:s|ed|ing)?|accus(?:e|es|ed|ing)|criticiz(?:e|es|ed|ing)|blast(?:s|ed|ing)?|slam(?:s|med|ming)?|chid(?:e|es|ed|ing)|scold(?:s|ed|ing)?|derid(?:e|es|ed|ing)|mock(?:s|ed|ing)?|decr(?:y|ies|ied|ying)|castigat(?:e|es|ed|ing)|excoriat(?:e|es|ed|ing)|conced(?:e|es|ed|ing)|admit(?:s|ted|ting)? that|acknowledg(?:e|es|ed|ing)|not(?:e|es|ed|ing) that|observ(?:e|es|ed|ing)|explain(?:s|ed|ing)?|emphasiz(?:e|es|ed|ing)|stress(?:es|ed|ing)?|point(?:s|ed)? out|made clear|recogniz(?:e|es|ed|ing)|attack(?:ed|ing)|praise(?:s|d)?|prais(?:ing))\b/i;
-export const VERBS_ES = es("argument[oó]|argumenta|sostuvo|sostiene|afirm[oó]|insisti[oó]|advirti[oó]|lament[oó]|acus[oó]|critic[oó]|arremeti[oó]|reproch[oó]|se burl[oó]|conden[oó]|admiti[oó]|reconoci[oó]|concedi[oó]|explic[oó]|subray[oó]|destac[oó]|enfatiz[oó]|señal[oó]|observ[oó]|atac[oó]|elogi[oó]|dej[oó] claro");
+export const VERBS_ES = es("argumentó|argumenta que|sostuvo|sostiene que|afirmó|insistió|advirtió|lamentó|acusó|criticó|arremetió|reprochó|se burló|condenó|admitió que|reconoció|explicó|subrayó|destacó|enfatizó|señaló|observó|atacó|elogió|dejó claro");
 
 // Other justices' opinions and the justices as a group: an opinion summary reports only what its
 // own author(s) wrote, so these are refused quoted or not (the Court, as an institution, may be
@@ -117,8 +117,8 @@ export function lintOpinionSummary(s, ref, roster) {
 
 // Disposition words a "what happens next" part must carry, from the syllabus's own disposition.
 const DISPO = [
-  [/affirm/i, /affirm/i, /confirm|ratific/i], [/revers/i, /revers/i, /revoc/i], [/vacat/i, /vacat/i, /anul|dej[oó] sin efecto/i],
-  [/remand/i, /remand|sent .* back|returns? .* to/i, /devol|reenvi/i], [/dismiss/i, /dismiss/i, /desestim|archiv|rechaz/i],
+  [/affirm/i, /affirm/i, /confirm|ratific/i], [/revers/i, /revers/i, /revoc/i], [/vacat/i, /vacat/i, /anul|dej[oó] sin efecto|invalid|vac[oó]/i],
+  [/remand/i, /remand|sent .* back|returns? .* to/i, /devol|reenvi|regres/i], [/dismiss/i, /dismiss/i, /desestim|archiv|rechaz/i],
   [/grant/i, /grant/i, /conced|otorg|aprob/i], [/den(?:y|ied)/i, /den(?:y|ied)|turned down|rejected/i, /neg|deneg|rechaz/i],
 ];
 

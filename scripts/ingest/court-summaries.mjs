@@ -171,10 +171,18 @@ export function parseCaseReply(text) {
   if (n < CASE_MIN_WORDS - 30 || n > CASE_MAX_WORDS + 60) return null;
   return out;
 }
+// A later sentence that opens with a bare pronoun ("She wrote that", "Escribió que") gets the given
+// later form instead ("Kagan also wrote that"). Same attribution, same verb; the model kept using
+// pronouns despite the instructions. Nothing else in the text is changed.
+export function normalizeOpeners(text, later, lang) {
+  const re = lang === "en" ? /(^|[.!?]["”]?\s+)(?:She|He|They)(?: also)? wrote that /g : /(^|[.!?]["”]?\s+)(?:Tambi[eé]n )?Escribi(?:ó|eron)(?: también)? que /g;
+  return text.replace(re, (m, pre, off) => (off === 0 ? m : `${pre}${later} `));
+}
 export function parseOpinionReply(text, ref) {
   const j = firstJson(text);
   if (!j || typeof j.summary_en !== "string" || typeof j.summary_es !== "string") return null;
-  const en = j.summary_en.trim(), es = j.summary_es.trim();
+  let en = j.summary_en.trim(), es = j.summary_es.trim();
+  if (ref) { en = normalizeOpeners(en, ref.enLater, "en"); es = normalizeOpeners(es, ref.esLater, "es"); }
   const n = en.split(/\s+/).length;
   if (!en || !es || n < OP_MIN_WORDS - 20 || n > OP_MAX_WORDS + 30) return null;
   if (ref && (!en.startsWith(ref.en) || !es.startsWith(ref.es))) return null;
