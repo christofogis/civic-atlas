@@ -6,9 +6,20 @@
 // here because it rates a ruling, a justice or an effect; when an opinion uses it, an opinion
 // summary may repeat it only inside quotation marks, as the justice's word. The case summary (in
 // the Court's voice, from the syllabus) may not use these terms at all.
-import { unquoted, summarySentences } from "./floorLint.mjs";
+import { unquoted, summarySentences as floorSentences } from "./floorLint.mjs";
 
-export { unquoted, summarySentences };
+export { unquoted };
+// Sentences, not cutting after case-name and citation abbreviations ("Geduldig v. Aiello", "U. S.",
+// "No. 22–451", "Inc.", "et al.").
+const CASE_ABBR = /(?:\bv|\bvs|\bInc|\bCo|\bCorp|\bLtd|\bal|\bNo|\bNos|\bU\. S|\bSt|\bDept|\bAssn|\bDist|\bCir|\bJ|\bJJ)\.$/;
+export function summarySentences(text) {
+  const out = [];
+  for (const s of floorSentences(text)) {
+    if (out.length && CASE_ABBR.test(out[out.length - 1])) out[out.length - 1] += " " + s;
+    else out.push(s);
+  }
+  return out;
+}
 
 const es = (body) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${body})(?![\\p{L}\\p{N}])`, "iu");
 
@@ -21,15 +32,15 @@ export const LOADED_EN = [
   /\bideolog(?:y|ical|ically)\b/i, /\b(?:republicans?|democrats?|democratic party|GOP)\b/i, /\bunprecedented\b/i,
   /\bdangerous\b/i, /\bvictor(?:y|ies)\b/i, /\bsetbacks?\b/i, /\bblows?\b/i, 
   /\bgutt(?:ed|ing|s)\b/i, /\bcontroversy\b/i, /\bnotabl[ey]\b/i, /\bclearly\b/i,
-  /\bcorrect(?:ly)?\b/i, /\brightly\b/i, /\bwrongly\b/i, /\bmerely\b/i, /\bsimply\b/i,
+  /\bcorrect(?:ly)?\b/i, /\brightly\b/i, /\bwrong(?:ly)?\b/i, /\bmerely\b/i, /\bsimply\b/i,
 ];
 export const LOADED_ES = [
   "trascendental(?:es)?", "emblem[aá]tic[oa]s?", "importantes?", "significativ[oa]s?", "polémic[oa]s?",
-  "contundentes?", "dur[oa]s?", "tajante(?:s|mente)?", "radical(?:es)?", "extrem[oa]s?",
+  "contundentes?", "tajante(?:s|mente)?", "radical(?:es)?", "extrem[oa]s?",
   "activistas?", "activismo", "conservador(?:a|es|as)?", "liberal(?:es)?", "progresistas?", "(?:bi|no )?partidist[ao]s?",
   "ideol[oó]gic[oa]s?", "republican[oa]s?", "dem[oó]cratas?", "sin precedentes", "peligros[oa]s?", "victorias?",
   "derrotas?", "reveses?", "claramente", "correctamente", "acertadamente",
-  "err[oó]neamente", "simplemente", "meramente",
+  "err[oó]neamente", "se equivoc[aó]", "simplemente", "meramente",
 ].map(es);
 
 // Verbs that characterize how something was said (or endorse it), refused outside quotation marks.
@@ -39,7 +50,7 @@ export const VERBS_ES = es("argumentó|argumenta que|sostuvo|sostiene que|afirm�
 // Other justices' opinions and the justices as a group: an opinion summary reports only what its
 // own author(s) wrote, so these are refused quoted or not (the Court, as an institution, may be
 // named). Justices' names are checked separately (any justice not an author of the opinion).
-export const OTHERS_EN = /\b(?:majority|dissents?|dissenters?|dissenting (?:opinion|justices?)|concurrences?|concurring (?:opinion|justices?)|plurality|colleagues?|my (?:friends|colleagues)|justices?)\b/i;
+export const OTHERS_EN = /\b(?:[Mm]ajority|[Dd]issents?|[Dd]issenters?|[Dd]issenting (?:opinion|[Jj]ustices?)|[Cc]oncurrences?|[Cc]oncurring (?:opinion|[Jj]ustices?)|[Pp]lurality|[Cc]olleagues?|[Mm]y (?:friends|colleagues)|[Jj]ustices|Justice [A-Z])/;
 export const OTHERS_ES = es("mayor[ií]a|disidencias?|disidentes?|votos? (?:particular(?:es)?|disidentes?|concurrentes?)|opini[oó]n(?:es)? (?:disidentes?|concurrentes?)|colegas|magistrad[oa]s|pluralidad");
 
 // Effects on people or policy and predictions, refused in the case summary's "what happens next".

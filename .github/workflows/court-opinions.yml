@@ -9,10 +9,6 @@ on:
   schedule:
     - cron: "43 16 * * *"   # 8:43am PST / 9:43am PDT, after a morning release
     - cron: "43 21 * * *"   # 1:43pm PST / 2:43pm PDT
-  push:
-    # Temporary, for the review sample on this branch only (sample of summaries; nothing stored).
-    branches: [night/scotus]
-    paths: [".github/court-sample"]
   workflow_dispatch:
     inputs:
       terms:
@@ -57,8 +53,8 @@ jobs:
     timeout-minutes: 240
     env:
       SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
-      SUPABASE_SERVICE_ROLE_KEY: ${{ github.event_name != 'push' && secrets.SUPABASE_SERVICE_ROLE_KEY || '' }}
-      ANTHROPIC_API_KEY: ${{ (github.event_name == 'push' || !inputs.dry_run || inputs.sample_summaries) && secrets.ANTHROPIC_API_KEY || '' }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ANTHROPIC_API_KEY: ${{ (!inputs.dry_run || inputs.sample_summaries) && secrets.ANTHROPIC_API_KEY || '' }}
       PYTHON: /tmp/venv/bin/python
     steps:
       - name: Off-season (July 10 – September 30) reads only on Mondays
@@ -79,14 +75,8 @@ jobs:
           npm ci
           sudo apt-get install -y -qq poppler-utils >/dev/null
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pypdf
-      - name: Review sample (push to night/scotus only)
-        if: ${{ github.event_name == 'push' }}
-        run: |
-          DOCKETS=$(grep -v '^#' .github/court-sample | tr -d ' \n')
-          node scripts/ingest/court-opinions.mjs --dry-run --all --dockets "$DOCKETS" --out /tmp/court-dry.json
-          node scripts/ingest/court-summaries.mjs --from-file /tmp/court-dry.json --print-only --wait 120
       - name: Opinions from supremecourt.gov
-        if: ${{ !steps.season.outputs.skip && github.event_name != 'push' }}
+        if: ${{ !steps.season.outputs.skip }}
         env:
           TERMS: ${{ inputs.terms }}
           DOCKETS: ${{ inputs.dockets }}
@@ -99,7 +89,7 @@ jobs:
           if [ -n "$DRY_RUN" ]; then ARGS+=(--out /tmp/court-dry.json); fi
           node scripts/ingest/court-opinions.mjs "${ARGS[@]}" $ALL $DRY_RUN
       - name: AI summaries
-        if: ${{ !steps.season.outputs.skip && github.event_name != 'push' && (github.event_name == 'schedule' || inputs.summaries) }}
+        if: ${{ !steps.season.outputs.skip && (github.event_name == 'schedule' || inputs.summaries) }}
         env:
           WAIT: ${{ inputs.wait || '90' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
