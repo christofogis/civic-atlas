@@ -1240,6 +1240,8 @@ button.term:hover, button.term[aria-expanded="true"] { text-decoration-color: va
 /* A section inside a card or an open topic is part of it: no second card. */
 :is(.section, .fold-body, .sec-card, .cards, .glance-tile) .section { background: none; border: 0; border-radius: 0; padding: 0; margin-top: 20px; box-shadow: none; }
 :is(.section, .fold-body) .section > h2 { font-size: 1.02rem; }
+/* The light theme's card shadow is more specific than the line above; a nested section drops it too. */
+:root:not([data-theme="dark"]) :is(.section, .fold-body, .sec-card, .cards, .glance-tile) .section { box-shadow: none; }
 .section > :last-child { margin-bottom: 0; }
 @media (max-width: 640px) { .section { padding: 14px 14px 16px; border-radius: 12px; margin-top: 14px; } }
 
