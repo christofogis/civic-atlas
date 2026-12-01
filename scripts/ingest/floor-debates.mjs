@@ -32,6 +32,7 @@ const args = process.argv.slice(2);
 const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
 const DRY = args.includes("--dry-run");
 const REDO = args.includes("--redo");
+const EXPLAIN = args.includes("--explain");
 const CONGRESS = Number(arg("--congress") ?? 119);
 const LIMIT = arg("--limit") ? parseInt(arg("--limit"), 10) : Infinity;
 const BILLS = arg("--bills")?.split(",").map((s) => s.trim()).filter(Boolean);
@@ -104,7 +105,9 @@ async function findRollCall(v, bill) {
     const gs = await recordDay(day);
     if (!gs) continue;
     for (const g of gs) {
-      if (g.granuleClass !== chamberClass(v.chamber) || !g.hasVotes || !citesMeasure(g, bill)) continue;
+      // The roll call is printed in an article that cites the measure (MODS lists voters there,
+      // but not always as direct entries, so every citing article is searched).
+      if (g.granuleClass !== chamberClass(v.chamber) || !citesMeasure(g, bill)) continue;
       const t = await granuleText(day, g.id);
       const i = t ? t.search(rollMarker(v.chamber, v.roll_number)) : -1;
       if (i >= 0) return { day, order: g.order, offset: i };
@@ -120,12 +123,12 @@ export async function debateFor(v, bill, prevDay) {
   const notes = [];
   let endDay = cut?.day;
   if (!cut) {
+    // Not printed yet (the Record comes out the next morning, sometimes later), or not found.
     const today = new Date().toISOString().slice(0, 10);
-    if (!(await recordDay(voteDay))) {
-      return { status: addDays(voteDay, WAIT_DAYS) < today ? "none" : "waiting", items: [], notes: ["Record for the vote day not published"] };
-    }
-    endDay = voteDay;
-    notes.push("roll call not found in the Record; read the whole vote day");
+    if (addDays(voteDay, 7) >= today) return { status: "waiting", items: [], notes: ["roll call not in the Record yet"] };
+    for (let k = 0; k <= 2 && !endDay; k++) if (await recordDay(addDays(voteDay, -k))) endDay = addDays(voteDay, -k);
+    if (!endDay) return { status: addDays(voteDay, WAIT_DAYS) < today ? "none" : "waiting", items: [], notes: ["Record for the vote day not published"] };
+    notes.push(`roll call not found in the Record; read through ${endDay}`);
   }
   const span = v.chamber === "house" ? HOUSE_DAYS : SENATE_DAYS;
   let startDay = addDays(voteDay, -span);
@@ -155,6 +158,7 @@ export async function debateFor(v, bill, prevDay) {
 
   if (v.chamber === "house") {
     // The latest granule that opens on this measure and has the chair's "each will control" sentence.
+    if (EXPLAIN) for (const p of parsed) console.log(`   cand ${p.day} ${p.g.id} "${p.g.title.slice(0, 60)}" control=${/each will control/.test(p.text)} first: ${p.blocks.filter((b) => b.kind === "para").slice(0, 2).map((b) => b.text.slice(0, 90)).join(" | ")}`);
     const opens = (p) => cite.test(p.blocks.filter((b) => b.kind === "para").slice(0, 4).map((b) => b.text).join(" "));
     const debates = parsed.filter((p) => /each will control/.test(p.text) && opens(p));
     const d = debates.at(-1);
@@ -175,6 +179,13 @@ export async function debateFor(v, bill, prevDay) {
       const heading = turn.section === 0 ? p.g.title : turn.heading;
       const onMeasure = headingNamesMeasure(heading, bill) || cite.test(p.sections[turn.section] ?? "");
       items.push({ turn, day: p.day, g: p.g, onMeasure, controller: false });
+    }
+  }
+  if (EXPLAIN) {
+    for (const it of items) {
+      const t = it.turn;
+      if (!t.label || t.officer) continue;
+      console.log(`   ${it.day} ${it.g.id} [${(t.section === 0 ? it.g.title : t.heading ?? "").slice(0, 40)}] ${t.label} ${t.speaker?.party ?? "?"} on=${it.onMeasure} ${substantiveWords(turnText(t))}w | ${turnText(t).replace(/\s+/g, " ").slice(0, 100)}`);
     }
   }
   return { status: parsed.length ? "found" : "none", items, window, notes: parsed.length ? notes : [...notes, "no Senate pages about the measure in the window"] };

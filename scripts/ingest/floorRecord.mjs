@@ -177,11 +177,24 @@ export function headingNamesMeasure(heading, bill) {
 // time-keeping and procedural sentences are set aside, at least MIN_WORDS words remain.
 export const MIN_WORDS = 100;
 const ADDRESS = /^(?:(?:Mr\.|Madam|Madame) (?:Speaker|President|Chair|Chairman|Chairwoman)(?: pro tempore)?[,.]\s*)/;
-const PROCEDURAL = /^(I ask unanimous consent|I further ask|Further, |I move\b|I send\b|I suggest the absence|I announce\b|I make a point of order|I raise a point of order|I call up\b|I demand\b|I ask for the yeas|I object\b|Reserving the right to object|I withdraw my reservation|I yield\b|I reserve\b|Had I been present|I was (?:necessarily|unavoidably) absent|On that I demand|I have a motion|Pursuant to\b|Parliamentary inquiry|May I inquire|I ask to speak|I ask that\b|I note the absence|I notice the absence|I rise to (?:claim|offer)|I claim the time)/i;
+const PROCEDURAL = /^(I ask unanimous consent|I further ask|Further, |I move\b|I send\b|I suggest the absence|I announce\b|I make a point of order|I raise a point of order|I call up\b|I demand\b|I ask for the yeas|I object\b|Reserving the right to object|I withdraw my reservation|I yield\b|I reserve\b|Had I been present|I was (?:necessarily|unavoidably) absent|On that I demand|I have a motion|Pursuant to\b|The following Senators? (?:is|are) necessarily absent|Parliamentary inquiry|May I inquire|I ask to speak|I ask that\b|I note the absence|I notice the absence|I rise to (?:claim|offer)|I claim the time)/i;
+// Sentences, without splitting after abbreviations ("H.J. Res. 61", "a.m.", "Mr.", "No.").
+const ABBREV = /(?:\b[A-Z]\.|\b(?:Res|Con|Mr|Mrs|Ms|Dr|No|Nos|St|Jr|Sr|Inc|Co|Corp|Gen|Sec|Rep|Sen|Hon|Amdt|U\.S|a\.m|p\.m|v|vs|etc|Pub|Stat|Cong|Rec)\.)$/;
+export function sentences(paragraph) {
+  const out = [];
+  for (const piece of String(paragraph).split(/(?<=[.?!])\s+(?=[A-Z"'(])/)) {
+    if (out.length && ABBREV.test(out[out.length - 1])) out[out.length - 1] += " " + piece;
+    else out.push(piece);
+  }
+  return out;
+}
+// A roll call printed inside a turn (a vote announcement), never a statement.
+const TALLY = /(?:result was announced|yeas and nays resulted)--yeas \d+/i;
 export function substantiveWords(text) {
-  const sentences = String(text).split(/\n\n/).flatMap((p) => p.replace(ADDRESS, "").split(/(?<=[.?!])\s+(?=[A-Z])/));
+  if (TALLY.test(text)) return 0;
+  const sentences_ = String(text).split(/\n\n/).flatMap((p) => sentences(p.replace(ADDRESS, "")));
   let words = 0;
-  for (let s of sentences) {
+  for (let s of sentences_) {
     s = s.replace(ADDRESS, "").trim();
     if (!s || PROCEDURAL.test(s)) continue;
     words += wordCount(s);
