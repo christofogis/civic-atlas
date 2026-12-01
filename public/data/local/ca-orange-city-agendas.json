@@ -25,10 +25,108 @@
      "date": "2026-12-01",
      "time": "6:00 PM",
      "location": "City Hall - City Council Chambers, 10200 Slater Ave",
-     "agenda_url": null,
+     "agenda_url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3490,plainText=false)",
      "meeting_url": "https://fountainvalleyca.portal.civicclerk.com/event/3074/files",
-     "agenda_status": null,
-     "items": []
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": null,
+       "heading": "Presentations",
+       "title": "• Recognition of Fountain Valley United Business Community – Presentation by Mayor Cunneen • Recognition of Mayor Jim Cunneen by Outside Agencies • Presentation to Outgoing Mayor Jim Cunneen by Vice Mayor Patrick Harper • Comments by Outgoing Mayor JIm Cunneen • Recognition of Vice Mayor Patrick Harper by Outside Agencies • Recognition of Vice Mayor Patrick Harper by Mayor Jim Cunneen • Comments by Outgoing Vice Mayor Patrick Harper • Administration of Oath of Office to Council Member Elect Dan Hay – Oath of Office Administered by Orange County Supervisor Janet Nguyen • Administration of Oath of Office to Council Member Elect Jim Cunneen • Administration of Oath of Office to Council Member Elect Kim Constantine • Comments by Council Member Dan Hay • Comments by Council Member Jim Cunneen • Comments by Council Member Kim Constantine • Election of Mayor and Vice Mayor • Administration of the Oath of Office to Newly Elected Mayor • Comments by New Mayor",
+       "file": "2026-225",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": null,
+       "heading": "First Public Comments (Unscheduled Matters only)",
+       "title": "Public Comments (Scheduled Matters Only) Persons wishing to speak on Agenda item(s) are requested to identify themselves by completing a blue speaker card indicating the item they want to address and to give the card to the City Clerk prior to the public comment period. Each person will be given up to 3 minutes to speak on the entire Consent Calendar, 3 minutes to speak on each item pulled from the Consent Calendar, and 3 minutes to speak on any agendized item(s) not appearing on the Consent Calendar.",
+       "file": "2026-220",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "1.",
+       "heading": "Consent Calendar",
+       "title": "Receive and File the Draft Minutes of the November 17, 2026 Regular City Council Meeting",
+       "file": "2026-227",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Revised 11-17-2026 Draft Minutes",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=3440)"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "Consent Calendar",
+       "title": "Receive and File the Draft Minutes of the November 23, 2026 Special City Council Meeting",
+       "file": "2026-228",
+       "type": null,
+       "attachments": [
+        {
+         "name": "11-23-2026 Draft Minutes",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=3439)"
+        }
+       ]
+      },
+      {
+       "number": "3.",
+       "heading": "Consent Calendar",
+       "title": "Approval of Resolution reciting the fact of the General Municipal Election held on November 3, 2026, declaring the results and such other matters as provided by law.",
+       "file": "2026-221",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Election Results staff report",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2431)"
+        },
+        {
+         "name": "Election Resolution",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2436)"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "Consent Calendar",
+       "title": "Approve the City of Fountain Valley Register of Demands for the period of 11/5/2026 to 11/18/2026 for a total of $4,433,736.37",
+       "file": "2026-222",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report - Register of Demands 12-1-26",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2433)"
+        },
+        {
+         "name": "Register of Demands 12-1-26",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2434)"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "Consent Calendar",
+       "title": "Approval of a Resolution of the Fountain Valley City Council adopting the Measure M2 Expenditure Report for the Fiscal Year 2025-26",
+       "file": "2026-226",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report Measure M FY25-26",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=3435)"
+        },
+        {
+         "name": "Attachment 1_Expenditure Report Resolution_FY25-26 Final",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=3436)"
+        },
+        {
+         "name": "Attachment 2_Fountain Valley - FY 25-26 Expenditure Report Final - signed",
+         "url": "https://fountainvalleyca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=3437)"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -653,18 +751,7 @@
   },
   "Orange": {
    "source": "https://cityoforange.legistar.com/Calendar.aspx",
-   "meetings": [
-    {
-     "body": "Orange City Council",
-     "date": "2026-12-08",
-     "time": "6:00 PM",
-     "location": "City Council Chamber\r\n300 E. Chapman Avenue\r\nOrange, CA 92866",
-     "agenda_url": null,
-     "meeting_url": "https://cityoforange.legistar.com/MeetingDetail.aspx?LEGID=1736&GID=789&G=33E5CC64-478F-44EE-9632-A74750EF2F41",
-     "agenda_status": "Closed",
-     "items": []
-    }
-   ]
+   "meetings": []
   },
   "San Clemente": {
    "source": "https://san-clemente.legistar.com/Calendar.aspx",
