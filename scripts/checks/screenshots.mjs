@@ -67,7 +67,10 @@ for (let path of PATHS) {
   if (click) { await page.locator(click[1]).first().click().catch((e) => console.log("click failed:", e.message)); await page.waitForLoadState("networkidle").catch(() => {}); await page.waitForTimeout(1200); }
   if (typed) { const box = page.locator(typed[1]).first(); await box.click().catch(() => {}); await box.pressSequentially(typed[2], { delay: 80 }).catch((e) => console.log("type failed:", e.message)); await page.waitForTimeout(1800); }
   // "path>>selector": start the shot at that element (for sections far down a long page).
-  const start = path.includes(">>") ? await page.locator(path.split(">>")[1]).first().boundingBox().catch(() => null) : null;
+  // boundingBox() is relative to the viewport; a full-page clip is relative to the page, so add the
+  // scroll (a #hash or a click scrolls the page first).
+  const box = path.includes(">>") ? await page.locator(path.split(">>")[1]).first().boundingBox().catch(() => null) : null;
+  const start = box ? { ...box, y: box.y + await page.evaluate(() => window.scrollY) } : null;
   // Very tall pages can't be captured whole; cap the height.
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const buf = await page.screenshot({ fullPage: true, clip: start ? { x: 0, y: Math.max(0, start.y - 20), width: WIDTH, height: Math.min(2400, height - start.y + 20) } : height > 6000 ? { x: 0, y: 0, width: WIDTH, height: 6000 } : undefined, type: "jpeg", quality: 55 });
