@@ -5,6 +5,7 @@ import { PartyBadge, PartyTag } from "./PartyTag.jsx";
 import { billLabel, ordinal } from "../lib/format.js";
 import { POLICY_AREAS, areaName, topicSlug } from "../lib/policyAreas.js";
 import { matchMembers, matchByWords, pickRows, highlightParts, parseBillQuery } from "../lib/suggest.js";
+import { matchedName } from "../../lib/billTitles.js";
 import { loadDirectory, loadCommittees, fetchBills, fetchStatePeople } from "../lib/suggestData.js";
 import { statePersonPath } from "./StateOfficialCard.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
@@ -150,8 +151,8 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
         </>}
         {opt.kind === "bill" && <>
           <span className="suggest-num"><BillNumber bill={opt.b} typed={bills.ref} /></span>
-          <span className="suggest-title" lang="en"> · {bills.byNumber ? (opt.b.short_title ?? opt.b.title) : <Marked text={opt.b.short_title ?? opt.b.title} q={q} />}</span>
-          <span className="suggest-meta"> ({ordinal(opt.b.congress)})</span>
+          <span className="suggest-title" lang="en"> · {bills.byNumber ? (opt.b.short_title ?? opt.b.title) : <Marked text={matchedName(opt.b)?.title ?? opt.b.short_title ?? opt.b.title} q={q} />}</span>
+          <span className="suggest-meta"> ({ordinal(opt.b.congress)}){!bills.byNumber && opt.b.acronym ? <> · <Marked text={opt.b.acronym} q={q} /></> : null}</span>
         </>}
         {opt.kind === "state" && <>
           <span className="suggest-main"><Marked text={opt.p.name} q={q} /></span> <PartyBadge party={opt.p.party} />{" "}

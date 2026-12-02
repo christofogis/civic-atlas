@@ -14,7 +14,9 @@ import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import BillLink from "../components/BillLink.jsx";
 import { matchByWords, parseBillQuery } from "../lib/suggest.js";
-import { loadCommittees, fetchStatePeople } from "../lib/suggestData.js";
+import { loadCommittees, fetchStatePeople, searchBillTitles } from "../lib/suggestData.js";
+import { rankBills } from "../lib/suggest.js";
+import MatchedName from "../components/MatchedName.jsx";
 import { POLICY_AREAS, areaName, topicSlug } from "../lib/policyAreas.js";
 import { statePersonPath, committeePath, topicPath } from "../lib/paths.js";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
@@ -46,6 +48,10 @@ async function searchBills(q) {
   // National Security Act), and official House titles don't contain them.
   const words = q.replace(/\b(bills?|acts?|resolutions?)\b/gi, " ").trim();
   if (words.length < 3) return { byNumber: false, bills: [] };
+  // Every title of every type, and acronyms derived from short and popular titles ("BAAJA"); an
+  // exact acronym match first. Falls back to the bills table until bill_titles exists.
+  const viaTitles = await searchBillTitles(q, { limit: 30 });
+  if (viaTitles) return { byNumber: false, bills: rankBills(viaTitles, q, 30) };
   const { data, error } = await db.from("bill_list").select(BILL_COLUMNS)
     .textSearch("search", words, { type: "websearch", config: "english" })
     .order("latest_action_date", { ascending: false, nullsFirst: false }).limit(30);
@@ -110,6 +116,7 @@ export default function Search() {
                   <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
                     <BillLink b={b} />{" "}
                     <span className="fine">({ordinal(b.congress)})</span> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                    <MatchedName b={b} />
                     <PlainLead map={plain} bill={b} />
                     <div className="fine">{[b.sponsor_name && `${tr("Sponsor", "Patrocinador")}: ${b.sponsor_name}`, b.policy_area, b.latest_action_date && `${tr("Latest action", "Última acción")} ${date(b.latest_action_date)}`].filter(Boolean).join(" · ")}</div>
                   </li>
