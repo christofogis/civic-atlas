@@ -14,6 +14,10 @@ on:
         description: "Re-read every bill (first load or repair). Leaves ~50 MB of dead rows: run VACUUM FULL on bills, bill_cosponsors, bill_committees after"
         type: boolean
         default: false
+      titles:
+        description: "Re-read every bill file and write only bill_titles (one-time backfill after the bill_titles migration)"
+        type: boolean
+        default: false
       text_recompute:
         description: "Compare every bill's text versions again (after a method change)"
         type: boolean
@@ -48,8 +52,10 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           FULL: ${{ inputs.full }}
+          TITLES: ${{ inputs.titles }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then node scripts/ingest/bills.mjs --dry-run --limit 3
+          elif [ "$TITLES" = "true" ]; then node scripts/ingest/bills.mjs --titles
           elif [ "$FULL" = "true" ]; then node scripts/ingest/bills.mjs --full
           else node scripts/ingest/bills.mjs; fi
       - name: Compare text versions
