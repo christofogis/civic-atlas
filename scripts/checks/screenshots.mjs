@@ -10,6 +10,9 @@
 // "dark:" before a path shoots it with the device set to dark mode (the System theme).
 // "click:<selector>|<path>" clicks that element after the page loads (e.g. to open a menu).
 // "type:<selector>|<text>|<path>" types text into that element (e.g. the search box) and waits.
+// "links:<path>" prints the site-internal links on that page (LINK lines) instead of a shot.
+// Every shot is followed by an OVERFLOW line when the page is wider than the viewport, naming the
+// elements that stick out past the right edge and aren't inside their own scrolling box.
 import { chromium } from "playwright";
 
 const BASE = process.argv[2] ?? "https://civic-atlas-cub.pages.dev";
@@ -42,6 +45,8 @@ for (let path of PATHS) {
   if (click) path = click[2];
   const typed = /^type:([^|]+)\|([^|]*)\|(.*)$/.exec(path);
   if (typed) path = typed[3];
+  const linksOnly = path.startsWith("links:");
+  if (linksOnly) path = path.slice(6);
   const dark = path.startsWith("dark:");
   if (dark) path = path.slice(5);
   const print = path.startsWith("print:");
@@ -66,6 +71,26 @@ for (let path of PATHS) {
   await page.waitForFunction(() => !/Loading|Cargando/.test(document.body.innerText), null, { timeout: 20000 }).catch(() => {});
   if (click) { await page.locator(click[1]).first().click().catch((e) => console.log("click failed:", e.message)); await page.waitForLoadState("networkidle").catch(() => {}); await page.waitForTimeout(1200); }
   if (typed) { const box = page.locator(typed[1]).first(); await box.click().catch(() => {}); await box.pressSequentially(typed[2], { delay: 80 }).catch((e) => console.log("type failed:", e.message)); await page.waitForTimeout(1800); }
+  if (linksOnly) {
+    const hrefs = await page.evaluate(() => [...new Set([...document.querySelectorAll("a[href^='/']")].map((a) => a.getAttribute("href")))]);
+    for (const h of hrefs) console.log(`LINK ${path} ${h}`);
+    continue;
+  }
+  const over = await page.evaluate((w) => {
+    const sw = document.documentElement.scrollWidth;
+    if (sw <= w) return null;
+    const out = [];
+    for (const el of document.body.querySelectorAll("*")) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.right <= w + 1) continue;
+      let p = el.parentElement, scrolls = false;
+      while (p && p !== document.body) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll" || o === "hidden") { scrolls = true; break; } p = p.parentElement; }
+      if (!scrolls) out.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : ""} right=${Math.round(r.right)}`);
+      if (out.length >= 8) break;
+    }
+    return { sw, out };
+  }, WIDTH);
+  if (over) console.log(`OVERFLOW ${path} width=${WIDTH} scrollWidth=${over.sw} :: ${over.out.join(" | ")}`);
   // "path>>selector": start the shot at that element (for sections far down a long page).
   // boundingBox() is relative to the viewport; a full-page clip is relative to the page, so add the
   // scroll (a #hash or a click scrolls the page first).
