@@ -314,7 +314,7 @@ export default function Methods() {
         summary is labeled as written by AI and sits next to the full statement.
       </p>
 
-      <h2 id="words-and-votes">Their words and their votes; how members voted at each stage</h2>
+      <h2 id="words-and-votes">Their words and their votes</h2>
       <p>
         A member's page lists each bill the member spoke about on the House or Senate floor, newest first, with the
         date and a link to each of their remarks in the Congressional Record, and next to it their own recorded
@@ -354,12 +354,11 @@ export default function Methods() {
         </li>
       </ul>
       <p>
-        A bill's page also has <strong>How members voted at each stage</strong>: every floor roll call on the bill in
-        the order taken, with the question and result as the clerks recorded them, and one member's position on
-        each (the visitor's own representatives from their last address lookup are offered first; any member can be
-        picked). When a bill has more than 12 roll calls, the table opens on the votes to pass it and one tap shows
-        every roll call. Committee votes and votes taken by voice are not included: there is no member-by-member roll-call
-        record of them in the House Clerk and Senate data this site uses.
+        On a bill's page, the <strong>Votes</strong> list can add one member's recorded position to each floor roll
+        call, one line per vote (the visitor's own representatives from their last address lookup are offered first;
+        any member can be picked). When a bill has more than 12 roll calls, the list opens on the votes to pass it and
+        one tap shows every roll call. Committee votes and votes taken by voice are not included: there is no
+        member-by-member roll-call record of them in the House Clerk and Senate data this site uses.
       </p>
 
       <h2 id="terms">Tap-to-define words</h2>

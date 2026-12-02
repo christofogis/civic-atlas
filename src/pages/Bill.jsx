@@ -20,10 +20,9 @@ import { Explain } from "../components/Explain.jsx";
 import { PlainSummary } from "../components/PlainSummary.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
-import StageVotes from "../components/StageVotes.jsx";
+import BillVotes from "../components/BillVotes.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
-import VoteList from "../components/VoteList.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import BillRelated from "../components/BillRelated.jsx";
 import { LINK } from "../lib/linkText.js";
@@ -228,7 +227,6 @@ export default function Bill() {
       </div>
 
       <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
-      <StageVotes votes={votes} />
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">
@@ -277,7 +275,7 @@ export default function Bill() {
         summary={votes.length ? tr(`${votes.length} recorded roll-call vote${votes.length === 1 ? "" : "s"}`, `${votes.length} votaci${votes.length === 1 ? "ón nominal registrada" : "ones nominales registradas"}`) : tr("No recorded roll-call votes", "No hay votaciones nominales registradas")}>
       <Section title={tr("Roll-call votes", "Votaciones nominales")} source={<>{tr("House Clerk and Senate.gov roll-call records.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov.")} <Link to="/methods#vote-types">{tr("About vote types", "Sobre los tipos de votación")}</Link>.</>}>
         {votes.length === 0 ? <p>{tr("No recorded roll-call votes on this bill. Many bills pass by voice vote or never reach the floor.", "No hay votaciones nominales registradas sobre este proyecto. Muchos proyectos se aprueban a viva voz o nunca llegan al pleno.")}</p> : (
-          <VoteList votes={votes} />
+          <BillVotes votes={votes} />
         )}
         <LearnLink topic="how-to-read-a-vote" />
       </Section>

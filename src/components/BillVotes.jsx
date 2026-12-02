@@ -1,22 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { db } from "../lib/db.js";
-import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { voteUrl } from "../lib/voteUrl.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { searchMembers } from "../lib/members.js";
-import { Position } from "./Explain.jsx";
+import VoteList from "./VoteList.jsx";
 import { PartyTag } from "./PartyTag.jsx";
-import { stageRows } from "../../lib/wordsVotes.js";
+import { stageRows, compactRows } from "../../lib/wordsVotes.js";
 
-// "How members voted at each stage" (bill pages): every floor roll call on the bill in the order
-// taken (date, chamber, question and result as the clerks recorded them) and, for one member the
-// visitor picks (their own representatives from the last address lookup are offered first), that
-// member's recorded position on each. Positions are shown as recorded, one row per roll call; nothing
-// compares one row with another. Reusable: <StageVotes votes={votes} /> with the bill's roll calls.
-const chamberName = (c) => (c === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));
-const COMPACT_OVER = 12;
-const who = (m) => m ? <>{m.name} <PartyTag p={m} /></> : null;
+// The bill page's roll-call votes with one chosen member's position on each line: the visitor's
+// remembered representatives are offered first, any member by name search. Positions as recorded,
+// one per line; nothing compares one line with another. The parts (useChosenMember,
+// useMemberPositions, MemberPicker, positionText, PositionNote) work with any VoteList.
 
 function MemberSearch({ onPick }) {
   const [q, setQ] = useState("");
@@ -44,9 +38,6 @@ function MemberSearch({ onPick }) {
   );
 }
 
-// The parts below are exported so the "for a chosen member" column can move into another roll-call
-// table as is: useChosenMember() (the visitor's remembered representatives, the first preselected),
-// useMemberPositions(member, voteIds), <MemberPicker>, <PositionCell> and <PositionNote>.
 export function useChosenMember() {
   const [mine, setMine] = useState([]);
   const [member, setMember] = useState(null);
@@ -102,12 +93,10 @@ export function MemberPicker({ mine, member, setMember }) {
 }
 
 // A table cell with the member's position on one roll call (v carries question and chamber).
-export function PositionCell({ v, member, ready, position }) {
-  return (
-    <td data-label={`${member.name}:`}>
-      {!ready ? "…" : position ? <Position v={v} position={position} /> : <span title={tr("No recorded position", "Sin voto registrado")}>—</span>}
-    </td>
-  );
+// One short position for a row: as recorded, or "—" (explained by <PositionNote>).
+export function positionText(ready, position) {
+  if (!ready) return "…";
+  return position ? <strong lang="en">{position}</strong> : <span title={tr("No recorded position", "Sin voto registrado")}>—</span>;
 }
 
 export function PositionNote({ show, error }) {
@@ -120,54 +109,33 @@ export function PositionNote({ show, error }) {
   );
 }
 
-export default function StageVotes({ votes }) {
+// The bill page's roll-call votes: one line per vote (VoteList), with a picker above for one
+// member whose recorded position is added to each line.
+export default function BillVotes({ votes }) {
   const { mine, member, setMember } = useChosenMember();
+  const [all, setAll] = useState(false);
   const ids = (votes ?? []).map((v) => v.vote_id);
   const pos = useMemberPositions(member, ids);
-  const [all, setAll] = useState(false);
   if (!ids.length) return null;
-  const every = stageRows(votes, pos.rows);
-  // A bill with many roll calls (amendments, motions) opens on its passage-type votes, by the same
-  // fixed rule as the member pages; one tap shows every roll call in order.
-  const passage = every.filter((v) => v.passage);
-  const compact = every.length > COMPACT_OVER && passage.length > 0 && !all;
-  const rows = compact ? passage : every;
+  const c = compactRows(stageRows(votes, pos.rows), all);
+  const byId = new Map(c.rows.map((r) => [r.vote_id, r]));
   return (
-    <section className="section stage-votes" aria-labelledby="stage-votes">
-      <h3 id="stage-votes">{tr("How members voted at each stage", "Cómo votaron los miembros en cada etapa")}</h3>
+    <div className="bill-votes">
       <p className="fine">
-        {tr("Every recorded floor vote on this bill, in the order taken, with the question and result as the House Clerk and Senate recorded them. Floor roll calls only: committee votes and votes taken by voice have no member-by-member roll-call record here.",
-          "Cada votación registrada en el pleno sobre este proyecto, en el orden en que se hizo, con el asunto y el resultado tal como los registraron el Secretario de la Cámara y el Senado. Solo votaciones nominales en el pleno: las votaciones en comités y las votaciones a viva voz no tienen aquí un registro miembro por miembro.")}
-        {compact && tr(` Shown: the ${passage.length} votes to pass it (passage, adoption, concurring, veto override, conference report) of ${every.length} roll calls.`,
-          ` Se muestran las ${passage.length} votaciones para aprobarlo (aprobación, adopción, aceptación, anulación de veto, informe de conferencia) de ${every.length} votaciones.`)}
+        {tr("Floor roll calls only: committee votes and votes taken by voice have no member-by-member record here. Choose a member to add their recorded position to each vote.",
+          "Solo votaciones nominales en el pleno: las votaciones en comités y a viva voz no tienen aquí un registro miembro por miembro. Elija un miembro para añadir su voto registrado a cada votación.")}
+        {c.compact && tr(` Shown: the ${c.passage} votes to pass it, of ${c.total} roll calls.`, ` Se muestran las ${c.passage} votaciones para aprobarlo, de ${c.total} votaciones.`)}
       </p>
       <MemberPicker mine={mine} member={member} setMember={setMember} />
-      <table className="vote-table stage-table">
-        <thead>
-          <tr>
-            <th>{tr("Date", "Fecha")}</th><th>{tr("Chamber", "Cámara")}</th><th>{tr("Question", "Asunto")}</th><th>{tr("Result", "Resultado")}</th>
-            {member && <th>{tr("Position", "Voto")}</th>}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((v) => (
-            <tr key={v.vote_id}>
-              <td className="vt-date">{date(v.voted_at)}</td>
-              <td>{chamberName(v.chamber)}</td>
-              <td className="vt-q"><a href={voteUrl(v.source_url)} lang="en">{v.question}</a></td>
-              <td data-label={tr("Result:", "Resultado:")}><span lang="en">{v.result}</span></td>
-              {member && <PositionCell v={v} member={member} ready={pos.ready} position={v.position} />}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {every.length > COMPACT_OVER && passage.length > 0 && (
+      <VoteList votes={c.rows} positionLabel={member?.name}
+        position={member ? (v) => positionText(pos.ready, byId.get(v.vote_id)?.position) : undefined} />
+      {c.can && (
         <p><button type="button" className="link" aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? tr(`Show only the ${passage.length} votes to pass it`, `Mostrar solo las ${passage.length} votaciones para aprobarlo`)
-            : tr(`Show all ${every.length} roll calls, including amendments and motions`, `Mostrar las ${every.length} votaciones, incluidas enmiendas y mociones`)}
+          {all ? tr(`Show only the ${c.passage} votes to pass it`, `Mostrar solo las ${c.passage} votaciones para aprobarlo`)
+            : tr(`Show all ${c.total} roll calls, including amendments and motions`, `Mostrar las ${c.total} votaciones, incluidas enmiendas y mociones`)}
         </button></p>
       )}
-      <PositionNote show={member && pos.ready && rows.some((v) => !v.position)} error={pos.error} />
-    </section>
+      <PositionNote show={member && pos.ready && c.rows.some((v) => !v.position)} error={pos.error} />
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { speakingTurns, turnIndexRow, isPassageQuestion, MIN_WORDS, blocks, turns } from "../scripts/ingest/floorRecord.mjs";
-import { isPassageType, excerpt, wordsAndVotes, stageRows, billKey, EXCERPT_CHARS } from "../lib/wordsVotes.js";
+import { isPassageType, excerpt, wordsAndVotes, stageRows, compactRows, billKey, EXCERPT_CHARS } from "../lib/wordsVotes.js";
 import { turnTallies, previousDays } from "../scripts/ingest/floor-debates.mjs";
 
 const words = (n, w = "word") => Array.from({ length: n }, () => w).join(" ");
@@ -131,19 +131,28 @@ test("words and votes: nothing for a member who didn't speak", () => {
   assert.deepEqual(wordsAndVotes([], [pv({})]), []);
 });
 
-test("stage table: every roll call in order with the chosen member's position, null where none is recorded", () => {
+test("bill votes: the member's position on each roll call in the order given, null where none is recorded", () => {
   const vs = [
+    { vote_id: "house-119-1-190", chamber: "house", voted_at: "2025-07-03T18:00:00Z", question: "On Motion to Concur in the Senate Amendment", result: "Passed" },
     { vote_id: "senate-119-1-372", chamber: "senate", voted_at: "2025-07-01T16:00:00Z", question: "On Passage of the Bill", result: "Bill Passed" },
     { vote_id: "house-119-1-145", chamber: "house", voted_at: "2025-05-22T10:00:00Z", question: "On Passage", result: "Passed" },
     { vote_id: "house-119-1-144", chamber: "house", voted_at: "2025-05-22T09:00:00Z", question: "On Motion to Recommit", result: "Failed" },
-    { vote_id: "house-119-1-190", chamber: "house", voted_at: "2025-07-03T18:00:00Z", question: "On Motion to Concur in the Senate Amendment", result: "Passed" },
   ];
   const rows = stageRows(vs, [{ vote_id: "house-119-1-145", position: "Yea" }, { vote_id: "house-119-1-190", position: "Nay" }, { vote_id: "house-119-1-144", position: "Not Voting" }]);
-  assert.deepEqual(rows.map((r) => r.vote_id), ["house-119-1-144", "house-119-1-145", "senate-119-1-372", "house-119-1-190"]);
-  assert.deepEqual(rows.map((r) => r.position), ["Not Voting", "Yea", null, "Nay"]);
-  assert.deepEqual(rows.map((r) => r.passage), [false, true, true, true]);
+  assert.deepEqual(rows.map((r) => r.vote_id), vs.map((v) => v.vote_id));
+  assert.deepEqual(rows.map((r) => r.position), ["Nay", null, "Yea", "Not Voting"]);
+  assert.deepEqual(rows.map((r) => r.passage), [true, true, true, false]);
   assert.deepEqual(stageRows(vs).map((r) => r.position), [null, null, null, null]);
-  assert.equal(vs[0].vote_id, "senate-119-1-372");                       // input left as it was
+});
+
+test("bill votes: over 12 roll calls opens on the passage-type votes; one tap shows all; never empty", () => {
+  const mk = (n, q) => Array.from({ length: n }, (_, i) => ({ vote_id: `${q}-${i}`, chamber: "senate", question: q }));
+  const many = stageRows([...mk(2, "On Passage of the Bill"), ...mk(11, "On the Amendment")]);
+  const c = compactRows(many);
+  assert.equal(c.rows.length, 2); assert.equal(c.compact, true); assert.equal(c.total, 13); assert.equal(c.passage, 2);
+  assert.equal(compactRows(many, true).rows.length, 13);
+  assert.equal(compactRows(stageRows(mk(12, "On the Amendment").concat(mk(0, "x")))).compact, false);   // 12 or fewer: all
+  assert.equal(compactRows(stageRows(mk(20, "On the Amendment"))).rows.length, 20);                       // no passage votes: all
 });
 
 test("turn tallies: turns, members and bills, by chamber and party", () => {
