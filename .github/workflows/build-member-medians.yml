@@ -1,0 +1,36 @@
+name: Build member-page medians
+
+# Chamber medians for the "At a glance" comparisons on member pages (bills introduced, bills that
+# became law, time in Congress, stock transactions). Reads the public tables (no secret) after the
+# morning bills (5:23am PT) and trades (5:53am PT) jobs. Commits public/data/member-medians.json.
+on:
+  schedule:
+    - cron: "41 14 * * *"   # 6:41am Pacific (7:41am in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-member-medians
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: node scripts/data/member-medians.mjs
+      - name: Commit
+        run: |
+          git config user.name "civic-atlas bot"
+          git config user.email "christofogis@users.noreply.github.com"
+          git add public/data/member-medians.json
+          git diff --cached --quiet || (git commit -m "Member-page medians rebuilt from the bills and trades tables" && git pull --rebase -q && git push)
