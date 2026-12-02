@@ -61,6 +61,9 @@ Two goals; every feature should serve at least one. More data sources are not a 
   the letter, on names only — never as page or section color. One exception (Chris, Nov 24, 2026): the
   map may color districts by the party of the current representative, opt-in and off by default, with a
   legend that gives the letters and says it shows who holds each seat, not vote margins.
+  Presidential results (Chris, Dec 2, 2026): the Electoral College maps may shade states (and the county
+  dot map may color dots) by the presidential winner, opt-in and off by default, with the party letter and the
+  vote margin shown, so a close state doesn't read like a lopsided one.
   Second exception (Chris, Nov 26, 2026): every official's portrait, on every page, is framed in the
   party color with the letter badge in its corner (src/components/Portrait.jsx), and the On the ballot
   seat chart uses the badge colors. The letter is always there, so party never rests on color alone.
@@ -116,6 +119,9 @@ Two goals; every feature should serve at least one. More data sources are not a 
 - Address → district: Geocodio `cd` field (free tier 2,500 lookups/day). Results may be stored.
 - Do not use: ProPublica Congress API (no new keys issued). Prefer the official sources above
   over third-party aggregators.
+- Academic sources (Chris, Dec 2, 2026): when no government source compiles the data (e.g. county presidential
+  returns), a published academic dataset is acceptable (e.g. MIT Election Data and Science Lab), cited by name and
+  version, with links to each state's own certified results.
 
 ## Congress transitions
 - The 120th Congress convenes Jan 3, 2027. Several states redrew districts mid-decade; per the
