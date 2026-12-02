@@ -43,7 +43,7 @@ jobs:
         run: |
           if [ "$DRY_RUN" = "true" ]; then node scripts/ingest/fec.mjs --dry-run --limit 2
           else node scripts/ingest/fec.mjs; fi
-      - name: Candidates for the next election
+      - name: Candidates for the next elections (House 2028; Senate 2028, 2030, 2032)
         if: ${{ !cancelled() }}
         env:
           DRY_RUN: ${{ inputs.dry_run }}
