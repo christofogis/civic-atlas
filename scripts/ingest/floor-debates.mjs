@@ -19,7 +19,7 @@
 //
 //   node scripts/ingest/floor-debates.mjs                       (new votes)
 //   node scripts/ingest/floor-debates.mjs --bills 119-hr-1,119-s-5 --dry-run   (print, write nothing)
-//   options: --congress 119, --limit N, --redo, --votes house-119-1-145,..., --show-members A000001,...
+//   options: --congress 119 (default: the current Congress, and the previous one for its first 45 days), --limit N, --redo, --votes house-119-1-145,..., --show-members A000001,...
 //
 // Speaking-turn index ("Their words and their votes" on member pages): for every passage-type vote
 // (the votes above plus conference reports), every member's turns in the same debate that are on the
@@ -29,6 +29,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { getClient, upsertBatches, withRun, fetchAll } from "./lib.mjs";
+import { congressOn } from "../../lib/congress.js";
 import {
   parseMods, htmlToText, blocks, turns, turnText, wordCount, isDebateTitle, citeRe,
   headingNamesMeasure, openingNamesMeasure, controllers, matchController, selectStatements, rollMarker, isPassageQuestion,
@@ -40,7 +41,10 @@ const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
 const DRY = args.includes("--dry-run");
 const REDO = args.includes("--redo");
 const EXPLAIN = args.includes("--explain");
-const CONGRESS = Number(arg("--congress") ?? 119);
+// Default: the Congress in session, plus the one before it for its first READ_BACK_DAYS (votes
+// from the last days of a Congress wait for their Record issues into the next one).
+const CONGRESS_ARG = arg("--congress");
+let CONGRESSES = [];   // set when the job runs (congressesToRead)
 const LIMIT = arg("--limit") ? parseInt(arg("--limit"), 10) : Infinity;
 const BILLS = arg("--bills")?.split(",").map((s) => s.trim()).filter(Boolean);
 const VOTES = arg("--votes")?.split(",").map((s) => s.trim()).filter(Boolean);
@@ -66,6 +70,25 @@ const STATE_NAMES = {
 export const easternDay = (ts) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ts));
 export const addDays = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 export const textHash = (s) => createHash("sha256").update(String(s), "utf8").digest("hex");
+
+// A Congress's first day (Jan 3 of its first year; 20th Amendment).
+export const congressStart = (c) => `${1787 + 2 * Number(c)}-01-03`;
+export const READ_BACK_DAYS = 45;
+export function congressesToRead(now = new Date(), explicit) {
+  if (explicit != null) return [Number(explicit)];
+  const cur = congressOn(now);
+  const day = easternDay(now);
+  return day < addDays(congressStart(cur), READ_BACK_DAYS) ? [cur - 1, cur] : [cur];
+}
+// The first Record day read for a vote's debate: `span` days before the vote, or the day after an
+// earlier vote on the measure in the same chamber, and never before the measure's Congress began
+// (a new Congress's H.R. 1 is a different bill; the Record before Jan 3 belongs to the last one).
+export function windowStart(voteDay, span, prevDay, congress) {
+  let start = addDays(voteDay, -span);
+  if (prevDay && addDays(prevDay, 1) > start) start = addDays(prevDay, 1);
+  const first = congressStart(congress);
+  return start < first ? first : start;
+}
 
 // ---- fetching, with a disk cache (a run reads the same Record days for many votes) ----
 mkdirSync(CACHE, { recursive: true });
@@ -139,8 +162,7 @@ export async function debateFor(v, bill, prevDay) {
     notes.push(`roll call not found in the Record; read through ${endDay}`);
   }
   const span = v.chamber === "house" ? HOUSE_DAYS : SENATE_DAYS;
-  let startDay = addDays(voteDay, -span);
-  if (prevDay && addDays(prevDay, 1) > startDay) startDay = addDays(prevDay, 1);
+  const startDay = windowStart(voteDay, span, prevDay, bill.congress);
 
   // Candidate granules, oldest first.
   const cands = [];
@@ -203,7 +225,7 @@ async function pagedVotes(db) {
   const rows = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db.from("votes").select("vote_id,chamber,congress,session,roll_number,voted_at,question,bill_congress,bill_type,bill_number")
-      .eq("congress", CONGRESS).in("bill_type", TYPES).order("voted_at").range(from, from + 999);
+      .in("congress", CONGRESSES).in("bill_type", TYPES).order("voted_at").order("vote_id").range(from, from + 999);
     if (error) throw new Error(`read votes: ${error.message}`);
     rows.push(...data);
     if (data.length < 1000) return rows;
@@ -260,6 +282,7 @@ export function previousDays(votes) {
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
+  CONGRESSES = congressesToRead(new Date(), CONGRESS_ARG);
   const db = getClient({ readOnly: DRY });
   const work = async () => {
     // Statements (bill pages): passage votes as before. Turn index (member pages): passage-type
@@ -276,7 +299,8 @@ if (isMain) {
       pick = (list) => before(list).filter((v) => want.has(`${v.bill_congress}|${v.bill_type}|${v.bill_number}`));
     }
     if (VOTES) { const before = pick; pick = (list) => before(list).filter((v) => VOTES.includes(v.vote_id)); }
-    const { data: done, error: de } = await db.from("floor_debates").select("vote_id,status");
+    // Paged: two Congresses together pass PostgREST's 1,000-row page.
+    const { data: done, error: de } = await fetchAll(db, "floor_debates", "vote_id,status").then((data) => ({ data }), (error) => ({ error }));
     if (de && !DRY) throw new Error(`read floor_debates: ${de.message}`);
     const status = new Map((done ?? []).map((r) => [r.vote_id, r.status]));
     // The turn index has its own progress table; until its migration is applied, a write run keeps
@@ -289,7 +313,7 @@ if (isMain) {
     const stmtTodo = new Set(pick(all).filter((v) => REDO || !finished(status.get(v.vote_id))).map((v) => v.vote_id));
     const turnTodo = new Set(turnsReady || DRY ? pick(wide).filter((v) => REDO || !finished(turnStatus.get(v.vote_id))).map((v) => v.vote_id) : []);
     const todo = wide.filter((v) => stmtTodo.has(v.vote_id) || turnTodo.has(v.vote_id)).slice(0, LIMIT);
-    console.log(`${all.length} passage votes (${wide.length} with conference reports) in the ${CONGRESS}th Congress; ${todo.length} to read (${[...stmtTodo].filter((id) => todo.some((v) => v.vote_id === id)).length} for statements, ${[...turnTodo].filter((id) => todo.some((v) => v.vote_id === id)).length} for the turn index)`);
+    console.log(`${all.length} passage votes (${wide.length} with conference reports) in Congress ${CONGRESSES.join(" and ")}; ${todo.length} to read (${[...stmtTodo].filter((id) => todo.some((v) => v.vote_id === id)).length} for statements, ${[...turnTodo].filter((id) => todo.some((v) => v.vote_id === id)).length} for the turn index)`);
 
     const keys = [...new Set(todo.map((v) => `${v.bill_congress}|${v.bill_type}|${v.bill_number}`))];
     const bills = new Map();

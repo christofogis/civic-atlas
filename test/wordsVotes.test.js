@@ -174,3 +174,23 @@ test("index: a turn ends at a misprinted 'Mr. NAME:' paragraph or the cloture-mo
   const real = item({ ...T("D", "B001296", 150), paras: [`Mr. Speaker, ${words(150)}.`, `Mr. Speaker, ${words(10)}.`] });
   assert.equal(speakingTurns([real])[0].turn.paras.length, 2);         // ordinary paragraphs stay
 });
+
+test("which Congresses a run reads: the current one, plus the previous for its first 45 days; --congress wins", async () => {
+  const { congressesToRead, congressStart } = await import("../scripts/ingest/floor-debates.mjs");
+  assert.equal(congressStart(120), "2027-01-03");
+  assert.deepEqual(congressesToRead(new Date("2026-12-01T17:00:00Z")), [119]);
+  assert.deepEqual(congressesToRead(new Date("2027-01-02T17:00:00Z")), [119]);          // Jan 2 is still the 119th
+  assert.deepEqual(congressesToRead(new Date("2027-01-03T17:00:00Z")), [119, 120]);
+  assert.deepEqual(congressesToRead(new Date("2027-02-16T17:00:00Z")), [119, 120]);
+  assert.deepEqual(congressesToRead(new Date("2027-02-17T17:00:00Z")), [120]);
+  assert.deepEqual(congressesToRead(new Date("2027-01-10T17:00:00Z"), "119"), [119]);
+});
+
+test("debate window: span or the day after an earlier vote, never before the bill's Congress began", async () => {
+  const { windowStart } = await import("../scripts/ingest/floor-debates.mjs");
+  assert.equal(windowStart("2025-07-01", 30, null, 119), "2025-06-01");
+  assert.equal(windowStart("2025-07-01", 30, "2025-06-20", 119), "2025-06-21");
+  assert.equal(windowStart("2027-01-10", 30, null, 120), "2027-01-03");                // not into the 119th's Record
+  assert.equal(windowStart("2027-01-10", 14, null, 120), "2027-01-03");
+  assert.equal(windowStart("2027-01-02", 30, null, 119), "2026-12-03");                // the 119th's last days read as before
+});
