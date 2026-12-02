@@ -224,7 +224,14 @@ def main(years):
     doc["note"] = "Built by scripts/data/presidential.py. Margin: points between the two leading candidates, statewide."
     with open(path, "w") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    for year, data in counties(years).items():
+    # County returns are kept apart: if the dataset can't be read, the state results above are still written
+    # and any county files already built are kept.
+    try:
+        built = counties(years)
+    except SystemExit as e:
+        print(f"County returns not built: {e}")
+        return
+    for year, data in built.items():
         with open(os.path.join(OUT, f"counties-{year}.json"), "w") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
 
