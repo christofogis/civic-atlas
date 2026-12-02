@@ -30,10 +30,19 @@ export function comparedSideNote(party, memberParty, lang = "en") {
     : `Compared with the ${en} side, the party this member caucuses with or, if none is recorded, voted with more often.`;
 }
 
-// The at-a-glance link text, in step with the "95%" it sits under: the share is 100 minus that rounded figure.
+// A share as a whole percent, with one decimal only where rounding would show 0% or 100% though the
+// count isn't zero or all ("99.8%", not "100%" beside 2 votes that differed).
+export function shareText(n, d) {
+  const whole = Math.round((100 * n) / d);
+  if ((whole === 100 && n < d) || (whole === 0 && n > 0)) return `${(Math.round((1000 * n) / d) / 10).toFixed(1)}%`;
+  return `${whole}%`;
+}
+
+// The at-a-glance link text, in step with the "95%" it sits under: the share is 100 minus that figure.
 export function seeDifferedText(withParty, total, lang = "en") {
   const n = total - withParty;
-  const share = `${100 - Math.round((100 * withParty) / total)}%`;
+  const shown = parseFloat(shareText(withParty, total));
+  const share = `${Math.round((100 - shown) * 10) / 10}%`;
   return lang === "es"
     ? `Ver el ${share} restante: ${n.toLocaleString()} ${n === 1 ? "votación" : "votaciones"} en que votó distinto`
     : `See the other ${share}: ${n.toLocaleString()} ${n === 1 ? "vote" : "votes"} that differed`;

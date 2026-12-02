@@ -4,13 +4,13 @@ import { tr } from "../lib/lang.js";
 import SectionCard, { Stat, Stats } from "./SectionCard.jsx";
 import { Link } from "react-router-dom";
 import { memberVotesPath } from "../lib/paths.js";
-import { seeDifferedText } from "../lib/partySplit.js";
+import { seeDifferedText, shareText } from "../lib/partySplit.js";
 import { useStaticJson } from "../lib/useStaticJson.js";
 import { serviceDays, yearsMonths } from "../../lib/memberMedians.js";
 import { pickCampaign, campaignFigures } from "../../lib/moneyCompare.js";
 
 const MIN_SPLIT_VOTES = 20;
-const pct = (n, d) => `${Math.round((100 * n) / d)}%`;
+const pct = shareText;
 const rate = (x) => `${Math.round(100 * x)}%`;
 const share = (x) => (x == null ? "—" : x > 0 && x < 0.005 ? tr("under 1%", "menos de 1%") : rate(x));
 const count = (x) => (x == null ? "—" : (Math.round(x * 10) / 10).toLocaleString());
@@ -18,6 +18,11 @@ const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/
 const span = (d) => {
   const { years: y, months: m } = yearsMonths(d);
   return tr(`${y} yr ${m} mo`, `${y} a ${m} m`);
+};
+// The same, for a tile: the numbers large, the units small.
+const spanTile = (d) => {
+  const { years: y, months: m } = yearsMonths(d);
+  return <>{y}<small>{tr(" yr ", " a ")}</small>{m}<small>{tr(" mo", " m")}</small></>;
 };
 const spanLong = (d) => {
   const { years: y, months: m } = yearsMonths(d);
@@ -43,7 +48,7 @@ export default function AtAGlance({ terms, chamber, voteStats, medians, billStat
   if (first) {
     const d = serviceDays(terms, today());
     const svc = mm?.serving?.[chamber]?.service_days;
-    tiles.push(<Stat key="time" n={span(d)} label={<>{tr("in Congress", "en el Congreso")}<span className="visually-hidden"> ({spanLong(d)})</span></>} note={vs(svc != null ? span(svc) : null)} />);
+    tiles.push(<Stat key="time" n={spanTile(d)} label={<>{tr("in Congress", "en el Congreso")}<span className="visually-hidden"> ({spanLong(d)})</span></>} note={vs(svc != null ? span(svc) : null)} />);
     const here = terms.filter((t) => t.chamber === chamber);
     const since = here.length ? here.reduce((a, t) => (t.start_date < a ? t.start_date : a), here[0].start_date) : null;
     after.push(<li key="took">{tr("Took office", "Asumió el cargo")} <strong>{date(first)}</strong></li>);
@@ -87,9 +92,7 @@ export default function AtAGlance({ terms, chamber, voteStats, medians, billStat
   }
 
   tiles.push(<Stat key="trades" n={(tradeSummary?.trades ?? 0).toLocaleString()}
-    label={tradeSummary
-      ? <>{tr("stock transactions reported since 2025, in ", "transacciones de acciones informadas desde 2025, en ")}<Explain id="ptr">{tr(`${tradeSummary.filings} report${tradeSummary.filings === 1 ? "" : "s"}`, `${tradeSummary.filings} informe${tradeSummary.filings === 1 ? "" : "s"}`)}</Explain></>
-      : <>{tr("stock transactions reported since 2025 (no ", "transacciones de acciones informadas desde 2025 (no hay ")}<Explain id="ptr">{tr("reports", "informes")}</Explain>{tr(" on file)", " registrados)")}</>}
+    label={<>{tr("stock transactions ", "transacciones de acciones ")}<Explain id="ptr">{tr("reported", "informadas")}</Explain>{tr(" since 2025", " desde 2025")}{tradeSummary && tr(`, in ${tradeSummary.filings} report${tradeSummary.filings === 1 ? "" : "s"}`, `, en ${tradeSummary.filings} informe${tradeSummary.filings === 1 ? "" : "s"}`)}</>}
     note={vs(mm?.serving?.[chamber] ? count(mm.serving[chamber].trades_since_2025) : null)} />);
 
   return (
