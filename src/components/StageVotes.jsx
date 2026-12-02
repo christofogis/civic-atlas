@@ -43,12 +43,12 @@ function MemberSearch({ onPick }) {
   );
 }
 
-export default function StageVotes({ votes }) {
-  const [mine, setMine] = useState([]);       // the visitor's remembered representatives
+// The parts below are exported so the "for a chosen member" column can move into another roll-call
+// table as is: useChosenMember() (the visitor's remembered representatives, the first preselected),
+// useMemberPositions(member, voteIds), <MemberPicker>, <PositionCell> and <PositionNote>.
+export function useChosenMember() {
+  const [mine, setMine] = useState([]);
   const [member, setMember] = useState(null);
-  const [positions, setPositions] = useState({ id: null, rows: [], status: "idle" });
-  const ids = (votes ?? []).map((v) => v.vote_id);
-
   useEffect(() => {
     const remembered = [...myRepresentatives()];
     if (!remembered.length) return;
@@ -62,27 +62,28 @@ export default function StageVotes({ votes }) {
       });
     return () => { live = false; };
   }, []);
+  return { mine, member, setMember };
+}
 
-  const key = ids.join(",");
+// One member's recorded positions on the given roll calls: {ready, error, byVote: Map(vote_id -> position)}.
+export function useMemberPositions(member, voteIds) {
+  const [st, setSt] = useState({ id: null, rows: [], status: "idle" });
+  const key = (voteIds ?? []).join(",");
   useEffect(() => {
-    if (!member || !ids.length) return;
+    if (!member || !voteIds?.length) return;
     let live = true;
-    setPositions({ id: member.bioguide_id, rows: [], status: "loading" });
-    db.from("member_votes").select("vote_id,position").eq("bioguide_id", member.bioguide_id).in("vote_id", ids)
-      .then(({ data, error }) => live && setPositions({ id: member.bioguide_id, rows: data ?? [], status: error ? "error" : "done" }));
+    setSt({ id: member.bioguide_id, rows: [], status: "loading" });
+    db.from("member_votes").select("vote_id,position").eq("bioguide_id", member.bioguide_id).in("vote_id", voteIds)
+      .then(({ data, error }) => live && setSt({ id: member.bioguide_id, rows: data ?? [], status: error ? "error" : "done" }));
     return () => { live = false; };
   }, [member?.bioguide_id, key]);
+  const ready = !!member && st.id === member.bioguide_id && st.status === "done";
+  return { ready, error: st.status === "error", rows: ready ? st.rows : [] };
+}
 
-  if (!ids.length) return null;
-  const showPos = member && positions.id === member.bioguide_id && positions.status === "done";
-  const rows = stageRows(votes, showPos ? positions.rows : []);
+export function MemberPicker({ mine, member, setMember }) {
   return (
-    <section className="section stage-votes" aria-labelledby="stage-votes">
-      <h3 id="stage-votes">{tr("How members voted at each stage", "Cómo votaron los miembros en cada etapa")}</h3>
-      <p className="fine">
-        {tr("Every recorded floor vote on this bill, in the order taken, with the question and result as the House Clerk and Senate recorded them. Floor roll calls only: committee votes and votes taken by voice have no member-by-member roll-call record here.",
-          "Cada votación registrada en el pleno sobre este proyecto, en el orden en que se hizo, con el asunto y el resultado tal como los registraron el Secretario de la Cámara y el Senado. Solo votaciones nominales en el pleno: las votaciones en comités y las votaciones a viva voz no tienen aquí un registro miembro por miembro.")}
-      </p>
+    <>
       <div className="stage-pick">
         {mine.length > 0 && (
           <div className="toggle" role="group" aria-label={tr("Your representatives", "Sus representantes")}>
@@ -95,6 +96,43 @@ export default function StageVotes({ votes }) {
         <MemberSearch onPick={setMember} />
       </div>
       {member && <p className="stage-who">{tr("Positions shown", "Votos mostrados")}: {who(member)}</p>}
+    </>
+  );
+}
+
+// A table cell with the member's position on one roll call (v carries question and chamber).
+export function PositionCell({ v, member, ready, position }) {
+  return (
+    <td data-label={`${member.name}:`}>
+      {!ready ? "…" : position ? <Position v={v} position={position} /> : <span title={tr("No recorded position", "Sin voto registrado")}>—</span>}
+    </td>
+  );
+}
+
+export function PositionNote({ show, error }) {
+  return (
+    <>
+      {show && <p className="fine">{tr("— No recorded position for this member on that roll call: it was taken in the other chamber or outside their time in office, or it was a vote delegates can't cast.",
+        "— Este miembro no tiene un voto registrado en esa votación: se hizo en la otra cámara o fuera de su tiempo en el cargo, o era una votación en la que los delegados no pueden votar.")}</p>}
+      {error && <p className="notice">{tr("Couldn't load this member's positions.", "No se pudieron cargar los votos de este miembro.")}</p>}
+    </>
+  );
+}
+
+export default function StageVotes({ votes }) {
+  const { mine, member, setMember } = useChosenMember();
+  const ids = (votes ?? []).map((v) => v.vote_id);
+  const pos = useMemberPositions(member, ids);
+  if (!ids.length) return null;
+  const rows = stageRows(votes, pos.rows);
+  return (
+    <section className="section stage-votes" aria-labelledby="stage-votes">
+      <h3 id="stage-votes">{tr("How members voted at each stage", "Cómo votaron los miembros en cada etapa")}</h3>
+      <p className="fine">
+        {tr("Every recorded floor vote on this bill, in the order taken, with the question and result as the House Clerk and Senate recorded them. Floor roll calls only: committee votes and votes taken by voice have no member-by-member roll-call record here.",
+          "Cada votación registrada en el pleno sobre este proyecto, en el orden en que se hizo, con el asunto y el resultado tal como los registraron el Secretario de la Cámara y el Senado. Solo votaciones nominales en el pleno: las votaciones en comités y las votaciones a viva voz no tienen aquí un registro miembro por miembro.")}
+      </p>
+      <MemberPicker mine={mine} member={member} setMember={setMember} />
       <table className="vote-table stage-table">
         <thead>
           <tr>
@@ -109,20 +147,12 @@ export default function StageVotes({ votes }) {
               <td>{chamberName(v.chamber)}</td>
               <td className="vt-q"><a href={voteUrl(v.source_url)} lang="en">{v.question}</a></td>
               <td data-label={tr("Result:", "Resultado:")}><span lang="en">{v.result}</span></td>
-              {member && (
-                <td data-label={`${member.name}:`}>
-                  {!showPos ? "…" : v.position ? <Position v={v} position={v.position} /> : <span title={tr("No recorded position", "Sin voto registrado")}>—</span>}
-                </td>
-              )}
+              {member && <PositionCell v={v} member={member} ready={pos.ready} position={v.position} />}
             </tr>
           ))}
         </tbody>
       </table>
-      {member && showPos && rows.some((v) => !v.position) && (
-        <p className="fine">{tr("— No recorded position for this member on that roll call: it was taken in the other chamber or outside their time in office, or it was a vote delegates can't cast.",
-          "— Este miembro no tiene un voto registrado en esa votación: se hizo en la otra cámara o fuera de su tiempo en el cargo, o era una votación en la que los delegados no pueden votar.")}</p>
-      )}
-      {positions.status === "error" && <p className="notice">{tr("Couldn't load this member's positions.", "No se pudieron cargar los votos de este miembro.")}</p>}
+      <PositionNote show={member && pos.ready && rows.some((v) => !v.position)} error={pos.error} />
     </section>
   );
 }
