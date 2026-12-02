@@ -599,6 +599,18 @@ export default function Methods() {
         the member returned, because districts can be redrawn between Congresses. The site doesn't say anyone lost:
         a holder may not have run. Missing portraits show a plain grey silhouette.
         Candidates who have filed are on the 2028 candidates page.
+        Who has filed: each seat's page lists everyone the FEC shows as an active candidate for that seat's next
+        election. The weekly job loads the House for the next election (2028) and the Senate for the next three (2028,
+        2030, 2032), so every seat is covered. For each filer it keeps the name and party as filed, the FEC's
+        incumbent/challenger/open-seat status, "has raised funds" as the FEC records it, the date the FEC first received
+        a filing from that candidate ("With the FEC since"), and receipts for the two years ending in the election year
+        once reports exist. That date belongs to the candidate's FEC ID, so it can be earlier than the current race
+        if the person filed for an earlier election. Names are shown in reading order ("Adam Schiff"); the FEC's form
+        ("SCHIFF, ADAM") is in the link's title. The list is sorted the same way for every seat: incumbent first,
+        then earliest first filing, then name. A candidate must register with the FEC within 15 days of raising or
+        spending more than $5,000 (<a href="https://www.fec.gov/help-candidates-and-committees/filing-reports/registering-candidate/">FEC</a>).
+        Registering with the FEC is not qualifying for the ballot: each state sets its own filing deadline, linked from
+        each seat's page. New filers appear after the weekly update, and the page shows the date of the last one.
       </p>
 
       <h2 id="first-time-voter">First time voting?</h2>

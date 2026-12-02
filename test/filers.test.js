@@ -76,3 +76,22 @@ test("loadFilers: reads the right race and reports the last run date", async () 
   const race = calls.find((c) => c.table === "candidates").eq;
   assert.deepEqual(race, [["election_year", 2030], ["office", "S"], ["state", "CA"]]);
 });
+
+import { displayName } from "../lib/filers.js";
+test("displayName: reading order, suffixes, titles, particles", () => {
+  const cases = {
+    "SCHIFF, ADAM": "Adam Schiff",
+    "PADILLA, ALEX": "Alex Padilla",
+    "SMITH, JOHN JR.": "John Smith Jr.",
+    "SMITH JR., JOHN": "John Smith Jr.",
+    "JONES, ROBERT III": "Robert Jones III",
+    "DE LA CRUZ, MARIA": "Maria De La Cruz",
+    "MCDONALD, ANN": "Ann McDonald",
+    "O'BRIEN, PAT": "Pat O'Brien",
+    "LIEW, SARAH SUN DR.": "Dr. Sarah Sun Liew",
+    "DOROTHY, DOMINICK J": "Dominick J Dorothy",
+    "GARCIA-LOPEZ, ANA": "Ana Garcia-Lopez",
+    "CHER": "Cher",
+  };
+  for (const [k, v] of Object.entries(cases)) assert.equal(displayName(k), v, k);
+});

@@ -55,9 +55,9 @@ function Filed({ seat, year: _year }) {
           <ul className="plain">
             {rows.map((r) => (
               <li key={r.id}>
-                <a href={r.url}>{r.name}</a> <span className={letterClass[r.letter] ?? "party"}>{r.letter === "other" ? "–" : r.letter}</span>
+                <a href={r.url} title={r.nameAsFiled}>{r.name}</a> <span className={letterClass[r.letter] ?? "party"}>{r.letter === "other" ? "–" : r.letter}</span>
                 {r.status && <> · {statusText[r.status] ?? r.status}</>}
-                {r.firstFiled && <> · {tr("first filed", "primera inscripción")} {date(r.firstFiled)}</>}
+                {r.firstFiled && <> · {tr("With the FEC since", "Con la FEC desde")} {date(r.firstFiled)}</>}
                 {" · "}{r.hasRaised === null ? tr("money raised: not reported", "fondos recaudados: sin datos") : r.hasRaised ? tr("has reported raising money", "ha informado recaudar fondos") : tr("has not reported raising money", "no ha informado recaudar fondos")}
                 {r.receipts != null && <> ({tr("receipts", "ingresos")} ${Number(r.receipts).toLocaleString("en-US", { maximumFractionDigits: 0 })})</>}
               </li>
