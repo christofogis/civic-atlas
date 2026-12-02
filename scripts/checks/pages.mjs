@@ -52,6 +52,8 @@ export const PAGES = [
   ["/map?state=CA&district=12", ["About the district", "Median household income", "Oakland", "Alameda County"]],
   ["/map?state=NY&district=12&lang=es", ["Sobre el distrito", "Parte de New York"]],
   ["/story", ["Look up a news story", "Article text"]],
+  ["/electoral-college", ["The Electoral College", "People per electoral vote", "How it works", "Wyoming", "National average"]],
+  ["/electoral-college?view=sized&shade=people&lang=es", ["El Colegio Electoral", "Personas por voto electoral", "Cómo funciona"]],
   ["/topics", ["Topics", "Health"]],
   ["/elections?state=CA", ["who has filed", "Senate"]],
   ["/topic/health", ["Became law", "Recent roll-call votes"]],
