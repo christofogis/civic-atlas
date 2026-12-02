@@ -87,3 +87,33 @@ export function peopleLabels(fmt = (n) => n.toLocaleString("en-US"), words = { u
   const b = PEOPLE_BREAKS;
   return [`${words.under} ${fmt(b[0])}`, ...b.slice(0, -1).map((x, i) => `${fmt(x)}–${fmt(b[i + 1])}`), `${fmt(b[b.length - 1])} ${words.more}`];
 }
+
+// Years whose electoral votes fit today's tiles: every state's electoral votes that year equal its allocation
+// now. Other years (2016 and 2020 used the 2010 Census allocation) are offered on the geographic map only.
+export function sizedYears(pres, states) {
+  if (!pres?.years) return [];
+  const now = Object.fromEntries(states.map((s) => [s.st, s.electoral_votes]));
+  return Object.keys(pres.years).map(Number).filter((y) => Object.entries(pres.years[y].states)
+    .every(([st, s]) => Object.values(s.ev).reduce((a, b) => a + b, 0) === now[st])).sort((a, b) => b - a);
+}
+
+// Maine and Nebraska give one elector to the winner of each congressional district. Those electors' tiles
+// are the state's tiles nearest each district: Maine's 2nd (north) is the top tile and its 1st (south) the
+// bottom one; Nebraska's 2nd (Omaha) is the easternmost, its 3rd (west) the westernmost, its 1st the next
+// easternmost. The rest are the two statewide (at-large) electors. Returns Map(tile -> district).
+const PLACE = {
+  ME: { 2: (a, b) => a.row - b.row || a.col - b.col, 1: (a, b) => b.row - a.row || a.col - b.col },
+  NE: { 2: (a, b) => b.col - a.col || a.row - b.row, 3: (a, b) => a.col - b.col || a.row - b.row, 1: (a, b) => b.col - a.col || a.row - b.row },
+};
+export function districtTiles(st, tiles, districts) {
+  const out = new Map();
+  if (!districts?.length || !PLACE[st]) return out;
+  const left = [...tiles];
+  for (const cd of Object.keys(PLACE[st]).map(Number).sort((a, b) => (st === "NE" ? [2, 3, 1].indexOf(a) - [2, 3, 1].indexOf(b) : b - a))) {
+    const d = districts.find((x) => x.cd === cd);
+    if (!d) continue;
+    left.sort(PLACE[st][cd]);
+    out.set(left.shift(), d);
+  }
+  return out;
+}

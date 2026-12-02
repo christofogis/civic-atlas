@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { tr } from "../lib/lang.js";
+import { districtTiles } from "../lib/electoral.js";
 
 // Electoral College map (/electoral-college), drawn as SVG from files built by scripts/maps/electoral.mjs:
 // - "geo": state outlines (public/maps/electoral-geo.json), each labeled with its electoral votes; states
@@ -75,7 +76,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
   const cls = (st) => `ec-state ${look(st).cls}${st === selected ? " ec-selected" : ""}`;
   // Two lines: state and electoral votes; with results shading, "TX 40" and the margin ("R+14").
   // On the sized map the tile count already shows the electoral votes, so results labels are "TX" and "R+14".
-  const lines = (st) => { const sub = look(st).sub; const ev = byState[st].electoral_votes; return sub ? [isGeo ? `${st} ${ev}` : st, sub] : [st, String(ev)]; };
+  const lines = (st) => { const { sub, ev: evThen } = look(st); const ev = evThen ?? byState[st].electoral_votes; return sub ? [isGeo ? `${st} ${ev}` : st, sub] : [st, String(ev)]; };
   const common = (st) => ({
     ref: (el) => (el ? refs.current.set(st, el) : refs.current.delete(st)),
     className: cls(st), role: "button", tabIndex: st === active ? 0 : -1, "aria-label": label(st), "aria-pressed": st === selected,
@@ -99,7 +100,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
                 <>
                   <line className="ec-leader" x1={s.label[0]} y1={s.label[1]} x2={s.callout[0] - 6} y2={s.callout[1] - 4} />
                   <circle className="ec-dot" cx={s.label[0]} cy={s.label[1]} r="2.2" />
-                  <text className="ec-callout" x={s.callout[0]} y={s.callout[1]}><tspan className="ec-st">{st}</tspan> <tspan className="ec-n">{ev}{look(st).sub ? ` ${look(st).sub}` : ""}</tspan></text>
+                  <text className="ec-callout" x={s.callout[0]} y={s.callout[1]}><tspan className="ec-st">{st}</tspan> <tspan className="ec-n">{look(st).ev ?? ev}{look(st).sub ? ` ${look(st).sub}` : ""}</tspan></text>
                 </>
               ) : (
                 <text className="ec-label" x={s.label[0]} y={s.label[1]}>
@@ -124,18 +125,15 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
       aria-label={tr(`Map with one same-size hexagon per electoral vote, 538 in all, grouped by state. ${aria}`, `Mapa con un hexágono del mismo tamaño por cada voto electoral, 538 en total, agrupados por estado. ${aria}`)}>
       {states.map((st) => {
         const [x, y] = sized.labels[st];
-        const { split } = look(st);
-        // Maine and Nebraska: electors won in a district are drawn on the state's northernmost (Maine) or
-        // easternmost (Nebraska) tiles, in the district winner's color with its letter.
         const own = sized.byStTiles[st];
-        const order = split ? [...own].sort((a, b) => (st === "ME" ? a.row - b.row || a.col - b.col : b.col - a.col || a.row - b.row)) : [];
-        const district = new Set(order.slice(0, split?.n ?? 0));
+        const district = districtTiles(st, own, look(st).districts);
+        const small = own.length <= 4;
         return (
           <g key={st} {...common(st)}>
             <title>{label(st)}</title>
-            {own.map((t, i) => <path key={i} className={`ec-shape ec-hex${district.has(t) ? ` ec-district ${split.cls}` : ""}`} d={t.d} />)}
-            {[...district].map((t, i) => <text key={`d${i}`} className={`ec-district-letter ${split.cls}`} x={t.x} y={t.y + 3.2}>{split.party}</text>)}
-            <text className="ec-label" x={x} y={y}>
+            {own.map((t, i) => <path key={i} className={`ec-shape ec-hex${district.has(t) ? ` ec-district ${district.get(t).cls}` : ""}`} d={t.d} />)}
+            {[...district].map(([t, d]) => <text key={`d${d.cd}`} className={`ec-district-letter ${d.cls}`} x={t.x} y={t.y + 3}>{d.party}</text>)}
+            <text className={`ec-label${small ? " ec-small" : ""}`} x={x} y={y}>
               <tspan className="ec-st" x={x} dy="-0.15em">{lines(st)[0]}</tspan>
               <tspan className="ec-n" x={x} dy="1.05em">{lines(st)[1]}</tspan>
             </text>

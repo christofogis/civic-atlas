@@ -786,7 +786,29 @@ export default function Methods() {
         Alaska and Hawaii apart at the lower left. It is made by the same program as the equal-population House map
         (scripts/maps/electoral.mjs, using scripts/maps/tiles.mjs), with the District of Columbia placed between Maryland
         and Virginia; it is approximate, and neighbors on the tiles are not always neighbors on the ground. Neither map
-        uses party colors. The optional shading uses one green scale in six steps of 100,000 people per electoral vote.
+        uses party colors unless you choose presidential results (below). "People per electoral vote" shading uses one
+        green scale in six steps of 100,000 people per electoral vote.
+      </p>
+      <p>
+        <strong>Presidential results.</strong> Off by default. When chosen, each state is shaded by the candidate who won
+        its popular vote, with the party letter and the margin between the two leading candidates printed on it
+        ("R+14": the leader's share minus the runner-up's share of all votes cast for President in the state, in
+        percentage points). Color steps are under 5, 5 to 10, 10 to 20, and 20 or more points, lighter for closer results,
+        in the same blue and red as the party badges. Results come from the official compilations of certified results:
+        the FEC's <a href="https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/">Federal Elections</a>{" "}
+        publications (2016, 2020) and, until the FEC posts 2024, the House Clerk's{" "}
+        <a href="https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf">Statistics of the Presidential and Congressional Election of 2024</a>.
+        Maine and Nebraska give one elector to the winner of each congressional district; on the map sized by electoral
+        votes those tiles show the district's own winner and margin from the state's certified results where we have them
+        (a state whose district results we haven't loaded shows its statewide result, with the split in electoral votes
+        on its label). The 2016 and 2020 elections used the 2010 Census allocation, so the sized map, whose tiles follow
+        today's allocation, offers only 2024; earlier years are on the geographic map.
+      </p>
+      <p>
+        <strong>County map (coming).</strong> A map with one circle per county, its area in proportion to the ballots cast
+        there, will use the MIT Election Data and Science Lab's County Presidential Election Returns 2000-2024 (Harvard
+        Dataverse, doi:10.7910/DVN/VOQCHQ, CC0), cited by version, with links to each state's certified results, because no
+        government source compiles county results nationwide.
       </p>
       <p>
         <strong>How it works.</strong> The short explanation links each point to the Constitution (Article II, Section 1;

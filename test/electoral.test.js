@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildTiles, buildGeo, CALLOUTS } from "../scripts/maps/electoral.mjs";
 import { holes, neighbors } from "../scripts/maps/tiles.mjs";
-import { readParams, writeParams, nationalAverage, electoralRows, ratioText, sortRows, peopleClass, peopleLabels, PEOPLE_BREAKS, marginStep, marginText, marginLabels, resultClass, dotRadius } from "../src/lib/electoral.js";
+import { readParams, writeParams, nationalAverage, electoralRows, ratioText, sortRows, peopleClass, peopleLabels, PEOPLE_BREAKS, marginStep, marginText, marginLabels, resultClass, dotRadius, sizedYears, districtTiles } from "../src/lib/electoral.js";
 
 const data = JSON.parse(readFileSync("public/data/electoral.json", "utf8"));
 const tiles = JSON.parse(readFileSync("public/maps/electoral-tiles.json", "utf8"));
@@ -203,4 +203,36 @@ test("presidential results by state: official totals and Maine/Nebraska district
     assert.equal(s.winner, s.R > s.D ? "R" : "D");
     assert.equal(s.margin, Math.round(Math.abs(s.R - s.D) / s.total * 1000) / 10);
   }
+});
+
+test("the sized map offers only years whose electoral votes fit today's tiles", () => {
+  const pres = JSON.parse(readFileSync("public/data/presidential/states.json", "utf8"));
+  assert.deepEqual(sizedYears(pres, data.states), [2024]);
+  assert.deepEqual(sizedYears(null, data.states), []);
+});
+
+test("Maine and Nebraska district electors go on the tiles nearest their districts", () => {
+  const ne = tiles.tiles.filter((t) => t.st === "NE");
+  const ds = [1, 2, 3].map((cd) => ({ cd, party: cd === 2 ? "D" : "R" }));
+  const m = districtTiles("NE", ne, ds);
+  assert.equal(m.size, 3);
+  const at = Object.fromEntries([...m].map(([t, d]) => [d.cd, t]));
+  assert.equal(at[2].col, Math.max(...ne.map((t) => t.col)));   // Omaha: easternmost
+  assert.equal(at[3].col, Math.min(...ne.map((t) => t.col)));   // west
+  assert.equal(new Set(Object.values(at)).size, 3);
+  assert.equal(districtTiles("TX", ne, ds).size, 0);
+  const me = tiles.tiles.filter((t) => t.st === "ME");
+  const mm = Object.fromEntries([...districtTiles("ME", me, [{ cd: 1 }, { cd: 2 }])].map(([t, d]) => [d.cd, t]));
+  assert.equal(mm[2].row, Math.min(...me.map((t) => t.row)));   // 2nd district: north
+  assert.equal(mm[1].row, Math.max(...me.map((t) => t.row)));
+});
+
+test("Nebraska's 2024 district results add up to its statewide count", () => {
+  const y = JSON.parse(readFileSync("public/data/presidential/states.json", "utf8")).years["2024"];
+  const ds = y.districts.NE;
+  assert.deepEqual(ds.map((d) => [d.cd, d.winner, d.margin]), [[1, "R", 13], [2, "D", 4.6], [3, "R", 53.6]]);
+  assert.equal(ds.reduce((a, d) => a + d.R, 0), y.states.NE.R);
+  assert.equal(ds.reduce((a, d) => a + d.D, 0), y.states.NE.D);
+  assert.match(y.district_sources[0].url, /^https:\/\/sos\.nebraska\.gov\//);
+  assert.equal(y.districts.ME, undefined);   // maine.gov refuses automated requests; statewide result shown
 });

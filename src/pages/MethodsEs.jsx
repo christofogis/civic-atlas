@@ -833,8 +833,29 @@ export default function MethodsEs() {
         estado, con el país como un solo bloque sin huecos y Alaska y Hawái aparte abajo a la izquierda. Lo hace el mismo
         programa que el mapa de población igual de la Cámara (scripts/maps/electoral.mjs, con scripts/maps/tiles.mjs), con el
         Distrito de Columbia entre Maryland y Virginia; es aproximado, y los vecinos en las casillas no siempre son vecinos en
-        el terreno. Ningún mapa usa colores de partido. El sombreado opcional usa una escala verde de seis escalones de 100,000
-        personas por voto electoral.
+        el terreno. Ningún mapa usa colores de partido salvo que usted elija los resultados presidenciales (abajo). El
+        sombreado de "personas por voto electoral" usa una escala verde de seis escalones de 100,000 personas por voto electoral.
+      </p>
+      <p>
+        <strong>Resultados presidenciales.</strong> Desactivados por defecto. Al elegirlos, cada estado se sombrea según el
+        candidato que ganó su voto popular, con la letra del partido y el margen entre los dos candidatos principales impresos
+        ("R+14": el porcentaje del primero menos el del segundo sobre todos los votos para Presidente en el estado, en puntos).
+        Los escalones son menos de 5, de 5 a 10, de 10 a 20 y 20 puntos o más, más claros cuanto más reñido, en el mismo azul y
+        rojo de las insignias de partido. Los resultados vienen de las recopilaciones oficiales de resultados certificados:
+        las publicaciones <a href="https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/">Federal Elections</a>{" "}
+        de la FEC (2016, 2020) y, hasta que la FEC publique 2024, las{" "}
+        <a href="https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf">estadísticas de la elección de 2024</a> de la Secretaría de la Cámara.
+        Maine y Nebraska dan un elector al ganador de cada distrito del Congreso; en el mapa según los votos electorales esas
+        casillas muestran el ganador y el margen del propio distrito según los resultados certificados del estado cuando los
+        tenemos (un estado cuyos resultados por distrito aún no se han cargado muestra su resultado estatal, con el reparto de
+        votos electorales en su etiqueta). Las elecciones de 2016 y 2020 usaron la asignación del Censo de 2010, así que el mapa
+        según los votos, cuyas casillas siguen la asignación actual, solo ofrece 2024; los años anteriores están en el mapa geográfico.
+      </p>
+      <p>
+        <strong>Mapa por condado (próximamente).</strong> Un mapa con un círculo por condado, con el área proporcional a las
+        boletas emitidas allí, usará los datos County Presidential Election Returns 2000-2024 del MIT Election Data and Science
+        Lab (Harvard Dataverse, doi:10.7910/DVN/VOQCHQ, CC0), citados por versión, con enlaces a los resultados certificados de
+        cada estado, porque ninguna fuente del gobierno recopila resultados por condado en todo el país.
       </p>
       <p>
         <strong>Cómo funciona.</strong> La explicación breve enlaza cada punto con la Constitución (Artículo II, Sección 1;

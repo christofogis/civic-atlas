@@ -18,13 +18,13 @@ const DATA = "public/data/electoral.json";
 const GEO_OUT = "public/maps/electoral-geo.json";
 const TILES_OUT = "public/maps/electoral-tiles.json";
 const MAP_W = 960;                // width of the projected map, in SVG units, before the label column
-const COLUMN = 120;               // room east of the map for the small states' labels
+const COLUMN = 190;               // room east of the map for the small states' labels
 const PAD = 10;
 // States whose shapes are too small for a label inside: their labels sit in the column, in this order
 // (north to south), each joined to its state by a line.
 export const CALLOUTS = ["VT", "NH", "MA", "RI", "CT", "NJ", "DE", "MD", "DC"];
 // Label points nudged by hand (fractions of the map width/height) where the interior point sits awkwardly.
-const NUDGE = { FL: [0.03, 0.03], LA: [-0.012, -0.005], MI: [0.02, 0.05], KY: [0.01, 0.006], CA: [-0.01, 0.01], ID: [0, 0.03], HI: [0.02, 0.012] };
+const NUDGE = { FL: [0.03, 0.03], LA: [-0.012, -0.005], MI: [0.025, 0.03], KY: [0.01, 0.006], CA: [-0.01, 0.01], ID: [0, 0.03], HI: [0.02, 0.012] };
 // DC sits between MD and VA on the seed grid used by tiles.mjs.
 export const SEEDS = { ...SEED, DC: [8.55, 2.75] };
 

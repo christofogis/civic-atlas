@@ -5,7 +5,7 @@ import { locale, tr } from "../lib/lang.js";
 import { stateName } from "../lib/format.js";
 import ElectoralMap from "../components/ElectoralMap.jsx";
 import CountyDots from "../components/CountyDots.jsx";
-import { readParams, writeParams, electoralRows, nationalAverage, ratioText, sortRows, peopleClass, peopleLabels, RESULT_YEARS, marginLabels, marginText, resultClass } from "../lib/electoral.js";
+import { readParams, writeParams, electoralRows, nationalAverage, ratioText, sortRows, peopleClass, peopleLabels, RESULT_YEARS, marginLabels, marginText, resultClass, sizedYears } from "../lib/electoral.js";
 
 // /electoral-college: how many electoral votes each state and DC has for the 2024 and 2028 elections, on a
 // geographic map or a map sized by electoral votes, with people per electoral vote and a short account of
@@ -59,12 +59,17 @@ export default function ElectoralCollege() {
   const select = (st) => { setSelected(st); setParams(urlFor(opts, st), { replace: true, preventScrollReset: true }); };
 
   const perVoteText = (r) => tr(`${num(r.perVote)} people per electoral vote, ${ratioText(r.ratio)}× the national average`, `${num(r.perVote)} personas por voto electoral, ${ratioText(r.ratio)} veces el promedio nacional`);
-  const yearRes = shade === "results" && pres ? pres.years?.[year] : null;
+  // The sized map shows only years whose electoral votes fit today's tiles; others are on the geographic map.
+  const sizedOk = useMemo(() => (pres && data ? sizedYears(pres, data.states) : []), [pres, data]);
+  const yearsHere = view === "sized" ? sizedOk : RESULT_YEARS;
+  const resYear = yearsHere.includes(year) ? year : yearsHere[0];
+  const yearRes = shade === "results" && pres && resYear ? pres.years?.[resYear] : null;
   const evText = (ev) => Object.entries(ev).map(([p, n]) => `${p} ${n}`).join(", ");
   const resultText = (st) => {
     const x = yearRes?.states?.[st];
     if (!x) return "";
-    return tr(`${year}: ${x.winner} won the statewide vote by ${x.margin} points; electoral votes cast: ${evText(x.ev)}.`, `${year}: ${x.winner} ganó el voto estatal por ${x.margin} puntos; votos electorales emitidos: ${evText(x.ev)}.`);
+    const ds = (yearRes.districts?.[st] ?? []).map((d) => tr(`District ${d.cd}: ${marginText(d.winner, d.margin)}`, `Distrito ${d.cd}: ${marginText(d.winner, d.margin)}`)).join("; ");
+    return tr(`${resYear}: ${x.winner} won the statewide vote by ${x.margin} points; electoral votes cast: ${evText(x.ev)}.`, `${resYear}: ${x.winner} ganó el voto estatal por ${x.margin} puntos; votos electorales emitidos: ${evText(x.ev)}.`) + (ds ? ` ${ds}.` : "");
   };
   const label = (st) => {
     const r = byState[st];
@@ -74,9 +79,14 @@ export default function ElectoralCollege() {
     if (shade === "people") return { cls: `ec-s${peopleClass(byState[st]?.perVote)}` };
     const x = yearRes?.states?.[st];
     if (!x) return { cls: "ec-sn" };
-    // Maine and Nebraska: electors won in a district by the statewide runner-up.
+    // Maine and Nebraska: on the sized map, each district elector's tile has its own district's winner and margin.
+    const districts = view === "sized" ? (yearRes.districts?.[st] ?? []).map((d) => ({ cd: d.cd, party: d.winner, cls: resultClass(d.winner, d.margin) })) : [];
+    // A split state without loaded district results keeps its statewide color, with the split on its label.
     const other = Object.entries(x.ev).find(([p, n]) => p !== x.winner && n > 0);
-    return { cls: resultClass(x.winner, x.margin), sub: marginText(x.winner, x.margin), split: other ? { party: other[0], n: other[1], cls: `ec-${other[0].toLowerCase()}2` } : null };
+    const splitNote = other && !districts.length ? ` (${other[0]} ${other[1]})` : "";
+    // Labels give the electoral votes cast that year (2016 and 2020 used the 2010 Census allocation).
+    const ev = Object.values(x.ev).reduce((a, b) => a + b, 0);
+    return { cls: resultClass(x.winner, x.margin), sub: marginText(x.winner, x.margin) + splitNote, districts, ev };
   };
 
   const sortBy = (key) => setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: key === "name" ? "asc" : "desc" }));
@@ -116,9 +126,9 @@ export default function ElectoralCollege() {
             <button key={k} type="button" aria-pressed={shade === k} className={shade === k ? "on" : ""} onClick={() => setOpt({ shade: k })}>{text}</button>
           ))}
         </div>
-        {shade === "results" && <YearPick year={year} onChange={(y) => setOpt({ year: y })} />}
+        {shade === "results" && <YearPick year={resYear} years={yearsHere} onChange={(y) => setOpt({ year: y })} />}
       </div>
-      {shade === "results" && <ResultsLegend pres={pres} year={year} />}
+      {shade === "results" && <ResultsLegend pres={pres} year={resYear} sized={view === "sized"} />}
       {shade === "people" && (
         <div className="fine map-legend">
           <strong className="map-legend-title">{tr("People per electoral vote", "Personas por voto electoral")}</strong>
@@ -206,7 +216,14 @@ export default function ElectoralCollege() {
         )}
       </section>
 
-      <section aria-labelledby="cd-h" className="ec-how">
+      {countyDots[year] === false ? (
+        <section aria-labelledby="cd-h" className="ec-how">
+          <h2 id="cd-h">{tr("Votes, not land: one circle per county", "Votos, no tierra: un círculo por condado")}</h2>
+          <p className="fine">{tr("Coming soon: a map with one circle per county, each sized by the ballots cast there, from the MIT Election Data and Science Lab's county returns and each state's certified results.",
+            "Próximamente: un mapa con un círculo por condado, cada uno según las boletas emitidas allí, con los datos por condado del MIT Election Data and Science Lab y los resultados certificados de cada estado.")}</p>
+        </section>
+      ) : countyDots[year] ? (
+        <section aria-labelledby="cd-h" className="ec-how">
         <h2 id="cd-h">{tr("Votes, not land: one circle per county", "Votos, no tierra: un círculo por condado")}</h2>
         <p className="ec-measure">{tr("Each circle's size reflects the ballots cast for President in that county, not its land area: a circle's area is in proportion to its votes.",
           "El tamaño de cada círculo refleja las boletas emitidas para Presidente en ese condado, no su superficie: el área de cada círculo es proporcional a sus votos.")}</p>
@@ -228,10 +245,9 @@ export default function ElectoralCollege() {
           </div>
         )}
         <div className="ec-wrap">
-          {countyDots[year] === false
-            ? <p className="notice">{tr(`County results for ${year} aren't built yet.`, `Los resultados por condado de ${year} aún no se han generado.`)}</p>
-            : <CountyDots geo={geo} dots={countyDots[year]} color={dots} margin={margin} picked={county?.fips} onPick={setCounty} />}
+          <CountyDots geo={geo} dots={countyDots[year]} color={dots} margin={margin} picked={county?.fips} onPick={setCounty} />
         </div>
+        <CountyPick dots={countyDots[year]} picked={county} onPick={setCounty} />
         <div className="ec-picked" aria-live="polite">
           {county ? (
             <p><strong>{county.name}, {stateName(county.st)}</strong>{": "}
@@ -240,7 +256,7 @@ export default function ElectoralCollege() {
             </p>
           ) : <p className="fine">{tr("Tap a circle for the county's figures.", "Toque un círculo para ver las cifras del condado.")}</p>}
         </div>
-        {countyDots[year] && (
+        {(
           <p className="fine">
             {tr("Source: ", "Fuente: ")}<Src href={countyDots[year].source.url}>{`${countyDots[year].source.publisher}, ${countyDots[year].source.title}`}</Src>
             {tr(`, version ${countyDots[year].source.version} (${countyDots[year].source.doi}, ${countyDots[year].source.license}). Counties placed at the Census Bureau's Gazetteer points. `, `, versión ${countyDots[year].source.version} (${countyDots[year].source.doi}, ${countyDots[year].source.license}). Condados ubicados en los puntos del Gazetteer de la Oficina del Censo. `)}
@@ -249,6 +265,7 @@ export default function ElectoralCollege() {
           </p>
         )}
       </section>
+      ) : null}
 
       <section aria-labelledby="ec-how-h" className="ec-how">
         <h2 id="ec-how-h">{tr("How it works", "Cómo funciona")}</h2>
@@ -287,18 +304,18 @@ export default function ElectoralCollege() {
   );
 }
 
-function YearPick({ year, onChange }) {
+function YearPick({ year, years = RESULT_YEARS, onChange }) {
   return (
     <label className="fine">{tr("Election", "Elección")}{" "}
-      <select value={year} onChange={(e) => onChange(Number(e.target.value))}>
-        {RESULT_YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+      <select value={year ?? ""} onChange={(e) => onChange(Number(e.target.value))}>
+        {years.map((y) => <option key={y} value={y}>{y}</option>)}
       </select>
     </label>
   );
 }
 
 // Legend: party letter and margin steps, lighter for closer results; never color alone.
-function ResultsLegend({ pres, year, bare }) {
+function ResultsLegend({ pres, year, bare, sized }) {
   const labels = marginLabels({ under: tr("Under", "Menos de"), more: tr("or more", "o más"), points: tr("points", "puntos") });
   const src = pres?.years?.[year]?.source;
   return (
@@ -312,12 +329,42 @@ function ResultsLegend({ pres, year, bare }) {
       ))}
       {!bare && (
         <p className="fine">
-          {tr("Each state shows the winner's letter and the margin between the two leading candidates statewide (\"R+14\"); lighter means closer. Maine and Nebraska also award electors by district: on the sized map, those tiles carry the district winner's letter (the color step there is not the district's margin). ",
-            "Cada estado muestra la letra del ganador y el margen entre los dos candidatos principales en el estado (\"R+14\"); más claro significa más reñido. Maine y Nebraska también asignan electores por distrito: en el mapa según los votos, esas casillas llevan la letra del ganador del distrito (el tono allí no es el margen del distrito). ")}
-          {year !== 2024 && tr("The 2016 and 2020 elections used the 2010 Census allocation; the maps show today's, so a state's tiles can differ from its electoral votes that year. ", "Las elecciones de 2016 y 2020 usaron la asignación del Censo de 2010; los mapas muestran la actual, así que las casillas de un estado pueden diferir de sus votos electorales de ese año. ")}
+          {tr("Each state shows the winner's letter and the margin between the two leading candidates statewide (\"R+14\"); lighter means closer. ", "Cada estado muestra la letra del ganador y el margen entre los dos candidatos principales en el estado (\"R+14\"); más claro significa más reñido. ")}
+          {sized
+            ? tr("Maine and Nebraska also give one elector to the winner of each congressional district; those tiles show the district's own winner and margin, from each state's certified results. This map offers only elections held under today's allocation (2024); 2016 and 2020 used the 2010 Census allocation and are on the geographic map. ",
+              "Maine y Nebraska también dan un elector al ganador de cada distrito del Congreso; esas casillas muestran el ganador y el margen del propio distrito, según los resultados certificados de cada estado. Este mapa solo ofrece elecciones con la asignación actual (2024); 2016 y 2020 usaron la asignación del Censo de 2010 y están en el mapa geográfico. ")
+            : tr("Maine and Nebraska also award electors by congressional district; the map sized by electoral votes shows those districts. ", "Maine y Nebraska también asignan electores por distrito del Congreso; el mapa según los votos electorales muestra esos distritos. ")}
+          {!sized && year < 2024 && tr(`The ${year} election used the 2010 Census allocation; labels give the electoral votes cast that year, which can differ from today's. `, `La elección de ${year} usó la asignación del Censo de 2010; las etiquetas dan los votos electorales emitidos ese año, que pueden diferir de los actuales. `)}
           {src && <>{tr("Source: ", "Fuente: ")}<a href={src.url} target="_blank" rel="noreferrer">{`${src.publisher}, ${src.title}`}</a>.</>}
+          {sized && pres?.years?.[year]?.district_sources?.map((d) => <span key={d.st}> <a href={d.url} target="_blank" rel="noreferrer">{d.title}</a>.</span>)}
           {pres === false && tr(" Results couldn't load.", " No se pudieron cargar los resultados.")}
         </p>
+      )}
+    </div>
+  );
+}
+
+// Keyboard and screen-reader way to the county figures: choose a state, then a county.
+function CountyPick({ dots, picked, onPick }) {
+  const [st, setSt] = useState(picked?.st ?? "");
+  const rows = useMemo(() => dots.rows.map((r) => ({ x: r[0], y: r[1], votes: r[2], winner: r[3], margin: r[4], fips: r[5], st: r[6], name: r[7] })), [dots]);
+  const states = useMemo(() => [...new Set(rows.map((r) => r.st))].sort((a, b) => stateName(a).localeCompare(stateName(b))), [rows]);
+  const inState = rows.filter((r) => r.st === st).sort((a, b) => a.name.localeCompare(b.name));
+  return (
+    <div className="filters">
+      <label className="fine">{tr("State", "Estado")}{" "}
+        <select value={st} onChange={(e) => { setSt(e.target.value); onPick(null); }}>
+          <option value="">{tr("Choose a state", "Elija un estado")}</option>
+          {states.map((x) => <option key={x} value={x}>{stateName(x)}</option>)}
+        </select>
+      </label>
+      {st && (
+        <label className="fine">{tr("County", "Condado")}{" "}
+          <select value={picked?.st === st ? picked.fips : ""} onChange={(e) => onPick(inState.find((r) => r.fips === e.target.value) ?? null)}>
+            <option value="">{tr("Choose a county", "Elija un condado")}</option>
+            {inState.map((r) => <option key={r.fips} value={r.fips}>{r.name}</option>)}
+          </select>
+        </label>
       )}
     </div>
   );

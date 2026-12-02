@@ -1573,6 +1573,8 @@ h1 + .learn-link { margin: -6px 0 16px; }
 .ec-sized .ec-sn .ec-label { stroke: var(--hex-none); }
 .ec-sized .ec-d2 .ec-label, .ec-sized .ec-d3 .ec-label, .ec-sized .ec-r2 .ec-label, .ec-sized .ec-r3 .ec-label, .ec-sized .ec-s4 .ec-label, .ec-sized .ec-s5 .ec-label { stroke: #18212b; stroke-opacity: 0.6; }
 .ec-st { font-weight: 600; }
+.ec-sized .ec-label.ec-small { font-size: 7px; }
+@media (max-width: 640px) { .ec-sized .ec-label.ec-small { font-size: 12px; } .ec-scroll-x.zoomed .ec-sized .ec-label.ec-small { font-size: 7px; } }
 .ec-n { font-weight: 400; }
 .ec-callout { fill: var(--text); pointer-events: none; }
 .ec-leader { stroke: var(--muted); stroke-width: 0.8; }
@@ -1619,7 +1621,7 @@ h1 + .learn-link { margin: -6px 0 16px; }
 .ec-picked { min-height: 3em; margin: 8px 0 0; max-width: var(--measure); }
 .ec-picked p { margin: 0; }
 .ec-views-note, .ec-measure { max-width: var(--measure); }
-.ec-scroll { max-height: none; }
+.table-scroll.ec-scroll { max-height: none; }
 .ec-table .ec-row-picked th, .ec-table .ec-row-picked td { background: var(--accent-soft); }
 .ec-table sup a { text-decoration: none; padding: 0 2px; }
 .ec-how { margin-top: 28px; }
