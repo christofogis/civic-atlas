@@ -1682,3 +1682,12 @@ li.mine-row, .events li.event-row.mine-row { padding-left: 8px; padding-right: 8
 .section > h3:not(.small) { margin: 0; padding: 0; border: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .section > h3:not(.small) + * { margin-top: 12px; }
 :is(.section, .fold-body, .sec-card, .cards, .glance-tile) .section > h3:not(.small) { font-size: 1.02rem; }
+@media (max-width: 460px) {
+  /* Stock trades by member: one column so a label and its value never wrap against each other. */
+  table.trades-members tr { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+  table.trades-members td { flex: 0 0 100%; }
+  table.trades-members td.tm-name { flex: 0 0 100%; }
+  table.trades-members td.tm-where { flex: 0 0 auto; display: inline; }
+  table.trades-members td.tm-where:nth-child(3)::before { content: "· "; display: inline; }
+  table.trades-members td::before { white-space: nowrap; }
+}
