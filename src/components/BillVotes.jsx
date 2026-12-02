@@ -11,6 +11,7 @@ import { stageRows, compactRows } from "../../lib/wordsVotes.js";
 // remembered representatives are offered first, any member by name search. Positions as recorded,
 // one per line; nothing compares one line with another. The parts (useChosenMember,
 // useMemberPositions, MemberPicker, positionText, PositionNote) work with any VoteList.
+const who = (m) => m ? <>{m.name} <PartyTag p={m} /></> : null;
 
 function MemberSearch({ onPick }) {
   const [q, setQ] = useState("");
