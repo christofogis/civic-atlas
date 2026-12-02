@@ -1632,8 +1632,9 @@ main table.money-shares { display: table; overflow: visible; table-layout: fixed
 }
 /* Highlighted rows (your representatives' committees) keep their text off the colored edge. */
 li.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-right: -8px; border-radius: 4px; }
-.cal-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
-.cal-key .cal-swatch:first-child { margin-left: 0; }
+.cal-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 4px; }
+.cal-key-item { display: inline-flex; align-items: center; white-space: nowrap; }
+.cal-key-item .cal-swatch { margin: 0 6px 0 0; }
 @media (max-width: 640px) {
   /* Court list, site status: one block per row instead of a four-column table. */
   table.court-list, table.status-table { display: block; overflow: visible; font-size: 0.9rem; }
@@ -1651,6 +1652,18 @@ li.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-r
   .status-table td.st-name { grid-column: 1; font-weight: 600; }
   .status-table td.st-run { grid-column: 2; grid-row: 1; text-align: right; }
   .status-table td[data-label] { grid-column: 1 / -1; font-size: 0.85rem; }
+  .events li.event-row { grid-template-columns: 5.4rem 1fr; }
+  .event-time { white-space: nowrap; }
   /* Supervisors' vote counts: tighter cells so the Items button stays inside the box. */
-  .supervisor-tallies th, .supervisor-tallies td { padding-right: 8px; }
+  .supervisor-tallies table { font-size: 0.8rem; }
+  .supervisor-tallies th, .supervisor-tallies td { padding-right: 6px; }
+  .supervisor-tallies th:last-child, .supervisor-tallies .tally-items-col { display: none; }
 }
+@media (min-width: 641px) { .tally-items-inline { display: none; } }
+/* A table that scrolls in its own box also holds its visually hidden header text: absolutely placed
+   text outside the box was widening the whole page. */
+.table-scroll, main table { position: relative; }
+/* Footer: the report button shares the links' size and baseline (it sat lower than its neighbors in Spanish). */
+.site-footer .site-inner { align-items: baseline; }
+.site-footer .site-inner > * { line-height: 1.4; }
+.site-footer button.link { font-size: inherit; line-height: inherit; padding: 0; }

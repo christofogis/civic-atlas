@@ -110,7 +110,7 @@ function WeekGrid({ start, mine, onGoTo }) {
   };
   return (
     <>
-      <p className="fine cal-key"><span className="cal-swatch house" /> {tr("House", "Cámara")} <span className="cal-swatch senate" /> {tr("Senate", "Senado")}{mine.size > 0 && <> <span className="cal-swatch mine" /> {tr("your representatives' committees", "comités de sus representantes")}</>}</p>
+      <p className="fine cal-key"><span className="cal-key-item"><span className="cal-swatch house" />{tr("House", "Cámara")}</span> <span className="cal-key-item"><span className="cal-swatch senate" />{tr("Senate", "Senado")}</span>{mine.size > 0 && <> <span className="cal-key-item"><span className="cal-swatch mine" />{tr("your representatives' committees", "comités de sus representantes")}</span></>}</p>
       {rows.length === 0 && (
         <p className="cal-empty">
           {tr(`No committee meetings on record for ${dateRange(start, end, { year: false })}.`,
