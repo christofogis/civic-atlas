@@ -43,6 +43,25 @@ export default function Methods() {
         party's majority, nothing more. The rate isn't shown for fewer than 20 party-split votes.
       </p>
 
+      <h2 id="party-split-list">Votes that differed from most of their party</h2>
+      <p>
+        From a member's page, the list of votes that differed shows every party-split roll call (defined
+        above) where the member voted yes or no the opposite way from most of their own party. "Most"
+        means the larger side among that party's members who voted yes or no on that roll call, as the
+        party was recorded on that vote, so a member who changed parties is compared with the party they
+        belonged to on each date. Each row shows how that party's members voted, for example
+        "Democrats: 44 Yea, 3 Nay", and links to the official roll call.
+      </p>
+      <p>
+        Counting rules: the figure at the top, "N of M party-split votes", uses the same votes as the
+        party-line rate, so N plus the votes that matched their party equals M. A roll call where the member
+        was recorded as Not Voting, Present or anything other than yes or no is not counted as differing and
+        is not part of M; those are shown as a separate count. Independents and members of other parties are
+        compared with the party they caucus with (as recorded in congress-legislators) or, where none is
+        recorded, with the party's side they voted with more often in that chamber and Congress (a tie goes to the
+        Democratic side). The list is the same for every member and is computed in the database, once per member and Congress.
+      </p>
+
       <h2>Missed-vote rate</h2>
       <p>
         The share of roll calls held in the member's chamber while they served where the clerk recorded
