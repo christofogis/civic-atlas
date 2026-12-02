@@ -1805,3 +1805,6 @@ li.mine-row, .events li.event-row.mine-row { padding-left: 8px; padding-right: 8
   table.trades-members td.tm-where:nth-child(3)::before { content: "· "; display: inline; }
   table.trades-members td::before { white-space: nowrap; }
 }
+/* How members voted: one small block per party inside each position, bigger side first. */
+.names-party + .names-party { margin-top: 0.6rem; }
+.names-party-head { font-size: 0.85rem; font-weight: 600; margin: 0.4rem 0 0.2rem; color: var(--muted); }

@@ -624,6 +624,20 @@ export default function MethodsEs() {
         se indica si el miembro regresó, porque los distritos pueden cambiar entre un Congreso y otro. El sitio no dice
         que alguien perdió: puede que no se haya presentado. Los retratos que faltan se muestran como una silueta gris.
         Los candidatos inscritos están en la página de candidatos de 2028.
+        Quién se ha inscrito: la página de cada escaño lista a todos los que la FEC muestra como candidatos activos para la
+        próxima elección de ese escaño. El proceso semanal carga la Cámara para la próxima elección (2028) y el Senado
+        para las próximas tres (2028, 2030, 2032), de modo que todos los escaños quedan cubiertos. De cada inscrito se
+        guarda el nombre y el partido tal como constan, el estado de titular, aspirante o escaño abierto según la FEC,
+        "ha recaudado fondos" según la FEC, la fecha en que la FEC recibió por primera vez un documento de ese candidato
+        ("Con la FEC desde") y, cuando hay informes, los ingresos de los dos años que terminan en el año de la elección.
+        Esa fecha corresponde al número de identificación del candidato en la FEC, por lo que puede ser anterior a la
+        contienda actual si la persona se inscribió para una elección anterior. Los nombres se muestran en orden de
+        lectura ("Adam Schiff"); la forma de la FEC ("SCHIFF, ADAM") está en el título del enlace. La lista se ordena
+        igual para todos los escaños: primero el titular, luego la inscripción más antigua y después el nombre. Un
+        candidato debe inscribirse ante la FEC dentro de los 15 días de recaudar o gastar más de $5,000
+        (<a href="https://www.fec.gov/help-candidates-and-committees/filing-reports/registering-candidate/">FEC</a>).
+        Inscribirse ante la FEC no es calificar para la boleta: cada estado fija su propio plazo, con enlace en la página
+        de cada escaño. Los nuevos inscritos aparecen tras la actualización semanal, y la página muestra la fecha de la última.
       </p>
 
       <h2 id="first-time-voter">¿Va a votar por primera vez?</h2>

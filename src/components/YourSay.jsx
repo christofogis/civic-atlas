@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { seatElections, primaryFor, countByParty, LEADER_SOURCES } from "../../lib/yourSay.js";
+import { seatElections, primaryFor, LEADER_SOURCES } from "../../lib/yourSay.js";
+import { loadFilers, FEC_REGISTER_URL, CA_CALENDAR_URL } from "../../lib/filers.js";
 
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 
@@ -29,33 +30,49 @@ function PrimaryText({ p, year, state }) {
 
 const letterClass = { D: "party party-d", R: "party party-r" };
 
-// Filed candidates for the seat's next election, counted by party letter (party as filed with the FEC).
-function Filed({ seat, year }) {
-  const [state, setState] = useState(null); // { list } | { empty: true, loaded: bool }
+// Filed candidates for the seat's next election: names as filed, party letter, FEC status, first filing
+// date, whether money has been reported, link to the FEC page. Data: lib/filers.js (loadFilers).
+function Filed({ seat, year: _year }) {
+  const file = usePrimaries();
+  const [state, setState] = useState(null); // { year, rows, loaded, updated }
   useEffect(() => {
     let live = true;
     setState(null);
-    let q = db.from("candidates").select("fec_candidate_id,party").eq("election_year", year).eq("office", seat.chamber === "senate" ? "S" : "H").eq("state", seat.state);
-    if (seat.chamber === "house") q = q.eq("district", seat.district);
-    q.then(async ({ data, error }) => {
-      if (!live || error) return;
-      if (data.length) return setState({ list: data });
-      const any = await db.from("candidates").select("fec_candidate_id", { count: "exact", head: true }).eq("election_year", year);
-      if (live) setState({ list: [], loaded: (any.count ?? 0) > 0 });
-    });
+    loadFilers(db, seat, today()).then((r) => live && setState(r));
     return () => { live = false; };
-  }, [seat.chamber, seat.state, seat.district, year]);
+  }, [seat.chamber, seat.state, seat.district, seat.end_date]);
   if (!state) return null;
-  const c = countByParty(state.list);
+  const { year, rows, loaded, updated } = state;
+  const stateEntry = file?.states?.[seat.state];
+  const statusText = { Incumbent: tr("Incumbent", "Titular"), Challenger: tr("Challenger", "Aspirante"), "Open seat": tr("Open seat", "Escaño abierto") };
   return (
-    <p>
-      {!state.list.length
-        ? (state.loaded ? tr(`No one has filed with the FEC for this seat in ${year} yet.`, `Nadie se ha inscrito ante la FEC para este escaño en ${year} todavía.`)
-          : tr(`FEC filings for ${year} aren't on Civic Atlas yet.`, `Las inscripciones ante la FEC para ${year} todavía no están en Civic Atlas.`))
-        : <>{tr(`Filed with the FEC for this seat in ${year}`, `Inscritos ante la FEC para este escaño en ${year}`)}: <strong>{state.list.length}</strong>{" "}
-          ({["D", "R", "other"].filter((k) => c[k]).map((k, i) => <span key={k}>{i ? ", " : ""}{k === "other" ? tr(`other ${c[k]}`, `otros ${c[k]}`) : <><span className={letterClass[k]}>{k}</span> {c[k]}</>}</span>)}).</>}{" "}
-      <Link to={`/elections?state=${seat.state}`}>{tr(`Who has filed in ${stateName(seat.state)}`, `Quién se ha inscrito en ${stateName(seat.state)}`)}</Link>
-    </p>
+    <div className="filers">
+      <h4>{tr(`Registered with the FEC for this seat in ${year}`, `Inscritos ante la FEC para este escaño en ${year}`)}</h4>
+      {!rows.length
+        ? <p>{loaded ? tr(`No one has registered with the FEC for this seat in ${year} yet.`, `Nadie se ha inscrito ante la FEC para este escaño en ${year} todavía.`)
+          : tr(`FEC filings for ${year} aren't on Civic Atlas yet.`, `Las inscripciones ante la FEC para ${year} todavía no están en Civic Atlas.`)}</p>
+        : (
+          <ul className="plain">
+            {rows.map((r) => (
+              <li key={r.id}>
+                <a href={r.url} title={r.nameAsFiled}>{r.name}</a> <span className={letterClass[r.letter] ?? "party"}>{r.letter === "other" ? "–" : r.letter}</span>
+                {r.status && <> · {statusText[r.status] ?? r.status}</>}
+                {r.firstFiled && <> · {tr("With the FEC since", "Con la FEC desde")} {date(r.firstFiled)}</>}
+                {" · "}{r.hasRaised === null ? tr("money raised: not reported", "fondos recaudados: sin datos") : r.hasRaised ? tr("has reported raising money", "ha informado recaudar fondos") : tr("has not reported raising money", "no ha informado recaudar fondos")}
+                {r.receipts != null && <> ({tr("receipts", "ingresos")} ${Number(r.receipts).toLocaleString("en-US", { maximumFractionDigits: 0 })})</>}
+              </li>
+            ))}
+          </ul>
+        )}
+      <p className="fine">
+        {tr("Candidates must register with the FEC within 15 days of raising or spending more than $5,000.", "Los candidatos deben inscribirse ante la FEC dentro de los 15 días de recaudar o gastar más de $5,000.")}{" "}
+        <a href={FEC_REGISTER_URL}>FEC</a>{" "}
+        {tr("Registering with the FEC is not the same as qualifying for the ballot. Each state sets its own ballot filing deadline", "Inscribirse ante la FEC no es lo mismo que calificar para la boleta. Cada estado fija su propio plazo para presentarse a la boleta")}
+        {stateEntry && <> ({" "}<a href={stateEntry.source}>{tr(`${stateName(seat.state)} election office`, `oficina electoral de ${stateName(seat.state)}`)}</a>{seat.state === "CA" && <>, <a href={CA_CALENDAR_URL}>{tr("Secretary of State: upcoming elections", "Secretaría de Estado: próximas elecciones")}</a></>})</>}.{" "}
+        {tr("New filers appear after the weekly FEC update.", "Los nuevos inscritos aparecen tras la actualización semanal de la FEC.")}{updated && <> {tr("Updated", "Actualizado")} {date(updated)}.</>}{" "}
+        <Link to={`/elections?state=${seat.state}`}>{tr(`Who has filed in ${stateName(seat.state)}`, `Quién se ha inscrito en ${stateName(seat.state)}`)}</Link>
+      </p>
+    </div>
   );
 }
 
