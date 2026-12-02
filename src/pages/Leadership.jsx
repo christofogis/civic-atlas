@@ -207,7 +207,7 @@ function CommitteeLeaders({ committees, posts, people }) {
     return (
       <section key={chamber} className="section">
         <h3>{label()}</h3>
-        <table>
+        <table className="committee-leaders">
           <thead><tr><th>{tr("Committee", "Comité")}</th><th>{tr("Chair", "Presidencia")}</th><th>{tr("Ranking member", "Miembro de mayor rango de la minoría")}</th></tr></thead>
           <tbody>
             {rows.map((c) => {
@@ -215,8 +215,8 @@ function CommitteeLeaders({ committees, posts, people }) {
               return (
                 <tr key={c.committee_id}>
                   <td><Link to={committeePath(c.committee_id)}>{c.name}</Link></td>
-                  <td>{cell(who(list, isChair))}</td>
-                  <td>{cell(who(list, isRanking))}</td>
+                  <td data-label={tr("Chair", "Presidencia")}>{cell(who(list, isChair))}</td>
+                  <td data-label={tr("Ranking member", "Miembro de mayor rango de la minoría")}>{cell(who(list, isRanking))}</td>
                 </tr>
               );
             })}

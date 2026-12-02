@@ -1667,3 +1667,13 @@ li.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-r
 .site-footer .site-inner { align-items: baseline; }
 .site-footer .site-inner > * { line-height: 1.4; }
 .site-footer button.link { font-size: inherit; line-height: inherit; padding: 0; }
+@media (max-width: 640px) {
+  /* Committee leaders: the committee's name on its own line, chair and ranking member side by side under it. */
+  table.committee-leaders { display: block; overflow: visible; }
+  .committee-leaders thead { display: none; }
+  .committee-leaders tbody { display: block; }
+  .committee-leaders tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .committee-leaders td { padding: 0; border: 0; }
+  .committee-leaders td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .committee-leaders td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.78rem; }
+}
