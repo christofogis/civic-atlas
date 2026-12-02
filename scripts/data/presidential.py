@@ -22,7 +22,7 @@ Bureau's Gazetteer internal point (2024 counties; 2020 counties for Connecticut'
 house districts for Alaska), so circles sit inside their county. Rows whose place has no point are counted and
 listed in the output, never guessed.
 """
-import csv, io, json, os, re, sys, urllib.error, urllib.request, zipfile
+import csv, io, json, os, re, subprocess, sys, tempfile, urllib.error, urllib.request, zipfile
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -118,6 +118,42 @@ def from_clerk(year):
     return {"publisher": "Clerk of the House", "title": f"Statistics of the Presidential and Congressional Election of {year}",
             "table": "Electoral Votes for President and Vice President, Popular Votes for Presidential and Vice Presidential Electors",
             "url": url}, states
+
+
+# Maine and Nebraska give one elector to each congressional district's winner. District results come from each
+# state's certified results. Nebraska: the Secretary of State's General Canvass Book ("President and Vice President
+# of the United States by Congressional District"). Maine: maine.gov answers automated requests with 403, so its
+# districts aren't loaded and the page shows Maine's statewide result with its split on the label.
+DISTRICT_SOURCES = {
+    2024: {"NE": {"title": "Nebraska Secretary of State, 2024 General Canvass Book (official results)",
+                  "url": "https://sos.nebraska.gov/sites/default/files/doc/elections/2024/2024%20General%20Canvass%20Book.pdf",
+                  "pages": "13-15"}},
+}
+
+
+def nebraska_districts(src):
+    b = get(src["url"])
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(b)
+        f.flush()
+        first, last = src["pages"].split("-")
+        t = subprocess.run(["pdftotext", "-layout", "-f", first, "-l", last, f.name, "-"], capture_output=True, text=True, check=True).stdout
+    out, cd = {}, None
+    head = None
+    for line in t.splitlines():
+        m = re.search(r"Congressional District (\d)", line)
+        if m:
+            cd = int(m.group(1))
+        if re.search(r"\(Republican\).*\(Democratic\)", line):
+            head = "RD"
+        if cd and line.strip().startswith("Total") and cd not in out:
+            v = [num(x) for x in re.findall(r"[\d,]+", line)]
+            if head != "RD" or len(v) < 3:
+                raise SystemExit(f"Nebraska canvass: can't read district {cd}: {line!r}")
+            rep, dem, total = v[0], v[1], sum(v)
+            out[cd] = {"cd": cd, "R": rep, "D": dem, "other": total - rep - dem, "total": total,
+                       "winner": "R" if rep > dem else "D", "margin": round(abs(rep - dem) / total * 100, 1)}
+    return [out[k] for k in sorted(out)]
 
 
 def gazetteer(y, kind):
@@ -220,7 +256,22 @@ def main(years):
             print(f"   {st}: {states.get(st)}")
         if len(states) != 51:
             raise SystemExit(f"{year}: expected 51 states and DC, got {len(states)}")
-        doc["years"][str(year)] = {"source": src, "states": states}
+        entry = {"source": src, "states": states}
+        for st, dsrc in DISTRICT_SOURCES.get(year, {}).items():
+            ds = nebraska_districts(dsrc) if st == "NE" else []
+            # The districts must add up to the statewide count and give the electoral votes the tables report.
+            if sum(d["R"] for d in ds) != states[st]["R"] or sum(d["D"] for d in ds) != states[st]["D"]:
+                raise SystemExit(f"{year} {st}: district results don't add up to the statewide count")
+            won = {}
+            for d in ds:
+                won[d["winner"]] = won.get(d["winner"], 0) + 1
+            won[states[st]["winner"]] = won.get(states[st]["winner"], 0) + 2
+            if won != states[st]["ev"]:
+                raise SystemExit(f"{year} {st}: districts give {won}, the table says {states[st]['ev']}")
+            entry.setdefault("districts", {})[st] = ds
+            entry.setdefault("district_sources", []).append({"st": st, "title": dsrc["title"], "url": dsrc["url"], "retrieved": date.today().isoformat()})
+            print(f"   {st} districts: {ds}")
+        doc["years"][str(year)] = entry
     doc["note"] = "Built by scripts/data/presidential.py. Margin: points between the two leading candidates, statewide."
     with open(path, "w") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
