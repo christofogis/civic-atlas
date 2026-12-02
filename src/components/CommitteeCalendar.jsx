@@ -159,7 +159,7 @@ function WeekGrid({ start, mine, onGoTo }) {
                   <span className="event-time">{m.min ? timeLabel(m.min) : ""}</span>
                   <span className="event-body">
                     <span className="event-meta">{committeeLink(m, names)}<span className="fine"> · {m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</span></span>
-                    <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 1 }}>{heading(m)}</Link>
+                    <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 2 }}>{heading(m)}</Link>
                   </span>
                 </li>
               ))}
@@ -213,7 +213,7 @@ function MonthGrid({ month, mine }) {
                 <span className="event-time">{m.min ? timeLabel(m.min) : ""}</span>
                 <span className="event-body">
                   <span className="event-meta">{committeeLink(m, names)}<span className="fine"> · {m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}{m.meeting_type && ` · ${m.meeting_type}`}{m.status && !/^scheduled$/i.test(m.status) && ` · ${m.status}`}</span></span>
-                  <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 1 }}>{heading(m)}</Link>
+                  <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 2 }}>{heading(m)}</Link>
                 </span>
               </li>
             ))}

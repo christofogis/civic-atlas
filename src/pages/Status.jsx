@@ -82,13 +82,13 @@ function DataJobs() {
             const state = !latest ? null : stuck ? "stopped" : latest.status;
             return (
               <tr key={job}>
-                <td>{tr(...label)}</td>
-                <td className="fine">{tr(...OFTEN[often])}</td>
-                <td>
+                <td className="st-name">{tr(...label)}</td>
+                <td className="fine" data-label={tr("Updated", "Se actualiza")}>{tr(...OFTEN[often])}</td>
+                <td data-label={tr("Last successful update", "Última actualización correcta")}>
                   {ok ? <>{ago(ok.finished_at)} <span className="fine">· {tr(`${changed.toLocaleString()} records changed`, `${changed.toLocaleString()} registros cambiados`)}</span></> : "—"}
                   {late && <> <span className="status-flag warn">{tr("Late", "Atrasado")}</span></>}
                 </td>
-                <td>
+                <td className="st-run">
                   {state === "succeeded" && <span className="status-flag ok">{tr("Worked", "Correcta")}</span>}
                   {state === "running" && <span className="status-flag">{tr("Running now", "En curso")}</span>}
                   {state === "failed" && <span className="status-flag warn">{tr("Failed", "Falló")}</span>}
