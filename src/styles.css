@@ -1430,6 +1430,7 @@ mark.const-changed { background: color-mix(in srgb, var(--muted) 18%, transparen
 
 /* Their words and their votes (member pages); How members voted at each stage (bill pages). Dated
    records listed plainly; no colors or marks that set one row against another. */
+.wv-bills, .wv-list { list-style: none; padding-left: 0; }
 .wv-bills > li.wv-bill { padding: 0.8rem 0; border-top: 1px solid var(--border); }
 .wv-bill h4 { margin: 0 0 0.35rem; font-size: 1rem; }
 .wv-title { font-weight: 400; }
