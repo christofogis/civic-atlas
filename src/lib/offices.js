@@ -7,6 +7,8 @@
 // Fields: level, title, line (one sentence for a card), count, term, chosen, decides (the longer
 // version in the (i) and the table; any may be missing when no checked source states it), sources.
 
+import { memberPath, statePersonPath, supervisorAnchor, councilAnchor } from "./paths.js";
+
 const src = (en, es, url) => ({ label: [en, es], url });
 
 // Federal. The constitution text was checked against the National Archives transcript (the
@@ -428,19 +430,19 @@ export function officialsByOffice(result, local, today = new Date().toISOString(
   const add = (key, item) => { if (key) (out[key] ??= []).push(item); };
   for (const o of result?.officials ?? []) {
     if (o.seat_status === "pending_update") continue;
-    add(officeKey(o), { key: o.bioguide_id, name: o.name, party: o.party, federal: true });
+    add(officeKey(o), { key: o.bioguide_id, name: o.name, party: o.party, federal: true, to: memberPath(o.bioguide_id) });
   }
   for (const o of result?.state_officials ?? []) {
     if (o.updating) continue;
-    add(officeKey(o), { key: o.id, name: o.name, party: o.party });
+    add(officeKey(o), { key: o.id, name: o.name, party: o.party, ...(o.id ? { to: statePersonPath(o.id) } : {}) });
   }
   if (local && result?.local?.covered) {
     const sup = local.supervisors?.find((s) => s.district === result.local.supervisor_district);
-    if (sup && !(sup.term_end && sup.term_end < today)) add("supervisor", { key: `sup-${sup.district}`, name: sup.name });
+    if (sup && !(sup.term_end && sup.term_end < today)) add("supervisor", { key: `sup-${sup.district}`, name: sup.name, to: `/local/${result.local.id}#${supervisorAnchor(sup.district)}` });
     for (const o of local.officers ?? []) add(officeKey({ office: o.office }), { key: o.office, name: o.name });
     const city = result.local.city && local.cities?.find((c) => c.id === result.local.city.id);
     const m = city?.members.find((x) => x.district === result.local.city.council_district);
-    if (m && !(m.on_ballot && m.seat_change_by && m.seat_change_by < today)) add("council", { key: `cc-${m.district}`, name: m.name });
+    if (m && !(m.on_ballot && m.seat_change_by && m.seat_change_by < today)) add("council", { key: `cc-${m.district}`, name: m.name, to: `/local/${result.local.id}#${councilAnchor(city.id, m.district)}` });
   }
   return out;
 }

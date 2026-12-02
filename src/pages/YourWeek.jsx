@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
@@ -50,7 +51,7 @@ export default function YourWeek() {
       <main className="page">
         <h1>{tr("Your week", "Su semana")}</h1>
         <p className="lede">{tr("Look up your address once, and this page lists what's coming up for your officials at every level, from Congress to your city council, and what your members of Congress did in the last seven days.", "Busque su dirección una vez y esta página mostrará lo que viene para sus funcionarios en todos los niveles, del Congreso a su concejo municipal, y lo que hicieron sus miembros del Congreso en los últimos siete días.")}</p>
-        <p><Link className="button-primary" to="/">{tr("Look up your address", "Buscar su dirección")}</Link></p>
+        <p><Link className="button-primary" to="/">{tr(...LINK.home)}</Link></p>
         <p className="fine">{tr("Only your district numbers are kept, on this device. Your address is never stored.", "Solo se guardan los números de sus distritos, en este dispositivo. Su dirección nunca se guarda.")}</p>
       </main>
     );

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import VoteBreakdown from "./VoteBreakdown.jsx";
 import { billTrack, trackSentence, stepLabelEs } from "../../lib/billTrack.js";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
@@ -26,6 +28,7 @@ function stepNote(s) {
 // sentence on what happens next. Steps come from lib/billTrack.js; /methods#bill-stage explains them.
 export default function StatusBar({ bill, referrals, votes, scheduled }) {
   const t = billTrack(bill, { referrals, votes, scheduled });
+  const [openVote, setOpenVote] = useState(null);
   const sentence = trackSentence(t, date);
   return (
     <section className="bill-track" aria-labelledby="bill-track-h">
@@ -41,11 +44,13 @@ export default function StatusBar({ bill, referrals, votes, scheduled }) {
               <span className="step-date">
                 {stepNote(s)}
                 {s.vote?.source_url && <> · <a href={voteUrl(s.vote.source_url)}>{tr("roll call", "votación")}</a></>}
+                {s.vote?.vote_id && <> · <button type="button" className="link" aria-expanded={openVote === s.vote.vote_id} onClick={() => setOpenVote(openVote === s.vote.vote_id ? null : s.vote.vote_id)}>{openVote === s.vote.vote_id ? tr("hide how members voted", "ocultar cómo votaron") : tr("how members voted", "cómo votaron los miembros")}</button></>}
               </span>
             </li>
           );
         })}
       </ol>
+      {openVote && <VoteBreakdown voteId={openVote} />}
       <LearnLink topic="how-a-bill-becomes-law" />
       <p className="fine"><Link to="/methods#bill-stage">{tr("How the stage is determined", "Cómo se determina la etapa")}</Link></p>
     </section>

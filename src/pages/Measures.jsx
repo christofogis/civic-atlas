@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import SectionCard from "../components/SectionCard.jsx";
+import { LINK, onTheBallotText } from "../lib/linkText.js";
+import { electionsPath, onTheBallotPath } from "../lib/paths.js";
 import { byElection, electionNameEs } from "../../lib/measures.js";
 
 // Statewide ballot measures for California's 2028 elections (the March 7 primary and the November 7
@@ -109,7 +112,7 @@ export default function Measures() {
   return (
     <NotesProvider notes={notes}>
     <main className="page wide">
-      <p className="fine"><Link to="/">{tr("Home", "Inicio")}</Link> / California</p>
+      <p className="fine"><Link to="/">{tr("Home", "Inicio")}</Link> / <Link to={electionsPath("CA")}>California</Link></p>
       <h1>{tr("California ballot measures, 2028", "Medidas en la boleta de California, 2028")}<Ref id="sources" /></h1>
       <p className="lede">
         {tr("Statewide measures that voters will decide, so far. Descriptions are the official documents' own words; Civic Atlas doesn't summarize or rate measures. Measures are grouped by the election they're on; the Secretary of State assigns proposition numbers before each election.",
@@ -123,6 +126,14 @@ export default function Measures() {
           {e.measures.map((m) => <Measure key={m.id} m={m} />)}
         </section>
       ))}
+      <SectionCard className="related" title={tr("Related", "Relacionado")}>
+        <ul className="plain">
+          <li><Link to="/my-ballot">{tr(...LINK.myBallot)}</Link></li>
+          <li><Link to={onTheBallotPath(2028)}>{tr(...onTheBallotText(2028))}</Link></li>
+          <li><Link to={electionsPath("CA")}>{tr("All races in California", "Todas las contiendas en California")}</Link></li>
+          <li><Link to="/money">{tr("How campaign money works", "Cómo funciona el dinero de campaña")}</Link></li>
+        </ul>
+      </SectionCard>
       <NotesList />
     </main>
     </NotesProvider>

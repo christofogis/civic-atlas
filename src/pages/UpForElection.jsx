@@ -3,7 +3,7 @@ import { noPhoto } from "../lib/photo.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { STATE_NAMES, stateName, seatLabel, date } from "../lib/format.js";
+import { STATE_NAMES, stateName, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyBadge, PartyName, partyClass } from "../components/PartyTag.jsx";
 import { partyName } from "../lib/format.js";
@@ -18,6 +18,9 @@ import { ballotOutcome, outcomeKnownFor, generalElectionDate, nextElectionYear, 
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import SeatLink from "../components/SeatLink.jsx";
+import { LINK } from "../lib/linkText.js";
+import { supervisorAnchor, councilAnchor } from "../lib/paths.js";
 
 // Which seats are on the ballot in a given general-election year, and who holds each one now.
 // Worked out from term end dates, not from who is running: a seat on the ballot may have no
@@ -150,7 +153,7 @@ export default function UpForElection() {
           {tr(`Percentages are each holder's share of all votes in the ${year} general election for the seat, when they were a candidate, from `, `Los porcentajes son la proporción de todos los votos que obtuvo cada titular en la elección general de ${year} para el escaño, si fue candidato(a), según `)}
           <a href={results.source.url}>{results.source.title}</a> ({results.source.publisher}).{" "}
           {results.percent === "calculated" && tr("That source prints votes only; the percent is calculated from them.", "Esa fuente solo da votos; el porcentaje se calcula a partir de ellos.")}{" "}
-          <Link to="/methods#election-results">{tr("How", "Cómo")}</Link>
+          <Link to="/methods#election-results">{tr(...LINK.aboutData)}</Link>
         </p>
       )}
       {/* Room for the chart while the seats load, so the page doesn't jump when it appears. */}
@@ -164,7 +167,7 @@ export default function UpForElection() {
         <>
           {(yours.length > 0 || my.get("st")) && (
             <SectionCard id="yours" title={tr("Your members of Congress", "Sus miembros del Congreso")}>
-              {yours.length > 0 && <ul className="plain">{yours.map((x) => <li key={x.bioguide_id}>{seatLabel(x)}: <Holder x={x} /></li>)}</ul>}
+              {yours.length > 0 && <ul className="plain">{yours.map((x) => <li key={x.bioguide_id}><SeatLink s={x} />: <Holder x={x} /></li>)}</ul>}
               {/* Every House seat is on every ballot; before the new Congress the holder isn't known yet. */}
               {my.get("cd") && house.length === 0 && (
                 <p>{tr(`Your U.S. House seat is on this ballot too, as every House seat is. Who holds it will be listed once the new Congress begins on ${date(`${year - 1}-01-03`)}.`,
@@ -180,7 +183,7 @@ export default function UpForElection() {
 
           {!my.get("st") && yours.length === 0 && (
             <p className="notice">{tr("This page lists every seat in Congress on this ballot. ", "Esta página muestra todos los escaños del Congreso en esta boleta. ")}
-              <Link to="/">{tr("Look up your address", "Busque su dirección")}</Link>{tr(" to see yours first. ", " para ver primero los suyos. ")}
+              <Link to="/">{tr(...LINK.home)}</Link>{tr(" to see yours first. ", " para ver primero los suyos. ")}
               <Link to="/first-time-voter">{tr("How to register", "Cómo inscribirse")}</Link></p>
           )}
 
@@ -209,7 +212,7 @@ export default function UpForElection() {
                 ))}</ul>
               </>
             )}
-            <p className="fine"><Link to="/elections">{tr("Candidates who have filed with the FEC", "Candidatos inscritos ante la FEC")}</Link></p>
+            <p className="fine"><Link to="/elections">{tr(...LINK.elections)}</Link></p>
           </SectionCard>
 
           <SectionCard title={tr("U.S. House: every seat", "Cámara de EE. UU.: todos los escaños")}>
@@ -224,7 +227,7 @@ export default function UpForElection() {
                     {[...new Set(house.map((x) => x.state))].sort((a, z) => stateName(a).localeCompare(stateName(z))).map((s) => <option key={s} value={s}>{stateName(s)}</option>)}
                   </select>
                 </label>
-                <ul className="plain">{houseShown.map((x) => <li key={x.bioguide_id}>{seatLabel(x)}: <Holder x={x} />{results && fecIds && shareOn(fecIds.get(x.bioguide_id), results, generalElectionDate(year), "H") && <> · <Share x={x} /></>}{outcomeKnown && <> · <Outcome x={x} /></>}</li>)}</ul>
+                <ul className="plain">{houseShown.map((x) => <li key={x.bioguide_id}><SeatLink s={x} />: <Holder x={x} />{results && fecIds && shareOn(fecIds.get(x.bioguide_id), results, generalElectionDate(year), "H") && <> · <Share x={x} /></>}{outcomeKnown && <> · <Outcome x={x} /></>}</li>)}</ul>
               </>
             )}
           </SectionCard>
@@ -246,14 +249,14 @@ export default function UpForElection() {
               {supervisors.length > 0 && (
                 <>
                   <h3>{tr("Board of Supervisors", "Junta de Supervisores")}</h3>
-                  <ul className="plain">{supervisors.map((s) => <li key={s.district}>{tr(`District ${s.district}`, `Distrito ${s.district}`)}: {s.name} · {tr("term ends", "fin del período")} {date(s.term_end)}{String(s.district) === my.get("sd") && <> · <strong>{tr("your district", "su distrito")}</strong></>}</li>)}</ul>
+                  <ul className="plain">{supervisors.map((s) => <li key={s.district}>{tr(`District ${s.district}`, `Distrito ${s.district}`)}: <Link to={`/local/ca-orange#${supervisorAnchor(s.district)}`}>{s.name}</Link> · {tr("term ends", "fin del período")} {date(s.term_end)}{String(s.district) === my.get("sd") && <> · <strong>{tr("your district", "su distrito")}</strong></>}</li>)}</ul>
                   <p className="fine">{tr(`Supervisor seats are nonpartisan. A candidate who wins a majority in the ${primaryMonth[0]} ${year} primary is elected then; only seats where no one did go on to the November ballot. The Registrar's results show which.`, `Los cargos de supervisor son no partidistas. Quien obtiene la mayoría en la primaria de ${primaryMonth[1]} de ${year} queda elegido; solo los cargos donde nadie la obtuvo pasan a la boleta de noviembre. Los resultados del Registro de Votantes muestran cuáles.`)}</p>
                 </>
               )}
               {councils.map((c) => (
                 <div key={c.id}>
                   <h3>{tr(`${c.name} City Council`, `Concejo Municipal de ${c.name}`)}</h3>
-                  <ul className="plain">{c.up.map((m) => <li key={m.district ?? m.name}>{m.district ? tr(`District ${m.district}`, `Distrito ${m.district}`) : ""}{m.district ? ": " : ""}{m.name}{m.district && c.name === my.get("pl") && String(m.district) === my.get("cc") && <> · <strong>{tr("your district", "su distrito")}</strong></>}</li>)}</ul>
+                  <ul className="plain">{c.up.map((m) => <li key={m.district ?? m.name}>{m.district ? tr(`District ${m.district}`, `Distrito ${m.district}`) : ""}{m.district ? ": " : ""}{m.district ? <Link to={`/local/ca-orange#${councilAnchor(c.id, m.district)}`}>{m.name}</Link> : m.name}{m.district && c.name === my.get("pl") && String(m.district) === my.get("cc") && <> · <strong>{tr("your district", "su distrito")}</strong></>}</li>)}</ul>
                 </div>
               ))}
               <p className="fine">{tr("County officers and other cities' councils will be added as their term dates are recorded.", "Los funcionarios del condado y los concejos de otras ciudades se agregarán cuando se registren las fechas de sus períodos.")} <a href={local.results_url}>{tr("Orange County Registrar of Voters", "Registro de Votantes del Condado de Orange")}</a></p>

@@ -1568,3 +1568,35 @@ main table.money-shares { display: table; overflow: visible; table-layout: fixed
   table.trades-members td.tm-value { grid-column: 1 / -1; }
   .trades table:not(.trades-members) { display: block; max-width: 100%; overflow-x: auto; }
 }
+/* Vote lists: one line per vote (date, chamber, question, result with its tally once); a tap opens the
+   plain sentence, the Clerk's wording and how members voted. On phones a two-line card. */
+.vote-list { list-style: none; margin: 0.5rem 0; padding: 0; }
+.vote-list > li { border-bottom: 1px solid var(--border); }
+.vote-row { display: grid; grid-template-columns: 6.5rem 4.2rem minmax(0, 1fr) auto 1rem; gap: 0.15rem 0.8rem; align-items: baseline; width: 100%; padding: 0.65rem 0.25rem; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.vote-row.has-pos { grid-template-columns: 6.5rem 4.2rem minmax(0, 1fr) auto auto 1rem; }
+.vote-row:hover { background: var(--accent-soft); }
+.vote-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.vr-date { font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.vr-chamber, .vr-label { color: var(--muted); font-size: 0.9rem; }
+.vr-label { display: none; }
+.vr-q { color: var(--accent); }
+.vr-result { text-align: right; font-size: 0.9rem; }
+.vr-tally { color: var(--muted); }
+.vr-pos { white-space: nowrap; font-size: 0.9rem; }
+.vr-caret::before { content: "▸"; color: var(--muted); display: inline-block; transition: transform 0.12s; }
+.vote-list > li.open .vr-caret::before { transform: rotate(90deg); }
+.vote-extra { padding: 0 0.25rem 0.5rem 7.3rem; margin-top: -0.35rem; }
+.vote-detail { padding: 0.25rem 0.25rem 1rem; }
+.vote-clerk { margin: 0.3rem 0; font-size: 0.9rem; }
+.tally-table { width: auto; min-width: 60%; }
+.tally-table td, .tally-table th:not(.row-head) { text-align: right; }
+.tally-table tr.total th, .tally-table tr.total td { border-top: 2px solid var(--border-strong); }
+.breakdown-filters { margin: 0.5rem 0; }
+@media (max-width: 640px) {
+  .vote-row, .vote-row.has-pos { grid-template-columns: auto auto 1fr 1rem; grid-template-areas: "date chamber result caret" "q q q q" "pos pos pos pos"; padding: 0.7rem 0.25rem; }
+  .vr-date { grid-area: date; } .vr-chamber { grid-area: chamber; } .vr-result { grid-area: result; } .vr-caret { grid-area: caret; text-align: right; }
+  .vr-q { grid-area: q; font-size: 0.95rem; white-space: normal; } .vr-pos { grid-area: pos; } .vr-label { display: inline; }
+  .vote-extra { padding-left: 0.25rem; }
+}
+@media (min-width: 641px) { .vr-result { white-space: nowrap; } }
+.related .clamp2 { display: -webkit-inline-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; vertical-align: top; }

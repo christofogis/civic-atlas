@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import Portrait from "../components/Portrait.jsx";
 import Seat from "../components/Seat.jsx";
@@ -54,7 +55,7 @@ export default function MyBallot() {
         <p className="lede">{tr(`Look up your address once, and this page lists every contest and statewide measure you'll vote on in ${YEAR}, with who holds each seat now and the official deadlines.`,
           `Busque su dirección una vez y esta página mostrará cada contienda y medida estatal en la que votará en ${YEAR}, con quién ocupa cada escaño ahora y las fechas límite oficiales.`)}</p>
         <LearnLink topic="elections-and-voting" />
-        <p><Link className="button-primary" to="/">{tr("Look up your address", "Buscar su dirección")}</Link></p>
+        <p><Link className="button-primary" to="/">{tr(...LINK.home)}</Link></p>
         <p className="fine">{tr("Only your district numbers are kept, on this device. Your address is never stored.", "Solo se guardan los números de sus distritos, en este dispositivo. Su dirección nunca se guarda.")}</p>
         <p className="fine"><Link to={`/on-the-ballot?year=${YEAR}`}>{tr(`Every seat on the ${YEAR} ballot nationwide`, `Todos los escaños en la boleta de ${YEAR} en el país`)}</Link></p>
       </main>

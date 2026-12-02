@@ -18,9 +18,12 @@ import LinkedText from "../components/LinkedText.jsx";
 import { PlainSummary } from "../components/PlainSummary.jsx";
 import { VoteMeaning, Explain } from "../components/Explain.jsx";
 import { VoteQuestion } from "../components/Terms.jsx";
-import { PartyTag } from "../components/PartyTag.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import { areaName } from "../lib/policyAreas.js";
+import { areaPath, committeePath } from "../lib/paths.js";
 import FloorDebate from "../components/FloorDebate.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
+import { LINK } from "../lib/linkText.js";
 
 const TYPES = new Set(["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"]);
 const filingUrl = (uuid) => `https://lda.gov/filings/public/filing/${uuid}/print/`;
@@ -72,7 +75,7 @@ function Lobbying({ congress, type, number }) {
   }, [congress, type, number]);
 
   const source = <>{tr("Quarterly lobbying reports (LD-2) filed under the Lobbying Disclosure Act, retrieved from LDA.gov. No dollar amounts are shown: a report's income covers every issue on it, not one bill. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.",
-    "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov. No se muestran montos: los ingresos de un informe cubren todos sus temas, no un solo proyecto. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr("About this data", "Sobre estos datos")}</Link>.</>;
+    "Informes trimestrales de cabildeo (LD-2) presentados según la Ley de Divulgación de Cabildeo, obtenidos de LDA.gov. No se muestran montos: los ingresos de un informe cubren todos sus temas, no un solo proyecto. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr(...LINK.aboutData)}</Link>.</>;
   return (
     <SectionCard id="lobbying" title={<>{tr("Who lobbied on it", "Quién hizo cabildeo")}<Ref id="src-lobbying" text={source} /></>}
       sub={tr("A report lists the bill; it doesn't say whether the organization supported or opposed it.", "Un informe menciona el proyecto; no dice si la organización lo apoyaba o se oponía.")}>
@@ -107,7 +110,7 @@ function YourMembers({ votes, mainVote }) {
     ]).then(([m, p]) => setRows({ people: m.data ?? [], positions: p.data ?? [] })).catch(() => setRows({ people: [], positions: [] }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mine, ids.join(",")]);
-  if (!mine.size) return <p className="fine"><Link to="/">{tr("Look up your address", "Busque su dirección")}</Link> {tr("to see how your own members voted.", "para ver cómo votaron sus propios miembros.")}</p>;
+  if (!mine.size) return <p className="fine"><Link to="/">{tr(...LINK.home)}</Link> {tr("to see how your own members voted.", "para ver cómo votaron sus propios miembros.")}</p>;
   if (!rows) return null;
   const chamberName = (ch) => (ch === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));
   return (
@@ -120,7 +123,7 @@ function YourMembers({ votes, mainVote }) {
           const p = v && rows.positions.find((r) => r.vote_id === v.vote_id && r.bioguide_id === m.bioguide_id);
           return (
             <li key={m.bioguide_id}>
-              <Link to={`/member/${m.bioguide_id}`}>{m.name}</Link> <PartyTag p={m} />:{" "}
+              <MemberLink p={m} withTag />:{" "}
               {!v ? <span className="fine">{tr(`no ${chamberName(m.chamber)} roll call on its passage`, `sin votación nominal de ${chamberName(m.chamber).toLowerCase()} sobre su aprobación`)}</span>
                 : p ? <><strong>{p.position}</strong> <span className="fine">· {chamberName(m.chamber)}, {date(v.voted_at)} · <a href={voteUrl(v.source_url)}>{tr("record", "registro")}</a></span></>
                 : <span className="fine">{tr(`not on the ${chamberName(m.chamber)} roll call of ${date(v.voted_at)}`, `no figura en la votación de ${chamberName(m.chamber).toLowerCase()} del ${date(v.voted_at)}`)}</span>}
@@ -230,7 +233,7 @@ export default function WeeklyBill() {
   if (state.status === "none") return <main className="page"><h1>{heading}</h1><Empty>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></Empty></main>;
   if (state.status === "loading") return <main className="page"><h1>{heading}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
 
-  const { votes, plain, simple, referrals, scheduled } = state.data;
+  const { votes, plain, simple, referrals, scheduled, sponsor } = state.data;
   // The week this bill was picked for, if it was (newest first).
   const entry = picks?.picks.find((p) => p.pick && p.pick.bill.congress === b.congress && p.pick.bill.bill_type === b.bill_type && p.pick.bill.number === b.number) ?? null;
   const newest = picks?.picks.find((p) => p.pick) ?? null;
@@ -258,6 +261,11 @@ export default function WeeklyBill() {
             <a href={`${b.source_url}/titles`}>{tr("Every title, with the stage it was given, at Congress.gov", "Todos los títulos, con la etapa en que se dieron, en Congress.gov (en inglés)")}</a>
           </p>
         )}
+        <p className="fine story-facts">
+          {sponsor && <>{tr("Sponsor", "Patrocinador")}: <MemberLink p={sponsor} withTag /></>}
+          {b.policy_area && <>{sponsor ? " · " : ""}{tr("Topic", "Tema")}: <Link to={areaPath(b.policy_area, b.congress)}>{areaName(b.policy_area)}</Link></>}
+          {referrals.length > 0 && <>{sponsor || b.policy_area ? " · " : ""}{tr("Referred to", "Remitido a")}: {referrals.map((r, i) => <span key={r.committee_id}>{i ? "; " : ""}<Link to={committeePath(r.committee_id)}>{r.committees?.name ?? r.committee_id}</Link></span>)}</>}
+        </p>
         {entry ? (
           <p className="story-why">
             {tr(`Picked by a fixed rule, not by an editor: that week it ${tierText(entry.pick)}, with ${rollCallsText(entry.pick.rollCalls)}.`,
