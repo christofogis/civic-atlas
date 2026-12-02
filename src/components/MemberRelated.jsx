@@ -45,7 +45,7 @@ export default function MemberRelated({ bioguide, state, committeeIds }) {
             {events.map((e) => (
               <li key={e.event_id}>
                 <strong>{date(e.event_date)}</strong>{e.event_time && <> {e.event_time}</>} · <Link to={committeePath(e.committee_id)}>{shortCommittee(e.committee_name)}</Link>
-                {": "}{hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{e.title}</Link> : <a href={e.source_url}>{e.title}</a>}
+                {": "}<span className="clamp2">{hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{e.title}</Link> : <a href={e.source_url}>{e.title}</a>}</span>
                 {e.status && e.status !== "Scheduled" && <strong> ({e.status})</strong>}
               </li>
             ))}
