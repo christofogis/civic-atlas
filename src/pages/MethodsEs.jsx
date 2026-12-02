@@ -784,6 +784,46 @@ export default function MethodsEs() {
         por su número de distritos.
       </p>
 
+      <h2 id="electoral">La página del Colegio Electoral</h2>
+      <p>
+        Los votos electorales de cada estado y del Distrito de Columbia son la{" "}
+        <a href="https://www.archives.gov/electoral-college/allocation">asignación de los Archivos Nacionales</a>, basada en el
+        Censo de 2020 y vigente para las elecciones de 2024 y 2028 (538 en total; 270 es la mayoría). La cifra de cada estado
+        se comprueba con sus escaños en la Cámara según la tabla de prorrateo de la Oficina del Censo, más dos. Los números
+        cambian después del Censo de 2030, a partir de la elección de 2032, y la página se actualizará entonces.
+      </p>
+      <p>
+        <strong>Personas por voto electoral.</strong> La población de un estado dividida por sus votos electorales. Para los 50
+        estados, la población es la{" "}
+        <a href="https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html">población de prorrateo de 2020</a>{" "}
+        de la Oficina del Censo (residentes más empleados federales y militares, y sus familias, que viven en el extranjero,
+        contados en su estado de origen), la misma cifra con la que se reparten los escaños de la Cámara. El Distrito de
+        Columbia no tiene cifra de prorrateo, porque no tiene escaños en la Cámara que repartir, así que su fila usa su
+        población residente del Censo de 2020 (689,545). El promedio nacional es el total de esas cifras (331,797,979) dividido
+        por 538. "Comparado con el promedio nacional" es la cifra del estado dividida por ese promedio, con dos decimales; el
+        puesto 1 es el estado con menos personas por voto electoral. La tabla empieza en orden alfabético. Son conteos del 1
+        de abril de 2020, no estimaciones actuales, y la página solo describe la aritmética: no califica el sistema ni a
+        ningún estado.
+      </p>
+      <p>
+        <strong>Dos mapas.</strong> El mapa geográfico dibuja los archivos de límites estatales de la Oficina del Censo (los
+        mismos del mapa de distritos), proyectados de modo que Alaska y Hawái quedan debajo del suroeste; los estados demasiado
+        pequeños para una etiqueta interior se rotulan en una columna al este, unidos por una línea. El mapa según los votos
+        electorales dibuja cada uno de los 538 votos como un hexágono del mismo tamaño, agrupados en un bloque conectado por
+        estado, con el país como un solo bloque sin huecos y Alaska y Hawái aparte abajo a la izquierda. Lo hace el mismo
+        programa que el mapa de población igual de la Cámara (scripts/maps/electoral.mjs, con scripts/maps/tiles.mjs), con el
+        Distrito de Columbia entre Maryland y Virginia; es aproximado, y los vecinos en las casillas no siempre son vecinos en
+        el terreno. Ningún mapa usa colores de partido. El sombreado opcional usa una escala verde de seis escalones de 100,000
+        personas por voto electoral.
+      </p>
+      <p>
+        <strong>Cómo funciona.</strong> La explicación breve enlaza cada punto con la Constitución (Artículo II, Sección 1;
+        Enmiendas 12, 20 y 23), los Archivos Nacionales, las leyes de Maine y Nebraska sobre sus electores por distrito, y la
+        Ley de Reforma del Conteo Electoral de 2022 (Ley Pública 117-328, División P, Título I) tal como está en el título 3 del
+        Código de EE. UU. Las fechas clave vienen del calendario oficial de los Archivos cuando se publica para la próxima
+        elección; hasta entonces la página da las reglas de la ley en lugar de fechas.
+      </p>
+
       <h2 id="new-lines">Su distrito desde el 3 de enero de 2027</h2>
       <p>
         En los estados cuyas líneas de la Cámara cambian con el 120.º Congreso (indicados en los archivos del mapa), la
@@ -1035,6 +1075,7 @@ export default function MethodsEs() {
         <li><strong>Proyectos, copatrocinadores, resúmenes:</strong> registros GovInfo Bill Status de la Biblioteca del Congreso. Los resúmenes los escribe el Servicio de Investigación del Congreso, que es apartidista, y se publican en inglés.</li>
         <li><strong>Compraventa de acciones:</strong> Informes Periódicos de Transacciones del Secretario de la Cámara y del sistema electrónico de divulgación financiera del Senado.</li>
         <li><strong>Finanzas de campaña:</strong> la Comisión Federal de Elecciones, totales por ciclo de dos años.</li>
+        <li><strong>Votos electorales:</strong> los Archivos Nacionales; poblaciones de las tablas de prorrateo de 2020 de la Oficina del Censo (<a href="#electoral">detalles</a>).</li>
         <li><strong>Resultados electorales:</strong> las publicaciones Federal Elections de la FEC con resultados certificados, o las estadísticas electorales de la Secretaría de la Cámara hasta que la FEC publique un año (<a href="#election-results">detalles</a>).</li>
         <li><strong>Su distrito:</strong> Geocodio, con los límites de distritos de la Oficina del Censo. Su dirección se usa solo para la búsqueda y nunca la guardamos. Cuando las sugerencias de dirección están activas, lo que escribe en la casilla de dirección se envía a Google Places para sugerir direcciones.</li>
         <li><strong>Visitas:</strong> Cloudflare Web Analytics cuenta páginas vistas y visitas sin cookies y sin recopilar datos personales, así que no puede saber quién es usted ni si ya visitó el sitio antes.</li>

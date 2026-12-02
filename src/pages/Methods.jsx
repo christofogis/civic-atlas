@@ -739,6 +739,44 @@ export default function Methods() {
         figures, each new district shows its state's population divided by its number of districts.
       </p>
 
+      <h2 id="electoral">The Electoral College page</h2>
+      <p>
+        Electoral votes per state and the District of Columbia are the{" "}
+        <a href="https://www.archives.gov/electoral-college/allocation">National Archives' allocation</a>, based on the 2020
+        Census and in effect for the 2024 and 2028 elections (538 in all; 270 is a majority). Each state's count is checked
+        against its House seats in the Census Bureau's apportionment table plus two. The numbers change after the 2030
+        Census, starting with the 2032 election, and the page will be updated then.
+      </p>
+      <p>
+        <strong>People per electoral vote.</strong> A state's population divided by its electoral votes. For the 50 states
+        the population is the Census Bureau's{" "}
+        <a href="https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html">2020 apportionment population</a>{" "}
+        (residents plus federal employees and military, and their families, living overseas, counted in their home
+        state), the same figure used to divide House seats. The District of Columbia has no apportionment figure, because it
+        has no House seats to apportion, so its row uses its 2020 Census resident population (689,545). The national average
+        is everyone in those figures (331,797,979) divided by 538. "Compared with the national average" is the state's
+        figure divided by that average, to two decimals; rank 1 is the state with the fewest people per electoral vote.
+        The table starts in alphabetical order. These are counts from April 1, 2020, not current estimates, and the page
+        describes the arithmetic only: it doesn't rate the system or any state.
+      </p>
+      <p>
+        <strong>Two maps.</strong> The geographic map draws the Census Bureau's state boundary files (the same ones as the
+        district map), projected so Alaska and Hawaii sit below the Southwest; states too small for a label inside are
+        labeled in a column to the east, joined by a line. The map sized by electoral votes draws each of the 538 votes as
+        a same-size hexagon, grouped into one connected block per state, with the country as one block with no gaps and
+        Alaska and Hawaii apart at the lower left. It is made by the same program as the equal-population House map
+        (scripts/maps/electoral.mjs, using scripts/maps/tiles.mjs), with the District of Columbia placed between Maryland
+        and Virginia; it is approximate, and neighbors on the tiles are not always neighbors on the ground. Neither map
+        uses party colors. The optional shading uses one green scale in six steps of 100,000 people per electoral vote.
+      </p>
+      <p>
+        <strong>How it works.</strong> The short explanation links each point to the Constitution (Article II, Section 1;
+        the 12th, 20th and 23rd Amendments), the National Archives, Maine's and Nebraska's statutes for their
+        district-by-district electors, and the Electoral Count Reform Act of 2022 (Public Law 117-328, Division P, Title I)
+        as codified in title 3 of the U.S. Code. Key dates come from the Archives' official calendar once it is published
+        for the next election; until then the page gives the rules in law instead of dates.
+      </p>
+
       <h2 id="new-lines">Your district from Jan 3, 2027</h2>
       <p>
         In states whose House lines change with the 120th Congress (listed in the map files), the address lookup also
@@ -983,6 +1021,7 @@ export default function Methods() {
         <li><strong>Bills, cosponsors, summaries:</strong> GovInfo Bill Status records from the Library of Congress. Summaries are written by the nonpartisan Congressional Research Service.</li>
         <li><strong>Stock trades:</strong> Periodic Transaction Reports from the Clerk of the House and the Senate's electronic financial disclosure system.</li>
         <li><strong>Campaign finance:</strong> the Federal Election Commission, totals by two-year cycle.</li>
+        <li><strong>Electoral votes:</strong> the National Archives; populations from the Census Bureau's 2020 apportionment tables (<a href="#electoral">details</a>).</li>
         <li><strong>Election results:</strong> the FEC's Federal Elections publications of certified results, or the House Clerk's election statistics until the FEC publishes a year (<a href="#election-results">details</a>).</li>
         <li><strong>Your district:</strong> Geocodio, using Census Bureau district boundaries. Your address is used only for the lookup and is never stored by us. When address suggestions are on, what you type in the address box is sent to Google Places to suggest matching addresses.</li>
         <li><strong>Visits:</strong> Cloudflare Web Analytics counts page views and visits without cookies and without collecting personal data, so it can't tell who you are or whether you've visited before.</li>

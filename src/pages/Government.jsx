@@ -95,7 +95,7 @@ export default function Government() {
         <section className="branch" aria-labelledby="b-exec">
           <WhiteHouse />
           <h2 id="b-exec">{tr("Executive branch", "Poder ejecutivo")}</h2>
-          <p className="fine">{tr("The President · ", "El Presidente · ")}<Link to="/constitution#art2-s1">{tr("Article II of the Constitution", "Artículo II de la Constitución")}</Link></p>
+          <p className="fine">{tr("The President · ", "El Presidente · ")}<Link to="/constitution#art2-s1">{tr("Article II of the Constitution", "Artículo II de la Constitución")}</Link>{" · "}<Link to="/electoral-college">{tr("How the President is elected: the Electoral College", "Cómo se elige al Presidente: el Colegio Electoral")}</Link></p>
           <p>{tr("Carries out and enforces federal laws, commands the armed forces, conducts foreign policy and runs federal departments and agencies. The Vice President presides over the Senate and breaks tie votes there.",
             "Ejecuta y hace cumplir las leyes federales, dirige las fuerzas armadas, conduce la política exterior y administra los departamentos y agencias federales. El Vicepresidente preside el Senado y desempata sus votaciones.")}</p>
           <h3 className="small">{tr("Who serves now", "Quiénes sirven ahora")}</h3>

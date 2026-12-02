@@ -1520,6 +1520,48 @@ h1 + .learn-link { margin: -6px 0 16px; }
 .hexmap .hex-outline-selected { fill: none; stroke: var(--accent); stroke-width: 3; pointer-events: none; }
 .hexmap .hex-outline-mine { fill: none; stroke: #f4d35e; stroke-width: 3; pointer-events: none; }
 .hexmap-note { font-size: 8px; fill: var(--muted); }
+/* Electoral College page (/electoral-college). No party colors. Shading reuses the map page's single-hue
+   ramp (--dens-0 … --dens-5); label ink per step was checked with inkOn() in src/lib/mapShade.js (dark ink on
+   steps 0-3, white on 4-5, at least 4.5:1 in both themes). Text sizes are in SVG units: larger on narrow
+   screens, where the whole map is scaled down to fit the width. */
+.ec-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.ec-map { display: block; width: 100%; height: auto; max-width: 980px; margin: 0 auto; font-family: inherit; }
+.ec-sized { max-width: 860px; }
+.ec-state { cursor: pointer; outline: none; }
+.ec-shape { fill: var(--hex-none); stroke: var(--surface); stroke-width: 1; stroke-linejoin: round; }
+.ec-geo .ec-shape { stroke: var(--text); stroke-width: 0.8; }
+.ec-s0 .ec-shape { fill: var(--dens-0); } .ec-s1 .ec-shape { fill: var(--dens-1); } .ec-s2 .ec-shape { fill: var(--dens-2); }
+.ec-s3 .ec-shape { fill: var(--dens-3); } .ec-s4 .ec-shape { fill: var(--dens-4); } .ec-s5 .ec-shape { fill: var(--dens-5); }
+.ec-label { text-anchor: middle; pointer-events: none; fill: var(--text); }
+.ec-s0 .ec-label, .ec-s1 .ec-label, .ec-s2 .ec-label, .ec-s3 .ec-label { fill: #18212b; }
+.ec-s4 .ec-label, .ec-s5 .ec-label { fill: #ffffff; }
+.ec-geo .ec-label, .ec-geo .ec-callout { font-size: 15px; }
+.ec-sized .ec-label { font-size: 9.5px; }
+.ec-st { font-weight: 600; }
+.ec-n { font-weight: 400; }
+.ec-callout { fill: var(--text); pointer-events: none; }
+.ec-leader { stroke: var(--muted); stroke-width: 0.8; }
+.ec-dot { fill: var(--text); }
+.ec-borders { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.ec-state:hover .ec-shape { stroke: var(--text); stroke-width: 1.6; }
+.ec-state:focus-visible .ec-shape { stroke: var(--accent); stroke-width: 3; }
+.ec-outline { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+.ec-picked { min-height: 3em; margin: 8px 0 0; max-width: var(--measure); }
+.ec-picked p { margin: 0; }
+.ec-views-note, .ec-measure { max-width: var(--measure); }
+.ec-scroll { max-height: none; }
+.ec-table .ec-row-picked th, .ec-table .ec-row-picked td { background: var(--accent-soft); }
+.ec-table sup a { text-decoration: none; padding: 0 2px; }
+.ec-how { margin-top: 28px; }
+.ec-how .learn-points li { margin: 8px 0; max-width: var(--measure); }
+@media (max-width: 640px) {
+  .ec-wrap { padding: 4px; }
+  .ec-geo .ec-label, .ec-geo .ec-callout { font-size: 25px; }
+  .ec-geo .ec-shape { stroke-width: 1.2; }
+  .ec-sized .ec-label { font-size: 13px; }
+  .ec-leader { stroke-width: 1.6; }
+  .ec-dot { r: 3.5; }
+}
 /* Stock trades page (/trades) */
 .trades .lede { max-width: 72ch; }
 .trades-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1rem; margin: 0 0 1rem; }

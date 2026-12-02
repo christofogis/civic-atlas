@@ -28,6 +28,7 @@ export default function Learn() {
           <li><Link to="/who-does-what">{t("Who does what", "Quién hace qué")}</Link>: {t("every office, from President to city council, compared", "todos los cargos, del Presidente al concejo municipal, comparados")}</li>
           <li><Link to="/government">{t("Three branches", "Los tres poderes")}</Link>: {t("what each branch does and who serves now", "qué hace cada poder y quién sirve ahora")}</li>
           <li><Link to="/constitution">{t("The Constitution", "La Constitución")}</Link>: {t("the full text, part by part", "el texto completo, parte por parte")}</li>
+          <li><Link to="/electoral-college">{t("The Electoral College", "El Colegio Electoral")}</Link>: {t("each state's electoral votes, on two maps, and people per electoral vote", "los votos electorales de cada estado, en dos mapas, y personas por voto electoral")}</li>
           <li><Link to="/glossary">{t("Glossary", "Glosario")}</Link>: {t("the terms used on this site", "los términos que usa este sitio")}</li>
           <li><Link to="/first-time-voter">{t("First time voting?", "¿Va a votar por primera vez?")}</Link>: {t("three steps to get ready", "tres pasos para prepararse")}</li>
           <li><Link to="/quiz">{t("Quiz", "Cuestionario")}</Link>: {t("answer 10 recent bills and compare with how members voted", "responda sobre 10 proyectos recientes y compare con cómo votaron los miembros")}</li>

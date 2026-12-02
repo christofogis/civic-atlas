@@ -21,4 +21,5 @@ test("XML: escaped locations, optional lastmod", () => {
   assert.match(sitemapIndex("https://e.x", ["/sitemap/main.xml"]), /<sitemapindex[^>]*>\n  <sitemap><loc>https:\/\/e\.x\/sitemap\/main\.xml<\/loc><\/sitemap>/);
   assert.ok(STATIC_PAGES.includes("/on-the-ballot"));
   assert.ok(STATIC_PAGES.includes("/constitution"));
+  assert.ok(STATIC_PAGES.includes("/electoral-college"));
 });
