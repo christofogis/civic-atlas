@@ -34,6 +34,26 @@ export default function MethodsEs() {
         mayoría de su partido, nada más. La tasa no se muestra con menos de 20 votaciones divididas por partido.
       </p>
 
+      <h2 id="party-split-list">Votos distintos a los de la mayoría de su partido</h2>
+      <p>
+        En la página de un miembro, la lista de votos distintos muestra cada votación dividida por partido (definida
+        arriba) en la que el miembro votó sí o no al revés de la mayoría de su propio partido. "Mayoría" es el lado
+        más numeroso entre los miembros de ese partido que votaron sí o no en esa votación, con el partido tal como
+        se registró en ese voto; quien cambió de partido se compara con el partido al que pertenecía en cada fecha.
+        Cada fila muestra cómo votaron los miembros de ese partido, por ejemplo "Demócratas: 44 Yea, 3 Nay", y enlaza
+        a la votación oficial.
+      </p>
+      <p>
+        Reglas de conteo: la cifra de arriba, "N de M votaciones divididas por partido", usa las mismas votaciones
+        que la tasa de voto con el partido, de modo que N más las votaciones que coincidieron con su partido suman M.
+        Una votación en la que el miembro figura como Not Voting, Present o cualquier cosa distinta de sí o no no
+        cuenta como voto distinto ni forma parte de M; se muestra como un conteo aparte. Los independientes y los
+        miembros de otros partidos se comparan con el partido con el que se agrupan (según congress-legislators) o, si
+        no hay uno registrado, con el lado del partido con el que votaron más a menudo en esa cámara y Congreso (un
+        empate se asigna al lado demócrata). La lista es igual para todos los miembros y se calcula en la base de datos,
+        una vez por miembro y Congreso.
+      </p>
+
       <h2>Tasa de votos no emitidos</h2>
       <p>
         La proporción de votaciones nominales de la cámara del miembro, durante su servicio, en las que el secretario

@@ -62,6 +62,75 @@ export const SITE_PAGES = [
   ...LEARN_TOPICS.map((x) => ({ to: `/learn/${x.slug}`, title: x.title })),
 ];
 
+// The wide-screen menu: the same groups as the phone menu, one button each, opening a panel of links.
+// Click, Enter or Space opens; arrows move between links; Escape closes and returns focus to the button.
+function groupHoldsPath(g, pathname) {
+  return [...g.links.map(([to]) => to), ...(g.also ?? [])].some((to) => pathname.startsWith(to));
+}
+function TopNav({ pathname, search }) {
+  const { t } = useLang();
+  const [open, setOpen] = useState(null);
+  const root = useRef(null);
+  const buttons = useRef({});
+  useEffect(() => setOpen(null), [pathname, search]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const outside = (e) => { if (!root.current?.contains(e.target)) setOpen(null); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  const focusLink = (id, which) => {
+    const links = [...(root.current?.querySelectorAll(`#topnav-${id} a`) ?? [])];
+    const i = which === "last" ? links.length - 1 : which;
+    links[Math.max(0, Math.min(links.length - 1, i))]?.focus();
+  };
+  function onButtonKey(e, g) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(g.id);
+      setTimeout(() => focusLink(g.id, 0), 0);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setOpen(g.id);
+      setTimeout(() => focusLink(g.id, "last"), 0);
+    } else if (e.key === "Escape" && open) setOpen(null);
+  }
+  function onPanelKey(e, g) {
+    const links = [...e.currentTarget.querySelectorAll("a")];
+    const i = links.indexOf(document.activeElement);
+    const go = (n) => { e.preventDefault(); links[(n + links.length) % links.length]?.focus(); };
+    if (e.key === "ArrowDown") go(i + 1);
+    else if (e.key === "ArrowUp") go(i - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(links.length - 1);
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(null); buttons.current[g.id]?.focus(); }
+    else if (e.key === "Tab") setOpen(null);
+  }
+  return (
+    <nav className="top-nav" aria-label={t("Main", "Principal")} ref={root}>
+      <NavLink to="/" end>{t("Find your officials", "Sus funcionarios")}</NavLink>
+      <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
+      <NavLink to="/week">{t("This week in Congress", "Esta semana en el Congreso")}</NavLink>
+      {MENU_GROUPS.map((g) => {
+        const isOpen = open === g.id;
+        return (
+          <div key={g.id} className="top-group">
+            <button type="button" ref={(el) => { buttons.current[g.id] = el; }} className={`top-button${groupHoldsPath(g, pathname) ? " current" : ""}`}
+              aria-expanded={isOpen} aria-controls={`topnav-${g.id}`} onClick={() => setOpen(isOpen ? null : g.id)} onKeyDown={(e) => onButtonKey(e, g)}>
+              {t(...g.title)}
+            </button>
+            {isOpen && (
+              <div id={`topnav-${g.id}`} className="top-panel" onKeyDown={(e) => onPanelKey(e, g)}>
+                {g.links.map(([to, en, es]) => <NavLink key={to} to={to}>{t(en, es)}</NavLink>)}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
 export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -127,6 +196,7 @@ export default function Layout() {
             </svg>
           </button>
           <Link to="/" className="brand">Civic Atlas</Link>
+          <TopNav pathname={location.pathname} search={location.search} />
           {location.pathname !== "/search" && (
             <form onSubmit={submit} role="search" className="site-search header-search">
               <SearchSuggest id="hs" value={q} onValueChange={setQ} pages={SITE_PAGES}
