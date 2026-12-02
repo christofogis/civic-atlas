@@ -5,7 +5,7 @@
 //   node scripts/ingest/fec-candidates.mjs [--dry-run] [--year 2030]  (--year loads one cycle only)
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { ingestCycles } from "../../lib/filers.js";
-import { onBallot } from "../../lib/upForElection.js";
+import { senateClassFor } from "../../lib/upForElection.js";
 
 const API = "https://api.open.fec.gov/v1";
 const args = process.argv.slice(2);
@@ -24,14 +24,14 @@ async function getJson(url, key) {
   throw new Error("OpenFEC: still rate limited");
 }
 
-// Which states have a Senate seat on year's ballot, from current Senate terms. OpenFEC's
+// Which states have a Senate seat on year's ballot, from Senate terms' class (class 3: 2028, class 1: 2030, class 2: 2032). OpenFEC's
 // election_year filter matches any year in a candidate's election_years, so a candidate from another
 // class can come back; rows for a state with no seat on that year's ballot are dropped.
 async function senateStatesByYear(db, years) {
   if (!db) return null;
-  const terms = await fetchAll(db, "terms", "state,end_date,chamber");
+  const terms = await fetchAll(db, "terms", "state,senate_class,chamber");
   const out = new Map();
-  for (const y of years) out.set(y, new Set(terms.filter((t) => t.chamber === "senate" && onBallot(t, y)).map((t) => t.state)));
+  for (const y of years) out.set(y, new Set(terms.filter((t) => t.chamber === "senate" && t.senate_class === senateClassFor(y)).map((t) => t.state)));
   return out;
 }
 
