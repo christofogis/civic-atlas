@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { useLang } from "../lib/i18n.jsx";
 import { stateName } from "../lib/format.js";
@@ -104,7 +105,7 @@ export default function WhoDoesWhat() {
       </p>
       {showMine
         ? <p className="fine">{t("Rows name your officials from your last lookup on this device (district numbers only; no address is kept).", "Las filas nombran a sus funcionarios según su última búsqueda en este dispositivo (solo números de distrito; no se guarda ninguna dirección).")}</p>
-        : <p className="fine"><Link to="/">{t("Look up your address", "Busque su dirección")}</Link>{t(" to see your own officials in each row.", " para ver a sus propios funcionarios en cada fila.")}</p>}
+        : <p className="fine"><Link to="/">{t(...LINK.home)}</Link>{t(" to see your own officials in each row.", " para ver a sus propios funcionarios en cada fila.")}</p>}
 
       <LevelsDiagram mine={diagramMine} stateLabel={stateName(st)} />
 
