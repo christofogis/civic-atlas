@@ -12,7 +12,7 @@ const THEMES = process.argv.includes("--light-only") ? ["light"] : ["light", "da
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", ...(process.argv.includes("--best-practice") ? ["best-practice"] : [])];
 
 // Every route in src/main.jsx: the checked pages plus the routes they don't cover.
-const EXTRA = ["/issues", "/elections", "/on-the-ballot", "/first-time-voter", "/map", "/style-test",
+const EXTRA = ["/issues", "/elections", "/on-the-ballot", "/first-time-voter", "/map",
   "/committee/HSAG", "/topic/defense", "/no-such-page", "/first-time-voter?lang=es", "/on-the-ballot?lang=es", "/constitution", "/constitution?lang=es", "/my-ballot",
   "/learn", "/learn/how-to-read-a-vote", "/learn/how-a-bill-becomes-law?lang=es"];
 const paths = [...new Set([...PAGES.map(([p]) => p.split("#")[0]), ...EXTRA])];

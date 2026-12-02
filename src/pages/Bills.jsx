@@ -98,6 +98,7 @@ export default function Bills() {
           </select>
         </label>
       </div>
+      <p className="fine">{tr("Heard about a bill in the news?", "¿Oyó de un proyecto en las noticias?")} <Link to="/story">{tr("Look up a news story", "Buscar una noticia")}</Link></p>
       {sponsor && (
         <p className="fine">{tr("Bills sponsored by", "Proyectos patrocinados por")}{" "}
           {state.rows[0]?.sponsor_name ? <MemberLink p={{ bioguide_id: sponsor, name: state.rows[0].sponsor_name }} /> : <Link to={memberPath(sponsor)}>{sponsor}</Link>}

@@ -53,7 +53,8 @@ const Topic = lazy(() => import("./pages/Topic.jsx"));
 const Elections = lazy(() => import("./pages/Elections.jsx"));
 const UpForElection = lazy(() => import("./pages/UpForElection.jsx"));
 const MyBallot = lazy(() => import("./pages/MyBallot.jsx"));
-const StyleTest = lazy(() => import("./pages/StyleTest.jsx"));
+// The style sheet page is for development only; production builds leave it out.
+const StyleTest = import.meta.env.DEV ? lazy(() => import("./pages/StyleTest.jsx")) : null;
 const Corrections = lazy(() => import("./pages/Corrections.jsx"));
 const Nominations = lazy(() => import("./pages/Nominations.jsx"));
 const Trades = lazy(() => import("./pages/Trades.jsx"));
@@ -105,7 +106,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/elections" element={<Elections />} />
         <Route path="/on-the-ballot" element={<UpForElection />} />
         <Route path="/my-ballot" element={<MyBallot />} />
-        <Route path="/style-test" element={<StyleTest />} />
+        {StyleTest && <Route path="/style-test" element={<StyleTest />} />}
         <Route path="/corrections" element={<Corrections />} />
         <Route path="/nominations" element={<Nominations />} />
         <Route path="/leadership" element={<Leadership />} />
