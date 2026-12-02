@@ -1,4 +1,6 @@
 import { NotesList, Ref } from "../components/Notes.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import { mapPath } from "../lib/paths.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -81,12 +83,13 @@ export default function Members() {
         ["District", (m) => (m.chamber === "house" ? m.district : "")], ["Serving", (m) => (m.serving ? "yes" : "no")],
         ["Bioguide ID", (m) => m.bioguide_id], ["Page", (m) => `${window.location.origin}/member/${m.bioguide_id}`],
       ]} />
+      <p className="fine"><Link to="/compare">{tr("Compare two members' votes", "Comparar los votos de dos miembros")}</Link> · <Link to="/map">{tr("District map", "Mapa de distritos")}</Link></p>
       {groups.map(([st, list]) => (
         <SectionCard key={st} title={stateName(st)}>
           <ul className="plain columns">
             {list.map((m) => (
               <li key={m.bioguide_id}>
-                <Link to={`/member/${m.bioguide_id}`}>{m.name}</Link> <PartyTag p={m} /> <span className="fine">{m.chamber === "senate" ? tr(" · Senate", " · Senado") : ""}{m.serving ? "" : updating && justEnded(m) ? tr(` · term ended ${date(m.end_date)}; data updating`, ` · el período terminó el ${date(m.end_date)}; datos en actualización`) : tr(` · served until ${date(m.end_date)}`, ` · en el cargo hasta el ${date(m.end_date)}`)}</span>
+                <MemberLink p={m} withTag /> <span className="fine">{m.chamber === "senate" ? tr(" · Senate", " · Senado") : m.district != null && m.serving && !["DC", "PR", "GU", "VI", "AS", "MP"].includes(m.state) ? <> · <Link to={mapPath(m.state, m.district)}>{m.district === 0 ? tr("at-large", "distrito único") : tr(`District ${m.district}`, `distrito ${m.district}`)}</Link></> : ""}{m.serving ? "" : updating && justEnded(m) ? tr(` · term ended ${date(m.end_date)}; data updating`, ` · el período terminó el ${date(m.end_date)}; datos en actualización`) : tr(` · served until ${date(m.end_date)}`, ` · en el cargo hasta el ${date(m.end_date)}`)}</span>
               </li>
             ))}
           </ul>

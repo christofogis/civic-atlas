@@ -6,6 +6,7 @@ import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { committeePath } from "../lib/paths.js";
 
 // Federal money in and out, from the Treasury's Monthly Treasury Statement (Table 9) and Debt to
 // the Penny, built monthly into /data/budget.json by scripts/data/budget.mjs. Category names are
@@ -559,6 +560,13 @@ export default function Budget() {
         </SectionCard>
       )}
       </div>
+
+      <SectionCard className="related" title={tr("Related", "Relacionado")}>
+        <p>{tr("Congress writes the budget through these committees:", "El Congreso elabora el presupuesto mediante estos comités:")}{" "}
+          {[["HSAP", "House Appropriations", "Asignaciones de la Cámara"], ["SSAP", "Senate Appropriations", "Asignaciones del Senado"], ["HSBU", "House Budget", "Presupuesto de la Cámara"], ["SSBU", "Senate Budget", "Presupuesto del Senado"]]
+            .map(([id, en, es], i) => <span key={id}>{i > 0 && " · "}<Link to={committeePath(id)}>{tr(en, es)}</Link></span>)}</p>
+        <p className="fine"><Link to="/constitution#art1-s9">{tr("What the Constitution says about spending (Article I, Section 9)", "Qué dice la Constitución sobre el gasto (Artículo I, Sección 9)")}</Link> · <Link to="/money">{tr("Campaign money", "Dinero de campaña")}</Link></p>
+      </SectionCard>
 
       <NotesList />
     </main>

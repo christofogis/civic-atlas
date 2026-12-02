@@ -18,7 +18,7 @@ import LearnLink from "../components/LearnLink.jsx";
 
 function Person({ p }) {
   return (
-    <span className="who-name">{p.name}{p.party && <> <PartyBadge party={p.party} /></>}</span>
+    <span className="who-name">{p.to ? <Link to={p.to}>{p.name}</Link> : p.name}{p.party && <> <PartyBadge party={p.party} /></>}</span>
   );
 }
 
