@@ -250,10 +250,12 @@ export function matchController(c, speakers, stateNames = {}) {
 //   House: a side's floor manager (named in the control sentence) when there is one of that party:
 //          that member's first statement. Otherwise the first statement by any member of the party.
 //   Senate: the first statement by a member of the party in a section about the measure.
+// Each turn is first cut at a paragraph that is not the speaker's own words (ownTurn, below).
 export function selectStatements(items, sides) {
   const out = {};
+  const own = items.map((x) => ({ ...x, turn: ownTurn(x.turn) }));
   for (const side of sides) {
-    const ofParty = items.filter((x) => x.onMeasure && x.turn.speaker?.party === side && isStatement(x.turn));
+    const ofParty = own.filter((x) => x.onMeasure && x.turn.speaker?.party === side && isStatement(x.turn));
     const managers = ofParty.filter((x) => x.controller);
     const pick = managers[0] ?? ofParty[0] ?? null;
     out[side] = pick ? { item: pick, how: managers[0] ? "manager" : "first" } : null;
@@ -274,13 +276,13 @@ export { isPassageQuestion, isPassageType } from "../../lib/wordsVotes.js";
 // same 100-word substance rule). `items` as for selectStatements, each with `seq` (its index among
 // its article's turns). The same for every member and party; nothing about content is read.
 //
-// For the index, a turn ends at a paragraph the turn parser doesn't treat as a new turn but which
+// A turn ends at a paragraph the turn parser doesn't treat as a new turn but which
 // is not the speaker's own words (checked against the Record, Dec 1, 2026): a member's name printed
 // with a colon instead of a period (a misprint: "Mr. CLYDE:" on H797, Feb 25, 2025, which otherwise
 // left his remarks inside Mr. Arrington's turn), and the chair's and clerk's cloture-motion lines
 // printed without the chair's label ("The cloture motion having been presented under rule XXII...",
 // "The senior assistant bill clerk read as follows:", S287, Jan 27, 2026). The words before it are
-// indexed; the rest is left out rather than credited to anyone. The statement rule above is unchanged.
+// kept; the rest is left out rather than credited to anyone. Used by the index and by selectStatements.
 const MID_BREAK = /^(?:(?:Mr|Ms|Mrs|Miss)\. (?:[A-Z][a-z]{0,2})?[A-Z][A-Z'\-]+(?: [A-Z][A-Z'\-]+)*(?: of [A-Z][a-z]+(?: [A-Z][a-z]+)*)?:\s|The cloture motion having been presented|The (?:senior |assistant |senior assistant |acting )?(?:bill|legislative|journal) clerk read)/;
 export function ownTurn(turn) {
   const i = (turn.paras ?? []).findIndex((p, k) => k > 0 && MID_BREAK.test(p));
