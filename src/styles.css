@@ -1640,7 +1640,7 @@ li.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-r
   table.court-list, table.status-table { display: block; overflow: visible; font-size: 0.9rem; }
   .court-list thead, .status-table thead { display: none; }
   .court-list tbody, .status-table tbody { display: block; }
-  .court-list tr { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .court-list tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .court-list td, .status-table td { padding: 0; border: 0; }
   .court-list td:first-child { flex: 0 0 100%; }
   .court-list td[data-label], .status-table td[data-label] { display: block; }

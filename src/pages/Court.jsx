@@ -84,7 +84,7 @@ export default function Court() {
                           <tr key={r.docket}>
                             <td><Link to={casePath(r)} lang="en"><strong>{r.case_name}</strong></Link><div className="fine">{tr("No.", "Núm.")} {r.docket}{r.citation ? ` · ${r.citation}` : ""} · <a href={r.pdf_url}>PDF</a></div></td>
                             <td className="fine" data-label={tr("Decided", "Decidido")}>{date(r.decided)}{!r.argued && <div>{tr("not argued", "sin argumentos orales")}</div>}</td>
-                            <td className="cl-vote" data-label={tr("Vote", "Votación")}>{splitLabel(r) ?? <span className="fine">{tr("see case", "ver caso")}</span>}</td>
+                            <td className="cl-vote fine" data-label={tr("Vote", "Votación")}>{splitLabel(r) ?? <span className="fine">{tr("see case", "ver caso")}</span>}</td>
                             <td className="fine" data-label={tr("Opinion of the Court", "Opinión de la Corte")}>{r.per_curiam ? tr("Per curiam (unsigned)", "Per curiam (sin firma)") : a.map((k) => <Link key={k} to={justicePath(k)}>{surname(roster.get(k), k)}</Link>)}</td>
                           </tr>
                         );
