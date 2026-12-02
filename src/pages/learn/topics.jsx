@@ -406,6 +406,8 @@ function Elections() {
           ": elige quién estará en la boleta de la elección general. Algunos estados solo dejan votar en la primaria de un partido a sus miembros inscritos; otros la abren a todos. California usa una primaria de \"los dos primeros\", en la que avanzan los dos candidatos con más votos, sea cual sea su partido.")}{" "}
           (<Src href="https://www.eac.gov/voters/primary-election-types">EAC</Src>)</li>
         <li><strong>{t("General election", "Elección general")}</strong>{t(": for federal offices, the Tuesday after the first Monday in November in even-numbered years. All House seats and about a third of Senate seats are on the ballot each time.", ": para cargos federales, el martes después del primer lunes de noviembre en años pares. Todos los escaños de la Cámara y cerca de un tercio de los del Senado están en la boleta cada vez.")}</li>
+        <li><strong>{t("President", "Presidente")}</strong>{t(": chosen every four years by 538 electors, as many per state as its members of Congress, plus 3 for DC; 270 wins. ", ": se elige cada cuatro años por 538 electores, tantos por estado como sus miembros del Congreso, más 3 por DC; 270 ganan. ")}
+          (<Link to="/electoral-college">{t("The Electoral College, state by state", "El Colegio Electoral, estado por estado")}</Link>)</li>
         <li><strong>{t("District lines", "Los distritos")}</strong>{t(": after each census, House seats are divided among the states by population, and states redraw district lines. In some states the legislature draws them; in others, a commission. Some states redrew lines again mid-decade.",
           ": después de cada censo, los escaños de la Cámara se reparten entre los estados según la población, y los estados vuelven a trazar los distritos. En algunos estados los traza la legislatura; en otros, una comisión. Algunos estados volvieron a trazarlos a mitad de década.")}{" "}
           (<Src href="https://www.census.gov/programs-surveys/decennial-census/about/rdo.html">{t("Census Bureau", "Oficina del Censo")}</Src>)</li>
@@ -422,6 +424,7 @@ function Elections() {
       </Live>
       <Deeper>
         <li><Link to="/first-time-voter">{t("First time voting? Three steps", "¿Va a votar por primera vez? Tres pasos")}</Link></li>
+        <li><Link to="/electoral-college">{t("The Electoral College: maps and people per electoral vote", "El Colegio Electoral: mapas y personas por voto electoral")}</Link></li>
         <li><Src href={t("https://vote.gov/", "https://vote.gov/es/")}>{t("Register to vote (vote.gov)", "Inscribirse para votar (vote.gov)")}</Src></li>
         <li><Src href="https://usa.gov/midterm-state-and-local-elections">{t("Congressional, state and local elections (USA.gov)", "Elecciones al Congreso, estatales y locales (USA.gov)")}</Src></li>
         <li><Link to="/methods#new-lines">{t("How this site finds your new district", "Cómo este sitio encuentra su nuevo distrito")}</Link></li>

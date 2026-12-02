@@ -191,6 +191,8 @@ export default function UpForElection() {
             <SectionCard title={tr("President and Vice President", "Presidente y Vicepresidente")}>
               <p>{tr(`Elected every four years, in this election. The new term begins on January 20, ${year + 1} `, `Se eligen cada cuatro años, en esta elección. El nuevo período comienza el 20 de enero de ${year + 1} `)}
                 (<a href="https://constitution.congress.gov/constitution/amendment-20/">{tr("20th Amendment", "Enmienda 20")}</a>).</p>
+              <p className="fine">{tr("The President is chosen by 538 electors from the states and DC; 270 wins. ", "El Presidente es elegido por 538 electores de los estados y DC; 270 ganan. ")}
+                <Link to="/electoral-college">{tr("How the Electoral College works, state by state", "Cómo funciona el Colegio Electoral, estado por estado")}</Link></p>
             </SectionCard>
           )}
 

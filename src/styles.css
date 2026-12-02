@@ -1551,6 +1551,89 @@ h1 + .learn-link { margin: -6px 0 16px; }
 .hexmap .hex-outline-selected { fill: none; stroke: var(--accent); stroke-width: 3; pointer-events: none; }
 .hexmap .hex-outline-mine { fill: none; stroke: #f4d35e; stroke-width: 3; pointer-events: none; }
 .hexmap-note { font-size: 8px; fill: var(--muted); }
+/* Electoral College page (/electoral-college). No party colors. Shading reuses the map page's single-hue
+   ramp (--dens-0 … --dens-5); label ink per step was checked with inkOn() in src/lib/mapShade.js (dark ink on
+   steps 0-3, white on 4-5, at least 4.5:1 in both themes). Text sizes are in SVG units: larger on narrow
+   screens, where the whole map is scaled down to fit the width. */
+.ec-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.ec-map { display: block; width: 100%; height: auto; max-width: 980px; margin: 0 auto; font-family: inherit; }
+.ec-sized { max-width: 860px; }
+.ec-state { cursor: pointer; outline: none; }
+.ec-shape { fill: var(--hex-none); stroke: var(--surface); stroke-width: 1; stroke-linejoin: round; }
+.ec-geo .ec-shape { stroke: var(--text); stroke-width: 0.8; }
+.ec-s0 .ec-shape { fill: var(--dens-0); } .ec-s1 .ec-shape { fill: var(--dens-1); } .ec-s2 .ec-shape { fill: var(--dens-2); }
+.ec-s3 .ec-shape { fill: var(--dens-3); } .ec-s4 .ec-shape { fill: var(--dens-4); } .ec-s5 .ec-shape { fill: var(--dens-5); }
+.ec-label { text-anchor: middle; pointer-events: none; fill: var(--text); }
+.ec-s0 .ec-label, .ec-s1 .ec-label, .ec-s2 .ec-label, .ec-s3 .ec-label { fill: #18212b; }
+.ec-s4 .ec-label, .ec-s5 .ec-label { fill: #ffffff; }
+.ec-geo .ec-label, .ec-geo .ec-callout { font-size: 15px; }
+.ec-sized .ec-label { font-size: 8.5px; }
+/* A halo in the opposite ink keeps labels readable where they cross a state border. */
+.ec-sized .ec-label { paint-order: stroke; stroke: #ffffff; stroke-width: 2.2px; stroke-linejoin: round; stroke-opacity: 0.85; }
+.ec-sized .ec-sn .ec-label { stroke: var(--hex-none); }
+.ec-sized .ec-d2 .ec-label, .ec-sized .ec-d3 .ec-label, .ec-sized .ec-r2 .ec-label, .ec-sized .ec-r3 .ec-label, .ec-sized .ec-s4 .ec-label, .ec-sized .ec-s5 .ec-label { stroke: #18212b; stroke-opacity: 0.6; }
+.ec-st { font-weight: 600; }
+.ec-sized .ec-label.ec-small { font-size: 7px; }
+@media (max-width: 640px) { .ec-sized .ec-label.ec-small { font-size: 12px; } .ec-scroll-x.zoomed .ec-sized .ec-label.ec-small { font-size: 7px; } }
+.ec-n { font-weight: 400; }
+.ec-callout { fill: var(--text); pointer-events: none; }
+.ec-leader { stroke: var(--muted); stroke-width: 0.8; }
+.ec-dot { fill: var(--text); }
+.ec-borders { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.ec-state:hover .ec-shape { stroke: var(--text); stroke-width: 1.6; }
+.ec-state:focus-visible .ec-shape { stroke: var(--accent); stroke-width: 3; }
+.ec-outline { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+/* Results shading (opt-in): party color by the winner, four steps per side by margin (under 5, 5-10, 10-20,
+   20+ points), lighter for closer results; the letter and margin are printed on every state. Same blue and red
+   as the party badges at the strongest step. Label ink checked with inkOn(): dark on steps 0-1, white on 2-3. */
+:root { --res-d-0: #c9d6ef; --res-d-1: #93acdd; --res-d-2: #4870b8; --res-d-3: #1f4e9c;
+  --res-r-0: #f2c9c4; --res-r-1: #e39488; --res-r-2: #c04838; --res-r-3: #b42318; --res-o: #9aa3ab; --dot-none: #6b7681; }
+:root[data-theme="dark"] { --dot-none: #a9b4bf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dot-none: #a9b4bf; } }
+.ec-d0 .ec-shape, .ec-state .ec-shape.ec-district.ec-d0 { fill: var(--res-d-0); } .ec-d1 .ec-shape, .ec-state .ec-shape.ec-district.ec-d1 { fill: var(--res-d-1); }
+.ec-d2 .ec-shape, .ec-state .ec-shape.ec-district.ec-d2 { fill: var(--res-d-2); } .ec-d3 .ec-shape, .ec-state .ec-shape.ec-district.ec-d3 { fill: var(--res-d-3); }
+.ec-r0 .ec-shape, .ec-state .ec-shape.ec-district.ec-r0 { fill: var(--res-r-0); } .ec-r1 .ec-shape, .ec-state .ec-shape.ec-district.ec-r1 { fill: var(--res-r-1); }
+.ec-r2 .ec-shape, .ec-state .ec-shape.ec-district.ec-r2 { fill: var(--res-r-2); } .ec-r3 .ec-shape, .ec-state .ec-shape.ec-district.ec-r3 { fill: var(--res-r-3); }
+.ec-o .ec-shape { fill: var(--res-o); }
+.ec-d0 .ec-label, .ec-d1 .ec-label, .ec-r0 .ec-label, .ec-r1 .ec-label, .ec-o .ec-label { fill: #18212b; }
+.ec-d2 .ec-label, .ec-d3 .ec-label, .ec-r2 .ec-label, .ec-r3 .ec-label { fill: #ffffff; }
+.ec-district-letter { font-size: 8px; font-weight: 700; text-anchor: middle; pointer-events: none; fill: #18212b; }
+.ec-district-letter.ec-d2, .ec-district-letter.ec-d3, .ec-district-letter.ec-r2, .ec-district-letter.ec-r3 { fill: #ffffff; }
+.ec-legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; flex-basis: 100%; }
+.ec-legend-row > strong { min-width: 1.5em; }
+/* County dot map */
+.cd-map { display: block; width: 100%; height: auto; max-width: 980px; margin: 0 auto; touch-action: manipulation; }
+.cd-state { fill: var(--surface); stroke: var(--border-strong); stroke-width: 0.8; }
+.cd-dot { fill: var(--dot-none); fill-opacity: 0.55; stroke: var(--surface); stroke-width: 0.4; }
+.cd-dot.ec-d3, .cd-dot.cd-D { fill: var(--res-d-3); } .cd-dot.ec-d2 { fill: var(--res-d-2); } .cd-dot.ec-d1 { fill: var(--res-d-1); } .cd-dot.ec-d0 { fill: var(--res-d-0); }
+.cd-dot.ec-r3, .cd-dot.cd-R { fill: var(--res-r-3); } .cd-dot.ec-r2 { fill: var(--res-r-2); } .cd-dot.ec-r1 { fill: var(--res-r-1); } .cd-dot.ec-r0 { fill: var(--res-r-0); }
+.cd-dot.ec-o, .cd-dot.cd-O { fill: var(--res-o); }
+.cd-dot.cd-colored { fill-opacity: 0.8; stroke: var(--text); stroke-opacity: 0.35; }
+.cd-picked { fill: none; stroke: var(--accent); stroke-width: 2.5; pointer-events: none; }
+.ec-zoom { display: none; margin: 0 0 6px; }
+.ec-zoom button { font-size: 0.85rem; }
+.ec-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) {
+  .ec-zoom { display: block; }
+  .ec-scroll-x.zoomed .ec-sized { width: 820px; max-width: none; }
+  .ec-scroll-x.zoomed .ec-sized .ec-label { font-size: 8.5px; }
+}
+.ec-picked { min-height: 3em; margin: 8px 0 0; max-width: var(--measure); }
+.ec-picked p { margin: 0; }
+.ec-views-note, .ec-measure { max-width: var(--measure); }
+.table-scroll.ec-scroll { max-height: none; }
+.ec-table .ec-row-picked th, .ec-table .ec-row-picked td { background: var(--accent-soft); }
+.ec-table sup a { text-decoration: none; padding: 0 2px; }
+.ec-how { margin-top: 28px; }
+.ec-how .learn-points li { margin: 8px 0; max-width: var(--measure); }
+@media (max-width: 640px) {
+  .ec-wrap { padding: 4px; }
+  .ec-geo .ec-label, .ec-geo .ec-callout { font-size: 30px; }
+  .ec-geo .ec-shape { stroke-width: 1.2; }
+  .ec-sized .ec-label { font-size: 15px; }
+  .ec-leader { stroke-width: 1.6; }
+  .ec-dot { r: 3.5; }
+}
 /* Stock trades page (/trades) */
 .trades .lede { max-width: 72ch; }
 .trades-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1rem; margin: 0 0 1rem; }
@@ -1815,3 +1898,10 @@ dl.rows dd { margin: 0; }
   .member-layout .folds { display: grid; gap: 12px; margin: 0; }
   .member-layout .fold-hint { margin: 4px 0 0; }
 }
+
+/* How members voted: one small block per party inside each position, bigger side first. */
+.names-party + .names-party { margin-top: 0.6rem; }
+.names-party-head { font-size: 0.85rem; font-weight: 600; margin: 0.4rem 0 0.2rem; color: var(--muted); }
+.your-say .filers { margin-top: 12px; }
+.ys-sublabel { font-size: 0.9rem; font-weight: 600; margin: 0 0 4px; }
+.your-say .filers ul.plain { font-size: 0.92rem; }

@@ -414,6 +414,8 @@ export default function MapPage() {
           ? tr("), so each gets the same space; tiles are grouped by state and placed roughly where the states are. ", "), así que cada uno ocupa el mismo espacio; las casillas se agrupan por estado y se ubican aproximadamente donde están los estados. ")
           : tr("). The equal-population view gives each district the same space. ", "). La vista de población igual le da a cada distrito el mismo espacio. ")}
         {tr("Senate seats are per state (two each), not per person.", "Los escaños del Senado son por estado (dos cada uno), no por persona.")}{" "}
+        {tr("Together, a state's House and Senate seats set its electoral votes for President: ", "Juntos, los escaños de un estado en la Cámara y el Senado fijan sus votos electorales para Presidente: ")}
+        <Link to="/electoral-college">{tr("the Electoral College map", "el mapa del Colegio Electoral")}</Link>.{" "}
         <Link to="/methods#map">{tr("How these views are made", "Cómo se hacen estas vistas")}</Link>.
       </p>
       {myDistrict && <p className="fine"><span className="swatch-mine" aria-hidden="true" /> {tr("Outlined in yellow: your district, from your last lookup on this device.", "Contorno amarillo: su distrito, según su última búsqueda en este dispositivo.")}</p>}

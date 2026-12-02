@@ -639,6 +639,20 @@ export default function MethodsEs() {
         se indica si el miembro regresó, porque los distritos pueden cambiar entre un Congreso y otro. El sitio no dice
         que alguien perdió: puede que no se haya presentado. Los retratos que faltan se muestran como una silueta gris.
         Los candidatos inscritos están en la página de candidatos de 2028.
+        Quién se ha inscrito: la página de cada escaño lista a todos los que la FEC muestra como candidatos activos para la
+        próxima elección de ese escaño. El proceso semanal carga la Cámara para la próxima elección (2028) y el Senado
+        para las próximas tres (2028, 2030, 2032), de modo que todos los escaños quedan cubiertos. De cada inscrito se
+        guarda el nombre y el partido tal como constan, el estado de titular, aspirante o escaño abierto según la FEC,
+        "ha recaudado fondos" según la FEC, la fecha en que la FEC recibió por primera vez un documento de ese candidato
+        ("Con la FEC desde") y, cuando hay informes, los ingresos de los dos años que terminan en el año de la elección.
+        Esa fecha corresponde al número de identificación del candidato en la FEC, por lo que puede ser anterior a la
+        contienda actual si la persona se inscribió para una elección anterior. Los nombres se muestran en orden de
+        lectura ("Adam Schiff"); la forma de la FEC ("SCHIFF, ADAM") está en el título del enlace. La lista se ordena
+        igual para todos los escaños: primero el titular, luego la inscripción más antigua y después el nombre. Un
+        candidato debe inscribirse ante la FEC dentro de los 15 días de recaudar o gastar más de $5,000
+        (<a href="https://www.fec.gov/help-candidates-and-committees/filing-reports/registering-candidate/">FEC</a>).
+        Inscribirse ante la FEC no es calificar para la boleta: cada estado fija su propio plazo, con enlace en la página
+        de cada escaño. Los nuevos inscritos aparecen tras la actualización semanal, y la página muestra la fecha de la última.
       </p>
 
       <h2 id="first-time-voter">¿Va a votar por primera vez?</h2>
@@ -817,6 +831,67 @@ export default function MethodsEs() {
         persona por milla cuadrada hasta decenas de miles. Para las líneas nuevas del 120.º Congreso, donde la Oficina
         del Censo no ha publicado cifras por distrito, cada distrito nuevo muestra la población de su estado dividida
         por su número de distritos.
+      </p>
+
+      <h2 id="electoral">La página del Colegio Electoral</h2>
+      <p>
+        Los votos electorales de cada estado y del Distrito de Columbia son la{" "}
+        <a href="https://www.archives.gov/electoral-college/allocation">asignación de los Archivos Nacionales</a>, basada en el
+        Censo de 2020 y vigente para las elecciones de 2024 y 2028 (538 en total; 270 es la mayoría). La cifra de cada estado
+        se comprueba con sus escaños en la Cámara según la tabla de prorrateo de la Oficina del Censo, más dos. Los números
+        cambian después del Censo de 2030, a partir de la elección de 2032, y la página se actualizará entonces.
+      </p>
+      <p>
+        <strong>Personas por voto electoral.</strong> La población de un estado dividida por sus votos electorales. Para los 50
+        estados, la población es la{" "}
+        <a href="https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html">población de prorrateo de 2020</a>{" "}
+        de la Oficina del Censo (residentes más empleados federales y militares, y sus familias, que viven en el extranjero,
+        contados en su estado de origen), la misma cifra con la que se reparten los escaños de la Cámara. El Distrito de
+        Columbia no tiene cifra de prorrateo, porque no tiene escaños en la Cámara que repartir, así que su fila usa su
+        población residente del Censo de 2020 (689,545). El promedio nacional es el total de esas cifras (331,797,979) dividido
+        por 538. "Comparado con el promedio nacional" es la cifra del estado dividida por ese promedio, con dos decimales; el
+        puesto 1 es el estado con menos personas por voto electoral. La tabla empieza en orden alfabético. Son conteos del 1
+        de abril de 2020, no estimaciones actuales, y la página solo describe la aritmética: no califica el sistema ni a
+        ningún estado.
+      </p>
+      <p>
+        <strong>Dos mapas.</strong> El mapa geográfico dibuja los archivos de límites estatales de la Oficina del Censo (los
+        mismos del mapa de distritos), proyectados de modo que Alaska y Hawái quedan debajo del suroeste; los estados demasiado
+        pequeños para una etiqueta interior se rotulan en una columna al este, unidos por una línea. El mapa según los votos
+        electorales dibuja cada uno de los 538 votos como un hexágono del mismo tamaño, agrupados en un bloque conectado por
+        estado, con el país como un solo bloque sin huecos y Alaska y Hawái aparte abajo a la izquierda. Lo hace el mismo
+        programa que el mapa de población igual de la Cámara (scripts/maps/electoral.mjs, con scripts/maps/tiles.mjs), con el
+        Distrito de Columbia entre Maryland y Virginia; es aproximado, y los vecinos en las casillas no siempre son vecinos en
+        el terreno. Ningún mapa usa colores de partido salvo que usted elija los resultados presidenciales (abajo). El
+        sombreado de "personas por voto electoral" usa una escala verde de seis escalones de 100,000 personas por voto electoral.
+      </p>
+      <p>
+        <strong>Resultados presidenciales.</strong> Desactivados por defecto. Al elegirlos, cada estado se sombrea según el
+        candidato que ganó su voto popular, con la letra del partido y el margen entre los dos candidatos principales impresos
+        ("R+14": el porcentaje del primero menos el del segundo sobre todos los votos para Presidente en el estado, en puntos).
+        Los escalones son menos de 5, de 5 a 10, de 10 a 20 y 20 puntos o más, más claros cuanto más reñido, en el mismo azul y
+        rojo de las insignias de partido. Los resultados vienen de las recopilaciones oficiales de resultados certificados:
+        las publicaciones <a href="https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/">Federal Elections</a>{" "}
+        de la FEC (2016, 2020) y, hasta que la FEC publique 2024, las{" "}
+        <a href="https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf">estadísticas de la elección de 2024</a> de la Secretaría de la Cámara.
+        Maine y Nebraska dan un elector al ganador de cada distrito del Congreso; en el mapa según los votos electorales esas
+        casillas muestran el ganador y el margen del propio distrito según los resultados certificados del estado cuando los
+        tenemos (un estado cuyos resultados por distrito aún no se han cargado muestra su resultado estatal, con el reparto de
+        votos electorales en su etiqueta). Las elecciones de 2016 y 2020 usaron la asignación del Censo de 2010, así que el mapa
+        según los votos, cuyas casillas siguen la asignación actual, solo ofrece 2024; los años anteriores están en el mapa geográfico.
+      </p>
+      <p>
+        <strong>Mapa por condado (próximamente).</strong> Un mapa con un círculo por condado, con el área proporcional a las
+        boletas emitidas allí, usará los datos County Presidential Election Returns 2000-2024 del MIT Election Data and Science
+        Lab (Harvard Dataverse, doi:10.7910/DVN/VOQCHQ, CC0), citados por versión, con enlaces a los resultados certificados de
+        cada estado, porque ninguna fuente del gobierno recopila resultados por condado en todo el país.
+      </p>
+      <p>
+        <strong>Cómo funciona.</strong> La explicación breve enlaza cada punto con la Constitución (Artículo II, Sección 1;
+        Enmiendas 12, 20 y 23), los Archivos Nacionales, las leyes de Maine y Nebraska sobre sus electores por distrito, y la
+        Ley de Reforma del Conteo Electoral de 2022 (Ley Pública 117-328, División P, Título I) tal como está en el título 3 del
+        Código de EE. UU. Las fechas clave vienen del calendario oficial de los Archivos cuando se publica para la próxima
+        elección; hasta entonces la página da las reglas de la ley en lugar de fechas.
       </p>
 
       <h2 id="new-lines">Su distrito desde el 3 de enero de 2027</h2>
@@ -1070,6 +1145,7 @@ export default function MethodsEs() {
         <li><strong>Proyectos, copatrocinadores, resúmenes:</strong> registros GovInfo Bill Status de la Biblioteca del Congreso. Los resúmenes los escribe el Servicio de Investigación del Congreso, que es apartidista, y se publican en inglés.</li>
         <li><strong>Compraventa de acciones:</strong> Informes Periódicos de Transacciones del Secretario de la Cámara y del sistema electrónico de divulgación financiera del Senado.</li>
         <li><strong>Finanzas de campaña:</strong> la Comisión Federal de Elecciones, totales por ciclo de dos años.</li>
+        <li><strong>Votos electorales:</strong> los Archivos Nacionales; poblaciones de las tablas de prorrateo de 2020 de la Oficina del Censo (<a href="#electoral">detalles</a>).</li>
         <li><strong>Resultados electorales:</strong> las publicaciones Federal Elections de la FEC con resultados certificados, o las estadísticas electorales de la Secretaría de la Cámara hasta que la FEC publique un año (<a href="#election-results">detalles</a>).</li>
         <li><strong>Su distrito:</strong> Geocodio, con los límites de distritos de la Oficina del Censo. Su dirección se usa solo para la búsqueda y nunca la guardamos. Cuando las sugerencias de dirección están activas, lo que escribe en la casilla de dirección se envía a Google Places para sugerir direcciones.</li>
         <li><strong>Visitas:</strong> Cloudflare Web Analytics cuenta páginas vistas y visitas sin cookies y sin recopilar datos personales, así que no puede saber quién es usted ni si ya visitó el sitio antes.</li>

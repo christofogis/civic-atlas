@@ -78,6 +78,7 @@ const County = lazy(() => import("./pages/County.jsx"));
 const StatePerson = lazy(() => import("./pages/StatePerson.jsx"));
 const EmbedMember = lazy(() => import("./pages/EmbedMember.jsx"));
 const MapPage = lazy(() => import("./pages/MapPage.jsx"));
+const ElectoralCollege = lazy(() => import("./pages/ElectoralCollege.jsx"));
 const Account = lazy(() => import("./pages/Account.jsx"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
@@ -114,6 +115,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/story" element={<ExplainStory />} />
         <Route path="/hearing/:id" element={<Hearing />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/electoral-college" element={<ElectoralCollege />} />
         <Route path="/government" element={<Government />} />
         <Route path="/who-does-what" element={<WhoDoesWhat />} />
         <Route path="/constitution" element={<Constitution />} />
