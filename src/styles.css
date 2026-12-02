@@ -1913,3 +1913,5 @@ dl.rows dd { margin: 0; }
 .glance > ul.glance-facts > li { padding: 0; }
 .vote-list > li { max-width: none; }
 .cmp-headrow > span { white-space: nowrap; }
+.vr-tally { white-space: nowrap; }
+.member-side dl.rows > div { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr); }
