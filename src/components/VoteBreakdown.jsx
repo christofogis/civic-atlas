@@ -4,9 +4,10 @@ import { tr } from "../lib/lang.js";
 import { partyName } from "../lib/format.js";
 import { db } from "../lib/db.js";
 import { myRepresentatives } from "../lib/myReps.js";
-import { PartyTag, PartyName } from "./PartyTag.jsx";
+import { PartyTag, PartyName, PartyBadge } from "./PartyTag.jsx";
 import { MineRep } from "./Mine.jsx";
 import { memberPath } from "../lib/paths.js";
+import { partyGroups } from "../lib/voteGroups.js";
 
 // The Clerk's table order: Republican, Democratic, Independent, anything else; positions as recorded,
 // the Yes-type word first, then the No-type word, Present, Not Voting, then any other word.
@@ -90,13 +91,18 @@ export default function VoteBreakdown({ voteId, showMine = true }) {
       {byPosition.map(([pos, list]) => list.length > 0 && (
         <div key={pos}>
           <h3 className="small" lang="en">{pos} ({list.length})</h3>
-          <p className="names">
-            {list.map((r, i) => (
-              <span key={r.bioguide_id} className={mine.has(r.bioguide_id) ? "mine" : ""}>
-                {i ? ", " : ""}{mine.has(r.bioguide_id) && <MineRep />}<Link to={memberPath(r.bioguide_id)}>{r.name}</Link> <PartyTag p={{ party: r.party_at_vote, state: r.state_at_vote }} />
-              </span>
-            ))}
-          </p>
+          {partyGroups(list).map(([party, members]) => (
+            <div key={party} className="names-party">
+              <h4 className="names-party-head"><PartyBadge party={party} /> {partyPlural(party)} ({members.length})</h4>
+              <p className="names">
+                {members.map((r, i) => (
+                  <span key={r.bioguide_id} className={mine.has(r.bioguide_id) ? "mine" : ""}>
+                    {i ? ", " : ""}{mine.has(r.bioguide_id) && <MineRep />}<Link to={memberPath(r.bioguide_id)}>{r.name}</Link> <PartyTag p={{ party: r.party_at_vote, state: r.state_at_vote }} />
+                  </span>
+                ))}
+              </p>
+            </div>
+          ))}
         </div>
       ))}
       <p className="fine">{tr("Party and state as recorded by the clerk at the time of the vote. Positions are the clerk's words.", "Partido y estado tal como los registró el secretario al momento de la votación. Los votos son las palabras del secretario: Yea/Aye = sí; Nay/No = no.")}</p>
@@ -117,3 +123,6 @@ export function VoteBreakdownToggle({ voteId, showMine = true }) {
     </div>
   );
 }
+
+const PLURALS = { Democrat: ["Democrats", "Demócratas"], Republican: ["Republicans", "Republicanos"], Independent: ["Independents", "Independientes"] };
+function partyPlural(p) { const x = PLURALS[p]; return x ? tr(x[0], x[1]) : p; }
