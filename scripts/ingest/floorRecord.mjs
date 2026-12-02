@@ -273,8 +273,21 @@ export { isPassageQuestion, isPassageType } from "../../lib/wordsVotes.js";
 // that the rule above reads, by any member, that is on the measure and counts as a statement (the
 // same 100-word substance rule). `items` as for selectStatements, each with `seq` (its index among
 // its article's turns). The same for every member and party; nothing about content is read.
+//
+// For the index, a turn ends at a paragraph the turn parser doesn't treat as a new turn but which
+// is not the speaker's own words (checked against the Record, Dec 1, 2026): a member's name printed
+// with a colon instead of a period (a misprint: "Mr. CLYDE:" on H797, Feb 25, 2025, which otherwise
+// left his remarks inside Mr. Arrington's turn), and the chair's and clerk's cloture-motion lines
+// printed without the chair's label ("The cloture motion having been presented under rule XXII...",
+// "The senior assistant bill clerk read as follows:", S287, Jan 27, 2026). The words before it are
+// indexed; the rest is left out rather than credited to anyone. The statement rule above is unchanged.
+const MID_BREAK = /^(?:(?:Mr|Ms|Mrs|Miss)\. (?:[A-Z][a-z]{0,2})?[A-Z][A-Z'\-]+(?: [A-Z][A-Z'\-]+)*(?: of [A-Z][a-z]+(?: [A-Z][a-z]+)*)?:\s|The cloture motion having been presented|The (?:senior |assistant |senior assistant |acting )?(?:bill|legislative|journal) clerk read)/;
+export function ownTurn(turn) {
+  const i = (turn.paras ?? []).findIndex((p, k) => k > 0 && MID_BREAK.test(p));
+  return i < 0 ? turn : { ...turn, paras: turn.paras.slice(0, i) };
+}
 export function speakingTurns(items) {
-  return (items ?? []).filter((x) => x.onMeasure && isStatement(x.turn));
+  return (items ?? []).map((x) => ({ ...x, turn: ownTurn(x.turn) })).filter((x) => x.onMeasure && isStatement(x.turn));
 }
 
 // govinfo links for a granule.

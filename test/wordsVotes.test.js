@@ -154,3 +154,14 @@ test("turn tallies: turns, members and bills, by chamber and party", () => {
   ], [{ status: "found" }, { status: "none" }]);
   assert.deepEqual(t, { votes: 2, votesFound: 1, turns: 3, members: 2, bills: 2, byChamber: { house: 2, senate: 1 }, byParty: { R: 2, D: 1 }, membersByParty: { R: 1, D: 1 } });
 });
+
+test("index: a turn ends at a misprinted 'Mr. NAME:' paragraph or the cloture-motion narration; the rest is credited to no one", () => {
+  const yielding = item({ ...T("R", "A000375", 0), paras: ["Mr. Chair, I yield an additional 15 seconds to the gentleman from Georgia.", `Mr. CLYDE: Mr. Chair, ${words(300)}.`] });
+  assert.equal(speakingTurns([yielding]).length, 0);                    // Clyde's words don't count for Arrington
+  const cloture = item({ ...T("R", "T000250", 0), paras: ["Mr. President, I send a cloture motion to the desk.",
+    "The cloture motion having been presented under rule XXII, the Chair directs the clerk to read the motion.",
+    "The senior assistant bill clerk read as follows:", `We, the undersigned Senators, ${words(120)}.`] });
+  assert.equal(speakingTurns([cloture]).length, 0);
+  const real = item({ ...T("D", "B001296", 150), paras: [`Mr. Speaker, ${words(150)}.`, `Mr. Speaker, ${words(10)}.`] });
+  assert.equal(speakingTurns([real])[0].turn.paras.length, 2);         // ordinary paragraphs stay
+});
