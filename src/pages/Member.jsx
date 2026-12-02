@@ -42,6 +42,7 @@ import BillLink from "../components/BillLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { billsPath, committeePath, memberVotesPath } from "../lib/paths.js";
+import { seeDifferedText } from "../lib/partySplit.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -51,7 +52,7 @@ const partyAdj = (p) => tr(p === "Democrat" ? "Democratic" : p, { Democrat: "dem
 const chamberName = (c) => (c === "house" ? tr("House", "Cámara") : tr("Senate", "Senado"));
 
 // One Congress and chamber of party-line and attendance figures, in plain sentences.
-function VoteStats({ s, median, delegate, independent }) {
+function VoteStats({ s, median, delegate, independent, id }) {
   const party = partyAdj(s.scoring_party);
   return (
     <div className="stat-block">
@@ -64,6 +65,7 @@ function VoteStats({ s, median, delegate, independent }) {
           ({s.with_party.toLocaleString()} {tr("of", "de")} {s.party_split_votes.toLocaleString()})
           {independent && <>{tr(" — the party this member caucuses with", " — el partido con el que se agrupa este miembro")}</>}.
           {median && !delegate && <> {tr("Chamber median", "Mediana de la cámara")}: {pct(median.median_party_line_rate * 1000, 1000)}.</>}
+          {s.with_party < s.party_split_votes && <> <Link to={memberVotesPath(id, { filter: "split", congress: s.congress })}>{tr(seeDifferedText(s.with_party, s.party_split_votes, "en"), seeDifferedText(s.with_party, s.party_split_votes, "es"))}</Link>.</>}
         </p>
       )}
       {s.party_split_votes >= MIN_SPLIT_VOTES && (
@@ -480,7 +482,7 @@ export default function Member() {
       </header>
 
       <AtAGlance terms={terms} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
-        finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} />
+        finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} bioguide={m.bioguide_id} />
 
       <YourSay seat={seat} term={terms[0]} />
 
@@ -508,7 +510,7 @@ export default function Member() {
               </p>
             )}
             {voteStats.map((s) => (
-              <VoteStats key={`${s.congress}-${s.chamber}`} s={s}
+              <VoteStats key={`${s.congress}-${s.chamber}`} s={s} id={m.bioguide_id}
                 median={medians.find((x) => x.congress === s.congress && x.chamber === s.chamber)}
                 delegate={delegate(latest)}
                 independent={terms.some((t) => t.party === "Independent")} />

@@ -3,6 +3,9 @@ import { ordinal, money, date } from "../lib/format.js";
 import Scale from "./Scale.jsx";
 import { tr } from "../lib/lang.js";
 import SectionCard from "./SectionCard.jsx";
+import { Link } from "react-router-dom";
+import { memberVotesPath } from "../lib/paths.js";
+import { seeDifferedText } from "../lib/partySplit.js";
 
 const MIN_SPLIT_VOTES = 20;
 const pct = (n, d) => `${Math.round((100 * n) / d)}%`;
@@ -11,7 +14,7 @@ const rate = (x) => `${Math.round(100 * x)}%`;
 // A plain-language summary at the top of a member page. Every sentence is filled in by code
 // from the records below, in the same words for every member; a sentence is left out only
 // when there's no record for it. Nothing here is written by AI.
-export default function AtAGlance({ terms, voteStats, medians, billStats, laws, finance, bySize, tradeSummary, delegate, note }) {
+export default function AtAGlance({ terms, voteStats, medians, billStats, laws, finance, bySize, tradeSummary, delegate, note, bioguide }) {
   const lines = [];
   const first = terms.length ? terms.reduce((a, t) => (t.start_date < a ? t.start_date : a), terms[0].start_date) : null;
   if (first) lines.push(<>{tr(`First took office in Congress in ${first.slice(0, 4)}.`, `Asumió por primera vez un cargo en el Congreso en ${first.slice(0, 4)}.`)}</>);
@@ -31,6 +34,7 @@ export default function AtAGlance({ terms, voteStats, medians, billStats, laws, 
       lines.push(<>
         {tr(`When most Democrats and most Republicans voted on opposite sides, voted with the ${side} side ${pct(s.with_party, s.party_split_votes)} of the time`,
           `Cuando la mayoría de los demócratas y la mayoría de los republicanos votaron en lados opuestos, votó con el lado ${side} el ${pct(s.with_party, s.party_split_votes)} de las veces`)}{med && !delegate ? <> ({tr("typical", "típico")} {chamber}: {rate(med.median_party_line_rate)})</> : null}. <Explain id="party-split" />
+        {bioguide && s.with_party < s.party_split_votes && <> <Link to={memberVotesPath(bioguide, { filter: "split", congress: s.congress })}>{tr(seeDifferedText(s.with_party, s.party_split_votes, "en"), seeDifferedText(s.with_party, s.party_split_votes, "es"))}</Link>.</>}
         <Scale value={s.with_party / s.party_split_votes} typical={med && !delegate ? med.median_party_line_rate : null}
           label={tr(`with the ${side} side`, `con el lado ${side}`)} typicalLabel={tr(`typical ${chamber}`, `${chamber} típico`)} />
       </>);

@@ -13,6 +13,7 @@ import VoteResult from "../components/VoteResult.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { partyCounts } from "../lib/partySplit.js";
 import LearnLink from "../components/LearnLink.jsx";
 import BillLink from "../components/BillLink.jsx";
 import VoteList from "../components/VoteList.jsx";
@@ -40,6 +41,36 @@ async function loadVotes(id, congress) {
   }
 }
 
+// The party-split votes where this member voted differently from the side they are compared with
+// (member_party_split in the database: one indexed query), and the counts for the top of the list.
+async function loadSplit(id, congress) {
+  const args = { p_bioguide: id, p_congress: congress };
+  const [rows, sum] = await Promise.all([db.rpc("member_party_split", args), db.rpc("member_party_split_summary", args)]);
+  if (rows.error) throw rows.error;
+  if (sum.error) throw sum.error;
+  return { rows: rows.data, summary: sum.data?.[0] ?? null };
+}
+
+// "N of M party-split votes", the side compared with, and the split votes that weren't counted.
+function SplitCount({ summary, shown, narrowed }) {
+  if (!summary || !summary.split_votes) return <p>{tr("No party-split votes in this Congress.", "No hubo votaciones divididas por partido en este Congreso.")}</p>;
+  const party = tr(summary.compared_party === "Democrat" ? "Democratic" : "Republican", summary.compared_party === "Democrat" ? "demócrata" : "republicano");
+  const n = summary.differed;
+  return (
+    <>
+      <p>
+        <strong>{tr(`${n.toLocaleString()} of ${summary.split_votes.toLocaleString()} party-split votes`, `${n.toLocaleString()} de ${summary.split_votes.toLocaleString()} votaciones divididas por partido`)}</strong>
+        {tr(`: voted differently from most ${party} members.`, `: votó distinto de la mayoría de los miembros ${party}.`)}
+        {narrowed && <> {tr(`Showing ${shown.toLocaleString()} after your filters.`, `Se muestran ${shown.toLocaleString()} con sus filtros.`)}</>}
+      </p>
+      {summary.not_counted > 0 && (
+        <p className="fine">{tr(`${summary.not_counted.toLocaleString()} more party-split vote${summary.not_counted === 1 ? "" : "s"} not counted either way: recorded as Not Voting or Present.`,
+          `${summary.not_counted.toLocaleString()} votaci${summary.not_counted === 1 ? "ón" : "ones"} más divididas por partido no se cuentan en ningún sentido: registradas como Not Voting o Present.`)}</p>
+      )}
+    </>
+  );
+}
+
 export default function MemberVotes() {
   const { bioguide } = useParams();
   const [params, setParams] = useSearchParams();
@@ -51,10 +82,12 @@ export default function MemberVotes() {
   const congress = Number(params.get("congress")) || congresses[0];
   const issue = params.get("issue") ?? "";
   const finalOnly = params.get("final") === "1";
+  const split = params.get("filter") === "split";
   const q = params.get("q") ?? "";
   const setParam = (k, v) => {
     const next = new URLSearchParams(params);
     if (v) next.set(k, v); else next.delete(k);
+    if (k === "filter") next.delete("issue");  // issue counts differ between the two lists
     setParams(next, { replace: true });
     setShown(PAGE);
   };
@@ -76,10 +109,10 @@ export default function MemberVotes() {
   useEffect(() => {
     if (!member || !congress) return;
     setState({ status: "loading" });
-    loadVotes(bioguide, congress)
-      .then((rows) => setState({ status: "done", rows }))
+    (split ? loadSplit(bioguide, congress) : loadVotes(bioguide, congress).then((rows) => ({ rows, summary: null })))
+      .then(({ rows, summary }) => setState({ status: "done", rows, summary }))
       .catch(() => setState({ status: "error" }));
-  }, [member, bioguide, congress]);
+  }, [member, bioguide, congress, split]);
 
   const rows = state.rows ?? [];
   const issues = useMemo(() => {
@@ -108,13 +141,25 @@ export default function MemberVotes() {
   return (
     <main className="page wide">
       <p className="fine"><Link to={memberPath(bioguide)}>{name || tr("Member", "Miembro")}</Link> · <Link to={comparePath(bioguide)}>{tr(...LINK.compare)}</Link></p>
-      <h1>{tr("Roll-call votes", "Votaciones nominales")}{name && <>: {name}</>}<Ref id="src" text={<>{tr("Source: House Clerk and Senate.gov roll-call records; positions as recorded. Policy areas: Library of Congress, via GovInfo Bill Status.", "Fuente: registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no). Áreas de política: Biblioteca del Congreso, vía GovInfo Bill Status.")}</>} /></h1>
+      <h1>{split ? tr("Votes that differed from most of their party", "Votos distintos a los de la mayoría de su partido") : tr("Roll-call votes", "Votaciones nominales")}{name && <>: {name}</>}<Ref id="src" text={<>{tr("Source: House Clerk and Senate.gov roll-call records; positions as recorded. Policy areas: Library of Congress, via GovInfo Bill Status.", "Fuente: registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no). Áreas de política: Biblioteca del Congreso, vía GovInfo Bill Status.")}</>} /></h1>
       <LearnLink topic="how-to-read-a-vote" />
       <p className="fine">
         {tr("Issue is the policy area the Library of Congress assigns to the bill a vote was on. Votes on amendments and procedural motions count under their bill.", "El tema es el área de política que la Biblioteca del Congreso asigna al proyecto votado. Las votaciones sobre enmiendas y mociones de procedimiento cuentan bajo su proyecto.")}{" "}
         <Link to="/methods#vote-issues">{tr("How votes are grouped", "Cómo se agrupan los votos")}</Link>.
       </p>
 
+      <p className="fine">
+        {split
+          ? <button type="button" className="link" onClick={() => setParam("filter", "")}>{tr("See every vote", "Ver todos los votos")}</button>
+          : <button type="button" className="link" onClick={() => setParam("filter", "split")}>{tr("See only the votes that differed from most of their party", "Ver solo los votos distintos a los de la mayoría de su partido")}</button>}
+      </p>
+      {split && (
+        <p className="fine">
+          {tr("Party-split roll calls (most Democrats and most Republicans on opposite sides) where this member voted the other way from the party side below. Not Voting and Present are not counted as differing.",
+            "Votaciones nominales divididas por partido (la mayoría de los demócratas y la mayoría de los republicanos en lados opuestos) en las que este miembro votó al revés del lado de su partido que se indica abajo. No votar y Present no cuentan como votar distinto.")}{" "}
+          <Link to="/methods#party-split-list">{tr(...LINK.howCalculated)}</Link>.
+        </p>
+      )}
       <div className="filters">
         {congresses.length > 1 && (
           <label>{tr("Congress", "Congreso")}{" "}
@@ -140,10 +185,12 @@ export default function MemberVotes() {
 
       {state.status === "loading" ? <p>{tr("Loading…", "Cargando…")}</p> : (
         <>
-          <p>
-            {tr(`${filtered.length.toLocaleString()} vote${filtered.length === 1 ? "" : "s"}`, `${filtered.length.toLocaleString()} voto${filtered.length === 1 ? "" : "s"}`)}
-            {tally.length > 0 && <>: {tally.map(([p, n]) => `${p} ${n}`).join(", ")}</>}.
-          </p>
+          {split ? <SplitCount summary={state.summary} shown={filtered.length} narrowed={filtered.length !== rows.length} /> : (
+            <p>
+              {tr(`${filtered.length.toLocaleString()} vote${filtered.length === 1 ? "" : "s"}`, `${filtered.length.toLocaleString()} voto${filtered.length === 1 ? "" : "s"}`)}
+              {tally.length > 0 && <>: {tally.map(([p, n]) => `${p} ${n}`).join(", ")}</>}.
+            </p>
+          )}
           {/* The words are the Clerk's, kept as recorded; first-time readers ask why there are four. */}
           {tally.some(([p]) => /^(Aye|No)$/.test(p)) && tally.some(([p]) => /^(Yea|Nay)$/.test(p)) && (
             <p className="fine">{tr("Yea and Aye both mean yes, and Nay and No both mean no: the House records different words for different kinds of votes.",
@@ -152,15 +199,20 @@ export default function MemberVotes() {
           )}
           {filtered.length > 0 && (
             <VoteList votes={filtered.slice(0, shown)} position={(v) => <Position v={v} position={v.position} />}
-              extra={(v) => (v.bill_type
-                ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}</>
-                : <LinkedText text={v.description} congress={v.congress} />)}
+              extra={(v) => (
+                <>
+                  {v.bill_type
+                    ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}</>
+                    : <LinkedText text={v.description} congress={v.congress} />}
+                  {split && <> · <span>{tr(partyCounts(v, "en"), partyCounts(v, "es"))}</span> · <a href={voteUrl(v.source_url)}>{tr("Official record", "Registro oficial")}</a></>}
+                </>)}
               detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
           )}
           <DownloadCsv rows={filtered} filename={`votes-${bioguide}-${congress}`} columns={[
             ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],
             ["Bill", (v) => (v.bill_type ? `${v.bill_type.toUpperCase()} ${v.bill_number}` : "")], ["Bill title", (v) => v.bill_title],
             ["Issue", (v) => v.policy_area], ["Vote", (v) => v.position], ["Result", (v) => v.result], ["Source", (v) => v.source_url],
+            ...(split ? [["Compared with", (v) => v.compared_party], ["Party Yea/Aye", (v) => v.party_yes], ["Party Nay/No", (v) => v.party_no]] : []),
           ]} />
           {filtered.length > shown && (
             <p><button className="link" onClick={() => setShown(shown + PAGE)}>{tr(`Show ${Math.min(PAGE, filtered.length - shown)} more`, `Mostrar ${Math.min(PAGE, filtered.length - shown)} más`)}</button></p>
