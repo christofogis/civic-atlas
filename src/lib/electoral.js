@@ -3,20 +3,46 @@
 // Colors live in styles.css (--dens-0 … --dens-5, the map page's single-hue ramp, light and dark).
 
 export const VIEWS = ["geo", "sized"];        // geographic; sized by electoral votes (one hexagon per vote)
-export const SHADES = ["none", "people"];     // no shading; people per electoral vote
+export const SHADES = ["none", "people", "results"];   // no shading; people per electoral vote; presidential results
+export const RESULT_YEARS = [2024, 2020, 2016];
+export const DOT_COLORS = ["none", "winner"];          // county dots: neutral (default) or by winner
 
-// ?view=sized&shade=people. Defaults (geographic, no shading) are left out of the URL.
+// ?view=sized&shade=results&year=2020&dots=winner. Defaults (geographic, no shading, latest year, neutral dots)
+// are left out of the URL.
 export function readParams(params) {
   const view = VIEWS.includes(params.get("view")) ? params.get("view") : "geo";
   const shade = SHADES.includes(params.get("shade")) ? params.get("shade") : "none";
-  return { view, shade };
+  const y = Number(params.get("year"));
+  const year = RESULT_YEARS.includes(y) ? y : RESULT_YEARS[0];
+  const dots = DOT_COLORS.includes(params.get("dots")) ? params.get("dots") : "none";
+  const margin = params.get("margin") === "1";
+  return { view, shade, year, dots, margin };
 }
-export function writeParams(params, { view, shade }) {
+export function writeParams(params, { view, shade, year, dots, margin }) {
   const next = new URLSearchParams(params);
   if (view && view !== "geo") next.set("view", view); else next.delete("view");
   if (shade && shade !== "none") next.set("shade", shade); else next.delete("shade");
+  if (year && year !== RESULT_YEARS[0]) next.set("year", String(year)); else next.delete("year");
+  if (dots && dots !== "none") next.set("dots", dots); else next.delete("dots");
+  if (margin) next.set("margin", "1"); else next.delete("margin");
   return next;
 }
+
+// Results shading: the winner's party (D or R; anyone else "O") and the margin between the two leading
+// candidates in points, in four steps per side, lighter for closer results. The letter is always printed
+// with the color.
+export const MARGIN_BREAKS = [5, 10, 20];
+export const marginStep = (m) => (Number.isFinite(m) && m >= 0 ? MARGIN_BREAKS.filter((b) => m >= b).length : null);
+export function marginLabels(words = { under: "Under", more: "or more", points: "points" }) {
+  const b = MARGIN_BREAKS;
+  return [`${words.under} ${b[0]}`, ...b.slice(0, -1).map((x, i) => `${x}–${b[i + 1]}`), `${b[b.length - 1]} ${words.more}`].map((x) => `${x} ${words.points}`);
+}
+// "R+14", "D+0.6": whole points, or one decimal under 1.
+export const marginText = (winner, m) => `${winner}+${m < 1 ? m.toFixed(1) : Math.round(m)}`;
+export const resultClass = (winner, m) => (winner === "D" || winner === "R" ? `ec-${winner.toLowerCase()}${marginStep(m)}` : "ec-o");
+
+// County dots: circle area in proportion to votes cast (radius = k × √(votes ÷ national total)).
+export const dotRadius = (votes, national, k) => k * Math.sqrt(votes / national);
 
 // National figure: everyone counted (the 50 states' apportionment population plus DC's resident population)
 // divided by all 538 electoral votes.

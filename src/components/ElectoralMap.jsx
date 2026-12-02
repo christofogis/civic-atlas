@@ -22,8 +22,10 @@ const across = (c, r, i) => {
   return [[c + 1, r], odd ? [c + 1, r + 1] : [c, r + 1], odd ? [c, r + 1] : [c - 1, r + 1], [c - 1, r], odd ? [c, r - 1] : [c - 1, r - 1], odd ? [c + 1, r - 1] : [c, r - 1]][i];
 };
 
-export default function ElectoralMap({ view, geo, tiles, byState, shadeOf, label, selected, onSelect }) {
+export default function ElectoralMap({ view, geo, tiles, byState, look, label, selected, onSelect }) {
   const [focusSt, setFocusSt] = useState(null);
+  // On phones the whole sized map fits the width; "Larger map" switches to bigger tiles that scroll sideways.
+  const [zoomed, setZoomed] = useState(false);
   const refs = useRef(new Map());
 
   // Sized view: tiles by state, state outlines (tile edges whose neighbor is another state or empty).
@@ -33,7 +35,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, shadeOf, label
     const byStTiles = {}, edges = {};
     for (const t of tiles.tiles) {
       const [x, y] = hexPos(t.col, t.row);
-      (byStTiles[t.st] ??= []).push(hexPath(x, y));
+      (byStTiles[t.st] ??= []).push({ d: hexPath(x, y), col: t.col, row: t.row, x, y });
       for (let i = 0; i < 6; i++) {
         const n = at.get(across(t.col, t.row, i).join(","));
         if (n && n.st === t.st) continue;
@@ -70,10 +72,10 @@ export default function ElectoralMap({ view, geo, tiles, byState, shadeOf, label
     if (dir) { e.preventDefault(); move(st, ...dir); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(st); }
   };
-  const cls = (st) => {
-    const k = shadeOf(st);
-    return `ec-state ec-s${k ?? "n"}${st === selected ? " ec-selected" : ""}`;
-  };
+  const cls = (st) => `ec-state ${look(st).cls}${st === selected ? " ec-selected" : ""}`;
+  // Two lines: state and electoral votes; with results shading, "TX 40" and the margin ("R+14").
+  // On the sized map the tile count already shows the electoral votes, so results labels are "TX" and "R+14".
+  const lines = (st) => { const sub = look(st).sub; const ev = byState[st].electoral_votes; return sub ? [isGeo ? `${st} ${ev}` : st, sub] : [st, String(ev)]; };
   const common = (st) => ({
     ref: (el) => (el ? refs.current.set(st, el) : refs.current.delete(st)),
     className: cls(st), role: "button", tabIndex: st === active ? 0 : -1, "aria-label": label(st), "aria-pressed": st === selected,
@@ -97,12 +99,12 @@ export default function ElectoralMap({ view, geo, tiles, byState, shadeOf, label
                 <>
                   <line className="ec-leader" x1={s.label[0]} y1={s.label[1]} x2={s.callout[0] - 6} y2={s.callout[1] - 4} />
                   <circle className="ec-dot" cx={s.label[0]} cy={s.label[1]} r="2.2" />
-                  <text className="ec-callout" x={s.callout[0]} y={s.callout[1]}><tspan className="ec-st">{st}</tspan> <tspan className="ec-n">{ev}</tspan></text>
+                  <text className="ec-callout" x={s.callout[0]} y={s.callout[1]}><tspan className="ec-st">{st}</tspan> <tspan className="ec-n">{ev}{look(st).sub ? ` ${look(st).sub}` : ""}</tspan></text>
                 </>
               ) : (
                 <text className="ec-label" x={s.label[0]} y={s.label[1]}>
-                  <tspan className="ec-st" x={s.label[0]} dy="-0.15em">{st}</tspan>
-                  <tspan className="ec-n" x={s.label[0]} dy="1.05em">{ev}</tspan>
+                  <tspan className="ec-st" x={s.label[0]} dy="-0.15em">{lines(st)[0]}</tspan>
+                  <tspan className="ec-n" x={s.label[0]} dy="1.05em">{lines(st)[1]}</tspan>
                 </text>
               )}
             </g>
@@ -113,17 +115,29 @@ export default function ElectoralMap({ view, geo, tiles, byState, shadeOf, label
     );
   }
   return (
+    <>
+    <p className="ec-zoom"><button type="button" className="link fine" aria-pressed={zoomed} onClick={() => setZoomed((z) => !z)}>
+      {zoomed ? tr("Fit the whole map on screen", "Ajustar todo el mapa a la pantalla") : tr("Larger map (scroll sideways)", "Mapa más grande (desplácese hacia los lados)")}
+    </button></p>
+    <div className={`ec-scroll-x${zoomed ? " zoomed" : ""}`}>
     <svg className="ec-map ec-sized" viewBox={`0 0 ${sized.width.toFixed(1)} ${sized.height.toFixed(1)}`} role="group"
       aria-label={tr(`Map with one same-size hexagon per electoral vote, 538 in all, grouped by state. ${aria}`, `Mapa con un hexágono del mismo tamaño por cada voto electoral, 538 en total, agrupados por estado. ${aria}`)}>
       {states.map((st) => {
         const [x, y] = sized.labels[st];
+        const { split } = look(st);
+        // Maine and Nebraska: electors won in a district are drawn on the state's northernmost (Maine) or
+        // easternmost (Nebraska) tiles, in the district winner's color with its letter.
+        const own = sized.byStTiles[st];
+        const order = split ? [...own].sort((a, b) => (st === "ME" ? a.row - b.row || a.col - b.col : b.col - a.col || a.row - b.row)) : [];
+        const district = new Set(order.slice(0, split?.n ?? 0));
         return (
           <g key={st} {...common(st)}>
             <title>{label(st)}</title>
-            {sized.byStTiles[st].map((d, i) => <path key={i} className="ec-shape ec-hex" d={d} />)}
+            {own.map((t, i) => <path key={i} className={`ec-shape ec-hex${district.has(t) ? ` ec-district ${split.cls}` : ""}`} d={t.d} />)}
+            {[...district].map((t, i) => <text key={`d${i}`} className={`ec-district-letter ${split.cls}`} x={t.x} y={t.y + 3.2}>{split.party}</text>)}
             <text className="ec-label" x={x} y={y}>
-              <tspan className="ec-st" x={x} dy="-0.15em">{st}</tspan>
-              <tspan className="ec-n" x={x} dy="1.05em">{byState[st].electoral_votes}</tspan>
+              <tspan className="ec-st" x={x} dy="-0.15em">{lines(st)[0]}</tspan>
+              <tspan className="ec-n" x={x} dy="1.05em">{lines(st)[1]}</tspan>
             </text>
           </g>
         );
@@ -131,5 +145,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, shadeOf, label
       <path className="ec-borders" d={sized.borders} />
       {selected && sized.byStTiles[selected] && <path className="ec-outline" d={sized.edges[selected]} />}
     </svg>
+    </div>
+    </>
   );
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildTiles, buildGeo, CALLOUTS } from "../scripts/maps/electoral.mjs";
 import { holes, neighbors } from "../scripts/maps/tiles.mjs";
-import { readParams, writeParams, nationalAverage, electoralRows, ratioText, sortRows, peopleClass, peopleLabels, PEOPLE_BREAKS } from "../src/lib/electoral.js";
+import { readParams, writeParams, nationalAverage, electoralRows, ratioText, sortRows, peopleClass, peopleLabels, PEOPLE_BREAKS, marginStep, marginText, marginLabels, resultClass, dotRadius } from "../src/lib/electoral.js";
 
 const data = JSON.parse(readFileSync("public/data/electoral.json", "utf8"));
 const tiles = JSON.parse(readFileSync("public/maps/electoral-tiles.json", "utf8"));
@@ -97,11 +97,14 @@ test("shading steps and legend", () => {
 
 test("view and shading read from and write to the URL", () => {
   const p = (s) => new URLSearchParams(s);
-  assert.deepEqual(readParams(p("")), { view: "geo", shade: "none" });
-  assert.deepEqual(readParams(p("view=sized&shade=people")), { view: "sized", shade: "people" });
-  assert.deepEqual(readParams(p("view=x&shade=party")), { view: "geo", shade: "none" });
-  assert.equal(writeParams(p("state=CA"), { view: "geo", shade: "none" }).toString(), "state=CA");
-  assert.equal(writeParams(p(""), { view: "sized", shade: "people" }).toString(), "view=sized&shade=people");
+  const d = { view: "geo", shade: "none", year: 2024, dots: "none", margin: false };
+  assert.deepEqual(readParams(p("")), d);
+  assert.deepEqual(readParams(p("view=sized&shade=people")), { ...d, view: "sized", shade: "people" });
+  assert.deepEqual(readParams(p("view=x&shade=party&year=1999&dots=party")), d);
+  assert.deepEqual(readParams(p("shade=results&year=2020&dots=winner&margin=1")), { ...d, shade: "results", year: 2020, dots: "winner", margin: true });
+  assert.equal(writeParams(p("state=CA"), d).toString(), "state=CA");
+  assert.equal(writeParams(p(""), { ...d, view: "sized", shade: "people" }).toString(), "view=sized&shade=people");
+  assert.equal(writeParams(p(""), { ...d, shade: "results", year: 2016, dots: "winner", margin: true }).toString(), "shade=results&year=2016&dots=winner&margin=1");
 });
 
 // Sized map: one hexagon per electoral vote.
@@ -164,4 +167,40 @@ test("geographic map: every state and DC has a shape and a label; small states h
   for (let i = 1; i < ys.length; i++) assert.ok(ys[i] - ys[i - 1] >= 30, "callout labels need room for the phone-size text");
   assert.ok(Math.max(...ys) < geo.height);
   assert.deepEqual(JSON.parse(JSON.stringify(await buildGeo())), geo);
+});
+
+test("results shading: winner letter and margin steps", () => {
+  assert.equal(marginStep(0.9), 0); assert.equal(marginStep(5), 1); assert.equal(marginStep(19.9), 2); assert.equal(marginStep(45), 3);
+  assert.equal(marginText("R", 13.7), "R+14");
+  assert.equal(marginText("D", 0.85), "D+0.8");
+  assert.equal(resultClass("D", 3), "ec-d0");
+  assert.equal(resultClass("R", 25), "ec-r3");
+  assert.equal(resultClass("O", 25), "ec-o");
+  assert.deepEqual(marginLabels(), ["Under 5 points", "5–10 points", "10–20 points", "20 or more points"]);
+});
+
+test("county dots: circle area, not radius, is in proportion to votes", () => {
+  const a = dotRadius(100, 1000, 50), b = dotRadius(400, 1000, 50);
+  assert.ok(Math.abs((b * b) / (a * a) - 4) < 1e-12);
+  assert.equal(dotRadius(1000, 1000, 50), 50);
+});
+
+test("presidential results by state: official totals and Maine/Nebraska district electors", () => {
+  const pres = JSON.parse(readFileSync("public/data/presidential/states.json", "utf8"));
+  const evs = (y) => Object.values(pres.years[y].states).reduce((a, s) => a + Object.values(s.ev).reduce((p, q) => p + q, 0), 0);
+  for (const y of ["2016", "2020", "2024"]) assert.equal(Object.keys(pres.years[y].states).length, 51, y);
+  assert.equal(evs("2024"), 538);
+  assert.equal(evs("2020"), 538);
+  assert.equal(evs("2016"), 531);   // 7 electors voted for others in 2016 (FEC footnotes)
+  // The Clerk's 2024 table total.
+  assert.equal(Object.values(pres.years["2024"].states).reduce((a, s) => a + s.total, 0), 155409352);
+  assert.equal(pres.years["2024"].source.publisher, "Clerk of the House");
+  assert.deepEqual(pres.years["2024"].states.NE.ev, { R: 4, D: 1 });
+  assert.deepEqual(pres.years["2024"].states.ME.ev, { R: 1, D: 3 });
+  assert.deepEqual(pres.years["2020"].states.NE.ev, { D: 1, R: 4 });
+  for (const y of Object.keys(pres.years)) for (const [st, s] of Object.entries(pres.years[y].states)) {
+    assert.equal(s.R + s.D + s.other, s.total, `${y} ${st}`);
+    assert.equal(s.winner, s.R > s.D ? "R" : "D");
+    assert.equal(s.margin, Math.round(Math.abs(s.R - s.D) / s.total * 1000) / 10);
+  }
 });
