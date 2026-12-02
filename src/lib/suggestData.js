@@ -1,5 +1,6 @@
 import { db } from "./db.js";
 import { congressOn } from "../../lib/congress.js";
+import { acronymQuery } from "../../lib/billTitles.js";
 import { BILL_TYPES, parseBillQuery, numberPrefixRanges, rangesFilter, congressesSince118, prefixTsquery, rankBills, wordsOf } from "./suggest.js";
 
 // Data for the header search suggestions. Members and full committees are small lists (about 700
@@ -67,6 +68,15 @@ export async function fetchBills(q, signal) {
   };
   const tsq = prefixTsquery(q);
   if (!tsq) return { byNumber: false, bills: [] };
+  // Every title and derived acronym (bill_titles); the bills-table search below is the fallback
+  // until that table exists.
+  const viaTitles = await searchBillTitles(q, { limit: 25, signal });
+  if (viaTitles) {
+    let bills = rankBills(viaTitles, q, 5);
+    const shorter = prefixTsquery(q, { trim: 2 });
+    if (!bills.length && shorter && shorter !== tsq) bills = rankBills(await searchBillTitles(q, { limit: 25, signal, trim: 2 }) ?? [], q, 5);
+    return { byNumber: false, bills };
+  }
   // Short titles that start with what's typed (trigram index on short_title), so the bill a
   // title names comes up even when newer bills mention the word.
   const lead = wordsOf(q).join(" ").replace(/[%_\\]/g, "");
@@ -85,6 +95,23 @@ export async function fetchBills(q, signal) {
   const shorter = prefixTsquery(q, { trim: 2 });
   if (!bills.length && shorter && shorter !== tsq) bills = rankBills(await words(shorter), q, 5);
   return { byNumber: false, bills };
+}
+
+// Bills whose titles of any type, or acronyms derived from them, match what's typed: one request
+// to search_bill_titles (GIN index on bill_titles.search). An exact acronym match comes first.
+// Rows carry matched_title / matched_type / acronym. Returns null when the function isn't there
+// (migration not applied), so callers can fall back to the bills-table search.
+export async function searchBillTitles(q, { congress = null, limit = 30, signal, trim = 0 } = {}) {
+  const tsq = prefixTsquery(q, { trim });
+  if (!tsq) return [];
+  let call = db.rpc("search_bill_titles", { p_tsquery: tsq, p_acronym: acronymQuery(q), p_congress: congress, p_limit: limit });
+  if (signal) call = call.abortSignal(signal);
+  const { data, error } = await call;
+  if (error) {
+    if (error.code === "PGRST202" || error.code === "42883") return null;
+    throw error;
+  }
+  return data;
 }
 
 // State officials (every state alike) whose name contains each typed word, with their current

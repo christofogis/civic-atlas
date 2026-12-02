@@ -174,15 +174,19 @@ export function highlightParts(text, q) {
 // one where every typed word starts a word of the short title, then the rest; most recent action
 // first within each. "farm" puts the Farm, Food, and National Security Act above newer bills that
 // only mention farmers in a long official title.
+// A bill whose derived acronyms include exactly what's typed ("BAAJA", set by the title search as
+// `acronym`) comes before all of these.
 export function rankBills(bills, q, limit = 5) {
   const qw = wordsOf(q).filter((w) => !/^(bills?|acts?|resolutions?)$/.test(w));
-  const score = (b) => {
-    const st = wordsOf(b.short_title ?? "");
+  const words = (t) => {
+    const st = wordsOf(t ?? "");
     if (!qw.length || !st.length) return 0;
     if (qw.every((w, i) => st[i] === w)) return 3;
     if (qw.every((w, i) => st[i]?.startsWith(w))) return 2;
     return prefixMatch(st, qw) ? 1 : 0;
   };
+  const named = (t) => /^(short|popular|display)/i.test(t ?? "");
+  const score = (b) => (b.acronym ? 4 : Math.max(words(b.short_title), named(b.matched_type) ? words(b.matched_title) : 0));
   return bills
     .map((b, i) => ({ b, s: score(b), i }))
     .sort((x, y) => y.s - x.s || x.i - y.i)

@@ -491,6 +491,40 @@ export default function Methods() {
         The Court publishes no subject tags for its cases, so there is no topic filter.
       </p>
 
+      <h2 id="bill-list">The bills list: stages and order</h2>
+      <p>
+        The Bills page lists bills and resolutions whose latest action falls in the chosen dates (the last 30 days unless
+        you pick another range, or the whole Congress). Each one is placed in a single group by the furthest milestone
+        dated in its record, using the same dates as the track on a bill page (see "Where a bill stands" below): became
+        law; vetoed; sent to the President; passed both chambers (not yet sent to the President); passed the Senate but
+        not the House; passed the House but not the Senate; reported by a committee; introduced only. Groups are shown
+        in that order, furthest along first, and within a group the most recent latest action comes first, then the lower
+        bill number. A simple resolution needs only its own chamber, so one agreed to is listed under the chamber that
+        agreed to it. A failed vote doesn't move a bill to another group; the bill's own page shows it. "Introduced only"
+        starts closed because it holds most bills. Searching the page looks at every Congress since 2023 and sets the
+        date, stage and topic choices aside.
+      </p>
+
+      <h2 id="bill-titles">Bill titles, other names and acronyms</h2>
+      <p>
+        GovInfo Bill Status lists every title a bill has carried, each with its type as published: the official title as
+        introduced and as amended by each chamber; short titles as introduced, reported, passed by each chamber and
+        enacted; short titles "for portions of this bill" (the names of parts of a larger bill); popular titles assigned by
+        the Library of Congress; and the display title Congress.gov shows. We store them all, as published, and search
+        reads every one, so a bill can be found by any of its names. A bill page shows its other short and popular titles
+        under the heading as "Also known as".
+      </p>
+      <p>
+        Search also matches acronyms, derived from the titles by one fixed rule: from each short title (not those for
+        portions of a bill), each popular title, and the display title when it is a name rather than the official title,
+        take the first letter of each word, skipping "a", "an", "and", "for", "in", "of", "on", "the" and "to", and
+        dropping a closing year ("of 2026"). Each title gives two acronyms: with "Act" and without it. Only acronyms of
+        three letters or more are kept. So the Bipartisan American Affordability and Jobs Act of 2026 can be found as
+        "BAAJA", and the One Big Beautiful Bill Act as "OBBBA". When typed text is exactly one of a bill's acronyms, that
+        bill comes first. Nicknames used by news outlets or campaigns are not added by hand; only titles in the
+        official record are used.
+      </p>
+
       <h2 id="bill-stage">Where a bill stands</h2>
       <p>
         The track at the top of a bill page is built from the bill's official action list in GovInfo Bill Status. Each

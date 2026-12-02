@@ -4,6 +4,7 @@ import { Disclosure, Fold, useFolds } from "../components/Fold.jsx";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 import { loadBill } from "../lib/billPage.js";
+import { otherNames } from "../../lib/billTitles.js";
 import TextVersions from "../components/TextVersions.jsx";
 // Loaded when its topic opens: it brings an XML parser the rest of the page doesn't need.
 const BillParts = lazy(() => import("../components/BillParts.jsx"));
@@ -156,7 +157,8 @@ export default function Bill() {
   if (state.status === "missing") return <main className="page"><h1>{tr("Bill not found", "Proyecto no encontrado")}</h1><p>{tr("Bills from the 118th Congress (2023) on are covered.", "Se incluyen los proyectos desde el 118.º Congreso (2023).")} <Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
 
-  const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple } = state.data;
+  const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple, titles } = state.data;
+  const aka = otherNames(titles, b.short_title ?? b.title);
   // Floor items are dated by the Monday of their week, so this week's stay; other events must be ahead.
   const today = new Date().toISOString().slice(0, 10);
   const ahead = scheduled.filter((e) => e.kind === "floor" || e.event_date >= today);
@@ -175,6 +177,8 @@ export default function Bill() {
       <header className="page-head">
         <p className="fine">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
         <h1 className="bill-title" lang="en">{b.short_title ?? b.title}</h1>
+        {aka.length > 0 && <p className="fine aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{aka.join("; ")}</span>{" "}
+          (<a href={`${b.source_url}/titles`}>{tr("all titles at Congress.gov", "todos los títulos en Congress.gov")}</a>)</p>}
         {b.short_title && b.short_title !== b.title && <p className="lede"><Clamp lines={3}><span className="fine">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
         {plain && b.crs_summary && (
           <section className="bill-in-short" aria-labelledby="in-short">

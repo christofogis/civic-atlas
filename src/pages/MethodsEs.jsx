@@ -509,6 +509,42 @@ export default function MethodsEs() {
         caso decidió sobre esa parte. La Corte no publica etiquetas de tema para sus casos, así que no hay filtro por tema.
       </p>
 
+      <h2 id="bill-list">La lista de proyectos: etapas y orden</h2>
+      <p>
+        La página de proyectos muestra los proyectos y resoluciones cuya última acción cae en las fechas elegidas (los
+        últimos 30 días, salvo que elija otro rango o todo el Congreso). Cada uno se coloca en un solo grupo según la
+        etapa más avanzada con fecha en su registro, con las mismas fechas que las etapas de la página de cada proyecto
+        (vea "En qué etapa está un proyecto" más abajo): se convirtió en ley; vetado; enviado al Presidente; aprobado por
+        ambas cámaras (todavía no enviado al Presidente); aprobado por el Senado pero no por la Cámara; aprobado por la
+        Cámara pero no por el Senado; informado por un comité; solo presentado. Los grupos se muestran en ese orden,
+        primero los más avanzados, y dentro de cada grupo primero la última acción más reciente y luego el número más
+        bajo. Una resolución simple solo necesita su propia cámara, así que una adoptada aparece bajo la cámara que la
+        adoptó. Una votación rechazada no mueve un proyecto a otro grupo; la página del proyecto la muestra. "Solo
+        presentado" empieza cerrado porque contiene la mayoría de los proyectos. Una búsqueda en la página abarca todos
+        los Congresos desde 2023 y deja de lado las fechas, la etapa y el tema elegidos.
+      </p>
+
+      <h2 id="bill-titles">Títulos de los proyectos, otros nombres y siglas</h2>
+      <p>
+        GovInfo Bill Status enumera todos los títulos que ha tenido un proyecto, cada uno con su tipo tal como se publica:
+        el título oficial al presentarse y según lo enmendó cada cámara; los títulos cortos al presentarse, al ser
+        informado, al aprobarlo cada cámara y al promulgarse; los títulos cortos "de partes de este proyecto" (los
+        nombres de partes de un proyecto más grande); los títulos populares que asigna la Biblioteca del Congreso; y el
+        título que muestra Congress.gov. Los guardamos todos, tal como se publican, y la búsqueda los lee todos, así que
+        un proyecto se puede encontrar por cualquiera de sus nombres. La página de un proyecto muestra sus otros títulos
+        cortos y populares bajo el encabezado, como "También conocido como".
+      </p>
+      <p>
+        La búsqueda también reconoce siglas, derivadas de los títulos con una regla fija: de cada título corto (no los de
+        partes de un proyecto), de cada título popular y del título que muestra Congress.gov cuando es un nombre y no el
+        título oficial, se toma la primera letra de cada palabra, omitiendo "a", "an", "and", "for", "in", "of", "on", "the"
+        y "to", y quitando un año al final ("of 2026"). Cada título da dos siglas: con "Act" y sin él. Solo se guardan
+        las siglas de tres letras o más. Así, la Bipartisan American Affordability and Jobs Act of 2026 se encuentra como
+        "BAAJA", y la One Big Beautiful Bill Act como "OBBBA". Cuando el texto escrito es exactamente una de las siglas de
+        un proyecto, ese proyecto aparece primero. No se agregan a mano apodos que usan los medios o las campañas; solo se
+        usan los títulos del registro oficial.
+      </p>
+
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
       <p>
         Las etapas en la parte superior de la página de un proyecto se construyen a partir de la lista oficial de acciones

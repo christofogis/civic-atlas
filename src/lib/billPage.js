@@ -19,7 +19,7 @@ async function fetchBill(congress, type, number) {
   const one = (q) => q.then(({ data, error }) => { if (error) throw error; return data; });
   const key = (q) => q.eq("congress", congress).eq("bill_type", type).eq("number", number);
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-  const [bill, sponsor, cosponsors, votes, lobbying, lobbyCount, freshness, scheduled, meetings, former, referrals, plain, simple] = await Promise.all([
+  const [bill, sponsor, cosponsors, votes, lobbying, lobbyCount, freshness, scheduled, meetings, former, referrals, plain, simple, titles] = await Promise.all([
     one(key(db.from("bills").select("*")).maybeSingle()),
     one(key(db.from("bill_sponsor_details").select("*")).maybeSingle()),
     one(key(db.from("bill_cosponsor_details").select("*")).order("sponsored_date").order("last_name")),
@@ -41,6 +41,8 @@ async function fetchBill(congress, type, number) {
     one(key(db.from("bill_plain_summaries").select("lead_en,lead_es,points_en,points_es")).maybeSingle()).catch(() => null),
     // Its simpler version ("Explain it simply"), if one passed its check.
     one(key(db.from("bill_simple_summaries").select("text_en,text_es")).maybeSingle()).catch(() => null),
+    // Every title as published, for "Also known as" (empty until the bill_titles table exists).
+    one(key(db.from("bill_titles").select("title_type,title")).order("seq")).catch(() => []),
   ]);
-  return { plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals };
+  return { plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals, titles };
 }
