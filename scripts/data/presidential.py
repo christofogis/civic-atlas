@@ -86,6 +86,8 @@ def from_fec(year):
         ev = {party[i].group(1): num(r[i]) for i in ev_cols}
         pop = {party[i].group(1): num(r[i]) for i in pop_cols}
         states[st] = state_row(st, ev, pop["R"], pop["D"], num(r[5]), num(r[6]))
+        if not sum(ev.values()):
+            print(f"   {year} {st}: no electoral votes read from {r!r}")
     return {"publisher": "FEC", "title": f"Federal Elections {year}", "table": name, "page": page, "url": url}, states
 
 
@@ -106,6 +108,8 @@ def from_clerk(year):
             continue
         cells = re.findall(r"[\d,]+|\.{5,}", m.group(2))
         vals = [num(c) if c[0].isdigit() else 0 for c in cells]
+        if len(vals) == 12 and vals[11] < 1000:
+            vals = vals[:11]   # a page number printed at the end of the line
         if len(vals) != 11:
             raise SystemExit(f"Clerk {year}: {m.group(1)}: expected 11 cells, got {len(vals)}: {line!r}")
         st = ST[m.group(1).strip()]
@@ -201,6 +205,7 @@ def main(years):
         src["retrieved"] = date.today().isoformat()
         ev = sum(sum(s["ev"].values()) for s in states.values())
         print(f"{year}: {src['publisher']}, {len(states)} states, {ev} electoral votes")
+        print("   electoral votes by state:", " ".join(f"{k}:{'/'.join(f'{p}{n}' for p, n in v['ev'].items())}" for k, v in sorted(states.items())))
         for st in ("ME", "NE"):
             print(f"   {st}: {states.get(st)}")
         if len(states) != 51:
