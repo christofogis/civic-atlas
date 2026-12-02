@@ -1631,10 +1631,10 @@ main table.money-shares { display: table; overflow: visible; table-layout: fixed
   .filters { gap: 10px; }
 }
 /* Highlighted rows (your representatives' committees) keep their text off the colored edge. */
-li.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-right: -8px; border-radius: 4px; }
+li.mine-row, .events li.event-row.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-right: -8px; border-radius: 4px; }
 .cal-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 4px; }
 .cal-key-item { display: inline-flex; align-items: center; white-space: nowrap; }
-.cal-key-item .cal-swatch { margin: 0 6px 0 0; }
+.cal-key-item .cal-swatch { margin: 0 6px 0 0; flex: none; width: 10px; height: 10px; box-sizing: content-box; }
 @media (max-width: 640px) {
   /* Court list, site status: one block per row instead of a four-column table. */
   table.court-list, table.status-table { display: block; overflow: visible; font-size: 0.9rem; }
@@ -1668,14 +1668,14 @@ li.mine-row { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-r
 .site-footer .site-inner > * { line-height: 1.4; }
 .site-footer button.link { font-size: inherit; line-height: inherit; padding: 0; }
 @media (max-width: 640px) {
-  /* Committee leaders: the committee's name on its own line, chair and ranking member side by side under it. */
+  /* Committee leaders: the committee's name on its own line, chair and ranking member each on a line under it. */
   table.committee-leaders { display: block; overflow: visible; }
   .committee-leaders thead { display: none; }
   .committee-leaders tbody { display: block; }
-  .committee-leaders tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .committee-leaders td { padding: 0; border: 0; }
-  .committee-leaders td:first-child { grid-column: 1 / -1; font-weight: 600; }
-  .committee-leaders td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.78rem; }
+  .committee-leaders tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .committee-leaders td { display: block; padding: 0; border: 0; }
+  .committee-leaders td:first-child { font-weight: 600; margin-bottom: 2px; }
+  .committee-leaders td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
 }
 /* A card whose heading is an h3 child (bill summary, floor statements, committee sections) gets the
    same heading size and spacing as the cards that use SectionCard's h2. */
