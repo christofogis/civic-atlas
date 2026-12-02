@@ -239,6 +239,10 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent); tex
 .portrait .party { position: absolute; left: 0; bottom: 0; border-radius: 0 4px 0 0; line-height: 1.35; }
 .portrait-large { width: 90px; } .portrait-small { width: 60px; border-width: 2px; border-radius: 6px; } .portrait-small .party { font-size: 0.68rem; padding: 0 4px; }
 .portrait-tile { display: block; width: 100%; }
+/* Mini: a list row's own height (Members list). The frame keeps the party color; the letter is already
+   in the row beside the name (withTag), so the corner badge is left out at this size. */
+.portrait-mini { width: 1.25em; border-width: 1.5px; border-radius: 3px; vertical-align: -0.35em; margin-right: 0.4em; }
+.portrait-mini .party { display: none; }
 .party-d-frame { --frame: #1f4e9c; } .party-r-frame { --frame: #b42318; } .party-other-frame { --frame: #5b6470; }
 .member-photo.small { float: left; margin: 2px 12px 4px 0; border-radius: 6px; }
 .tabs { clear: both; display: flex; gap: 6px; margin: 18px 0 8px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }

@@ -1,5 +1,6 @@
 import { NotesList, Ref } from "../components/Notes.jsx";
 import MemberLink from "../components/MemberLink.jsx";
+import Portrait from "../components/Portrait.jsx";
 import { mapPath } from "../lib/paths.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -89,6 +90,7 @@ export default function Members() {
           <ul className="plain columns">
             {list.map((m) => (
               <li key={m.bioguide_id}>
+                <Portrait size="mini" party={m.party} src={`https://unitedstates.github.io/images/congress/225x275/${m.bioguide_id}.jpg`} alt="" width="20" height="24" loading="lazy" />
                 <MemberLink p={m} withTag /> <span className="fine">{m.chamber === "senate" ? tr(" · Senate", " · Senado") : m.district != null && m.serving && !["DC", "PR", "GU", "VI", "AS", "MP"].includes(m.state) ? <> · <Link to={mapPath(m.state, m.district)}>{m.district === 0 ? tr("at-large", "distrito único") : tr(`District ${m.district}`, `distrito ${m.district}`)}</Link></> : ""}{m.serving ? "" : updating && justEnded(m) ? tr(` · term ended ${date(m.end_date)}; data updating`, ` · el período terminó el ${date(m.end_date)}; datos en actualización`) : tr(` · served until ${date(m.end_date)}`, ` · en el cargo hasta el ${date(m.end_date)}`)}</span>
               </li>
             ))}
