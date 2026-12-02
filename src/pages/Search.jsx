@@ -4,6 +4,8 @@ import { db } from "../lib/db.js";
 import { searchMembers } from "../lib/members.js";
 import { billLabel, ordinal, partyTag, date } from "../lib/format.js";
 import { extractBillRefs } from "../../lib/billrefs.js";
+import { BILL_TYPES, congressesSince118 } from "../lib/suggest.js";
+import { congressOn } from "../../lib/congress.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
@@ -14,6 +16,14 @@ import SectionCard, { Empty } from "../components/SectionCard.jsx";
 const BILL_COLUMNS = "congress,bill_type,number,title,short_title,latest_action_date,policy_area,sponsor_name";
 
 async function searchBills(q) {
+  // A bare number: that number in every bill type, newest Congress first.
+  const bare = /^\s*(\d{1,5})\s*$/.exec(q);
+  if (bare) {
+    const { data, error } = await db.from("bill_list").select(BILL_COLUMNS).in("congress", congressesSince118(congressOn()))
+      .in("bill_type", BILL_TYPES).eq("number", parseInt(bare[1], 10)).order("congress", { ascending: false }).limit(30);
+    if (error) throw error;
+    return { byNumber: true, bills: data };
+  }
   const refs = extractBillRefs(q);
   if (refs.length) {
     const found = await Promise.all(refs.slice(0, 5).map(async (r) => {
