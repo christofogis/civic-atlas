@@ -68,6 +68,21 @@ export default function MethodsEs() {
         Residente solo pueden votar en ciertas votaciones de enmiendas, así que sus cifras no se comparan con la cámara.
       </p>
 
+      <h2 id="medians">Medianas de la cámara en las páginas de los miembros</h2>
+      <p>
+        Cada cifra de "En resumen" en la página de un miembro muestra la <strong>mediana</strong> a su lado: el
+        valor del medio entre los miembros con voto de la misma cámara, de modo que la mitad está por encima y la
+        mitad por debajo. Los delegados y el Comisionado Residente no se cuentan y sus páginas no muestran medianas,
+        porque no pueden votar en la mayoría de las cuestiones. Un miembro sin registros para una cifra cuenta como cero.
+      </p>
+      <ul>
+        <li><strong>Votaciones nominales con voto y votaciones divididas por partido:</strong> miembros de la cámara en ese Congreso con al menos 50 votaciones nominales, como se describe arriba.</li>
+        <li><strong>Proyectos presentados y proyectos que se convirtieron en ley:</strong> miembros que ocuparon un escaño en esa cámara durante al menos 180 días de ese Congreso (contados hasta hoy mientras está en sesión). La cámara es la del proyecto.</li>
+        <li><strong>Tiempo en el Congreso y transacciones de acciones:</strong> miembros en el cargo hoy, según su cámara actual. El tiempo cuenta cada período en cualquiera de las cámaras hasta hoy. Las transacciones son las informadas desde 2025.</li>
+        <li><strong>Dinero recaudado y donaciones de $200 o menos:</strong> el mismo ciclo y las mismas medianas que la <Link to="/money">tabla de dinero de campaña</Link>. La proporción de donaciones pequeñas es sobre todo lo recaudado.</li>
+      </ul>
+      <p>Las medianas de proyectos, tiempo y acciones se recalculan cada mañana a partir de la base de datos del sitio (<code>public/data/member-medians.json</code>).</p>
+
       <h2 id="cosponsorship">Trabajo entre partidos</h2>
       <p>
         Copatrocinar un proyecto es una declaración pública de apoyo, y los miembros a menudo copatrocinan proyectos

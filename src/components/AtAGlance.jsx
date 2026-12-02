@@ -1,43 +1,67 @@
 import { Explain } from "./Explain.jsx";
 import { ordinal, money, date } from "../lib/format.js";
-import Scale from "./Scale.jsx";
 import { tr } from "../lib/lang.js";
-import SectionCard from "./SectionCard.jsx";
+import SectionCard, { Stat, Stats } from "./SectionCard.jsx";
 import { Link } from "react-router-dom";
 import { memberVotesPath } from "../lib/paths.js";
 import { seeDifferedText } from "../lib/partySplit.js";
+import { useStaticJson } from "../lib/useStaticJson.js";
+import { serviceDays, yearsMonths } from "../../lib/memberMedians.js";
+import { pickCampaign, campaignFigures } from "../../lib/moneyCompare.js";
 
 const MIN_SPLIT_VOTES = 20;
 const pct = (n, d) => `${Math.round((100 * n) / d)}%`;
 const rate = (x) => `${Math.round(100 * x)}%`;
+const share = (x) => (x == null ? "—" : x > 0 && x < 0.005 ? tr("under 1%", "menos de 1%") : rate(x));
+const count = (x) => (x == null ? "—" : (Math.round(x * 10) / 10).toLocaleString());
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+const span = (d) => {
+  const { years: y, months: m } = yearsMonths(d);
+  return tr(`${y} yr ${m} mo`, `${y} a ${m} m`);
+};
+const spanLong = (d) => {
+  const { years: y, months: m } = yearsMonths(d);
+  return tr(`${y} year${y === 1 ? "" : "s"}, ${m} month${m === 1 ? "" : "s"}`, `${y} año${y === 1 ? "" : "s"} y ${m} mes${m === 1 ? "" : "es"}`);
+};
 
-// A plain-language summary at the top of a member page. Every sentence is filled in by code
-// from the records below, in the same words for every member; a sentence is left out only
-// when there's no record for it. Nothing here is written by AI.
-export default function AtAGlance({ terms, voteStats, medians, billStats, laws, finance, bySize, tradeSummary, delegate, note, bioguide }) {
-  const lines = [];
+// The top of a member page: the record's headline figures, each with the median member of the same
+// chamber under it. Every figure is filled in by code from the records below, in the same words for
+// every member; a figure is left out only when there's no record for it. Medians come from small
+// files built from the database (public/data/member-medians.json, public/data/money/congress-medians.json);
+// when a file is missing the figure is shown without its comparison. Nothing here is written by AI.
+export default function AtAGlance({ terms, chamber, voteStats, medians, billStats, laws, finance, bySize, tradeSummary, delegate, note, bioguide }) {
+  const mm = useStaticJson("/data/member-medians.json");
+  const money = useStaticJson("/data/money/congress-medians.json");
+  const compare = !delegate;
+  const median = chamber === "senate" ? tr("Senate median", "Mediana del Senado") : tr("House median", "Mediana de la Cámara");
+  const vs = (text) => (compare && text != null ? `${median} ${text}` : null);
+  const tiles = [];
+  const after = [];
+
+  // Time in Congress: every term, either chamber, to today.
   const first = terms.length ? terms.reduce((a, t) => (t.start_date < a ? t.start_date : a), terms[0].start_date) : null;
-  if (first) lines.push(<>{tr(`First took office in Congress in ${first.slice(0, 4)}.`, `Asumió por primera vez un cargo en el Congreso en ${first.slice(0, 4)}.`)}</>);
+  if (first) {
+    const d = serviceDays(terms, today());
+    const svc = mm?.serving?.[chamber]?.service_days;
+    tiles.push(<Stat key="time" n={span(d)} label={<>{tr("in Congress", "en el Congreso")}<span className="visually-hidden"> ({spanLong(d)})</span></>} note={vs(svc != null ? span(svc) : null)} />);
+    const here = terms.filter((t) => t.chamber === chamber);
+    const since = here.length ? here.reduce((a, t) => (t.start_date < a ? t.start_date : a), here[0].start_date) : null;
+    after.push(<li key="took">{tr("Took office", "Asumió el cargo")} <strong>{date(first)}</strong></li>);
+    if (since && since !== first) after.push(<li key="since">{chamber === "senate" ? tr("In the Senate since", "En el Senado desde") : tr("In the House since", "En la Cámara desde")} <strong>{date(since)}</strong></li>);
+  }
 
   const s = voteStats[0];
   if (s && s.roll_calls > 0) {
     const med = medians.find((x) => x.congress === s.congress && x.chamber === s.chamber);
-    const chamber = s.chamber === "house" ? tr("House member", "miembro de la Cámara") : tr("senator", "miembro del Senado");
-    lines.push(<>
-      {tr(`In the ${ordinal(s.congress)} Congress, voted on ${pct(s.roll_calls - s.missed, s.roll_calls)} of `, `En el ${ordinal(s.congress)} Congreso, votó en el ${pct(s.roll_calls - s.missed, s.roll_calls)} de las `)}<Explain id="roll-call">{tr("roll calls", "votaciones nominales")}</Explain>
-      {med && !delegate ? <> ({tr("typical", "típico")} {chamber}: {rate(1 - med.median_missed_rate)})</> : null}.
-      <Scale value={(s.roll_calls - s.missed) / s.roll_calls} typical={med && !delegate ? 1 - med.median_missed_rate : null}
-        label={tr("of roll calls voted on", "de votaciones con voto")} typicalLabel={tr(`typical ${chamber}`, `${chamber} típico`)} />
-    </>);
+    tiles.push(<Stat key="voted" n={pct(s.roll_calls - s.missed, s.roll_calls)}
+      label={<>{tr(`of `, `de las `)}<Explain id="roll-call">{tr("roll calls", "votaciones nominales")}</Explain>{tr(` voted on, ${ordinal(s.congress)} Congress`, ` con voto, ${ordinal(s.congress)} Congreso`)}</>}
+      note={vs(med ? rate(1 - med.median_missed_rate) : null)} />);
     if (s.party_split_votes >= MIN_SPLIT_VOTES && ["Democrat", "Republican"].includes(s.scoring_party)) {
       const side = s.scoring_party === "Democrat" ? tr("Democratic", "demócrata") : tr("Republican", "republicano");
-      lines.push(<>
-        {tr(`When most Democrats and most Republicans voted on opposite sides, voted with the ${side} side ${pct(s.with_party, s.party_split_votes)} of the time`,
-          `Cuando la mayoría de los demócratas y la mayoría de los republicanos votaron en lados opuestos, votó con el lado ${side} el ${pct(s.with_party, s.party_split_votes)} de las veces`)}{med && !delegate ? <> ({tr("typical", "típico")} {chamber}: {rate(med.median_party_line_rate)})</> : null}. <Explain id="party-split" />
-        {bioguide && s.with_party < s.party_split_votes && <> <Link to={memberVotesPath(bioguide, { filter: "split", congress: s.congress })}>{tr(seeDifferedText(s.with_party, s.party_split_votes, "en"), seeDifferedText(s.with_party, s.party_split_votes, "es"))}</Link>.</>}
-        <Scale value={s.with_party / s.party_split_votes} typical={med && !delegate ? med.median_party_line_rate : null}
-          label={tr(`with the ${side} side`, `con el lado ${side}`)} typicalLabel={tr(`typical ${chamber}`, `${chamber} típico`)} />
-      </>);
+      tiles.push(<Stat key="split" n={pct(s.with_party, s.party_split_votes)}
+        label={<>{tr(`with the ${side} side on `, `con el lado ${side} en `)}<Explain id="party-split">{tr("party-split votes", "votaciones divididas por partido")}</Explain></>}
+        note={vs(med ? rate(med.median_party_line_rate) : null)} />);
+      if (bioguide && s.with_party < s.party_split_votes) after.push(<li key="split"><Link to={memberVotesPath(bioguide, { filter: "split", congress: s.congress })}>{tr(seeDifferedText(s.with_party, s.party_split_votes, "en"), seeDifferedText(s.with_party, s.party_split_votes, "es"))}</Link></li>);
     }
   }
 
@@ -45,31 +69,46 @@ export default function AtAGlance({ terms, voteStats, medians, billStats, laws, 
   if (congress) {
     const sponsored = billStats.filter((b) => b.congress === congress).reduce((n, b) => n + b.sponsored, 0);
     const enacted = laws.filter((l) => l.congress === congress).length;
-    lines.push(<>
-      {tr(`Introduced ${sponsored.toLocaleString()} bill${sponsored === 1 ? "" : "s"} and resolution${sponsored === 1 ? "" : "s"} in the ${ordinal(congress)} Congress; ${enacted.toLocaleString()} ${enacted === 1 ? "has" : "have"} become law.`,
-        `Presentó ${sponsored.toLocaleString()} proyecto${sponsored === 1 ? "" : "s"} de ley y resoluci${sponsored === 1 ? "ón" : "ones"} en el ${ordinal(congress)} Congreso; ${enacted.toLocaleString()} se ${enacted === 1 ? "ha" : "han"} convertido en ley.`)}
-    </>);
+    const bm = mm?.bills?.find((b) => b.congress === congress && b.chamber === chamber);
+    tiles.push(<Stat key="bills" n={sponsored.toLocaleString()} label={tr(`bills and resolutions introduced, ${ordinal(congress)} Congress`, `proyectos y resoluciones presentados, ${ordinal(congress)} Congreso`)} note={vs(bm ? count(bm.introduced) : null)} />);
+    tiles.push(<Stat key="laws" n={enacted.toLocaleString()} label={tr(`became law, ${ordinal(congress)} Congress`, `se convirtieron en ley, ${ordinal(congress)} Congreso`)} note={vs(bm ? count(bm.became_law) : null)} />);
   }
 
-  const f = finance.find((x) => Number(x.receipts) > 0);
-  if (f) {
-    const cycleSizes = bySize.filter((b) => b.cycle === f.cycle);
-    const total = cycleSizes.reduce((n, b) => n + Number(b.total), 0);
-    const small = cycleSizes.filter((b) => b.size_bucket === 0).reduce((n, b) => n + Number(b.total), 0);
-    lines.push(<>
-      {tr(`Raised ${money(Number(f.receipts))} in the ${f.cycle - 1}–${f.cycle} election cycle`, `Recaudó ${money(Number(f.receipts))} en el ciclo electoral ${f.cycle - 1}–${f.cycle}`)}{f.coverage_end_date ? <>{tr(", through ", ", hasta el ")}{date(f.coverage_end_date)}</> : null}.
-      {total > 0 && <> {tr(`${pct(small, total)} of contributions from individuals came in amounts `, `El ${pct(small, total)} de las contribuciones de personas fue en montos `)}<Explain id="small-dollar">{tr("of $200 or less", "de $200 o menos")}</Explain>.</>}
-    </>);
+  // Money: the cycle on /money (the latest whose election has passed), the campaign for the member's
+  // chamber, so the figure and its median measure the same thing. Without that file, the latest cycle.
+  const cycle = money?.cycle;
+  const f = cycle ? pickCampaign(finance.filter((x) => x.cycle === cycle), chamber).main : finance.find((x) => Number(x.receipts) > 0);
+  if (f && Number(f.receipts) > 0) {
+    const g = campaignFigures({ f, bySize: bySize.filter((r) => r.cycle === f.cycle && (!r.fec_candidate_id || r.fec_candidate_id === f.fec_candidate_id)), byState: [], outside: [], home: null, hasLoans: false });
+    const mmed = cycle ? money.medians?.[chamber] : null;
+    tiles.push(<Stat key="raised" n={money_(Number(f.receipts))} label={tr(`raised, ${f.cycle - 1}–${f.cycle} election cycle`, `recaudado, ciclo electoral ${f.cycle - 1}–${f.cycle}`)} note={vs(mmed?.receipts != null ? money_(mmed.receipts) : null)} />);
+    if (g.smallShare != null) tiles.push(<Stat key="small" n={share(g.smallShare)} label={<>{tr("of it in gifts ", "de ello en donaciones ")}<Explain id="small-dollar">{tr("of $200 or less", "de $200 o menos")}</Explain></>} note={vs(mmed?.smallShare != null ? share(mmed.smallShare) : null)} />);
+    if (f.coverage_end_date) after.push(<li key="through">{tr("Campaign reports through", "Informes de campaña hasta el")} {date(f.coverage_end_date)}</li>);
   }
 
-  lines.push(tradeSummary
-    ? <>{tr(`Reported ${tradeSummary.trades.toLocaleString()} stock transaction${tradeSummary.trades === 1 ? "" : "s"} in ${tradeSummary.filings} `, `Informó ${tradeSummary.trades.toLocaleString()} transacci${tradeSummary.trades === 1 ? "ón" : "ones"} de acciones en ${tradeSummary.filings} `)}<Explain id="ptr">{tr(`report${tradeSummary.filings === 1 ? "" : "s"}`, `informe${tradeSummary.filings === 1 ? "" : "s"}`)}</Explain>{tr(" since 2025.", " desde 2025.")}</>
-    : <>{tr("No stock transaction reports on file since 2025.", "No hay informes de transacciones de acciones desde 2025.")}</>);
+  tiles.push(<Stat key="trades" n={(tradeSummary?.trades ?? 0).toLocaleString()}
+    label={tradeSummary
+      ? <>{tr("stock transactions reported since 2025, in ", "transacciones de acciones informadas desde 2025, en ")}<Explain id="ptr">{tr(`${tradeSummary.filings} report${tradeSummary.filings === 1 ? "" : "s"}`, `${tradeSummary.filings} informe${tradeSummary.filings === 1 ? "" : "s"}`)}</Explain></>
+      : <>{tr("stock transactions reported since 2025 (no ", "transacciones de acciones informadas desde 2025 (no hay ")}<Explain id="ptr">{tr("reports", "informes")}</Explain>{tr(" on file)", " registrados)")}</>}
+    note={vs(mm?.serving?.[chamber] ? count(mm.serving[chamber].trades_since_2025) : null)} />);
 
   return (
     <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
-      <ul>{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
-      <p className="fine">{note ?? tr("Filled in from the records below, in the same words for every member.", "Redactado a partir de los registros de abajo, con las mismas palabras para cada miembro.")}</p>
+      <Stats>{tiles}</Stats>
+      {after.length > 0 && <ul className="glance-facts">{after}</ul>}
+      <p className="fine">
+        {note ?? tr("Filled in from the records below, in the same words for every member. ", "Redactado a partir de los registros de abajo, con las mismas palabras para cada miembro. ")}
+        {compare
+          ? <>{tr("Each figure's median is the middle value among voting members of the same chamber. ", "La mediana de cada cifra es el valor del medio entre los miembros con voto de la misma cámara. ")}<Link to="/methods#medians">{tr("How medians are figured", "Cómo se calculan las medianas")}</Link>.</>
+          : tr("Delegates and the Resident Commissioner aren't compared with the chamber.", "Los delegados y el Comisionado Residente no se comparan con la cámara.")}
+      </p>
     </SectionCard>
   );
+}
+
+// Dollars in short form for a tile: $2.0M, $850K.
+function money_(v) {
+  if (v >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
+  if (v >= 1e4) return `$${Math.round(v / 1e3)}K`;
+  return money(v);
 }

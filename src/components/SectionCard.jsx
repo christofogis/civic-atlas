@@ -19,9 +19,10 @@ export default function SectionCard({ id, title, sub, level = 2, className = "",
 
 // A headline figure: the number in the accent green, what it counts under it. With `href` the
 // figure is a link to the items it counts; `onOpen` runs first (e.g. to open that section's
-// disclosure), so the link still works where scripts don't.
-export function Stat({ n, label, href, onOpen }) {
-  const body = <><strong>{n}</strong><span>{label}</span></>;
+// disclosure), so the link still works where scripts don't. `note` is a comparison under the
+// label ("Senate median 97%"), in plain small text (Chris, Dec 2, 2026: every figure gets one).
+export function Stat({ n, label, note, href, onOpen }) {
+  const body = <><strong>{n}</strong><span>{label}</span>{note && <small className="stat-note">{note}</small>}</>;
   if (!href) return <div className="stat">{body}</div>;
   return <a className="stat stat-link" href={href} onClick={onOpen && ((e) => { e.preventDefault(); onOpen(); })}>{body}</a>;
 }

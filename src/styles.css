@@ -1722,3 +1722,96 @@ li.mine-row, .events li.event-row.mine-row { padding-left: 8px; padding-right: 8
   table.trades-members td.tm-where:nth-child(3)::before { content: "· "; display: inline; }
   table.trades-members td::before { white-space: nowrap; }
 }
+
+/* ---- Member page (Chris, Dec 2, 2026: "a block of bolded text"; use the width) ------------------
+   Figures as tiles with the chamber median under each; data as labeled rows, not sentences; one bold
+   heading per card, the labels inside it plain and muted. Wide screens: the record in a main column,
+   contact, election and committees in a side column, the page as wide as the header. */
+.stat-note { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+.glance .stats { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); margin: 4px 0 12px; }
+.glance .stat strong { font-size: 1.6rem; }
+.glance-facts { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 0.92rem; color: var(--muted); }
+.glance-facts li { max-width: none; }
+.glance-facts strong { color: var(--text); font-weight: 600; }
+
+/* The term at the top of the page. */
+.term-figure { margin: 12px 0 4px; max-width: 34rem; }
+.term-figure dl { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 8px; }
+.term-figure dt { font-size: 0.8rem; color: var(--muted); }
+.term-figure dd { margin: 0; }
+.tf-big { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.tf-track { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.tf-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.tf-ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 0.78rem; color: var(--faint); }
+
+/* Labels inside a card: plain, smaller than the card's heading. */
+:is(.fold-body, .sec-card) .section > h3, .ys-label, .cmp-group { font-size: 0.95rem; font-weight: 600; margin: 0 0 8px; }
+.ys-label, .cmp-group { color: var(--muted); }
+.ys-block + .ys-block { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.ys-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.ys-buttons .button-secondary { text-decoration: none; padding: 7px 14px; font-size: 0.92rem; white-space: nowrap; }
+.your-say .fine { margin: 8px 0 0; }
+.office-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.office-list li { display: flex; flex-direction: column; max-width: none; }
+.office-list .fine { margin: 0; }
+dl.rows { margin: 0; display: grid; gap: 6px; }
+dl.rows > div { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+dl.rows dt { color: var(--muted); font-size: 0.9rem; }
+dl.rows dd { margin: 0; }
+
+/* Figures beside the chamber median (CompareRows.jsx). */
+.cmp { margin: 8px 0 14px; }
+.cmp-row { display: grid; grid-template-columns: minmax(12rem, 1.4fr) 9rem minmax(8rem, 1fr) 6.5rem; gap: 4px 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.cmp-headrow { padding: 0 0 4px; font-size: 0.8rem; color: var(--muted); }
+.cmp-group { margin: 14px 0 0; padding-bottom: 4px; border-bottom: 1px solid var(--border-strong); }
+.cmp-label { font-size: 0.95rem; }
+.cmp-value strong { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+.cmp-value small { display: block; color: var(--muted); font-size: 0.8rem; }
+.cmp-track { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--border); }
+.cmp-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; opacity: 0.85; }
+.cmp-mark { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--text); transform: translateX(-1px); }
+.cmp-median { font-size: 0.95rem; }
+.cmp-median-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cmp-headrow > span:nth-child(4)::before { content: ""; display: inline-block; width: 2px; height: 11px; margin-right: 6px; background: var(--text); vertical-align: -1px; }
+.cmp-missing { grid-column: 2 / -1; color: var(--muted); font-size: 0.92rem; }
+.cmp-after { grid-column: 2 / -1; font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .cmp-headrow { display: none; }
+  .cmp-row { grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+  .cmp-label, .cmp-bar, .cmp-missing, .cmp-after { grid-column: 1 / -1; }
+  .cmp-value strong { font-size: 1.05rem; }
+  .cmp-value small { display: inline; margin-left: 6px; }
+  .cmp-median { justify-self: end; font-size: 0.85rem; color: var(--muted); }
+  .cmp-median-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .cmp-median::before { content: ""; display: inline-block; width: 2px; height: 11px; margin-right: 6px; background: var(--text); vertical-align: -1px; }
+  .cmp-bar { order: 5; }
+  .cmp-after { order: 6; }
+  dl.rows > div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Member's recent votes: the question gets the room, the position (with its plain meaning) wraps in
+   its own column instead of squeezing the question to one word a line. */
+@media (min-width: 641px) {
+  .vote-row.has-pos { grid-template-columns: 6.5rem 4.2rem minmax(12rem, 3fr) minmax(9rem, 2fr) auto 1rem; }
+  .vote-row.has-pos .vr-pos { white-space: normal; }
+}
+
+/* One column below 1200px, in this order; two columns above. */
+.member-layout { display: flex; flex-direction: column; gap: 12px; }
+.member-main, .member-side, .member-layout .folds { display: contents; }
+:is(.member-main, .member-side) > .section, .member-layout .fold-hint { margin: 0; }
+.member-layout .glance { order: 1; }
+.member-layout .your-say { order: 2; }
+.member-layout .fold-hint { order: 3; margin-top: 8px; }
+.member-layout :is(#record) { order: 4; } .member-layout #contact { order: 5; } .member-layout #votes { order: 6; } .member-layout #bills { order: 7; }
+.member-layout #committees { order: 8; } .member-layout #money { order: 9; } .member-layout #trades { order: 10; } .member-layout #service { order: 11; }
+.member-layout #follow { order: 12; }
+.member-layout .related { order: 13; }
+.member-head + .member-layout { margin-top: 20px; }
+@media (min-width: 1200px) {
+  .page.member-page { max-width: 1920px; padding-left: 28px; padding-right: 28px; }
+  .member-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 27vw, 31rem); gap: 20px; align-items: start; }
+  .member-main, .member-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .member-layout .folds { display: grid; gap: 12px; margin: 0; }
+  .member-layout .fold-hint { margin: 4px 0 0; }
+}

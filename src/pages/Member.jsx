@@ -14,12 +14,13 @@ import { db } from "../lib/db.js";
 import { seatNextUp, nextElectionYear, servedInCongress } from "../../lib/congress.js";
 import AtAGlance from "../components/AtAGlance.jsx";
 import EmbedCode from "../components/EmbedCode.jsx";
-import Scale from "../components/Scale.jsx";
+import { CompareRows, CompareRow, CompareGroup } from "../components/CompareRows.jsx";
+import TermFigure from "../components/TermFigure.jsx";
+import { Stat, Stats } from "../components/SectionCard.jsx";
 import Follow from "../components/Follow.jsx";
 import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
 import { date, money, ordinal, stateName, partyName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { ballotYearFor, generalElectionDate } from "../../lib/upForElection.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { PartyName } from "../components/PartyTag.jsx";
 import { termPartyPeriods } from "../../lib/partyPeriods.js";
@@ -51,34 +52,23 @@ const pct = (n, d) => (d ? `${(Math.round((1000 * n) / d) / 10).toFixed(1)}%` : 
 const partyAdj = (p) => tr(p === "Democrat" ? "Democratic" : p, { Democrat: "demócrata", Republican: "republicana", Independent: "independiente" }[p] ?? p);
 const chamberName = (c) => (c === "house" ? tr("House", "Cámara") : tr("Senate", "Senado"));
 
-// One Congress and chamber of party-line and attendance figures, in plain sentences.
+// One Congress and chamber of party-line and attendance figures, as rows beside the chamber median.
 function VoteStats({ s, median, delegate, independent, id }) {
   const party = partyAdj(s.scoring_party);
+  const med = median && !delegate ? median : null;
+  const of = (n, d) => tr(`${n.toLocaleString()} of ${d.toLocaleString()}`, `${n.toLocaleString()} de ${d.toLocaleString()}`);
   return (
-    <div className="stat-block">
-      <h3>{ordinal(s.congress)} {tr("Congress", "Congreso")}, {chamberName(s.chamber)}</h3>
-      {s.party_split_votes < MIN_SPLIT_VOTES ? (
-        <p>{tr(`Party-line rate: not calculated (${s.party_split_votes} party-split votes; at least ${MIN_SPLIT_VOTES} needed).`, `Tasa de voto con el partido: no calculada (${s.party_split_votes} votaciones divididas por partido; se necesitan al menos ${MIN_SPLIT_VOTES}).`)}</p>
-      ) : (
-        <p>
-          {tr(`Voted with the ${party} majority on `, `Votó con la mayoría ${party} en el `)}<strong>{pct(s.with_party, s.party_split_votes)}</strong>{tr(" of party-split votes", " de las votaciones divididas por partido")}{" "}
-          ({s.with_party.toLocaleString()} {tr("of", "de")} {s.party_split_votes.toLocaleString()})
-          {independent && <>{tr(" — the party this member caucuses with", " — el partido con el que se agrupa este miembro")}</>}.
-          {median && !delegate && <> {tr("Chamber median", "Mediana de la cámara")}: {pct(median.median_party_line_rate * 1000, 1000)}.</>}
-          {s.with_party < s.party_split_votes && <> <Link to={memberVotesPath(id, { filter: "split", congress: s.congress })}>{tr(seeDifferedText(s.with_party, s.party_split_votes, "en"), seeDifferedText(s.with_party, s.party_split_votes, "es"))}</Link>.</>}
-        </p>
-      )}
-      {s.party_split_votes >= MIN_SPLIT_VOTES && (
-        <Scale value={s.with_party / s.party_split_votes} typical={median && !delegate ? median.median_party_line_rate : null}
-          label={tr(`with the ${party} majority`, `con la mayoría ${party}`)} typicalLabel={tr("chamber median", "mediana de la cámara")} />
-      )}
-      <p>
-        {tr("Missed ", "No votó en el ")}<strong>{pct(s.missed, s.roll_calls)}</strong>{tr(" of roll-call votes", " de las votaciones nominales")} ({s.missed.toLocaleString()} {tr("of", "de")} {s.roll_calls.toLocaleString()}).
-        {median && !delegate && <> {tr("Chamber median", "Mediana de la cámara")}: {pct(median.median_missed_rate * 1000, 1000)}.</>}
-      </p>
-      {s.roll_calls > 0 && <Scale value={s.missed / s.roll_calls} typical={median && !delegate ? median.median_missed_rate : null}
-        label={tr("of roll calls missed", "de votaciones sin votar")} typicalLabel={tr("chamber median", "mediana de la cámara")} />}
-    </div>
+    <>
+      <CompareGroup>{ordinal(s.congress)} {tr("Congress", "Congreso")}, {chamberName(s.chamber)}</CompareGroup>
+      <CompareRow
+        label={<>{tr(`With the ${party} majority on party-split votes`, `Con la mayoría ${party} en votaciones divididas por partido`)}{independent && <span className="fine">{tr(" (the party this member caucuses with)", " (el partido con el que se agrupa este miembro)")}</span>}</>}
+        value={s.party_split_votes ? s.with_party / s.party_split_votes : 0} counts={of(s.with_party, s.party_split_votes)} median={med?.median_party_line_rate}
+        missing={s.party_split_votes < MIN_SPLIT_VOTES && tr(`Not calculated: ${s.party_split_votes} party-split votes; at least ${MIN_SPLIT_VOTES} needed`, `No calculada: ${s.party_split_votes} votaciones divididas por partido; se necesitan al menos ${MIN_SPLIT_VOTES}`)}
+        after={s.party_split_votes >= MIN_SPLIT_VOTES && s.with_party < s.party_split_votes && <Link to={memberVotesPath(id, { filter: "split", congress: s.congress })}>{tr(seeDifferedText(s.with_party, s.party_split_votes, "en"), seeDifferedText(s.with_party, s.party_split_votes, "es"))}</Link>} />
+      <CompareRow label={tr("Missed roll-call votes", "Votaciones nominales en las que no votó")}
+        value={s.roll_calls ? s.missed / s.roll_calls : 0} counts={of(s.missed, s.roll_calls)} median={med?.median_missed_rate}
+        missing={!s.roll_calls && tr("No roll calls in this period", "No hubo votaciones nominales en este período")} />
+    </>
   );
 }
 
@@ -458,7 +448,7 @@ export default function Member() {
 
   return (
     <NotesProvider>
-    <main className="page full">
+    <main className="page full member-page">
       <header className="page-head member-head">
         <Portrait className="member-photo" party={seat?.party ?? m.party} src={`https://unitedstates.github.io/images/congress/225x275/${m.bioguide_id}.jpg`} alt={name} width="90" height="110" fetchpriority="high" />
         <h1>{name}</h1>
@@ -466,8 +456,7 @@ export default function Member() {
           <><p className="lede"><SeatLink s={seat} /></p>
           <OfficeLine o={seat} />
           <LeadershipLine bioguideId={m.bioguide_id} />
-          <p className="member-meta">{tr("Current term", "Período actual")} {date(seat.start_date)} – {date(seat.end_date)}</p>
-          <BallotLine seat={seat} />
+          <TermFigure seat={seat} />
           <RaceFilers seat={seat} upIn={upIn} mode="line" /></>
         ) : seat?.seat_status === "pending_update" ? (
           // The term ended (Jan 3 for a Congress) and the member list doesn't have the seat's next
@@ -481,10 +470,12 @@ export default function Member() {
         <SaveToggle official={m.bioguide_id} />
       </header>
 
-      <AtAGlance terms={terms} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
+      {/* Wide screens: the record in a main column, the seat's levers (contact, election, committees) in a
+          side column. Narrower: one column, in the order the parts are listed in styles.css (.member-layout). */}
+      <div className="member-layout">
+      <div className="member-main">
+      <AtAGlance terms={terms} chamber={latest?.chamber} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
         finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} bioguide={m.bioguide_id} />
-
-      <YourSay seat={seat} term={terms[0]} />
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">
@@ -509,12 +500,14 @@ export default function Member() {
                   "Los delegados y el Comisionado Residente solo pueden votar en ciertas votaciones de enmiendas, así que estas cifras abarcan muchas menos votaciones que las de un miembro y no se comparan con la cámara.")}
               </p>
             )}
+            <CompareRows>
             {voteStats.map((s) => (
               <VoteStats key={`${s.congress}-${s.chamber}`} s={s} id={m.bioguide_id}
                 median={medians.find((x) => x.congress === s.congress && x.chamber === s.chamber)}
                 delegate={delegate(latest)}
                 independent={terms.some((t) => t.party === "Independent")} />
             ))}
+            </CompareRows>
           </>
         )}
       </Section>
@@ -543,27 +536,29 @@ export default function Member() {
       <Fold id="bills" title={tr("Bills", "Proyectos de ley")} open={open.has("bills")} onToggle={toggle} status={sectionStatus("bills")} summary={sum.bills}>
 
       <Section title={tr("Legislation", "Legislación")} source={tr(`GovInfo Bill Status (Library of Congress), 118th Congress on.${updated("bills")}`, `GovInfo Bill Status (Biblioteca del Congreso), desde el 118.º Congreso.${updated("bills")}`)}>
-        <p>{tr("Sponsored", "Patrocinados")}: {sponsoredCount ?? 0} · {tr("Cosponsored", "Copatrocinados")}: {cosponsoredCount ?? 0}</p>
-        {billStats.map((b) => {
-          const med = billMedians.find((x) => x.congress === b.congress && x.chamber === b.chamber);
-          return (
-            <div className="stat-block" key={`${b.congress}-${b.chamber}`}>
-              <h3>{ordinal(b.congress)} {tr("Congress", "Congreso")}, {chamberName(b.chamber)}</h3>
-              {b.cosponsored >= 20 ? (
-                <p>
-                  {tr(`Of the ${b.cosponsored.toLocaleString()} bills they cosponsored, `, `De los ${b.cosponsored.toLocaleString()} proyectos que copatrocinó, el `)}<strong>{pct(b.cosponsored_other_party, b.cosponsored)}</strong>{tr(" were introduced by a member of the other party.", " fue presentado por un miembro del otro partido.")}
-                  {med?.median_cross_party_cosponsor_rate != null && <> {tr("Chamber median", "Mediana de la cámara")}: {pct(med.median_cross_party_cosponsor_rate * 1000, 1000)}.</>}
-                </p>
-              ) : <p>{tr(`Cosponsored ${b.cosponsored} bills (too few to calculate a cross-party rate).`, `Copatrocinó ${b.cosponsored} proyectos (muy pocos para calcular una tasa entre partidos).`)}</p>}
-              {b.sponsored >= 10 ? (
-                <p>
-                  {tr(`Of the ${b.sponsored.toLocaleString()} bills they introduced, `, `De los ${b.sponsored.toLocaleString()} proyectos que presentó, el `)}<strong>{pct(b.sponsored_with_other_party, b.sponsored)}</strong>{tr(" had at least one cosponsor from the other party.", " tuvo al menos un copatrocinador del otro partido.")}
-                  {med?.median_cross_party_support_rate != null && <> {tr("Chamber median", "Mediana de la cámara")}: {pct(med.median_cross_party_support_rate * 1000, 1000)}.</>}
-                </p>
-              ) : b.sponsored > 0 && <p>{tr(`Introduced ${b.sponsored} bills (too few to calculate a cross-party rate).`, `Presentó ${b.sponsored} proyectos (muy pocos para calcular una tasa entre partidos).`)}</p>}
-            </div>
-          );
-        })}
+        <Stats>
+          <Stat n={(sponsoredCount ?? 0).toLocaleString()} label={tr("sponsored since 2023", "patrocinados desde 2023")} />
+          <Stat n={(cosponsoredCount ?? 0).toLocaleString()} label={tr("cosponsored since 2023", "copatrocinados desde 2023")} />
+        </Stats>
+        {billStats.length > 0 && (
+          <CompareRows>
+            {billStats.map((b) => {
+              const med = billMedians.find((x) => x.congress === b.congress && x.chamber === b.chamber);
+              const of = (n, d) => tr(`${n.toLocaleString()} of ${d.toLocaleString()}`, `${n.toLocaleString()} de ${d.toLocaleString()}`);
+              return (
+                <div key={`${b.congress}-${b.chamber}`}>
+                  <CompareGroup>{ordinal(b.congress)} {tr("Congress", "Congreso")}, {chamberName(b.chamber)}</CompareGroup>
+                  <CompareRow label={tr("Bills they cosponsored that were introduced by a member of the other party", "Proyectos que copatrocinó presentados por un miembro del otro partido")}
+                    value={b.cosponsored ? b.cosponsored_other_party / b.cosponsored : 0} counts={of(b.cosponsored_other_party, b.cosponsored)} median={med?.median_cross_party_cosponsor_rate}
+                    missing={b.cosponsored < 20 && tr(`Not calculated: cosponsored ${b.cosponsored}; at least 20 needed`, `No calculada: copatrocinó ${b.cosponsored}; se necesitan al menos 20`)} />
+                  <CompareRow label={tr("Bills they introduced with at least one cosponsor from the other party", "Proyectos que presentó con al menos un copatrocinador del otro partido")}
+                    value={b.sponsored ? b.sponsored_with_other_party / b.sponsored : 0} counts={of(b.sponsored_with_other_party, b.sponsored)} median={med?.median_cross_party_support_rate}
+                    missing={b.sponsored < 10 && tr(`Not calculated: introduced ${b.sponsored}; at least 10 needed`, `No calculada: presentó ${b.sponsored}; se necesitan al menos 10`)} />
+                </div>
+              );
+            })}
+          </CompareRows>
+        )}
         <p className="fine"><Link to="/methods#cosponsorship">{tr(...LINK.howCalculated)}</Link>.</p>
         {bills.length > 0 && (
           <ul className="plain">
@@ -577,27 +572,6 @@ export default function Member() {
           </ul>
         )}
         {sponsoredCount > 0 && <p><Link to={billsPath({ sponsor: m.bioguide_id })}>{tr(`All ${sponsoredCount.toLocaleString()} bills sponsored by this member`, `Los ${sponsoredCount.toLocaleString()} proyectos patrocinados por este miembro`)} →</Link></p>}
-      </Section>
-
-      </Fold>
-      <Fold id="committees" title={tr("Committees", "Comités")} open={open.has("committees")} onToggle={toggle} summary={sum.committees}>
-      <Section title={currentCongress ? tr(`Committees (${ordinal(currentCongress)} Congress)`, `Comités (${ordinal(currentCongress)} Congreso)`) : tr("Committees", "Comités")} source={`unitedstates/congress-legislators.${updated("committees")}`}>
-        {fullCommittees.length === 0 ? <Empty>{tr("No committee assignments on record.", "No hay asignaciones a comités registradas.")}</Empty> : (
-          <ul className="plain">
-            {fullCommittees.map((c) => (
-              <li key={c.committee.committee_id}>
-                <Link to={committeePath(c.committee.committee_id)}>{c.committee.name}</Link>
-                {c.title && <> · {c.title}</>}
-                {subsByParent(c.committee.committee_id).length > 0 && (
-                  <ul>{subsByParent(c.committee.committee_id).map((s) => (
-                    <li key={s.committee.committee_id}><Link to={committeePath(s.committee.committee_id)}>{s.committee.name.replace(/^the /, "The ")}</Link>{s.title && <> · {s.title}</>}</li>
-                  ))}</ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        <LearnLink topic="congress-day-to-day" />
       </Section>
 
       </Fold>
@@ -637,10 +611,11 @@ export default function Member() {
         <p className="fine"><Link to="/trades">{tr("Totals for all members", "Totales de todos los miembros")}</Link></p>
         {!ts ? <Empty>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</Empty> : (
           <>
-            <p>
-              {tr(`${ts.filings} report${ts.filings === 1 ? "" : "s"} filed, listing ${ts.trades.toLocaleString()} transaction${ts.trades === 1 ? "" : "s"}.`, `${ts.filings} informe${ts.filings === 1 ? "" : "s"} presentado${ts.filings === 1 ? "" : "s"}, con ${ts.trades.toLocaleString()} transacci${ts.trades === 1 ? "ón" : "ones"}.`)}
-              {ts.trades_with_dates > 0 && <> {tr("Reported more than 45 days after the transaction", "Informadas más de 45 días después de la transacción")}: <strong>{ts.reported_after_45_days.toLocaleString()}</strong> {tr("of", "de")} {ts.trades_with_dates.toLocaleString()}.</>}
-            </p>
+            <Stats>
+              <Stat n={ts.filings.toLocaleString()} label={tr(`report${ts.filings === 1 ? "" : "s"} filed`, `informe${ts.filings === 1 ? "" : "s"} presentado${ts.filings === 1 ? "" : "s"}`)} />
+              <Stat n={ts.trades.toLocaleString()} label={tr(`transaction${ts.trades === 1 ? "" : "s"} listed`, `transacci${ts.trades === 1 ? "ón" : "ones"}`)} />
+              {ts.trades_with_dates > 0 && <Stat n={ts.reported_after_45_days.toLocaleString()} label={tr(`of ${ts.trades_with_dates.toLocaleString()} reported more than 45 days after the transaction`, `de ${ts.trades_with_dates.toLocaleString()} informadas más de 45 días después de la transacción`)} />}
+            </Stats>
             {scannedFilings.length > 0 && (
               <p className="fine">
                 {tr(`${scannedFilings.length} report${scannedFilings.length === 1 ? " was" : "s were"} filed on paper and ${scannedFilings.length === 1 ? "is" : "are"} linked but not itemized`, `${scannedFilings.length} informe${scannedFilings.length === 1 ? " se presentó" : "s se presentaron"} en papel; se enlaza${scannedFilings.length === 1 ? "" : "n"} pero no se detalla${scannedFilings.length === 1 ? "" : "n"}`)}: {scannedFilings.map((f, i) => <span key={f.filing_id}>{i ? ", " : ""}<a href={f.source_url}>{date(f.filed_date)}</a></span>)}.
@@ -712,7 +687,35 @@ export default function Member() {
 
       </Fold>
       </div>
+      </div>
+      <div className="member-side">
+      <YourSay seat={seat} term={terms[0]} />
+      <div className="folds">
+      <Fold id="committees" title={tr("Committees", "Comités")} open={open.has("committees")} onToggle={toggle} summary={sum.committees}>
+      <Section title={currentCongress ? tr(`Committees (${ordinal(currentCongress)} Congress)`, `Comités (${ordinal(currentCongress)} Congreso)`) : tr("Committees", "Comités")} source={`unitedstates/congress-legislators.${updated("committees")}`}>
+        {fullCommittees.length === 0 ? <Empty>{tr("No committee assignments on record.", "No hay asignaciones a comités registradas.")}</Empty> : (
+          <ul className="plain">
+            {fullCommittees.map((c) => (
+              <li key={c.committee.committee_id}>
+                <Link to={committeePath(c.committee.committee_id)}>{c.committee.name}</Link>
+                {c.title && <> · {c.title}</>}
+                {subsByParent(c.committee.committee_id).length > 0 && (
+                  <ul>{subsByParent(c.committee.committee_id).map((s) => (
+                    <li key={s.committee.committee_id}><Link to={committeePath(s.committee.committee_id)}>{s.committee.name.replace(/^the /, "The ")}</Link>{s.title && <> · {s.title}</>}</li>
+                  ))}</ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        <LearnLink topic="congress-day-to-day" />
+      </Section>
+
+      </Fold>
+      </div>
       <MemberRelated bioguide={m.bioguide_id} state={latest?.state} committeeIds={committees.map((c) => c.committee.committee_id)} />
+      </div>
+      </div>
       <NotesList />
     </main>
     </NotesProvider>
@@ -748,21 +751,6 @@ function CaHouseResult({ bioguide }) {
       <ResultsStatus data={data} race={race} />
       <PartyKey />
     </div>
-  );
-}
-
-// When this seat is next on the ballot (or was, if that election has passed and the term hasn't ended).
-function BallotLine({ seat }) {
-  const year = ballotYearFor(seat);
-  if (!year) return null;
-  const day = generalElectionDate(year);
-  const held = day < new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-  return (
-    <p className="fine">
-      {held ? tr(`This seat was on the ballot on ${date(day)}.`, `Este escaño estuvo en la boleta el ${date(day)}.`)
-        : tr(`This seat is next on the ballot on ${date(day)}.`, `Este escaño estará en la boleta el ${date(day)}.`)}{" "}
-      <Link to={`/on-the-ballot?year=${year}`}>{tr(`Everything on the ${year} ballot`, `Todo lo que está en la boleta de ${year}`)}</Link>
-    </p>
   );
 }
 
