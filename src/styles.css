@@ -519,6 +519,9 @@ header.site .site-inner { position: relative; flex-wrap: nowrap; gap: 8px 14px; 
 .menu-button:hover, .menu-button[aria-expanded="true"] { border-color: var(--border-strong); background: var(--surface); }
 .brand { margin-right: auto; }
 .header-search { margin-left: 0; }
+/* Header spans the window; the page content keeps its own column. */
+header.site .site-inner { max-width: none; padding-left: 28px; padding-right: 28px; }
+.top-nav { display: none; }
 .site-menu { display: none; }
 .site-menu.open { display: block; position: absolute; top: calc(100% + 1px); left: 24px; width: min(20rem, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow-y: auto;
   background: var(--bg); border: 1px solid var(--border); border-radius: 0 0 10px 10px; padding: 6px 16px 14px; box-shadow: 0 10px 24px var(--shadow); z-index: 30; }
@@ -554,6 +557,28 @@ header.site .site-inner { position: relative; flex-wrap: nowrap; gap: 8px 14px; 
   .site-menu.open .menu-search { display: block; margin: 12px 0 0; }
   .site-menu.open .menu-search input { width: 100%; padding: 11px 14px; font-size: 1rem; }
 }
+
+/* ---- Wide screens: the menu groups sit in the header as buttons with dropdown panels; the three-line
+   button and its panel are for narrower screens (no wrapping: below the breakpoint the hamburger stays). */
+@media (min-width: 1180px) {
+  .menu-button, .site-menu { display: none !important; }
+  header.site .site-inner { gap: 8px 18px; }
+  .brand { margin-right: 0; }
+  .top-nav { display: flex; align-items: center; gap: 4px 20px; margin-right: auto; margin-left: 12px; flex-wrap: nowrap; }
+  header.site .top-nav a, .top-button { color: var(--muted); text-decoration: none; font: inherit; font-size: 0.95rem; padding: 4px 0; background: none; border: 0;
+    border-bottom: 1.5px solid transparent; white-space: nowrap; cursor: pointer; }
+  header.site .top-nav a:hover, .top-button:hover, .top-button[aria-expanded="true"] { color: var(--text); }
+  header.site .top-nav a.active, .top-button.current { color: var(--text); border-bottom-color: var(--accent); }
+  .top-button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+  .top-group { position: relative; }
+  .top-panel { position: absolute; top: calc(100% + 10px); left: -14px; min-width: 15rem; max-width: 22rem; padding: 6px 0; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 24px var(--shadow); z-index: 40; display: flex; flex-direction: column; }
+  header.site .top-panel a { color: var(--text); padding: 8px 16px; font-size: 0.95rem; border-bottom: 0; white-space: normal; }
+  header.site .top-panel a:hover, header.site .top-panel a:focus-visible { background: var(--accent-soft); }
+  header.site .top-panel a.active { font-weight: 600; }
+  .header-search input { width: clamp(240px, 22vw, 380px); }
+}
+@media print { .top-nav { display: none !important; } }
 
 /* ---- Search suggestions under the header search box. The list floats over the page from the
    header (no layout shift); inside the phone menu it sits in the menu's own flow. */
