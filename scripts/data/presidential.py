@@ -22,7 +22,7 @@ Bureau's Gazetteer internal point (2024 counties; 2020 counties for Connecticut'
 house districts for Alaska), so circles sit inside their county. Rows whose place has no point are counted and
 listed in the output, never guessed.
 """
-import csv, io, json, os, re, sys, urllib.request, zipfile
+import csv, io, json, os, re, sys, urllib.error, urllib.request, zipfile
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -55,7 +55,7 @@ def num(v):
         return 0
     if isinstance(v, (int, float)):
         return int(v)
-    v = str(v).strip().replace(",", "")
+    v = str(v).strip().replace(",", "").rstrip("*")   # FEC footnote marks, e.g. "36*"
     return int(v) if v.isdigit() else 0
 
 
@@ -138,7 +138,17 @@ def counties(years):
     lic = (meta.get("license") or {}).get("name")
     title = next(x["value"] for x in meta["metadataBlocks"]["citation"]["fields"] if x["typeName"] == "title")
     f = next(x["dataFile"] for x in meta["files"] if re.match(r"countypres", x["dataFile"].get("filename", "")))
-    raw = get(f"{DATAVERSE}/api/access/datafile/{f['id']}").decode("utf-8", "replace")
+    raw = None
+    for q in ("", "?format=original", "?gbrecs=true", "?format=original&gbrecs=true"):
+        url = f"{DATAVERSE}/api/access/datafile/{f['id']}{q}"
+        try:
+            raw = get(url).decode("utf-8", "replace")
+            print("downloaded", url)
+            break
+        except urllib.error.HTTPError as e:
+            print("download failed", url, e.code, e.read(600))
+    if raw is None:
+        raise SystemExit("MIT county file: no download worked")
     delim = "\t" if raw.split("\n", 1)[0].count("\t") > raw.split("\n", 1)[0].count(",") else ","
     rows = list(csv.DictReader(io.StringIO(raw), delimiter=delim))
     print(f"MIT {title} v{version} ({lic}): {len(rows)} rows; columns {list(rows[0])}")
