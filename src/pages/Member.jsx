@@ -38,7 +38,7 @@ import { SRC } from "../lib/moneySources.js";
 import MemberRelated from "../components/MemberRelated.jsx";
 import SeatLink from "../components/SeatLink.jsx";
 import BillLink from "../components/BillLink.jsx";
-import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { billsPath, committeePath, memberVotesPath } from "../lib/paths.js";
 
@@ -523,26 +523,10 @@ export default function Member() {
             <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinalOnly(false)}>{tr("All votes", "Todos los votos")}</button>
             <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setFinalOnly(true)}>{tr("Final votes only", "Solo votos finales")}</button>
           </div>
-          <table className="vote-table">
-            <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Question", "Asunto")}</th><th>{tr("Vote", "Voto")}</th><th>{tr("Result", "Resultado")}</th></tr></thead>
-            <tbody>
-              {votes.filter((v) => !finalOnly || isFinal(v)).slice(0, 15).map((v) => (
-                <tr key={v.vote_id}>
-                  <td className="vt-date">{date(v.voted_at)}</td>
-                  <td className="vt-q">
-                    <VoteMeaning v={v} />
-                    <KindLabel v={v} />
-                    <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                    {(v.document_name || v.description) && <div className="fine"><LinkedText text={[v.document_name, v.description].filter(Boolean).join(" · ")} congress={congressOn(new Date(v.voted_at))} /></div>}
-                    <PlainLead map={plain} bill={voteBill(v)} />
-                    <VoteBreakdownToggle voteId={v.vote_id} />
-                  </td>
-                  <td data-label={tr("Vote:", "Voto:")}><Position v={v} position={v.vote_positions[0]?.position} /></td>
-                  <td data-label={tr("Result:", "Resultado:")}><VoteResult v={v} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <VoteList votes={votes.filter((v) => !finalOnly || isFinal(v)).slice(0, 15)}
+            position={(v) => <Position v={v} position={v.vote_positions[0]?.position} />}
+            extra={(v) => (v.document_name || v.description) && <LinkedText text={[v.document_name, v.description].filter(Boolean).join(" · ")} congress={congressOn(new Date(v.voted_at))} />}
+            detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
           {finalOnly && votes.filter(isFinal).length === 0 && <Empty>{tr("No final votes among the most recent 120 roll calls.", "No hay votos finales entre las 120 votaciones más recientes.")}</Empty>}
           <p><Link to={memberVotesPath(m.bioguide_id)}>{tr(...LINK.memberVotes)} →</Link></p>
           </>

@@ -6,14 +6,23 @@ import { db } from "../lib/db.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { PartyTag, PartyName } from "./PartyTag.jsx";
 import { MineRep } from "./Mine.jsx";
+import { memberPath } from "../lib/paths.js";
 
-// How each member voted on one roll call: counts by party, then everyone by position.
-// Members the visitor looked up on the home page (kept only in this browser tab) are marked.
-// showMine=false leaves out the "Your representatives" line, for a page that lists them itself.
+// The Clerk's table order: Republican, Democratic, Independent, anything else; positions as recorded,
+// the Yes-type word first, then the No-type word, Present, Not Voting, then any other word.
+const PARTY_ORDER = ["Republican", "Democrat", "Independent"];
+const POSITION_ORDER = ["Yea", "Aye", "Guilty", "Nay", "No", "Not Guilty", "Present", "Not Voting"];
+const rank = (list, x) => { const i = list.indexOf(x); return i < 0 ? list.length : i; };
+const norm = (s) => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+// How each member voted on one roll call, like the Clerk's page: a tally by party, then everyone, with
+// filters by name, party, state and position. Loaded only when this is shown. Members the visitor looked
+// up on the home page (kept only in this browser tab) are marked. showMine=false leaves out the
+// "Your representatives" line, for a page that lists them itself.
 export default function VoteBreakdown({ voteId, showMine = true }) {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(false);
-  const [stateFilter, setStateFilter] = useState("");
+  const [f, setF] = useState({ q: "", party: "", state: "", position: "" });
   const mine = useMemo(() => myRepresentatives(), []);
 
   useEffect(() => {
@@ -22,57 +31,75 @@ export default function VoteBreakdown({ voteId, showMine = true }) {
       .then(({ data, error: e }) => (e ? setError(true) : setRows(data)));
   }, [voteId]);
 
-  const { positions, parties, table, byPosition, states } = useMemo(() => {
+  const { positions, parties, count, byPosition, states } = useMemo(() => {
     const list = rows ?? [];
-    const positions = [...new Set(list.map((r) => r.position))].sort((x, y) =>
-      list.filter((r) => r.position === y).length - list.filter((r) => r.position === x).length);
-    const parties = [...new Set(list.map((r) => r.party_at_vote))].sort();
-    const table = Object.fromEntries(parties.map((p) => [p, Object.fromEntries(positions.map((pos) =>
-      [pos, list.filter((r) => r.party_at_vote === p && r.position === pos).length]))]));
-    const shown = list.filter((r) => !stateFilter || r.state_at_vote === stateFilter);
+    const positions = [...new Set(list.map((r) => r.position))].sort((x, y) => rank(POSITION_ORDER, x) - rank(POSITION_ORDER, y) || x.localeCompare(y));
+    const parties = [...new Set(list.map((r) => r.party_at_vote))].sort((x, y) => rank(PARTY_ORDER, x) - rank(PARTY_ORDER, y) || String(x).localeCompare(String(y)));
+    const count = (party, pos) => list.filter((r) => (!party || r.party_at_vote === party) && (!pos || r.position === pos)).length;
+    const q = norm(f.q).trim();
+    const shown = list.filter((r) => (!f.state || r.state_at_vote === f.state) && (!f.party || r.party_at_vote === f.party)
+      && (!f.position || r.position === f.position) && (!q || norm(r.name).includes(q)));
     const byPosition = positions.map((pos) => [pos, shown.filter((r) => r.position === pos)]);
     const states = [...new Set(list.map((r) => r.state_at_vote))].sort();
-    return { positions, parties, table, byPosition, states };
-  }, [rows, stateFilter]);
+    return { positions, parties, count, byPosition, states };
+  }, [rows, f]);
 
   if (error) return <p className="fine">{tr("Couldn't load how members voted.", "No se pudo cargar cómo votaron los miembros.")}</p>;
   if (!rows) return <p className="fine">{tr("Loading…", "Cargando…")}</p>;
   const myRows = rows.filter((r) => mine.has(r.bioguide_id));
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   return (
     <div className="breakdown">
-      {showMine && myRows.length > 0 && (
-        <p><strong>{tr("Your representatives", "Sus representantes")}:</strong> {myRows.map((r, i) => (
-          <span key={r.bioguide_id}>{i ? "; " : ""}<Link to={`/member/${r.bioguide_id}`}>{r.name}</Link> — {r.position}</span>
-        ))}</p>
-      )}
-      <table>
-        <thead><tr><th>{tr("Party", "Partido")}</th>{positions.map((p) => <th key={p}>{p}</th>)}</tr></thead>
+      <table className="tally-table">
+        <thead><tr><th>{tr("Party", "Partido")}</th>{positions.map((p) => <th key={p} lang="en">{p}</th>)}</tr></thead>
         <tbody>
           {parties.map((party) => (
-            <tr key={party}><th scope="row" className="row-head"><PartyName party={party} /></th>{positions.map((p) => <td key={p}>{table[party][p]}</td>)}</tr>
+            <tr key={party}><th scope="row" className="row-head"><PartyName party={party} /></th>{positions.map((p) => <td key={p}>{count(party, p)}</td>)}</tr>
           ))}
+          <tr className="total"><th scope="row" className="row-head">{tr("Total", "Total")}</th>{positions.map((p) => <td key={p}><strong>{count(null, p)}</strong></td>)}</tr>
         </tbody>
       </table>
-      <label className="fine">{tr("State", "Estado")}{" "}
-        <select value={stateFilter} onChange={(e) => setStateFilter(e.target.value)}>
-          <option value="">{tr("All", "Todos")}</option>
-          {states.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
-      </label>
+      {showMine && myRows.length > 0 && (
+        <p><strong>{tr("Your representatives", "Sus representantes")}:</strong> {myRows.map((r, i) => (
+          <span key={r.bioguide_id}>{i ? "; " : ""}<Link to={memberPath(r.bioguide_id)}>{r.name}</Link> — <span lang="en">{r.position}</span></span>
+        ))}</p>
+      )}
+      <div className="filters breakdown-filters">
+        <label>{tr("Name", "Nombre")}{" "}<input type="search" value={f.q} onChange={set("q")} placeholder={tr("Search names", "Buscar nombres")} /></label>
+        <label>{tr("Party", "Partido")}{" "}
+          <select value={f.party} onChange={set("party")}>
+            <option value="">{tr("All", "Todos")}</option>
+            {parties.map((p) => <option key={p} value={p}>{partyName(p)}</option>)}
+          </select>
+        </label>
+        <label>{tr("State", "Estado")}{" "}
+          <select value={f.state} onChange={set("state")}>
+            <option value="">{tr("All", "Todos")}</option>
+            {states.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </label>
+        <label>{tr("Vote", "Voto")}{" "}
+          <select value={f.position} onChange={set("position")}>
+            <option value="">{tr("All", "Todos")}</option>
+            {positions.map((p) => <option key={p} value={p}>{p}</option>)}
+          </select>
+        </label>
+      </div>
+      {byPosition.every(([, list]) => list.length === 0) && <p className="fine">{tr("No members match.", "Ningún miembro coincide.")}</p>}
       {byPosition.map(([pos, list]) => list.length > 0 && (
         <div key={pos}>
-          <h3 className="small">{pos} ({list.length})</h3>
+          <h3 className="small" lang="en">{pos} ({list.length})</h3>
           <p className="names">
             {list.map((r, i) => (
               <span key={r.bioguide_id} className={mine.has(r.bioguide_id) ? "mine" : ""}>
-                {i ? ", " : ""}{mine.has(r.bioguide_id) && <MineRep />}<Link to={`/member/${r.bioguide_id}`}>{r.last_name}</Link> <PartyTag p={{ party: r.party_at_vote, state: r.state_at_vote }} />
+                {i ? ", " : ""}{mine.has(r.bioguide_id) && <MineRep />}<Link to={memberPath(r.bioguide_id)}>{r.name}</Link> <PartyTag p={{ party: r.party_at_vote, state: r.state_at_vote }} />
               </span>
             ))}
           </p>
         </div>
       ))}
-      <p className="fine">{tr("Party and state as recorded by the clerk at the time of the vote.", "Partido y estado tal como los registró el secretario al momento de la votación. Yea/Aye = sí; Nay/No = no.")}</p>
+      <p className="fine">{tr("Party and state as recorded by the clerk at the time of the vote. Positions are the clerk's words.", "Partido y estado tal como los registró el secretario al momento de la votación. Los votos son las palabras del secretario: Yea/Aye = sí; Nay/No = no.")}</p>
     </div>
   );
 }

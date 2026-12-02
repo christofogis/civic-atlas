@@ -261,5 +261,18 @@ export function voteMeaning(v, lang = getLang()) {
   }
   // Spanish contractions after a chamber name: "a el Senado" -> "al Senado".
   if (es) text = text.replace(/\ba el\b/g, "al").replace(/\bde el\b/g, "del");
-  return { kind, fallback: false, text };
+  return { kind, fallback: false, text, yes };
 }
+
+// The vote's question in a few words, for a list row: the first clause of the plain sentence,
+// "Pass H.R. 2347". Where the vote isn't one of the recognized kinds, the Clerk's own question.
+export function shortQuestion(v, lang = getLang()) {
+  const m = voteMeaning(v, lang);
+  if (m.fallback || !m.yes) return String(v.question ?? "").trim();
+  const clause = m.yes.split(/ under | con reglas | \(|, | over the | a pesar del /)[0].replace(/^to /, "");
+  return clause.charAt(0).toUpperCase() + clause.slice(1);
+}
+
+// The result as the record words it, without the Senate's trailing tally ("Bill Passed (62-33)" -> "Bill Passed").
+export const resultWord = (v) => String(v.result ?? "").replace(/\s*\(.*$/, "").trim();
+export { count as voteTally };

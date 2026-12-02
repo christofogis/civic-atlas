@@ -15,7 +15,7 @@ import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import LearnLink from "../components/LearnLink.jsx";
 import BillLink from "../components/BillLink.jsx";
-import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { areaPath, comparePath, memberPath } from "../lib/paths.js";
 
@@ -151,32 +151,11 @@ export default function MemberVotes() {
               {tally.some(([p]) => !/^(Yea|Aye|Nay|No|Present|Not Voting|Guilty|Not Guilty)$/i.test(p)) && tr(" A person's name is a vote for that person in an election for Speaker.", " Un nombre de persona es un voto por esa persona en una elección para Presidente de la Cámara.")}</p>
           )}
           {filtered.length > 0 && (
-            <table className="vote-table">
-              <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Question", "Asunto")}</th><th>{tr("Vote", "Voto")}</th><th>{tr("Result", "Resultado")}</th></tr></thead>
-              <tbody>
-                {filtered.slice(0, shown).map((v) => {
-                  return (
-                    <tr key={v.vote_id}>
-                      <td className="vt-date">{date(v.voted_at)}</td>
-                      <td className="vt-q">
-                        <VoteMeaning v={v} />
-                        <KindLabel v={v} />
-                        <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                        <div className="fine">
-                          {v.bill_type
-                            ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}</>
-                            : <LinkedText text={v.description} congress={v.congress} />}
-                        </div>
-                        <PlainLead map={plain} bill={voteBill(v)} />
-                        <VoteBreakdownToggle voteId={v.vote_id} />
-                      </td>
-                      <td data-label={tr("Vote:", "Voto:")}><Position v={v} position={v.position} /></td>
-                      <td data-label={tr("Result:", "Resultado:")}><VoteResult v={v} /></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <VoteList votes={filtered.slice(0, shown)} position={(v) => <Position v={v} position={v.position} />}
+              extra={(v) => (v.bill_type
+                ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}</>
+                : <LinkedText text={v.description} congress={v.congress} />)}
+              detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
           )}
           <DownloadCsv rows={filtered} filename={`votes-${bioguide}-${congress}`} columns={[
             ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],

@@ -13,7 +13,7 @@ import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import BillLink from "../components/BillLink.jsx";
-import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import VoteList from "../components/VoteList.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const pct = (n, d) => (d ? `${Math.round((1000 * n) / d) / 10}%` : "—");
@@ -111,31 +111,9 @@ export default function Compare() {
               <SectionCard title={tr("Votes where they differed", "Votaciones en que votaron distinto")}>
                 {result.differed.length === 0 ? <Empty>{tr("No votes where they differed.", "No hay votaciones en que votaran distinto.")}</Empty> : (
                   <>
-                    <table className="vote-table">
-                      <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Question", "Asunto")}</th><th>{ma ? <MemberLink p={ma} name={short(ma)} /> : ""}</th><th>{mb ? <MemberLink p={mb} name={short(mb)} /> : ""}</th></tr></thead>
-                      <tbody>
-                        {result.differed.slice(0, shown).map((v) => {
-                          return (
-                            <tr key={v.vote_id}>
-                              <td className="vt-date">{date(v.voted_at)}</td>
-                              <td className="vt-q">
-                                <VoteMeaning v={v} />
-                                <KindLabel v={v} />
-                                <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                                <div className="fine">
-                                  {v.bill_type ? <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /> : v.description}
-                                  {" · "}<VoteResult v={v} />
-                                </div>
-                                <PlainLead map={plain} bill={voteBill(v)} />
-                                <VoteBreakdownToggle voteId={v.vote_id} />
-                              </td>
-                              <td data-label={`${short(ma)}:`}>{v.a_position}</td>
-                              <td data-label={`${short(mb)}:`}>{v.b_position}</td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+                    <VoteList votes={result.differed.slice(0, shown)} position={(v) => <>{short(ma)} {v.a_position} · {short(mb)} {v.b_position}</>} positionLabel={tr("Votes", "Votos")}
+                      extra={(v) => (v.bill_type ? <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /> : v.description)}
+                      detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
                     <DownloadCsv rows={result.differed} filename={`votes-differed-${a}-${b}`} columns={[
                       ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],
                       ["Bill", (v) => (v.bill_type ? `${v.bill_type.toUpperCase()} ${v.bill_number}` : "")], ["Result", (v) => v.result],

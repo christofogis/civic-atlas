@@ -21,7 +21,7 @@ import { voteUrl } from "../lib/voteUrl.js";
 import LearnLink from "../components/LearnLink.jsx";
 import BillLink from "../components/BillLink.jsx";
 import MemberLink from "../components/MemberLink.jsx";
-import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { loadCurrentPick, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
 
@@ -216,24 +216,12 @@ export default function Week() {
               </div>
               {mine.size === 0 && <p className="fine"><Link to="/">{tr(...LINK.home)}</Link> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</p>}
               {shown.length === 0 ? <Empty>{tr("No final votes that week.", "No hay votos finales esa semana.")}</Empty> : (
-                <table className="vote-table">
-                  <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Vote", "Votación")}</th><th>{tr("Result", "Resultado")}</th>{mine.size > 0 && <th>{tr("Your representatives", "Sus representantes")}</th>}</tr></thead>
-                  <tbody>
-                    {shown.map((v) => (
-                      <tr key={v.vote_id}>
-                        <td className="vt-date">{date(v.voted_at)}<div className="fine">{v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div></td>
-                        <td className="vt-q">
-                          <VoteMeaning v={v} />
-                          <KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                          <VoteBreakdownToggle voteId={v.vote_id} showMine={false} />
-                          <div className="fine">{v.bill_type ? billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }) : <LinkedText text={v.description} congress={congressOn(new Date(v.voted_at))} />}</div>
-                        </td>
-                        <td><VoteResult v={v} /><div className="fine">{v.yea_total}–{v.nay_total}</div></td>
-                        {mine.size > 0 && <td className="fine vt-q" data-label={tr("Your representatives:", "Sus representantes:")}>{positions.filter((p) => p.vote_id === v.vote_id).map((p) => <div key={p.bioguide_id}><MemberLink p={p} />: <Position v={v} position={p.position} /></div>)}</td>}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <VoteList votes={shown} showMine={false} extra={(v) => (
+                  <>
+                    {v.bill_type ? billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }) : <LinkedText text={v.description} congress={congressOn(new Date(v.voted_at))} />}
+                    {mine.size > 0 && positions.some((p) => p.vote_id === v.vote_id) && <> · {tr("Your representatives", "Sus representantes")}: {positions.filter((p) => p.vote_id === v.vote_id).map((p, i) => <span key={p.bioguide_id}>{i ? "; " : ""}<MemberLink p={p} />: <Position v={v} position={p.position} /></span>)}</>}
+                  </>
+                )} />
               )}
             </Fold>
           </div>

@@ -14,7 +14,7 @@ import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import BillLink from "../components/BillLink.jsx";
 import MemberLink from "../components/MemberLink.jsx";
-import { VoteBreakdownToggle } from "../components/VoteBreakdown.jsx";
+import VoteList from "../components/VoteList.jsx";
 import { billsPath, parentCommitteePath } from "../lib/paths.js";
 
 const CURRENT = congressOn();
@@ -99,20 +99,7 @@ export default function Topic() {
 
           <SectionCard title={tr("Recent roll-call votes", "Votaciones nominales recientes")}>
             {state.votes.length === 0 ? <Empty>{tr("No roll-call votes on record on this topic.", "No hay votaciones nominales registradas sobre este tema.")}</Empty> : (
-              <table>
-                <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Vote", "Votación")}</th><th>{tr("Result", "Resultado")}</th></tr></thead>
-                <tbody>
-                  {state.votes.map((v) => (
-                    <tr key={v.vote_id}>
-                      <td>{date(v.voted_at)}<div className="fine">{v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div></td>
-                      <td><VoteMeaning v={v} /><KindLabel v={v} /> <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                        <div className="fine">{link({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</div>
-                        <VoteBreakdownToggle voteId={v.vote_id} /></td>
-                      <td>{v.result}<div className="fine">{v.yea_total}–{v.nay_total}</div></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <VoteList votes={state.votes} extra={(v) => <>{link({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</>} />
             )}
           </SectionCard>
 
