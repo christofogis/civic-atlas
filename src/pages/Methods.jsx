@@ -77,6 +77,21 @@ export default function Methods() {
         with the chamber.
       </p>
 
+      <h2 id="medians">Chamber medians on member pages</h2>
+      <p>
+        Each figure under "At a glance" on a member page shows the <strong>median</strong> beside it: the
+        middle value among voting members of the same chamber, so half of them are above it and half below.
+        Delegates and the Resident Commissioner are not counted and their pages show no medians, because they
+        can't vote on most questions. A member with nothing on record for a figure counts as zero.
+      </p>
+      <ul>
+        <li><strong>Roll calls voted on and party-split votes:</strong> members of the chamber in that Congress with at least 50 roll calls, as described above.</li>
+        <li><strong>Bills introduced and bills that became law:</strong> members who held a seat in that chamber for at least 180 days of that Congress (counted to today while it is in session). The chamber is the bill's chamber.</li>
+        <li><strong>Time in Congress and stock transactions:</strong> members serving today, by their current chamber. Time counts every term in either chamber up to today. Transactions are those reported since 2025.</li>
+        <li><strong>Money raised and gifts of $200 or less:</strong> the same cycle and medians as the <Link to="/money">campaign money table</Link>. The small-gift share is of all money raised.</li>
+      </ul>
+      <p>The bill, time and stock medians are rebuilt every morning from the site's database (<code>public/data/member-medians.json</code>).</p>
+
       <h2 id="cosponsorship">Working across party lines</h2>
       <p>
         Cosponsoring a bill is a public statement of support, and members often cosponsor bills from

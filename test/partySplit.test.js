@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { partyCounts, seeDifferedText, differedPhrase } from "../src/lib/partySplit.js";
+import { partyCounts, seeDifferedText, differedPhrase, shareText } from "../src/lib/partySplit.js";
 
 test("party counts use the Clerk's words for the member's vote and the compared party", () => {
   const r = { position: "Nay", compared_party: "Democrat", party_yes: 44, party_no: 3 };
@@ -23,4 +23,13 @@ test("neutral wording for every party", () => {
   for (const w of [differedPhrase("Democrat"), seeDifferedText(5, 10), partyCounts({ position: "Yea", compared_party: "Republican", party_yes: 1, party_no: 2 })]) {
     assert.doesNotMatch(w, /broke|defied|maverick|rebel|defect/i);
   }
+});
+
+test("shares: no 100% or 0% beside a count that isn't all or none", () => {
+  assert.equal(shareText(998, 1000), "99.8%");
+  assert.equal(shareText(1000, 1000), "100%");
+  assert.equal(shareText(2, 1000), "0.2%");
+  assert.equal(shareText(0, 1000), "0%");
+  assert.equal(shareText(95, 100), "95%");
+  assert.equal(seeDifferedText(998, 1000), "See the other 0.2%: 2 votes that differed");
 });

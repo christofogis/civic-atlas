@@ -52,7 +52,7 @@ export default function EmbedMember() {
         {seat?.seat_status === "serving" ? <>{seatLabel(seat)} <PartyName party={seat.party} /></> : seat?.seat_status === "pending_update" ? <>{seatLabel(seat)} · {tr("New term began; data updating", "Comenzó un nuevo período; datos en actualización")}</> : latest ? <>{tr("Former member", "Exmiembro")} · {seatLabel(latest)} <PartyName party={latest.party} /></> : ""}
       </p>
       <AtAGlance terms={terms} voteStats={d.voteStats.filter((s) => servedInCongress(terms, s.chamber, s.congress))} medians={d.medians} billStats={d.billStats} laws={d.laws}
-        finance={d.finance} bySize={d.bySize} tradeSummary={d.tradeSummary} delegate={latest?.chamber === "house" && TERRITORIES.has(latest.state)}
+        chamber={latest?.chamber} finance={d.finance} bySize={d.bySize} tradeSummary={d.tradeSummary} delegate={latest?.chamber === "house" && TERRITORIES.has(latest.state)}
         note={tr("Filled in from official records, in the same words for every member.", "Redactado a partir de registros oficiales, con las mismas palabras para cada miembro.")} />
       {votes.length > 0 && (
         <>
