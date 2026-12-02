@@ -357,7 +357,8 @@ export default function Methods() {
         A bill's page also has <strong>How members voted at each stage</strong>: every floor roll call on the bill in
         the order taken, with the question and result as the clerks recorded them, and one member's position on
         each (the visitor's own representatives from their last address lookup are offered first; any member can be
-        picked). Committee votes and votes taken by voice are not included: there is no member-by-member roll-call
+        picked). When a bill has more than 12 roll calls, the table opens on the votes to pass it and one tap shows
+        every roll call. Committee votes and votes taken by voice are not included: there is no member-by-member roll-call
         record of them in the House Clerk and Senate data this site uses.
       </p>
 

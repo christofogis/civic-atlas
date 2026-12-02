@@ -365,7 +365,9 @@ export default function MethodsEs() {
         La página de un proyecto tiene además <strong>Cómo votaron los miembros en cada etapa</strong>: cada votación
         nominal en el pleno sobre el proyecto, en el orden en que se hizo, con el asunto y el resultado tal como los
         registraron los secretarios, y el voto de un miembro en cada una (primero se ofrecen los representantes del
-        visitante según su última búsqueda de dirección; se puede elegir a cualquier miembro). No se incluyen las
+        visitante según su última búsqueda de dirección; se puede elegir a cualquier miembro). Cuando un proyecto tiene
+        más de 12 votaciones nominales, la tabla se abre con las votaciones para aprobarlo y un toque muestra todas.
+        No se incluyen las
         votaciones en comités ni las votaciones a viva voz: no hay un registro nominal miembro por miembro de ellas
         en los datos del Secretario de la Cámara y del Senado que usa este sitio.
       </p>
