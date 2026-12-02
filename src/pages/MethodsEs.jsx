@@ -12,7 +12,7 @@ export default function MethodsEs() {
         cada miembro del Congreso y enlaza a su fuente. Esta página explica cómo.
       </p>
 
-      <h2>Tasa de voto con el partido</h2>
+      <h2 id="party-line">Tasa de voto con el partido</h2>
       <p>
         Una <strong>votación dividida por partido</strong> es una votación nominal en la que la mayoría de los
         demócratas que votaron y la mayoría de los republicanos que votaron tomaron lados opuestos. Las votaciones

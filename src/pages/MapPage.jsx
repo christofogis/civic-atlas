@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { feature } from "topojson-client";
 import { db } from "../lib/db.js";
 import { stateName, ordinal } from "../lib/format.js";
+import { comparePath, electionsPath, membersPath } from "../lib/paths.js";
 import { locale, tr } from "../lib/lang.js";
 import { congressOn } from "../../lib/congress.js";
 import { myRepresentatives } from "../lib/myReps.js";
@@ -457,6 +458,12 @@ export default function MapPage() {
               {sel.cd != null && !house.some((p) => (p.district ?? 0) === sel.cd) && house.length > 0 && (
                 <p className="fine">{tr("This seat is vacant or its new member is being added.", "Este escaño está vacante o se está agregando a su nuevo miembro.")}</p>
               )}
+              <p className="fine">
+                <Link to={membersPath({ state: sel.st })}>{tr(`All members from ${stateName(sel.st)}`, `Todos los miembros de ${stateName(sel.st)}`)}</Link>
+                {" · "}<Link to={electionsPath(sel.st)}>{tr(`Candidates in ${stateName(sel.st)}`, `Candidatos en ${stateName(sel.st)}`)}</Link>
+                {" · "}<Link to="/on-the-ballot">{tr("What's on the ballot", "Qué está en la boleta")}</Link>
+                {senators.length === 2 && <>{" · "}<Link to={comparePath(senators[0].bioguide_id, senators[1].bioguide_id)}>{tr("Compare the two senators", "Comparar a los dos senadores")}</Link></>}
+              </p>
             </>
           )}
         </SectionCard>

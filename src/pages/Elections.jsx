@@ -1,4 +1,6 @@
 import { NotesList, Ref } from "../components/Notes.jsx";
+import { PartyName } from "../components/PartyTag.jsx";
+import { mapPath, membersPath } from "../lib/paths.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -21,7 +23,7 @@ export function CandidateRow({ c }) {
         {c.bioguide_id ? <Link to={`/member/${c.bioguide_id}`}>{displayName(c.name)}</Link> : displayName(c.name)}
         {c.incumbent_challenge === "Incumbent" && <span className="fine"> · {tr("incumbent", "en el cargo")}</span>}
       </td>
-      <td>{c.party ?? "—"}</td>
+      <td>{c.party ? <PartyName party={c.party} label={c.party} /> : "—"}</td>
       <td>{c.receipts != null ? money(Number(c.receipts)) : <span className="fine">{tr("No reports yet", "Sin informes todavía")}</span>}
         {c.coverage_end_date && <div className="fine">{tr("through", "hasta el")} {date(c.coverage_end_date)}</div>}</td>
       <td><a href={`https://www.fec.gov/data/candidate/${c.fec_candidate_id}/`} title={c.name}>FEC</a></td>
@@ -79,13 +81,14 @@ export default function Elections() {
           {!state && <p>{tr(`${inYear.length} candidates have filed so far in ${states.length} states. Choose a state to see them.`, `Hasta ahora se han inscrito ${inYear.length} candidatos en ${states.length} estados. Elija un estado para verlos.`)}</p>}
           {state && (
             <>
+              <p className="fine"><Link to={membersPath({ state })}>{tr(`Members of Congress from ${stateName(state)}`, `Miembros del Congreso de ${stateName(state)}`)}</Link></p>
               {senate.length > 0 && (
                 <SectionCard title={tr("Senate", "Senado")}>
                   <CandidateTable list={senate} />
                 </SectionCard>
               )}
               {districts.map((d) => (
-                <SectionCard key={d} title={<>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</>}>
+                <SectionCard key={d} title={<><Link to={mapPath(state, d)}>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</Link></>}>
                   <CandidateTable list={here.filter((r) => r.office === "H" && r.district === d)} />
                 </SectionCard>
               ))}

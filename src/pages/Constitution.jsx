@@ -91,6 +91,18 @@ function CourtCases({ cases }) {
   );
 }
 
+// Where a part shows up on this site today: a fixed list, the same for every part named here.
+const TODAY = {
+  "art1-s1": [["/members", "Members of Congress", "Miembros del Congreso"], ["/committees", "Committees", "Comités"]],
+  "art1-s9": [["/budget", "The federal budget", "El presupuesto federal"]],
+  "art2-s1": [["/government", "The three branches", "Los tres poderes"]],
+  "art2-s2": [["/nominations", "Nominations", "Nominaciones"]],
+  "art3-s1": [["/court", "The Supreme Court", "La Corte Suprema"]],
+  "art3-s2": [["/court", "The Supreme Court", "La Corte Suprema"]],
+  amend20: [["/on-the-ballot", "What's on the ballot", "Qué está en la boleta"]],
+  amend26: [["/first-time-voter", "First time voting?", "¿Va a votar por primera vez?"]],
+};
+
 function PartCard({ part, byId, cases }) {
   const { t, lang } = useLang();
   const seen = new Set();
@@ -147,6 +159,7 @@ function PartCard({ part, byId, cases }) {
         <span className="const-links-why"> — {t("it explains how courts have read this part.", "explica cómo han interpretado los tribunales esta parte.")}</span>
       </p>
       <CourtCases cases={cases} />
+      {TODAY[part.id] && <p className="fine const-today">{t("Where this shows up today", "Dónde aparece hoy")}: {TODAY[part.id].map(([to, en, es], i) => <span key={to}>{i > 0 && " · "}<Link to={to}>{t(en, es)}</Link></span>)}</p>}
     </SectionCard>
   );
 }
@@ -255,6 +268,7 @@ export default function Constitution() {
           );
         })}
         {q.trim() && !shown.length && <Empty>{t("No parts match. Try fewer words.", "Ninguna parte coincide. Pruebe con menos palabras.")}</Empty>}
+        <p className="fine"><Link to="/government">{t("The three branches", "Los tres poderes")}</Link> · <Link to="/court">{t("The Supreme Court", "La Corte Suprema")}</Link> · <Link to="/budget">{t("Federal budget", "Presupuesto federal")}</Link> · <Link to="/glossary">{t("Glossary", "Glosario")}</Link></p>
         <p className="fine const-source">
           {t("Source: National Archives transcriptions of the Constitution, the Bill of Rights and Amendments XI–XXVII (public domain). Dates as the National Archives gives them.",
             "Fuente: transcripciones de los Archivos Nacionales de la Constitución, la Carta de Derechos y las Enmiendas XI–XXVII (dominio público). Fechas según los Archivos Nacionales.")}{" "}

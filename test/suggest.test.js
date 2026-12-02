@@ -103,3 +103,10 @@ test("rankBills puts short titles that start with the words first", () => {
   assert.deepEqual(rankBills(bills, "farm").map((b) => b.number), [3, 1, 2]);
   assert.deepEqual(rankBills(bills, "farm bill").map((b) => b.number), [3, 1, 2]);
 });
+
+test("a bare number is a bill number in any type", async () => {
+  const { parseBillQuery } = await import("../src/lib/suggest.js");
+  assert.deepEqual(parseBillQuery("2347"), { bill_type: null, number: 2347, digits: "2347" });
+  assert.equal(parseBillQuery("0"), null);
+  assert.equal(parseBillQuery("H.R. 2347").bill_type, "hr");
+});

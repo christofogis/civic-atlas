@@ -8,6 +8,8 @@ import SearchSuggest from "./SearchSuggest.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { useAccount } from "../lib/auth.js";
 import { LEARN_TOPICS } from "../lib/learnTopics.js";
+import { savedDistricts } from "../lib/savedDistricts.js";
+import { LINK } from "../lib/linkText.js";
 
 // Site header on every page: name, main sections, and a search box for members and bills.
 const TITLES = {
@@ -53,7 +55,7 @@ const MENU_GROUPS = [
 ];
 
 // Site pages the search box can suggest by title: the menu's links, the three at its top, and the Learn explainers.
-const SITE_PAGES = [
+export const SITE_PAGES = [
   { to: "/", title: ["Find your officials", "Sus funcionarios"] }, { to: "/your-week", title: ["Your week", "Su semana"] },
   { to: "/week", title: ["This week in Congress", "Esta semana en el Congreso"] },
   ...MENU_GROUPS.flatMap((g) => g.links.map(([to, en, es]) => ({ to, title: [en, es] }))),
@@ -135,6 +137,8 @@ export default function Layout() {
           <div id="site-menu" className={`site-menu${menuOpen ? " open" : ""}`} ref={menuRef}>
           <nav aria-label={t("Main", "Principal")}>
             <NavLink to="/" end>{t("Find your officials", "Sus funcionarios")}</NavLink>
+            {/* For a visitor who has already looked up an address on this device: their officials, one tap away. */}
+            {savedDistricts() && <NavLink to={`/officials?${savedDistricts()}`}>{t(...LINK.officials)}</NavLink>}
             <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
             <NavLink to="/week">{t("This week in Congress", "Esta semana en el Congreso")}</NavLink>
             {MENU_GROUPS.map((g) => (

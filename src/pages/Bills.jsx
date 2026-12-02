@@ -6,14 +6,16 @@ import { db } from "../lib/db.js";
 import DownloadCsv from "../components/DownloadCsv.jsx";
 import { POLICY_AREAS, areaName } from "../lib/policyAreas.js";
 import { congressOn, congressYears } from "../../lib/congress.js";
-import { billLabel, ordinal, partyTag, date } from "../lib/format.js";
+import { ordinal, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
 import { billTrack, trackShort } from "../../lib/billTrack.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { Empty } from "../components/SectionCard.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import BillLink from "../components/BillLink.jsx";
+import { memberPath, topicPath } from "../lib/paths.js";
 
 const SORTS = {
   action: { label: "Most recent action", es: "Acción más reciente", column: "latest_action_date" },
@@ -37,6 +39,9 @@ const CONGRESS_OPTIONS = Array.from({ length: CURRENT - 117 }, (_, i) => CURRENT
 
 export default function Bills() {
   const [params, setParams] = useSearchParams();
+  const sponsor = /^[A-Z]\d{6}$/.test(params.get("sponsor") ?? "") ? params.get("sponsor") : "";
+  // A member's bills span Congresses: with ?sponsor= and no ?congress=, every Congress is listed.
+  const allCongresses = Boolean(sponsor) && !params.get("congress");
   const congress = Number(params.get("congress")) || CURRENT;
   const issue = params.get("issue") ?? "";
   const sort = SORTS[params.get("sort")] ? params.get("sort") : "action";
@@ -56,7 +61,9 @@ export default function Bills() {
     // "Most lobbying" reads a view that starts from the per-bill totals (fast); others read all bills.
     let q = db.from(sort === "lobbying" ? "bill_list_lobbied" : "bill_list")
       .select("congress,bill_type,number,title,short_title,introduced_date,latest_action_date,latest_action_text,policy_area,sponsor_bioguide_id,sponsor_name,sponsor_party,sponsor_chamber,sponsor_state,sponsor_district,lobbying_clients")
-      .eq("congress", congress);
+      ;
+    if (!allCongresses) q = q.eq("congress", congress);
+    if (sponsor) q = q.eq("sponsor_bioguide_id", sponsor);
     if (issue) q = q.eq("policy_area", issue);
     q.order(SORTS[sort].column, { ascending: false, nullsFirst: false }).order("number")
       .range(page * PAGE, page * PAGE + PAGE - 1)
@@ -65,7 +72,7 @@ export default function Bills() {
         // The stage line is extra; if it fails the rows still show.
         if (!error) loadStages(congress, data).then(setStages, () => setStages({}));
       });
-  }, [congress, issue, sort, page]);
+  }, [congress, issue, sort, page, sponsor, allCongresses]);
 
   return (
     <main className="page wide">
@@ -74,7 +81,8 @@ export default function Bills() {
         (<Link to="/methods#lobbying">{tr("how they're counted", "cómo se cuentan")}</Link>). {tr("The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")}</>} /></h1>
       <div className="filters">
         <label>{tr("Congress", "Congreso")}{" "}
-          <select value={congress} onChange={(e) => set("congress", e.target.value)}>
+          <select value={allCongresses ? "" : congress} onChange={(e) => set("congress", e.target.value)}>
+            {sponsor && <option value="">{tr("All Congresses", "Todos los Congresos")}</option>}
             {CONGRESS_OPTIONS.map((c) => <option key={c} value={c}>{ordinal(c)} ({congressYears(c)})</option>)}
           </select>
         </label>
@@ -90,6 +98,12 @@ export default function Bills() {
           </select>
         </label>
       </div>
+      <p className="fine">{tr("Heard about a bill in the news?", "¿Oyó de un proyecto en las noticias?")} <Link to="/story">{tr("Look up a news story", "Buscar una noticia")}</Link></p>
+      {sponsor && (
+        <p className="fine">{tr("Bills sponsored by", "Proyectos patrocinados por")}{" "}
+          {state.rows[0]?.sponsor_name ? <MemberLink p={{ bioguide_id: sponsor, name: state.rows[0].sponsor_name }} /> : <Link to={memberPath(sponsor)}>{sponsor}</Link>}
+          {" · "}<button type="button" className="link" onClick={() => set("sponsor", "")}>{tr("Show all sponsors", "Mostrar todos los patrocinadores")}</button></p>
+      )}
       {state.status === "error" && <p className="notice">{tr("Couldn't load bills right now.", "No se pudieron cargar los proyectos en este momento.")}</p>}
       {state.status === "loading" && state.rows.length === 0 && <p>{tr("Loading…", "Cargando…")}</p>}
       {state.rows.length === 0 && state.status === "done" && (congress === CURRENT && !issue && page === 0 ? (
@@ -105,13 +119,13 @@ export default function Bills() {
             {state.rows.map((b) => (
               <tr key={`${b.bill_type}-${b.number}`}>
                 <td>
-                  <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{billLabel(b)}</Link> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                  <BillLink b={b} /> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
                   <PlainLead map={plain} bill={b} />
-                  {b.policy_area && <div className="fine"><Link to={`/topic/${topicSlug(b.policy_area)}?congress=${b.congress}`}>{areaName(b.policy_area)}</Link></div>}
+                  {b.policy_area && <div className="fine"><Link to={topicPath(topicSlug(b.policy_area), b.congress)}>{areaName(b.policy_area)}</Link></div>}
                 {stages[`${b.bill_type}-${b.number}`] && (() => { const l = trackShort(billTrack(stages[`${b.bill_type}-${b.number}`]), date); return <div className="fine stage-line">{tr(l.en, l.es)}</div>; })()}
                 </td>
                 <td data-label={tr("Sponsor:", "Patrocinador:")}>{b.sponsor_bioguide_id
-                  ? <><Link to={`/member/${b.sponsor_bioguide_id}`}>{b.sponsor_name}</Link>{b.sponsor_party && <> <PartyTag p={{ party: b.sponsor_party, chamber: b.sponsor_chamber, state: b.sponsor_state, district: b.sponsor_district }} /></>}</>
+                  ? <MemberLink p={{ bioguide_id: b.sponsor_bioguide_id, name: b.sponsor_name, party: b.sponsor_party, chamber: b.sponsor_chamber, state: b.sponsor_state, district: b.sponsor_district }} withTag />
                   : ""}</td>
                 <td><span className="fine">{date(b.latest_action_date)}</span><div lang="en">{b.latest_action_text}</div></td>
                 {sort === "lobbying" && <td>{b.lobbying_clients.toLocaleString()}</td>}

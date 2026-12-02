@@ -14,6 +14,10 @@ import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import LearnLink from "../components/LearnLink.jsx";
+import BillLink from "../components/BillLink.jsx";
+import VoteList from "../components/VoteList.jsx";
+import { LINK } from "../lib/linkText.js";
+import { areaPath, comparePath, memberPath } from "../lib/paths.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const PAGE = 50;
@@ -97,13 +101,13 @@ export default function MemberVotes() {
   }, [filtered]);
   const plain = usePlainSummaries(filtered.slice(0, shown).map(voteBill).filter(Boolean));
 
-  if (state.status === "missing") return <main className="page"><h1>{tr("Member not found", "Miembro no encontrado")}</h1><p><Link to="/">{tr("Back to search", "Volver a la búsqueda")}</Link></p></main>;
+  if (state.status === "missing") return <main className="page"><h1>{tr("Member not found", "Miembro no encontrado")}</h1><p><Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load votes right now. Try again shortly.", "No se pudieron cargar los votos. Inténtelo de nuevo en un momento.")}</p></main>;
   const name = member ? (member.official_full_name ?? `${member.first_name} ${member.last_name}`) : "";
 
   return (
     <main className="page wide">
-      <p className="fine"><Link to={`/member/${bioguide}`}>{name || tr("Member", "Miembro")}</Link></p>
+      <p className="fine"><Link to={memberPath(bioguide)}>{name || tr("Member", "Miembro")}</Link> · <Link to={comparePath(bioguide)}>{tr(...LINK.compare)}</Link></p>
       <h1>{tr("Roll-call votes", "Votaciones nominales")}{name && <>: {name}</>}<Ref id="src" text={<>{tr("Source: House Clerk and Senate.gov roll-call records; positions as recorded. Policy areas: Library of Congress, via GovInfo Bill Status.", "Fuente: registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no). Áreas de política: Biblioteca del Congreso, vía GovInfo Bill Status.")}</>} /></h1>
       <LearnLink topic="how-to-read-a-vote" />
       <p className="fine">
@@ -147,31 +151,11 @@ export default function MemberVotes() {
               {tally.some(([p]) => !/^(Yea|Aye|Nay|No|Present|Not Voting|Guilty|Not Guilty)$/i.test(p)) && tr(" A person's name is a vote for that person in an election for Speaker.", " Un nombre de persona es un voto por esa persona en una elección para Presidente de la Cámara.")}</p>
           )}
           {filtered.length > 0 && (
-            <table className="vote-table">
-              <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Question", "Asunto")}</th><th>{tr("Vote", "Voto")}</th><th>{tr("Result", "Resultado")}</th></tr></thead>
-              <tbody>
-                {filtered.slice(0, shown).map((v) => {
-                  return (
-                    <tr key={v.vote_id}>
-                      <td className="vt-date">{date(v.voted_at)}</td>
-                      <td className="vt-q">
-                        <VoteMeaning v={v} />
-                        <KindLabel v={v} />
-                        <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                        <div className="fine">
-                          {v.bill_type
-                            ? <><Link to={`/bill/${v.bill_congress}/${v.bill_type}/${v.bill_number}`}>{billLabel({ bill_type: v.bill_type, number: v.bill_number })}</Link>{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · {areaName(v.policy_area)}</>}</>
-                            : <LinkedText text={v.description} congress={v.congress} />}
-                        </div>
-                        <PlainLead map={plain} bill={voteBill(v)} />
-                      </td>
-                      <td data-label={tr("Vote:", "Voto:")}><Position v={v} position={v.position} /></td>
-                      <td data-label={tr("Result:", "Resultado:")}><VoteResult v={v} /></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <VoteList votes={filtered.slice(0, shown)} position={(v) => <Position v={v} position={v.position} />}
+              extra={(v) => (v.bill_type
+                ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}</>
+                : <LinkedText text={v.description} congress={v.congress} />)}
+              detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
           )}
           <DownloadCsv rows={filtered} filename={`votes-${bioguide}-${congress}`} columns={[
             ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],

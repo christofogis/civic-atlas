@@ -31,7 +31,11 @@ export function prefixMatch(textWords, qWords) {
 // because nothing else is in the box.
 const BILL_RE = /^\s*(h\.?\s?con\.?\s?res|s\.?\s?con\.?\s?res|h\.?\s?j\.?\s?res|s\.?\s?j\.?\s?res|h\.?\s?res|s\.?\s?res|h\.?\s?r|s)\.?\s*(\d{1,5})\s*$/i;
 
+// A bare number ("2347") means that number in any bill type: bill_type null (Chris, Dec 1, 2026).
+export const BILL_TYPES = ["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"];
 export function parseBillQuery(q) {
+  const bare = /^\s*(\d{1,5})\s*$/.exec(String(q ?? ""));
+  if (bare) { const number = parseInt(bare[1], 10); return number ? { bill_type: null, number, digits: String(number) } : null; }
   const m = BILL_RE.exec(String(q ?? ""));
   if (!m) return null;
   const number = parseInt(m[2], 10);

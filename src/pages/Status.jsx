@@ -198,6 +198,7 @@ export default function Status() {
         <SectionCard title={tr("Coming up", "Próximamente")}>
           <ComingUp />
         </SectionCard>
+        <p className="fine"><Link to="/corrections">{tr("Corrections", "Correcciones")}</Link> · <Link to="/methods">{tr("How this site works", "Cómo funciona este sitio")}</Link></p>
         <NotesList />
       </main>
     </NotesProvider>

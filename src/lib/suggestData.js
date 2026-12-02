@@ -1,6 +1,6 @@
 import { db } from "./db.js";
 import { congressOn } from "../../lib/congress.js";
-import { parseBillQuery, numberPrefixRanges, rangesFilter, congressesSince118, prefixTsquery, rankBills, wordsOf } from "./suggest.js";
+import { BILL_TYPES, parseBillQuery, numberPrefixRanges, rangesFilter, congressesSince118, prefixTsquery, rankBills, wordsOf } from "./suggest.js";
 
 // Data for the header search suggestions. Members and full committees are small lists (about 700
 // and 50 rows), loaded once per visit when the box is first focused and matched in the browser, so
@@ -42,9 +42,10 @@ export async function fetchBills(q, signal) {
   const ref = parseBillQuery(q);
   if (ref) {
     const current = congressOn();
+    const types = ref.bill_type ? [ref.bill_type] : BILL_TYPES;
     const exactQ = db.from("bills").select(BILL_COLUMNS).in("congress", congressesSince118(current))
-      .eq("bill_type", ref.bill_type).eq("number", ref.number).order("congress", { ascending: false });
-    const ranges = numberPrefixRanges(ref.number);
+      .in("bill_type", types).eq("number", ref.number).order("congress", { ascending: false });
+    const ranges = ref.bill_type ? numberPrefixRanges(ref.number) : [];
     const prefixQ = ranges.length
       ? db.from("bills").select(BILL_COLUMNS).eq("congress", current).eq("bill_type", ref.bill_type)
         .or(rangesFilter(ranges)).order("number").limit(4)
@@ -52,7 +53,10 @@ export async function fetchBills(q, signal) {
     const [exact, prefix] = await Promise.all([exactQ.abortSignal(signal), prefixQ?.abortSignal(signal)]);
     if (exact.error) throw exact.error;
     if (prefix?.error) throw prefix.error;
-    return { byNumber: true, ref, bills: [...exact.data, ...(prefix?.data ?? [])] };
+    // A bare number: newest Congress first, then bills and joint resolutions before simple ones.
+    const exactRows = ref.bill_type ? exact.data
+      : [...exact.data].sort((a, b) => b.congress - a.congress || BILL_TYPES.indexOf(a.bill_type) - BILL_TYPES.indexOf(b.bill_type));
+    return { byNumber: true, ref, bills: [...exactRows, ...(prefix?.data ?? [])] };
   }
   const words = async (tsq) => {
     const { data, error } = await db.from("bills").select(BILL_COLUMNS)
