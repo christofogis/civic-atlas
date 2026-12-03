@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02",
+ "built_at": "2026-12-03",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Costa Mesa": {
@@ -8,7 +8,18 @@
   },
   "Fountain Valley": {
    "source": "https://fountainvalleyca.portal.civicclerk.com/",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "City Council Meeting",
+     "date": "2026-12-15",
+     "time": "6:00 PM",
+     "location": "City Hall - City Council Chambers, 10200 Slater Ave",
+     "agenda_url": null,
+     "meeting_url": "https://fountainvalleyca.portal.civicclerk.com/event/4080/files",
+     "agenda_status": null,
+     "items": []
+    }
+   ]
   },
   "Fullerton": {
    "source": "https://fullerton.legistar.com/Calendar.aspx",
@@ -116,7 +127,44 @@
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "Special Meeting of the City Council",
+     "date": "2026-12-07",
+     "time": "6:00 PM",
+     "location": null,
+     "agenda_url": "https://sealbeach.primegov.com/Public/CompiledDocument?meetingTemplateId=8687&compileOutputType=1",
+     "meeting_url": "https://sealbeach.primegov.com/Portal/Meeting?meetingTemplateId=8689",
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "A.",
+       "heading": "COUNCIL ITEMS",
+       "title": "Declare Results of the November 3, 2026 General Municipal Election and Provide for a Mailed Ballot Run-Off Election in District 1 - That the City Council adopt Resolution 7834: 1. Declaring the results of the November 3, 2026, General Municipal Election; and, 2. Confirming the need for a mailed ballot Run-Off Election in District 1 on Tuesday, January 26, 2027, and authorizing the City Clerk to contract for election services from the Registrar of Voters (ROV) for the Run-Off Election; and, 3. Approving Budget Amendment BA # 27-06-02 in the amount of $238,370.00.",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report final",
+         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=da315b40-7eb0-41e0-bf41-2c09490ec1f1"
+        },
+        {
+         "name": "A. Resolution 7834",
+         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ab2e429c-a817-4635-9e02-6ea91be40b42"
+        },
+        {
+         "name": "B.  Exhibit B CERTIFIED STATEMENT OF THE VOTES CAST 11.3.2026",
+         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ffeff38f-c8ea-4c03-b1e6-1e00c36aa9f0"
+        },
+        {
+         "name": "C. Exhibit C  Cost Estimate",
+         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d92693e0-1109-40a9-bb06-419a7af48371"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "Westminster": {
    "source": "https://westminsterca.legistar.com/Calendar.aspx",
