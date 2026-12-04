@@ -170,7 +170,7 @@ function MembersTable({ data, name }) {
       </p>
       {rows.length === 0 ? <Empty>{tr("No results match these filters.", "Ningún resultado coincide con estos filtros.")}</Empty> : (
         <div className="table-scroll" tabIndex={0} role="region" aria-label={tr("Members' approval polls, scrolls sideways", "Encuestas de aprobación de miembros, se desplaza hacia los lados")}>
-          <table className="poll-table">
+          <table className="poll-table poll-stack">
             <thead><tr>
               <th scope="col">{tr("Member", "Miembro")}</th>
               {cols.map(([k, l]) => th(k, l, k === "approve" || k === "disapprove"))}
@@ -181,12 +181,12 @@ function MembersTable({ data, name }) {
               {rows.map((r) => (
                 <tr key={`${r.official}-${r.pollster}`}>
                   <th scope="row"><Link to={`/member/${r.official}#polls`}>{r.m.name}</Link> <PartyTag p={r.m} /></th>
-                  <td>{name(r.pollster)}</td>
-                  <td className="nowrap">{dateRange(r.fieldwork_start, r.fieldwork_end)}</td>
-                  <td className="num">{r.approve}%</td>
-                  <td className="num">{r.disapprove}%</td>
-                  <td>{r.sample_size.toLocaleString()} {population(r.population)}, ±{r.margin}</td>
-                  <td><a href={r.url} rel="noopener">{tr("Release", "Publicación")}</a></td>
+                  <td data-label={tr("Pollster", "Encuestadora")}>{name(r.pollster)}</td>
+                  <td className="nowrap" data-label={tr("Dates", "Fechas")}>{dateRange(r.fieldwork_start, r.fieldwork_end)}</td>
+                  <td className="num" data-label={tr("Approve", "Aprueba")}>{r.approve}%</td>
+                  <td className="num" data-label={tr("Disapprove", "Desaprueba")}>{r.disapprove}%</td>
+                  <td data-label={tr("Sample", "Muestra")}>{r.sample_size.toLocaleString()} {population(r.population)}, ±{r.margin}</td>
+                  <td data-label="">{" "}<a href={r.url} rel="noopener">{tr("Release", "Publicación")}</a></td>
                 </tr>
               ))}
             </tbody>

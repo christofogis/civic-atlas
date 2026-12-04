@@ -1970,3 +1970,16 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
 }
 .poll-table button.sort { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .table-scroll .poll-table th .sort { padding: 0; } }
+
+/* Members' approval table on a phone: each member becomes a small block (label: value), so nothing
+   is cut off; the column headers stay on top as the sort controls. */
+@media (max-width: 560px) {
+  .poll-stack thead tr { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .poll-stack thead th { border: 0; padding: 0 0 6px; }
+  .poll-stack thead th:nth-child(n+5) { display: none; }
+  .poll-stack, .poll-stack tbody, .poll-stack tr, .poll-stack th[scope="row"], .poll-stack td { display: block; width: 100%; }
+  .poll-stack tbody tr { border-top: 1px solid var(--border); padding: 8px 0; }
+  .poll-stack th[scope="row"], .poll-stack td { border: 0; padding: 1px 0 !important; text-align: left !important; }
+  .poll-stack td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--muted); }
+  .poll-stack .nowrap { white-space: normal; }
+}
