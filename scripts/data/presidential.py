@@ -168,14 +168,31 @@ def gazetteer(y, kind):
     return out
 
 
+# The dataset sits behind Dataverse's guestbook, which refuses automated downloads, so a copy downloaded
+# by hand (through the guestbook) is kept in the repo. Its own "version" column records the dataset version.
+LOCAL_COUNTIES = os.path.join(os.path.dirname(__file__), "..", "..", "data", "sources", "mit-countypres_2000-2024.csv.gz")
+
+
+NOT_CANDIDATES = {"TOTAL VOTES CAST", "TOTAL VOTES", "TOTAL", "OVERVOTES", "UNDERVOTES", "SPOILED", "BLANK", "BLANK VOTES", "OVER VOTES", "UNDER VOTES"}
+
+
 def counties(years):
-    meta = json.loads(get(f"{DATAVERSE}/api/datasets/:persistentId/?persistentId={DOI}"))["data"]["latestVersion"]
-    version = f"{meta['versionNumber']}.{meta['versionMinorNumber']}"
-    lic = (meta.get("license") or {}).get("name")
-    title = next(x["value"] for x in meta["metadataBlocks"]["citation"]["fields"] if x["typeName"] == "title")
-    f = next(x["dataFile"] for x in meta["files"] if re.match(r"countypres", x["dataFile"].get("filename", "")))
+    try:
+        meta = json.loads(get(f"{DATAVERSE}/api/datasets/:persistentId/?persistentId={DOI}"))["data"]["latestVersion"]
+        version = f"{meta['versionNumber']}.{meta['versionMinorNumber']}"
+        lic = (meta.get("license") or {}).get("name")
+        title = next(x["value"] for x in meta["metadataBlocks"]["citation"]["fields"] if x["typeName"] == "title")
+        f = next(x["dataFile"] for x in meta["files"] if re.match(r"countypres", x["dataFile"].get("filename", "")))
+    except Exception as e:  # noqa: BLE001
+        print(f"Dataverse metadata unavailable: {e!r}")
+        meta, f = None, None
+        version, lic, title = None, "CC0 1.0", "County Presidential Election Returns 2000-2024"
     raw = None
-    for q in ("", "?format=original", "?gbrecs=true", "?format=original&gbrecs=true"):
+    if os.path.exists(LOCAL_COUNTIES):
+        import gzip
+        raw = gzip.open(LOCAL_COUNTIES, "rt", encoding="utf-8").read()
+        print("read", LOCAL_COUNTIES)
+    for q in (() if raw is not None or f is None else ("", "?format=original", "?gbrecs=true", "?format=original&gbrecs=true")):
         url = f"{DATAVERSE}/api/access/datafile/{f['id']}{q}"
         try:
             raw = get(url).decode("utf-8", "replace")
@@ -185,6 +202,9 @@ def counties(years):
             print("download failed", url, e.code, e.read(600))
     if raw is None:
         raise SystemExit("MIT county file: no download worked")
+    if version is None:
+        m = re.search(r'"(\d{8})","[A-Z]+"\s*$', raw.split("\n", 2)[1])
+        version = m.group(1) if m else "unknown"
     delim = "\t" if raw.split("\n", 1)[0].count("\t") > raw.split("\n", 1)[0].count(",") else ","
     rows = list(csv.DictReader(io.StringIO(raw), delimiter=delim))
     print(f"MIT {title} v{version} ({lic}): {len(rows)} rows; columns {list(rows[0])}")
@@ -203,6 +223,9 @@ def counties(years):
         for r in yr:
             fips = (r.get("county_fips") or "").strip()
             if not fips.isdigit():
+                continue
+            # Some states' rows include a running total or ballot counts that aren't votes for a candidate.
+            if (r.get("candidate") or "").strip().upper() in NOT_CANDIDATES:
                 continue
             fips = fips.zfill(5)
             c = by.setdefault(fips, {"st": r["state_po"], "name": r["county_name"].title(), "modes": {}})
