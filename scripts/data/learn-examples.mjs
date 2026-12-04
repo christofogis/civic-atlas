@@ -11,7 +11,7 @@ import { congressOn } from "../../lib/congress.js";
 import { todayEastern } from "../../lib/leadership.js";
 
 export const OUT = "public/data/learn-examples.json";
-const BILL = "congress,bill_type,number,title,short_title,introduced_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date,latest_action_text";
+const BILL = "congress,bill_type,number,title,short_title,name,introduced_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date,latest_action_text";
 const VOTE = "vote_id,chamber,voted_at,question,description,result,required,vote_type,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number";
 const daysBefore = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) - n * 86400000).toISOString().slice(0, 10);
 

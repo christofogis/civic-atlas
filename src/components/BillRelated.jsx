@@ -10,9 +10,10 @@ import { storyPath } from "../lib/paths.js";
 import BillLink from "./BillLink.jsx";
 import Clamp from "./Clamp.jsx";
 import SectionCard from "./SectionCard.jsx";
+import { billName } from "../../lib/billTitles.js";
 
 const LIMIT = 5;
-const COLS = "congress,bill_type,number,title,short_title,latest_action_date";
+const COLS = "congress,bill_type,number,title,short_title,name,latest_action_date";
 
 // Where to go next from a bill: more bills in its policy area, more by its sponsor, its committees,
 // and its weekly story when it was a pick. Five most recently acted-on each, same for every bill.
@@ -41,7 +42,7 @@ export default function BillRelated({ bill, sponsor, referrals }) {
   const list = (rows) => (
     <ul className="plain">
       {rows.slice(0, LIMIT).map((b) => (
-        <li key={`${b.congress}-${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{b.short_title ?? b.title}</Clamp>{b.latest_action_date && <span className="fine"> · {date(b.latest_action_date)}</span>}</li>
+        <li key={`${b.congress}-${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp>{b.latest_action_date && <span className="fine"> · {date(b.latest_action_date)}</span>}</li>
       ))}
     </ul>
   );

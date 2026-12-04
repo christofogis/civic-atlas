@@ -1,3 +1,4 @@
+import { billName } from "../../lib/billTitles.js";
 // Pure helpers for the header search suggestions: reading a bill number out of what was typed,
 // matching names and titles by word prefix, building a prefix text-search query, choosing which
 // rows to show, and marking the typed part for bold. No database here, so Node tests can import it.
@@ -186,7 +187,7 @@ export function rankBills(bills, q, limit = 5) {
     return prefixMatch(st, qw) ? 1 : 0;
   };
   const named = (t) => /^(short|popular|display)/i.test(t ?? "");
-  const score = (b) => (b.acronym ? 4 : Math.max(words(b.short_title), named(b.matched_type) ? words(b.matched_title) : 0));
+  const score = (b) => (b.acronym ? 4 : Math.max(words(billName(b)), named(b.matched_type) ? words(b.matched_title) : 0));
   return bills
     .map((b, i) => ({ b, s: score(b), i }))
     .sort((x, y) => y.s - x.s || x.i - y.i)

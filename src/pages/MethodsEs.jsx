@@ -550,6 +550,16 @@ export default function MethodsEs() {
         cortos y populares bajo el encabezado, como "También conocido como".
       </p>
       <p>
+        El encabezado de un proyecto, y su nombre en todas las listas, es el nombre que Congress.gov usa actualmente: su
+        título para mostrar cuando es un nombre y no solo uno de los títulos oficiales del proyecto; si no, el título corto
+        registrado al presentarse el proyecto; si no, el título oficial. El título corto de presentación y el título
+        oficial se guardan tal como se publicaron, y un título corto de presentación distinto aparece en "También conocido
+        como". Después del nombre en el encabezado de la página de un proyecto, las iniciales entre paréntesis (por
+        ejemplo "BAAJA") se derivan con nuestra regla fija descrita abajo; no son un nombre oficial. Solo se muestran
+        cuando el título del encabezado da una sigla de tres a ocho letras, y no cuando el nombre ya es corto o es una
+        sigla (empieza con una palabra en mayúsculas o tiene tres palabras o menos además de un año al final).
+      </p>
+      <p>
         La búsqueda también reconoce siglas, derivadas de los títulos con una regla fija: de cada título corto (no los de
         partes de un proyecto), de cada título popular y del título que muestra Congress.gov cuando es un nombre y no el
         título oficial, se toma la primera letra de cada palabra, omitiendo "a", "an", "and", "for", "in", "of", "on", "the"

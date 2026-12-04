@@ -7,6 +7,7 @@ import { congressOn } from "../../lib/congress.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import { billName } from "../../lib/billTitles.js";
 
 const CURRENT = congressOn();
 const MAX_CHARS = 100_000;
@@ -34,7 +35,7 @@ export default function ExplainStory() {
     if (refs.length) {
       // A story rarely says which Congress; look in the current one, then the one before.
       const or = refs.map((r) => `and(bill_type.eq.${r.bill_type},number.eq.${r.number})`).join(",");
-      const { data } = await db.from("bills").select("congress,bill_type,number,short_title,title,latest_action_text")
+      const { data } = await db.from("bills").select("congress,bill_type,number,short_title,name,title,latest_action_text")
         .in("congress", [CURRENT, CURRENT - 1]).or(or);
       for (const r of refs) {
         const match = (data ?? []).filter((b) => b.bill_type === r.bill_type && b.number === r.number).sort((a, z) => z.congress - a.congress);
@@ -94,7 +95,7 @@ export default function ExplainStory() {
                   {matches.length === 0 ? <>{label(ref)} <span className="fine">· {tr(`not found in the ${ordinal(CURRENT)} or ${ordinal(CURRENT - 1)} Congress`, `no se encontró en el ${ordinal(CURRENT)} ni en el ${ordinal(CURRENT - 1)} Congreso`)}</span></> : matches.map((b) => (
                     <div key={b.congress}>
                       <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{label(ref)}</Link> <span className="fine">({ordinal(b.congress)} {tr("Congress", "Congreso")})</span>{" "}
-                      {b.short_title ?? b.title}
+                      {billName(b)}
                       {b.latest_action_text && <div className="fine">{tr("Latest action", "Última acción")}: {b.latest_action_text}</div>}
                     </div>
                   ))}

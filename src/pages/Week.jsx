@@ -24,6 +24,7 @@ import MemberLink from "../components/MemberLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { loadCurrentPick, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
+import { billName } from "../../lib/billTitles.js";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -72,7 +73,7 @@ export default function Week() {
       const end = new Date(last[0].voted_at);
       const start = new Date(end.getTime() - 6 * DAY);
       const from = iso(start), to = iso(end);
-      const cols = "congress,bill_type,number,title,short_title,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date";
+      const cols = "congress,bill_type,number,title,short_title,name,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date";
       const [votes, laws, passed, vetoed] = await Promise.all([
         db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,amendment_ref,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number")
           .gte("voted_at", `${from}T00:00:00Z`).order("voted_at", { ascending: false }).limit(500),
@@ -182,14 +183,14 @@ export default function Week() {
             {laws.length === 0 ? <Empty>{tr("No bills became law that week.", "No hay proyectos que se convirtieran en ley esa semana.")}</Empty> : (
               <ul className="dots">{laws.map((b) => (
                 <li key={`${b.bill_type}${b.number}`}>
-                  {billLink(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                  {billLink(b)} <Clamp lines={2}>{billName(b)}</Clamp>
                   <span className="fine item-meta">{b.law_number} · {tr("signed", "firmado el")} {date(b.became_law_date)}</span>
                   {sponsorOf(b)}
                   <PlainLead map={plain} bill={b} />
                 </li>
               ))}</ul>
             )}
-            {vetoed.length > 0 && <p className="fine">{tr("Vetoed", "Vetados")}: {vetoed.map((b, i) => <span key={b.number}>{i ? "; " : ""}{billLink(b)} <span lang="en">{b.short_title ?? b.title}</span> ({date(b.vetoed_date)})</span>)}</p>}
+            {vetoed.length > 0 && <p className="fine">{tr("Vetoed", "Vetados")}: {vetoed.map((b, i) => <span key={b.number}>{i ? "; " : ""}{billLink(b)} <span lang="en">{billName(b)}</span> ({date(b.vetoed_date)})</span>)}</p>}
           </div>
 
           <div className="folds">
@@ -198,7 +199,7 @@ export default function Week() {
               {passed.length === 0 ? <Empty>{tr("No bills passed a chamber that week.", "No hay proyectos aprobados por una cámara esa semana.")}</Empty> : (
                 <ul className="dots">{passed.map((b) => (
                   <li key={`${b.bill_type}${b.number}`}>
-                    {billLink(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                    {billLink(b)} <Clamp lines={2}>{billName(b)}</Clamp>
                     <span className="fine item-meta">{tr("passed the", "aprobado por:")} {passedWhere(b)}</span>
                     {sponsorOf(b)}
                     <PlainLead map={plain} bill={b} />
@@ -264,7 +265,7 @@ function WeekRelated() {
   return (
     <SectionCard title={tr("Related", "Relacionado")}>
       <p>
-        <Link to="/bill-of-the-week">{tr(...LINK.billOfWeek)}</Link>: <Link to={storyPath(b)}><span lang="en">{b.short_title ?? b.title}</span></Link>{" "}
+        <Link to="/bill-of-the-week">{tr(...LINK.billOfWeek)}</Link>: <Link to={storyPath(b)}><span lang="en">{billName(b)}</span></Link>{" "}
         <span className="fine">{billLabel(b)} · {tr(`from the week of ${weekSpan(pick.week)}: it ${tierText(pick.pick)}`, `de la semana del ${weekSpan(pick.week)}: ${tierText(pick.pick)}`)}</span>
       </p>
     </SectionCard>

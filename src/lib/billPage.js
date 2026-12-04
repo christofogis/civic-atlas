@@ -42,7 +42,7 @@ async function fetchBill(congress, type, number) {
     // Its simpler version ("Explain it simply"), if one passed its check.
     one(key(db.from("bill_simple_summaries").select("text_en,text_es")).maybeSingle()).catch(() => null),
     // Every title as published, for "Also known as" (empty until the bill_titles table exists).
-    one(key(db.from("bill_titles").select("title_type,title")).order("seq")).catch(() => []),
+    one(key(db.from("bill_titles").select("title_type,title,acronyms")).order("seq")).catch(() => []),
   ]);
   return { plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals, titles };
 }

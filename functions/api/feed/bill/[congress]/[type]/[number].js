@@ -2,6 +2,7 @@
 // scheduled floor or committee action.
 import { rss } from "../../../../../../lib/feeds.js";
 import { rest, cached } from "../../../../../../lib/rest.js";
+import { billName } from "../../../../../../lib/billTitles.js";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LABEL = { hr: "H.R.", s: "S.", hres: "H.Res.", sres: "S.Res.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res." };
@@ -43,7 +44,7 @@ export async function onRequestGet(context) {
       })),
     ].sort((a, z) => String(z.date).localeCompare(String(a.date)));
     return new Response(rss({
-      title: `${label}: ${b.short_title ?? b.title} — Civic Atlas`, link: page,
+      title: `${label}: ${billName(b)} — Civic Atlas`, link: page,
       description: `Milestones, roll-call votes and scheduled action on ${label} (${congress}th Congress), from official records.`,
       items,
     }), { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=1800" } });

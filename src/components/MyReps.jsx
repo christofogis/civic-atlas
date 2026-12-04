@@ -8,6 +8,7 @@ import { forgetRepresentatives } from "../lib/myReps.js";
 import { forgetDistricts, savedDistricts } from "../lib/savedDistricts.js";
 import { KindLabel, Position } from "./Explain.jsx";
 import { PartyTag } from "./PartyTag.jsx";
+import { billName } from "../../lib/billTitles.js";
 
 // The home page for a returning visitor: what each of their members of Congress did in the last
 // seven days (roll calls cast or missed, with what each recorded vote meant; bills introduced;
@@ -35,7 +36,7 @@ export default function MyReps({ ids, onForget, embedded = false }) {
       db.from("member_votes").select(VOTE_COLS).in("bioguide_id", list).gte("voted_at", weekAgo).order("voted_at", { ascending: false }).limit(500),
       ...list.map((id) => db.from("member_votes").select(VOTE_COLS).eq("bioguide_id", id).order("voted_at", { ascending: false }).limit(1)),
       db.from("committee_memberships").select("bioguide_id,committee_id,congress").in("bioguide_id", list),
-      db.from("bill_list").select("congress,bill_type,number,title,short_title,introduced_date,sponsor_bioguide_id").in("sponsor_bioguide_id", list).gte("introduced_date", weekAgo.slice(0, 10)).order("introduced_date", { ascending: false }).limit(50),
+      db.from("bill_list").select("congress,bill_type,number,title,short_title,name,introduced_date,sponsor_bioguide_id").in("sponsor_bioguide_id", list).gte("introduced_date", weekAgo.slice(0, 10)).order("introduced_date", { ascending: false }).limit(50),
     ]).then(async (res) => {
       const people = res[0].data ?? [];
       const week = res[1].data ?? [];
@@ -117,7 +118,7 @@ export default function MyReps({ ids, onForget, embedded = false }) {
                 {w.bills.length > 0 && (
                   <li>
                     {t(`Introduced ${w.bills.length} bill${w.bills.length === 1 ? "" : "s"} or resolution${w.bills.length === 1 ? "" : "s"}`, `Presentó ${w.bills.length} proyecto${w.bills.length === 1 ? "" : "s"} o resolución${w.bills.length === 1 ? "" : "es"}`)}
-                    {w.bills.slice(0, 2).map((b) => <div key={b.number} className="fine">{billLink(b)} {b.short_title ?? b.title}</div>)}
+                    {w.bills.slice(0, 2).map((b) => <div key={b.number} className="fine">{billLink(b)} {billName(b)}</div>)}
                   </li>
                 )}
                 {(w.heldMeetings > 0 || w.nextMeetings > 0) && (

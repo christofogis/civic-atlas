@@ -22,8 +22,9 @@ import { statePersonPath, committeePath, topicPath } from "../lib/paths.js";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import { SITE_PAGES } from "../components/Layout.jsx";
+import { billName } from "../../lib/billTitles.js";
 
-const BILL_COLUMNS = "congress,bill_type,number,title,short_title,latest_action_date,policy_area,sponsor_name";
+const BILL_COLUMNS = "congress,bill_type,number,title,short_title,name,latest_action_date,policy_area,sponsor_name";
 
 async function searchBills(q) {
   // A bare number: that number in every bill type, newest Congress first.
@@ -115,7 +116,7 @@ export default function Search() {
                 {state.bills.map((b) => (
                   <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
                     <BillLink b={b} />{" "}
-                    <span className="fine">({ordinal(b.congress)})</span> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                    <span className="fine">({ordinal(b.congress)})</span> <Clamp lines={2}>{billName(b)}</Clamp>
                     <MatchedName b={b} />
                     <PlainLead map={plain} bill={b} />
                     <div className="fine">{[b.sponsor_name && `${tr("Sponsor", "Patrocinador")}: ${b.sponsor_name}`, b.policy_area, b.latest_action_date && `${tr("Latest action", "Última acción")} ${date(b.latest_action_date)}`].filter(Boolean).join(" · ")}</div>

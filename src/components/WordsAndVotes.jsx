@@ -37,7 +37,7 @@ export async function loadWordsAndVotes(bioguide) {
   for (let i = 0; i < keys.length; i += 40) {
     const part = keys.slice(i, i + 40).map((k) => k.split("|"));
     const [b, v] = await Promise.all([
-      db.from("bills").select("congress,bill_type,number,short_title,title")
+      db.from("bills").select("congress,bill_type,number,short_title,name,title")
         .or(part.map(([c, t, n]) => `and(congress.eq.${c},bill_type.eq.${t},number.eq.${n})`).join(",")),
       db.from("member_votes").select("vote_id,chamber,voted_at,question,result,position,source_url,bill_congress,bill_type,bill_number")
         .eq("bioguide_id", bioguide)

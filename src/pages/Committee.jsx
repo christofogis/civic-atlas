@@ -17,6 +17,7 @@ import BillLink from "../components/BillLink.jsx";
 import { LINK } from "../lib/linkText.js";
 import { useHearingIds } from "../lib/useHearingIds.js";
 import { committeePath, hearingPath, memberPath } from "../lib/paths.js";
+import { billName } from "../../lib/billTitles.js";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -72,7 +73,7 @@ export default function Committee() {
   useEffect(() => {
     setBills((b) => ({ ...b, status: "loading" }));
     db.from("committee_bills")
-      .select("congress,bill_type,number,title,short_title,latest_action_date,latest_action_text,first_activity_date,sponsor_bioguide_id,sponsor_name,lobbying_clients", { count: "exact" })
+      .select("congress,bill_type,number,title,short_title,name,latest_action_date,latest_action_text,first_activity_date,sponsor_bioguide_id,sponsor_name,lobbying_clients", { count: "exact" })
       .eq("committee_id", id).eq("congress", congress)
       .order(SORTS[sort].column, { ascending: false, nullsFirst: false }).order("number").limit(1000)
       .then(({ data, error, count }) => setBills(error ? { status: "error", rows: [] } : { status: "done", rows: data, count }));
@@ -82,7 +83,7 @@ export default function Committee() {
   useEffect(() => {
     if (!/^[A-Z]{4}\d{0,2}$/.test(id ?? "")) return;
     setFloor(null);
-    db.from("bills").select("congress,bill_type,number,title,short_title,passed_house_date,passed_senate_date,latest_action_date,bill_committees!inner(committee_id)")
+    db.from("bills").select("congress,bill_type,number,title,short_title,name,passed_house_date,passed_senate_date,latest_action_date,bill_committees!inner(committee_id)")
       .eq("bill_committees.committee_id", id).eq("congress", congress)
       .or("passed_house_date.not.is.null,passed_senate_date.not.is.null")
       .order("latest_action_date", { ascending: false, nullsFirst: false }).limit(8)
@@ -184,7 +185,7 @@ export default function Committee() {
             <tbody>
               {bills.rows.slice(0, shown).map((b) => (
                 <tr key={`${b.bill_type}-${b.number}`}>
-                  <td><BillLink b={b} /> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                  <td><BillLink b={b} /> <Clamp lines={2}>{billName(b)}</Clamp>
                     {b.sponsor_name && <div className="fine">{tr("Sponsor", "Patrocinador")}: <MemberLink p={{ bioguide_id: b.sponsor_bioguide_id, name: b.sponsor_name }} /></div>}</td>
                   <td className="fine">{date(b.first_activity_date)}</td>
                   <td><span className="fine">{date(b.latest_action_date)}</span><div><LinkedText text={b.latest_action_text} congress={b.congress} /></div></td>
@@ -205,7 +206,7 @@ export default function Committee() {
           <h3 className="small">{tr(`Referred here and passed a chamber, ${ordinal(congress)} Congress`, `Remitidos aquí y aprobados por una cámara, ${ordinal(congress)} Congreso`)}</h3>
           <ul className="plain">
             {floor.map((b) => (
-              <li key={`${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{b.short_title ?? b.title}</Clamp>
+              <li key={`${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp>
                 <span className="fine"> · {[b.passed_house_date && tr(`passed House ${date(b.passed_house_date)}`, `aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`passed Senate ${date(b.passed_senate_date)}`, `aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join("; ")}</span></li>
             ))}
           </ul>

@@ -19,6 +19,7 @@ import MatchedName from "../components/MatchedName.jsx";
 import { memberPath } from "../lib/paths.js";
 import { BILL_TYPES, parseBillQuery, prefixTsquery, rankBills, congressesSince118 } from "../lib/suggest.js";
 import { searchBillTitles } from "../lib/suggestData.js";
+import { billName } from "../../lib/billTitles.js";
 
 // /bills: bills whose latest action falls in a date range, grouped by how far each has gone
 // (lib/billStages.js), furthest first; most recent action first within a group. Each group is
@@ -29,7 +30,7 @@ const CURRENT = congressOn();
 // Coverage starts with the 118th Congress.
 const CONGRESS_OPTIONS = Array.from({ length: CURRENT - 117 }, (_, i) => CURRENT - i);
 const FIRST = 5, MORE = 25;
-const COLS = "congress,bill_type,number,title,short_title,introduced_date,latest_action_date,policy_area,sponsor_bioguide_id,"
+const COLS = "congress,bill_type,number,title,short_title,name,introduced_date,latest_action_date,policy_area,sponsor_bioguide_id,"
   + "reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number";
 const STAGE_COLS = "congress,bill_type,number,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number";
 // Other orders, kept for old links and the "More" menu; the default groups by stage.
@@ -117,7 +118,7 @@ async function stageRows(f, key, offset, n) {
 async function flatRows(f, offset, n) {
   const lobby = f.sort === "lobbying";
   let q = db.from(lobby ? "bill_list_lobbied" : "bills").select(lobby
-    ? "congress,bill_type,number,title,short_title,latest_action_date,policy_area,sponsor_bioguide_id,sponsor_name,sponsor_party,sponsor_chamber,sponsor_state,sponsor_district,lobbying_clients"
+    ? "congress,bill_type,number,title,short_title,name,latest_action_date,policy_area,sponsor_bioguide_id,sponsor_name,sponsor_party,sponsor_chamber,sponsor_state,sponsor_district,lobbying_clients"
     : COLS, { count: "exact" });
   q = filtered(q, f);
   if (f.stage) q = applyStage(q, f.stage);
@@ -152,7 +153,7 @@ function BillRow({ b, plain, stageLine = false, lobbying = false }) {
   return (
     <li className="bill-row">
       <div className="bill-row-head"><BillLink b={b} />{b.congress !== CURRENT && <span className="fine"> ({ordinal(b.congress)})</span>}{" "}
-        <Clamp lines={2}>{b.short_title ?? b.title}</Clamp></div>
+        <Clamp lines={2}>{billName(b)}</Clamp></div>
       <MatchedName b={b} />
       <PlainLead map={plain} bill={b} />
       <div className="fine bill-row-meta">
@@ -386,7 +387,7 @@ export default function Bills() {
         </label>
         <DownloadCsv rows={allRows} filename={`bills-${f.congress}${f.stage ? `-${f.stage}` : ""}`}
           note={tr("the rows shown", "las filas mostradas")} columns={[
-          ["Bill", (b) => `${b.bill_type.toUpperCase()} ${b.number}`], ["Congress", (b) => b.congress], ["Title", (b) => b.short_title ?? b.title],
+          ["Bill", (b) => `${b.bill_type.toUpperCase()} ${b.number}`], ["Congress", (b) => b.congress], ["Title", (b) => billName(b)],
           ["Stage", (b) => ("became_law_date" in b ? stageByKey(billStage(b)).en : "")],
           ["Issue", (b) => b.policy_area], ["Sponsor", (b) => b.sponsor_name], ["Sponsor party", (b) => b.sponsor_party], ["Sponsor state", (b) => b.sponsor_state],
           ["Introduced", (b) => b.introduced_date], ["Latest action date", (b) => b.latest_action_date],

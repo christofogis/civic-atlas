@@ -530,6 +530,16 @@ export default function Methods() {
         under the heading as "Also known as".
       </p>
       <p>
+        A bill's heading, and its name in every list, is the name Congress.gov currently uses: its display title when that
+        is a name, and not just one of the bill's official titles; otherwise the short title stored when the bill was
+        introduced; otherwise the official title. The introduced short title and the official title stay stored as
+        published, and a different introduced short title is listed under "Also known as". After the heading name on a
+        bill page, the initials in parentheses (for example "BAAJA") are derived by our fixed rule below, not an
+        official name. They are shown only when the heading's own title yields an acronym of three to eight letters, and
+        not when the name is already short or an acronym (it starts with a word in capitals, or has three words or fewer
+        besides a closing year).
+      </p>
+      <p>
         Search also matches acronyms, derived from the titles by one fixed rule: from each short title (not those for
         portions of a bill), each popular title, and the display title when it is a name rather than the official title,
         take the first letter of each word, skipping "a", "an", "and", "for", "in", "of", "on", "the" and "to", and

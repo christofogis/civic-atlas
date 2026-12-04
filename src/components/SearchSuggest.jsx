@@ -9,6 +9,7 @@ import { matchedName } from "../../lib/billTitles.js";
 import { loadDirectory, loadCommittees, fetchBills, fetchStatePeople } from "../lib/suggestData.js";
 import { statePersonPath } from "./StateOfficialCard.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
+import { billName } from "../../lib/billTitles.js";
 
 // The header search box with suggestions underneath, like Wikipedia's: members, bills, committees,
 // topics and site pages that match what's typed, from our own data. Enter with no row chosen still
@@ -151,7 +152,7 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
         </>}
         {opt.kind === "bill" && <>
           <span className="suggest-num"><BillNumber bill={opt.b} typed={bills.ref} /></span>
-          <span className="suggest-title" lang="en"> · {bills.byNumber ? (opt.b.short_title ?? opt.b.title) : <Marked text={matchedName(opt.b)?.title ?? opt.b.short_title ?? opt.b.title} q={q} />}</span>
+          <span className="suggest-title" lang="en"> · {bills.byNumber ? (billName(opt.b)) : <Marked text={matchedName(opt.b)?.title ?? billName(opt.b)} q={q} />}</span>
           <span className="suggest-meta"> ({ordinal(opt.b.congress)}){!bills.byNumber && opt.b.acronym ? <> · <Marked text={opt.b.acronym} q={q} /></> : null}</span>
         </>}
         {opt.kind === "state" && <>

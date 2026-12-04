@@ -12,6 +12,7 @@ import { officialsToSync, officialKey, billKey, billPath, cleanDistricts, distri
 import { myRepresentatives, rememberRepresentatives } from "../lib/myReps.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import SectionCard from "../components/SectionCard.jsx";
+import { billName } from "../../lib/billTitles.js";
 
 // Optional account: sign in with an email link (or Google, once set up), keep saved officials and
 // bills across devices, choose emails. Nothing on the site needs it.
@@ -233,8 +234,8 @@ function SavedBills({ account }) {
   useEffect(() => {
     if (!account.bills.length) return;
     const or = account.bills.slice(0, 100).map((b) => `and(congress.eq.${b.congress},bill_type.eq.${b.bill_type},number.eq.${b.number})`).join(",");
-    db.from("bills").select("congress,bill_type,number,title,short_title").or(or)
-      .then(({ data }) => setTitles(Object.fromEntries((data ?? []).map((b) => [billKey(b), b.short_title ?? b.title]))))
+    db.from("bills").select("congress,bill_type,number,title,short_title,name").or(or)
+      .then(({ data }) => setTitles(Object.fromEntries((data ?? []).map((b) => [billKey(b), billName(b)]))))
       .catch(() => {});
   }, [ids]);
   const label = (b) => `${{ hr: "H.R.", s: "S.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res.", hres: "H.Res.", sres: "S.Res." }[b.bill_type]} ${b.number}`;

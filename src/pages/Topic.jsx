@@ -16,9 +16,10 @@ import BillLink from "../components/BillLink.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { billsPath, parentCommitteePath } from "../lib/paths.js";
+import { billName } from "../../lib/billTitles.js";
 
 const CURRENT = congressOn();
-const BILL = "congress,bill_type,number,title,short_title,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
+const BILL = "congress,bill_type,number,title,short_title,name,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
 
 // One subject across a Congress: what became law, what passed a chamber, the bills most
 // organizations lobbied on, and recent roll-call votes. Lists only; no ranking of members.
@@ -39,7 +40,7 @@ export default function Topic() {
       base().not("became_law_date", "is", null).order("became_law_date", { ascending: false }).limit(100),
       base().is("became_law_date", null).or("passed_house_date.not.is.null,passed_senate_date.not.is.null")
         .order("latest_action_date", { ascending: false }).limit(50),
-      db.from("bill_list_lobbied").select("congress,bill_type,number,title,short_title,lobbying_clients")
+      db.from("bill_list_lobbied").select("congress,bill_type,number,title,short_title,name,lobbying_clients")
         .eq("congress", congress).eq("policy_area", area).order("lobbying_clients", { ascending: false }).limit(10),
       db.from("vote_list").select("*").eq("congress", congress).eq("policy_area", area).order("voted_at", { ascending: false }).limit(25),
     ]).then(([stats, laws, passed, lobbied, votes]) => {
@@ -75,14 +76,14 @@ export default function Topic() {
 
           <SectionCard title={tr("Became law", "Se convirtieron en ley")}>
             {state.laws.length === 0 ? <Empty>{tr("No bills on this topic have become law yet.", "No hay proyectos sobre este tema que se hayan convertido en ley todavía.")}</Empty> : (
-              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.law_number}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{b.short_title ?? b.title}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
+              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.law_number}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{billName(b)}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
             )}
           </SectionCard>
 
           <SectionCard title={tr("Passed one chamber or more, not yet law", "Aprobados por una o más cámaras, todavía no son ley")}>
             {state.passed.length === 0 ? <Empty>{tr("No bills on this topic at this stage.", "No hay proyectos sobre este tema en esta etapa.")}</Empty> : (
               <ul className="plain">{state.passed.map((b) => (
-                <li key={b.number + b.bill_type} className="item">{link(b)} <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                <li key={b.number + b.bill_type} className="item">{link(b)} <Clamp lines={2}>{billName(b)}</Clamp>
                   <PlainLead map={plain} bill={b} />
                   <div className="fine">{[b.passed_house_date && tr(`Passed House ${date(b.passed_house_date)}`, `Aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`Passed Senate ${date(b.passed_senate_date)}`, `Aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join(" · ")}</div></li>
               ))}</ul>
@@ -92,7 +93,7 @@ export default function Topic() {
 
           <SectionCard title={tr("Bills the most organizations lobbied on", "Proyectos con más organizaciones haciendo cabildeo")}>
             {state.lobbied.length === 0 ? <Empty>{tr("No lobbying reports name bills on this topic yet.", "No hay informes de cabildeo que mencionen proyectos sobre este tema todavía.")}</Empty> : (
-              <ul className="bare items">{state.lobbied.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.lobbying_clients.toLocaleString()} {tr("organizations", "organizaciones")}</span></span><Clamp lines={2}>{b.short_title ?? b.title}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
+              <ul className="bare items">{state.lobbied.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.lobbying_clients.toLocaleString()} {tr("organizations", "organizaciones")}</span></span><Clamp lines={2}>{billName(b)}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
             )}
             <p className="fine">{tr("From LD-2 lobbying reports that name the bill. A listing doesn't say whether the organization supported or opposed it. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "De informes de cabildeo LD-2 que mencionan el proyecto. La mención no dice si la organización lo apoyaba o se oponía. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")}</p>
           </SectionCard>

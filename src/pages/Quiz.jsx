@@ -14,6 +14,7 @@ import { fetchPlainSummaries, fetchSimpleSummaries, plainKey, plainFilter } from
 import { Terms } from "../components/Terms.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import { billName } from "../../lib/billTitles.js";
 
 const QUESTIONS = QUIZ_QUESTIONS;
 
@@ -38,7 +39,7 @@ async function loadQuestions() {
   const has = new Set((withSummary ?? []).map((b) => plainKey(b.congress, b.bill_type, b.number)));
   const picked = candidates.filter((c) => has.has(c.key.toLowerCase())).slice(0, QUESTIONS);
   if (!picked.length) return [];
-  const { data: rows, error: e2 } = await db.from("bills").select("congress,bill_type,number,title,short_title,crs_summary,law_number,source_url")
+  const { data: rows, error: e2 } = await db.from("bills").select("congress,bill_type,number,title,short_title,name,crs_summary,law_number,source_url")
     .or(plainFilter(picked.map((c) => asBill(c.key))).join(","));
   if (e2) throw e2;
   const byKey = new Map((rows ?? []).map((b) => [plainKey(b.congress, b.bill_type, b.number), b]));
@@ -173,7 +174,7 @@ export default function Quiz() {
           {billLabel(b)}{b.law_number ? tr(` · became ${b.law_number}`, ` · se convirtió en ${b.law_number}`) : ""}
           {Object.values(q.votes)[0]?.voted_at && <> · {tr("voted", "votado el")} {date(Object.values(q.votes)[0].voted_at)}</>}
         </p>
-        <h2>{b.short_title ?? b.title}</h2>
+        <h2>{billName(b)}</h2>
         <Summary q={q} key={q.key} />
         <p className="fine">{!q.plain && <>{tr("Summary by the Congressional Research Service.", "Resumen del Servicio de Investigación del Congreso, en inglés.")} </>}<Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`} target="_blank">{tr("Bill page", "Página del proyecto")}</Link></p>
         <p>{tr("Would you have voted for it?", "¿Habría votado a favor?")}</p>
