@@ -103,11 +103,27 @@
  },
  "pollsters": [
   {
+   "id": "apnorc",
+   "name": "AP-NORC Center for Public Affairs Research",
+   "basis": "aapor-ti",
+   "aapor_listed_as": "NORC at the University of Chicago",
+   "aapor_checked": "2026-12-04",
+   "methods_url": "https://apnorc.org/wp-content/uploads/2026/10/October-2026-Topline-final-1.pdf"
+  },
+  {
    "id": "gallup",
    "name": "Gallup",
    "basis": "gallup",
    "aapor_listed_as": "Gallup Organization",
-   "methods_url": "https://news.gallup.com/poll/716204/record-lows-say-congressional-incumbents-deserve-reelection.aspx"
+   "methods_url": "https://news.gallup.com/file/poll/717374/2026_11_30_National%20Mood%20Topline.pdf"
+  },
+  {
+   "id": "ipsos",
+   "name": "Ipsos",
+   "basis": "aapor-ti",
+   "aapor_listed_as": "Ipsos Public Affairs U.S.",
+   "aapor_checked": "2026-12-04",
+   "methods_url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-11/Reuters%20Ipsos%20November%202026%20Core%20Political%20Topline.pdf"
   },
   {
    "id": "marist",
@@ -138,15 +154,16 @@
    "official": "congress",
    "pollster": "gallup",
    "question": "Do you approve or disapprove of the way Congress is handling its job?",
-   "fieldwork_start": "2026-10-01",
-   "fieldwork_end": "2026-10-19",
-   "sample_size": 1200,
+   "fieldwork_start": "2026-11-04",
+   "fieldwork_end": "2026-11-19",
+   "sample_size": 1002,
    "population": "adults",
    "margin": 4,
-   "approve": 14,
-   "disapprove": 81,
-   "url": "https://news.gallup.com/file/poll/716228/2026_10_27%20Core%20Metrics%20Topline%20and%20Tabs.pdf",
-   "retrieved": "2026-12-01"
+   "approve": 13,
+   "disapprove": 80,
+   "url": "https://news.gallup.com/file/poll/717374/2026_11_30_National%20Mood%20Topline.pdf",
+   "retrieved": "2026-12-04",
+   "mode": "telephone (landline and cellphone)"
   },
   {
    "official": "president",
@@ -208,6 +225,37 @@
    "mode": "live-interviewer telephone (landline and cell), random digit dialing",
    "url": "https://poll.qu.edu/images/polling/pa/pa07152026_peaq78.pdf",
    "retrieved": "2026-12-04"
+  },
+  {
+   "official": "president",
+   "pollster": "apnorc",
+   "question": "Overall, do you approve or disapprove of the way Donald Trump is handling his job as president?",
+   "fieldwork_start": "2026-10-08",
+   "fieldwork_end": "2026-10-12",
+   "sample_size": 1119,
+   "population": "adults",
+   "margin": 3.9,
+   "approve": 35,
+   "disapprove": 64,
+   "mode": "web (1,070) and telephone (49), AmeriSpeak panel",
+   "url": "https://apnorc.org/wp-content/uploads/2026/10/October-2026-Topline-final-1.pdf",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "official": "president",
+   "pollster": "ipsos",
+   "sponsor": "Reuters",
+   "question": "Overall, do you approve or disapprove of the way Donald Trump is handling his job as president?",
+   "fieldwork_start": "2026-11-13",
+   "fieldwork_end": "2026-11-16",
+   "sample_size": 1521,
+   "population": "adults",
+   "margin": 2.6,
+   "approve": 32,
+   "disapprove": 66,
+   "mode": "online, KnowledgePanel",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-11/Reuters%20Ipsos%20November%202026%20Core%20Political%20Topline.pdf",
+   "retrieved": "2026-12-04"
   }
  ],
  "series": {
@@ -216,7 +264,7 @@
    "question": "Do you approve or disapprove of the way Congress is handling its job?",
    "population": "adults",
    "source_url": "https://news.gallup.com/poll/1600/congress-public.aspx",
-   "retrieved": "2026-12-01",
+   "retrieved": "2026-12-04",
    "points": [
     {"label":"1974 Apr 12-15","start":"1974-04-12","end":"1974-04-15","approve":30,"disapprove":47,"no_opinion":23},
     {"label":"1974 Aug 16-19","start":"1974-08-16","end":"1974-08-19","approve":47,"disapprove":34,"no_opinion":19},
@@ -618,7 +666,8 @@
     {"label":"2026 Jul 1-19","start":"2026-07-01","end":"2026-07-19","approve":16,"disapprove":80,"no_opinion":5},
     {"label":"2026 Aug 3-24","start":"2026-08-03","end":"2026-08-24","approve":17,"disapprove":78,"no_opinion":5},
     {"label":"2026 Sep 1-17","start":"2026-09-01","end":"2026-09-17","approve":16,"disapprove":79,"no_opinion":4},
-    {"label":"2026 Oct 1-19","start":"2026-10-01","end":"2026-10-19","approve":14,"disapprove":81,"no_opinion":5}
+    {"label":"2026 Oct 1-19","start":"2026-10-01","end":"2026-10-19","approve":14,"disapprove":81,"no_opinion":5},
+    {"label":"2026 Nov 4-19","start":"2026-11-04","end":"2026-11-19","approve":13,"disapprove":80,"no_opinion":7}
    ]
   }
  }
