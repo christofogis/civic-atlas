@@ -13,12 +13,9 @@ import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerE
 import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
-<<<<<<< HEAD
 import { PollLine } from "../components/Polls.jsx";
-=======
 import MemberLink from "../components/MemberLink.jsx";
 import { memberPath, committeePath } from "../lib/paths.js";
->>>>>>> origin/main
 
 const CURRENT = congressOn();
 const photo = (id) => `https://unitedstates.github.io/images/congress/225x275/${id}.jpg`;
