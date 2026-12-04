@@ -779,10 +779,458 @@
      "date": "2026-12-08",
      "time": "6:00 PM",
      "location": "City Council Chamber, 24035 El Toro Road",
-     "agenda_url": null,
+     "agenda_url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3061,plainText=false)",
      "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/844/files",
-     "agenda_status": null,
-     "items": []
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "1",
+       "heading": "1. Administrative Reports — 1. City Attorney",
+       "title": "Approval of Amended and Restated City Manager Employment Agreement",
+       "file": "2026-1230",
+       "type": null,
+       "attachments": [
+        {
+         "name": "20261208 LH - A&R City Manager Employment Agreement Reso w Ex 1 - A&R CMEA",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2381)"
+        }
+       ]
+      },
+      {
+       "number": "1.",
+       "heading": "2. City Council Reorganization",
+       "title": "Certification of the General Municipal Election Held on November 3, 2026",
+       "file": "2026-1231",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Resolution No 2026-12-08-X Certification of Election",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2355)"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "2. City Council Reorganization",
+       "title": "Recognition of Outgoing Council Members Dave Wheeler and Erica Pezold",
+       "file": "2026-1232",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "3.",
+       "heading": "2. City Council Reorganization",
+       "title": "Remarks of Council Members regarding Outgoing Councilmembers",
+       "file": "2026-1233",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "4.",
+       "heading": "2. City Council Reorganization",
+       "title": "Remarks of Outgoing Council Members",
+       "file": "2026-1234",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "5.",
+       "heading": "2. City Council Reorganization",
+       "title": "Recognition of Outgoing Mayor",
+       "file": "2026-1235",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "6.",
+       "heading": "2. City Council Reorganization",
+       "title": "Remarks of Outgoing Mayor",
+       "file": "2026-1236",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "1.",
+       "heading": "3. City Council Reorganization Continued",
+       "title": "Oaths of Office for New Council Members",
+       "file": "2026-1237",
+       "type": null,
+       "attachments": [
+        {
+         "name": "2026 Certificate of Election - Huggins",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2356)"
+        },
+        {
+         "name": "2026 Certificate of Election - Miller",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2357)"
+        },
+        {
+         "name": "2026 Oath of Office - Huggins",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2358)"
+        },
+        {
+         "name": "2026 Oath of Office - Miller",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2359)"
+        },
+        {
+         "name": "2026 Oath of Office - Sweeney",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2360)"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "3. City Council Reorganization Continued",
+       "title": "Roll Call of City Council Members",
+       "file": "2026-1238",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "3.",
+       "heading": "3. City Council Reorganization Continued",
+       "title": "Election of Mayor",
+       "file": "2026-1239",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "4.",
+       "heading": "3. City Council Reorganization Continued",
+       "title": "Remarks of Newly Elected Mayor",
+       "file": "2026-1240",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "5.",
+       "heading": "3. City Council Reorganization Continued",
+       "title": "Election of Mayor Pro Tempore",
+       "file": "2026-1241",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "1.",
+       "heading": "4. Presentations and Proclamations",
+       "title": "Laguna Hills High School Student Liaison Report",
+       "file": "2026-1242",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "1.",
+       "heading": "5. Schedule of Future Events",
+       "title": "Schedule of Future Events",
+       "file": "2026-1066",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Excursion to Knott’s Berry Farm_Flyer",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2373)"
+        },
+        {
+         "name": "Holiday Event Series 2026",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2366)"
+        },
+        {
+         "name": "Excursion to Sherman Library & Garden and Rodgers Gardens_Flyer",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2378)"
+        },
+        {
+         "name": "26-ChristmasCommunityPosada",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2380)"
+        },
+        {
+         "name": "Excursion to The Living Desert Zoo and Gardens of Palm Desert & Downtown Palm Springs_Flyer",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2379)"
+        },
+        {
+         "name": "Excursion to Bear Mountain_Flyer",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2369)"
+        }
+       ]
+      },
+      {
+       "number": "1.",
+       "heading": "7. Consent Calendar",
+       "title": "Waive Reading in Full of all Ordinances and Resolutions on the Agenda",
+       "file": "2026-1067",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "2.",
+       "heading": "7. Consent Calendar",
+       "title": "Approval of Minutes for November 10, 2026, Special Meeting",
+       "file": "2026-1244",
+       "type": null,
+       "attachments": [
+        {
+         "name": "20261110_CCPA_SP_Minutes_Draft_1",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2386)"
+        }
+       ]
+      },
+      {
+       "number": "3.",
+       "heading": "7. Consent Calendar",
+       "title": "Approval of Minutes for November 10, 2026, Regular Meeting",
+       "file": "2026-1245",
+       "type": null,
+       "attachments": [
+        {
+         "name": "20261110_CCPA_Minutes_Draft_1",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2387)"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "7. Consent Calendar",
+       "title": "Approval of Amendment No. 1 with Abtech Technologies for Information Technology Support Services",
+       "file": "2026-1246",
+       "type": null,
+       "attachments": [
+        {
+         "name": "MS265 - City of Laguna Hills 12 month renewal",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2353)"
+        },
+        {
+         "name": "MS265 City of Laguna Hills Fully Executed Contract",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2354)"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "7. Consent Calendar",
+       "title": "Affirmation of Local Appointments List for City Boards, Commission, and Committees",
+       "file": "2026-1247",
+       "type": null,
+       "attachments": [
+        {
+         "name": "List Local Appointments 2026",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2341)"
+        },
+        {
+         "name": "Commissions_Recruitment 2026",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2398)"
+        }
+       ]
+      },
+      {
+       "number": "6.",
+       "heading": "7. Consent Calendar",
+       "title": "2027 City Council Meetings and Holiday Calendar",
+       "file": "2026-1249",
+       "type": null,
+       "attachments": [
+        {
+         "name": "2027_City-Council_Fridays_and_Holidays_Calendar-1",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2340)"
+        }
+       ]
+      },
+      {
+       "number": "7.",
+       "heading": "7. Consent Calendar",
+       "title": "Award of Public Works Construction Contract to Hardy & Harper, Inc. for CIP 101-M, Local Streets Resurfacing Project, and Approval of Amendment No. 1 to the existing Professional Services Agreement for On-Call Civil Engineering Services with HR Green Pacific, Inc.",
+       "file": "2026-1138",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Proposed Public Works Construction Contract",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2392)"
+        },
+        {
+         "name": "Proposed Amendment 1 to Existing On-Call Civil Engineering Services Agreement with HR Green Pacific, Inc.",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2393)"
+        },
+        {
+         "name": "Existing On-Call Civil Engineering Services Agreement with HR Green Pacific, Inc.",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2394)"
+        }
+       ]
+      },
+      {
+       "number": "8.",
+       "heading": "7. Consent Calendar",
+       "title": "Approval of Amendment No. 1 to Cityside Networks Agreement for Conduit Sharing",
+       "file": "2026-1137",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Proposed Amendment 1 to Cityside Networks, LLC License Agreement",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2389)"
+        },
+        {
+         "name": "Existing Cityside Networks, LLC License Agreement",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2390)"
+        }
+       ]
+      },
+      {
+       "number": "9.",
+       "heading": "7. Consent Calendar",
+       "title": "Award of Contract for Crossing Guard Services to All City Management Services, Inc.",
+       "file": "2026-1199",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Proposed Crossing Guard Services Agreement",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2396)"
+        }
+       ]
+      },
+      {
+       "number": "10.",
+       "heading": "7. Consent Calendar",
+       "title": "Proposed Civic Center Office Lease with Meha Med Spa, LLC, a California corporation, for 24031 El Toro Road, Suite 200, Laguna Hills, California",
+       "file": "2026-1219",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Proposed Lease Agreement Suite 200",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2388)"
+        }
+       ]
+      },
+      {
+       "number": "11.",
+       "heading": "7. Consent Calendar",
+       "title": "Ratification of December 8, 2026 Warrant Register",
+       "file": "2026-1278",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Warrant Register - December 8, 2026",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2364)"
+        },
+        {
+         "name": "Payables Detail Report - December 8, 2026",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2365)"
+        }
+       ]
+      },
+      {
+       "number": "12.",
+       "heading": "7. Consent Calendar",
+       "title": "Treasurer's Investment Report for October 2026",
+       "file": "2026-1279",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Treasurer's Report October 2026",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2363)"
+        }
+       ]
+      },
+      {
+       "number": "13.",
+       "heading": "7. Consent Calendar",
+       "title": "Financial Statements for Fiscal Year Ending June 30, 2026",
+       "file": "2026-1280",
+       "type": null,
+       "attachments": [
+        {
+         "name": "City of Laguna Hills 2026 Final ACFR",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2382)"
+        },
+        {
+         "name": "City of Laguna Hills 2026 Final GAGAS Report",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2383)"
+        },
+        {
+         "name": "City of Laguna Hills 2026 Final Governance Letter",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2384)"
+        },
+        {
+         "name": "City of Laguna Hills 2026 Final GANN Limit AUP Report",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2385)"
+        }
+       ]
+      },
+      {
+       "number": "1.",
+       "heading": "8. City Council Public Hearings",
+       "title": "An Interim Urgency Ordinance (RZNE-0017-2026) of the City Council of the City of Laguna Hills Pursuant to Government Code Sections 36937 and 65858, Amending Urgency Ordinance No. 2026-2, as Extended by Urgency Ordinance No. 2026-3, to Allow Limited Relocation of Existing, Permitted Massage Establishments and Determining the Amendment to Be Exempt from Environmental Review Under CEQA",
+       "file": "2026-1277",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Draft Urgency Ordinance",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2349)"
+        },
+        {
+         "name": "Urgency Ordinance 2026-2",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2347)"
+        },
+        {
+         "name": "Urgency Ordinance No. 2026-3",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2348)"
+        },
+        {
+         "name": "Public Hearing Notice",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2350)"
+        }
+       ]
+      },
+      {
+       "number": "1.",
+       "heading": "9. Administrative Reports",
+       "title": "City Manager",
+       "file": "2026-1074",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "1",
+       "heading": "9. Administrative Reports — 2. Assistant City Manager",
+       "title": "Resolution Approving and Adopting the Laguna Hills Citywide Safety Action Plan Originating from the Safe Streets for All (SS4A) Grant",
+       "file": "2026-1282",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Proposed Resolution",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2397)"
+        },
+        {
+         "name": "Proposed Laguna Hills Citywide Safety Action Plan",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2352)"
+        }
+       ]
+      },
+      {
+       "number": "1",
+       "heading": "9. Administrative Reports — 3. City Clerk",
+       "title": "City Council Representatives to Other Boards, Committees, and Agencies",
+       "file": "2026-1250",
+       "type": null,
+       "attachments": [
+        {
+         "name": "2026 City Council Appointed Representatives",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2343)"
+        },
+        {
+         "name": "Form 806 - Public Agency Appointments",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2344)"
+        },
+        {
+         "name": "OCMVCD October 27, 2026 Letter",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2342)"
+        }
+       ]
+      },
+      {
+       "number": "1",
+       "heading": "9. Administrative Reports — 4. Chief of Police Services",
+       "title": "Public Safety Update",
+       "file": "2026-1145",
+       "type": null,
+       "attachments": []
+      }
+     ]
     },
     {
      "body": "City Council / Planning Agency Regular Meeting - CANCELLED",
@@ -809,6 +1257,516 @@
   "Lake Forest": {
    "source": "https://lakeforest.primegov.com/public/portal",
    "meetings": []
+  },
+  "Newport Beach": {
+   "source": "https://newportbeach.legistar.com/Calendar.aspx",
+   "meetings": [
+    {
+     "body": "City Council",
+     "date": "2026-12-08",
+     "time": "4:00 PM",
+     "location": "Council Chambers",
+     "agenda_url": "https://newportbeach.legistar1.com/newportbeach/meetings/2026/12/4649_A_City_Council_26-12-08_Agenda.pdf",
+     "meeting_url": "https://newportbeach.legistar.com/MeetingDetail.aspx?LEGID=4649&GID=568&G=40777422-16DC-4CA0-B6D7-28AC6D96FE42",
+     "agenda_status": "Final",
+     "items": [
+      {
+       "number": "•",
+       "heading": "Presentations",
+       "title": "Special Recognition of Individuals for Heroic Acts in Saving Lives - Sean Norton, Grant Garrett, Keith McDonald, Jessie Castro, Jonathan Munoz, Omar Ordiano and Tony Forbes.",
+       "file": "26-3251",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "•",
+       "heading": "Public Comments On Agenda And Non-Agenda Items",
+       "title": "Consider adopting an ordinance requiring the airport to be referred to as John Wayne Airport in all official city documents, maps, communications, websites, and publications (Mayor Pro Tem Blom).",
+       "file": "26-3263",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "1.",
+       "heading": "Consent Calendar",
+       "title": "Approval of Minutes",
+       "file": "26-3247",
+       "type": "Minutes",
+       "attachments": [
+        {
+         "name": "2026-11-17 CC Minutes",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/3622bd65-669c-401b-bb25-f8bb48eb4c61.docx"
+        },
+        {
+         "name": "2026-11-20 Special Meeting Minutes",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/5226d3b3-a695-4ea0-9b38-7b0a3def98f4.docx"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "Ordinances For Adoption",
+       "title": "Ordinance No. 2026-20: Amending Title 20 (Planning and Zoning) to Authorize the Community Development Director to Exclude Utility and Mechanical Rooms from Floor Area",
+       "file": "26-3222",
+       "type": "Ordinance",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/4d6d0a9a-216e-46f9-b80b-2fb8645ca82a.docx"
+        },
+        {
+         "name": "Attachment A- Ordinance",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/b28a1017-83c0-4ec9-b436-14b02fd32c1c.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.",
+       "heading": "Ordinances For Adoption",
+       "title": "Ordinance No. 2026-21: Amendment to Corporate Plaza Planned Community (PC-17) Development Plan to Allow Additional Medical Office Space Within Building Site No. 17 (PA2026-0043)",
+       "file": "26-3236",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/b28cbe42-ebac-46d3-8be0-57d1e934c22c.docx"
+        },
+        {
+         "name": "Attachment A - Ordinance",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/8f0bfeca-a18a-4ac3-9402-96e4b38bfe58.pdf"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-107: Certification of General Municipal Election Results",
+       "file": "26-3176",
+       "type": "Resolution",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/c615ae89-19db-424c-98d7-7bdd5d65c3f5.docx"
+        },
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/649f773e-a1b3-45b0-985e-ba354bf14279.pdf"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-108: Setting City Council Regular Meeting Dates for Calendar Year 2027",
+       "file": "26-3181",
+       "type": "Resolution",
+       "attachments": [
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/5317332d-b19f-44ce-87a2-bc54bd2fd927.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/c4b08733-9f3d-4a11-a63b-55db4988d9eb.docx"
+        }
+       ]
+      },
+      {
+       "number": "6.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-109: Proclaiming the Termination of the Local Emergency Declared on November 10, 2026",
+       "file": "26-3212",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/decee700-f193-4925-8e7c-2d0ebb862dfd.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/3fd6ede0-fd41-43b0-ab51-980b95aa3775.docx"
+        }
+       ]
+      },
+      {
+       "number": "7.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-110: Proclaiming a Local Emergency for December King Tides",
+       "file": "26-3213",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/94b9d9df-a61b-4aa8-860a-4c76f183eadf.docx"
+        },
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/43158ffe-2201-4710-955f-f6fbea79d9b3.pdf"
+        }
+       ]
+      },
+      {
+       "number": "8.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-111: Reviewing, Authorizing, and Approving an Emergency Contract Action and Resolution No. 2026-112: Adding Funding for Employee Recognition and Incentive Payments",
+       "file": "26-3233",
+       "type": "Resolution",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/214ccb1a-ff8c-4374-b0ea-b774f45b3ebf.docx"
+        },
+        {
+         "name": "Attachment C - Resolution for Additional Funding for Employee Recognition",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/9fa6f0fa-1403-48d8-aca1-7f377bc68016.pdf"
+        },
+        {
+         "name": "Attachment A - Resolution for Emergency Contract Action",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/6137095c-55d0-43d5-afd3-0750678350d0.pdf"
+        },
+        {
+         "name": "Attachment D - Budget Amendment No. 27-044",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/abb31a3a-3d2a-4db9-bd88-8ad01b678472.pdf"
+        },
+        {
+         "name": "Attachment B - Budget Amendment No. 27-041",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/2751ebf2-0e18-4157-8d0d-27333b4ec6f6.pdf"
+        }
+       ]
+      },
+      {
+       "number": "9.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-113: Acceptance of Grant Funds from the Ocean Protection Council and a Professional Services Agreement with Moffatt and Nichol for a Citywide Sea Level Rise Vulnerability Assessment (PA2025-0153)",
+       "file": "26-3242",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Attachment B - Professional Services Agreement",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/47b3d271-999d-456f-aef8-235990482167.pdf"
+        },
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/f0efa830-66cd-4bc0-94ed-7bc237ee5c91.pdf"
+        },
+        {
+         "name": "Budget Amendment",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/7ddfe719-98fb-4bb4-85d9-7ececf228a06.pdf"
+        },
+        {
+         "name": "Staff report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/4bae7048-3275-4edc-a725-01bb3f5ba157.docx"
+        }
+       ]
+      },
+      {
+       "number": "10.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-114: Denial of Westcliff at Dover (PA2025-0254)",
+       "file": "26-3238",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/a90e94af-0f8b-42fb-ae76-654367439067.docx"
+        },
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/3671a318-b04e-466b-b897-a227978d0295.pdf"
+        },
+        {
+         "name": "Attachment B - November 17 Staff Report and Draft Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/5f87f5d7-fab7-4b93-a029-9a527a4a40d9.pdf"
+        }
+       ]
+      },
+      {
+       "number": "11.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-115: Creating the Short-Term Lodging Advisory Committee",
+       "file": "26-3232",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Attachment A – Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/4d20495b-bde3-4f61-9cc8-f888b6642cbd.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/f68d87bc-4cdc-4cf6-839a-9ee0ef48a47b.docx"
+        }
+       ]
+      },
+      {
+       "number": "12.",
+       "heading": "Resolutions For Adoption",
+       "title": "Resolution No. 2026-116: Approval of Tax-Exempt Lease-Purchase Financing for Six Trolley Vehicles",
+       "file": "26-3215",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/193383e7-2a88-431b-ab3a-cc66a221c59c.docx"
+        },
+        {
+         "name": "Attachment A - Resolution",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/39b7d19e-f396-4c5a-81ca-547a0d6ad775.pdf"
+        }
+       ]
+      },
+      {
+       "number": "13.",
+       "heading": "Contracts And Agreements",
+       "title": "Amendment No. Two to Agreement with Lyons Security Service for Corona del Mar Main Beach Security",
+       "file": "26-3211",
+       "type": "Budget Amendment",
+       "attachments": [
+        {
+         "name": "Attachment A- Amendment No.2",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/bc2d823e-2d6b-4fd4-805c-ba846ddd631a.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/7510ead9-c178-4168-835c-bb6f4262bac1.docx"
+        },
+        {
+         "name": "Attachment B - Budget Amendment No. 2027-040",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/f8cb7aaa-e4db-4f07-a8b8-43e6fb1c3226.pdf"
+        }
+       ]
+      },
+      {
+       "number": "14.",
+       "heading": "Contracts And Agreements",
+       "title": "Amendment No. One to Maintenance and Repair Services Agreement with Merchants Landscape Services, Inc. for Civic Center and Park Landscape Maintenance (C-9403-1)",
+       "file": "26-3245",
+       "type": "Contract/Agreement",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/cb34583b-fe29-4ea1-bc08-7b965933dd4c.docx"
+        },
+        {
+         "name": "Attachment A - Amendment No. One",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/bc0e1e3b-5f1d-4316-bdf7-bd8b88d5a340.pdf"
+        }
+       ]
+      },
+      {
+       "number": "15.",
+       "heading": "Contracts And Agreements",
+       "title": "Amendment No. Three to Maintenance and Repair Services Agreement with Merchants Landscape Services, Inc. for Landscape Services for Parks and Facilities (C-8772-1)",
+       "file": "26-3246",
+       "type": "Contract/Agreement",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/c076edd5-4496-4e90-be4b-3c93871f2981.docx"
+        },
+        {
+         "name": "Attachment A - Amendment No. Three",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/bef9960f-4e8b-449c-892e-f117a8d8e2cf.pdf"
+        }
+       ]
+      },
+      {
+       "number": "16.",
+       "heading": "Contracts And Agreements",
+       "title": "Amendment No. Four to On-Call Asphalt and Concrete Street Repair Services Agreement with Hardy & Harper, Inc. (Contract No. 8508-3)",
+       "file": "26-3220",
+       "type": "Contract/Agreement",
+       "attachments": [
+        {
+         "name": "Attachment A - Amendment No. Four with Hardy & Harper",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/91368361-7deb-4534-9aef-ab8ac8dd9c8f.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/522353ab-dcf8-4560-84a1-62e030d77551.docx"
+        }
+       ]
+      },
+      {
+       "number": "17.",
+       "heading": "Contracts And Agreements",
+       "title": "Concrete Replacement Program Fiscal Year 2026-27 and Hospital Road Sidewalk Improvements - Award of Contract No. 10169-1 (27R06)",
+       "file": "26-3216",
+       "type": "Contract/Agreement",
+       "attachments": [
+        {
+         "name": "Attachment A - Location Map",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/279a58fc-647b-481e-9a4d-da2841504ecc.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/300db6cb-7d3b-475d-bb8c-70705ab35555.docx"
+        }
+       ]
+      },
+      {
+       "number": "18.",
+       "heading": "Contracts And Agreements",
+       "title": "Final Tract Map No. 19408 for a Residential Townhome Development at 1580-1598 Monrovia Avenue and 865-899 West 16th Street",
+       "file": "26-3219",
+       "type": "Contract/Agreement",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/e5410869-fe94-4cd8-907d-f2e389a98aa6.docx"
+        },
+        {
+         "name": "Attachment A - Location Map",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/c909bce5-bb24-4758-9f8f-a3f6169f3c6c.pdf"
+        },
+        {
+         "name": "Attachment B - Planning Commission Resolution PC2025-020",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/dfdf2743-13cb-4d68-82c1-5eb01168900d.pdf"
+        },
+        {
+         "name": "Attachment C - Tract Map No. 19408",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/e9c8e920-6351-4fd1-9765-d24e5328c3a4.pdf"
+        },
+        {
+         "name": "Attachment D - Tract Map No. 19408 Surety Bonds",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/46296576-55ad-460e-a443-644ae8c69fa2.pdf"
+        },
+        {
+         "name": "Attachment E - Tract Map No. 19408 Subdivision Agreement",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/24e85177-c51d-4734-b851-f076d2399ec4.pdf"
+        }
+       ]
+      },
+      {
+       "number": "19.",
+       "heading": "Contracts And Agreements",
+       "title": "Amendment No. Three to the Official Police Tow Truck Service Agreements with G&W Towing and Southside Towing",
+       "file": "26-3235",
+       "type": "Contract/Agreement",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/13a52aff-0c8d-4d68-8408-db2ae98aabfe.docx"
+        },
+        {
+         "name": "Attachment A - Amendment No. Three",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/d3f28061-e429-4978-84d7-3927100869ff.pdf"
+        }
+       ]
+      },
+      {
+       "number": "20.",
+       "heading": "Miscellaneous",
+       "title": "Annual Reports on Development Impact Fees and Development Agreements",
+       "file": "26-3184",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/02edb9e2-65f5-43de-8a63-e0c72fb8397c.docx"
+        },
+        {
+         "name": "Attachment A - Development Impact Fee Report Fiscal Year 2025-26",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/8d436ac6-1642-407a-af7b-cada92174452.pdf"
+        },
+        {
+         "name": "Attachment B -  Development Agreements Report Fiscal Year 2025-26",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/13fa4dd3-e201-4f57-ba84-fef4388a049d.pdf"
+        }
+       ]
+      },
+      {
+       "number": "21.",
+       "heading": "Miscellaneous",
+       "title": "First Quarter Budget Update",
+       "file": "26-3214",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "Attachment A - Budget Amendment No. 27-042",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/28a562f5-0e6c-4f7e-be95-f8fdb4086264.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/60e78806-d180-4ee1-9f11-822368b9b142.docx"
+        }
+       ]
+      },
+      {
+       "number": "22.",
+       "heading": "Miscellaneous",
+       "title": "Planning Commission Agenda for the November 19, 2026, Meeting",
+       "file": "26-3249",
+       "type": "Informational Report",
+       "attachments": [
+        {
+         "name": "PC Agenda - November 19",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/19424387-dbc0-4f80-a2b7-c7db53c6dc6d.pdf"
+        },
+        {
+         "name": "PC Action Report",
+         "url": "https://newportbeach.legistar1.com/newportbeach/attachments/89e4c2ed-aa17-4a61-ad9c-ec1b1e383963.docx"
+        }
+       ]
+      },
+      {
+       "number": "23.",
+       "heading": "City Council Reorganization",
+       "title": "Presentation of Gavel Plaque to Mayor Lauren Kleiman",
+       "file": "26-3170",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "24.",
+       "heading": "City Council Reorganization",
+       "title": "Administration of Oath of Office",
+       "file": "26-3175",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "25.",
+       "heading": "City Council Reorganization",
+       "title": "Election of Mayor",
+       "file": "26-3171",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "26.",
+       "heading": "City Council Reorganization",
+       "title": "Election of Mayor Pro Tem",
+       "file": "26-3172",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "27.",
+       "heading": "City Council Reorganization",
+       "title": "Seating Arrangements for City Council",
+       "file": "26-3173",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": "28.",
+       "heading": "City Council Reorganization",
+       "title": "Remarks",
+       "file": "26-3174",
+       "type": "Informational Report",
+       "attachments": []
+      },
+      {
+       "number": null,
+       "heading": "Adjournment",
+       "title": "Written Comments Received on Agenda and Non-Agenda Items after Agenda Posting",
+       "file": "26-3248",
+       "type": "Informational Report",
+       "attachments": []
+      }
+     ]
+    }
+   ]
   },
   "Orange": {
    "source": "https://cityoforange.legistar.com/Calendar.aspx",
@@ -939,12 +1897,12 @@
          "url": "https://cityoforange.legistar1.com/cityoforange/attachments/e7026228-bf0b-4e26-86a4-56450619ae70.pdf"
         },
         {
-         "name": "Attachment 1 Resolution No. 11729",
-         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/6701816b-6eab-4a91-84b2-626fcd82ec67.pdf"
-        },
-        {
          "name": "Staff Report",
          "url": "https://cityoforange.legistar1.com/cityoforange/attachments/a52eef7c-0668-41c9-924b-ba36150589bc.pdf"
+        },
+        {
+         "name": "Attachment 1 Resolution No. 11729",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/08d6182e-4968-4486-8963-2dc78929d91c.pdf"
         }
        ]
       },
