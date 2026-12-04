@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03",
+ "built_at": "2026-12-04",
  "source": "Orange County Clerk of the Board, Board of Supervisors meeting agendas",
  "source_url": "https://board.oc.gov/meetings-agendas",
  "meetings": [
@@ -438,7 +438,7 @@
    "title": "Board Of Supervisors Regular Meeting",
    "date": "2026-12-01",
    "time": "09:30",
-   "minutes_url": null,
+   "minutes_url": "https://ocagendaext.oc.gov/ExtDocViewer/3668c42b-ac39-49ff-b669-22072b928fb7",
    "video_url": "https://ocagendaext.oc.gov/MeetingVideo/86"
   },
   {

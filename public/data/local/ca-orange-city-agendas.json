@@ -1,10 +1,56 @@
 {
- "built_at": "2026-12-03",
+ "built_at": "2026-12-04",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Costa Mesa": {
    "source": "https://costamesa.legistar.com/Calendar.aspx",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "REGULAR CITY COUNCIL AND HOUSING AUTHORITY*",
+     "date": "2026-12-08",
+     "time": "6:00 PM",
+     "location": "City Council Chambers\r\n77 Fair Drive",
+     "agenda_url": "https://costamesa.legistar1.com/costamesa/meetings/2026/12/1447_A_REGULAR_CITY_COUNCIL_AND_HOUSING_AUTHORITY__26-12-08_Agenda.pdf",
+     "meeting_url": "https://costamesa.legistar.com/MeetingDetail.aspx?LEGID=1447&GID=839&G=5247A5EF-DEC8-4683-BF5A-81EAA9A32B09",
+     "agenda_status": "Final",
+     "items": [
+      {
+       "number": "1.",
+       "heading": "New Business:",
+       "title": "CERTIFICATION OF GENERAL MUNICIPAL ELECTION AND SELECTION OF MAYOR PRO TEM",
+       "file": "26-501",
+       "type": "Report",
+       "attachments": [
+        {
+         "name": "1. Resolution 2026-xx",
+         "url": "https://costamesa.legistar1.com/costamesa/attachments/9d7a50b7-736c-4b36-bebc-62bbd81d7f6c.pdf"
+        },
+        {
+         "name": "Agenda Report",
+         "url": "https://costamesa.legistar1.com/costamesa/attachments/4dfd5fde-5abc-440f-b97a-13ce70067ec2.pdf"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "New Business:",
+       "title": "VACANCY IN ELECTED COSTA MESA CITY COUNCIL DISTRICT 1 POSITION",
+       "file": "26-503",
+       "type": "Report",
+       "attachments": [
+        {
+         "name": "1. Application",
+         "url": "https://costamesa.legistar1.com/costamesa/attachments/44e3b7a6-3f2d-45da-b66c-0457df8f60aa.doc"
+        },
+        {
+         "name": "Agenda Report",
+         "url": "https://costamesa.legistar1.com/costamesa/attachments/d2c4e61a-2c05-4a23-a1d4-d498861bdbae.pdf"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "Fountain Valley": {
    "source": "https://fountainvalleyca.portal.civicclerk.com/",
@@ -48,10 +94,120 @@
      "date": "2026-12-08",
      "time": "6:30 PM",
      "location": "7822 Walker Street",
-     "agenda_url": null,
+     "agenda_url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=428,plainText=false)",
      "meeting_url": "https://lapalmaca.portal.civicclerk.com/event/1395/files",
-     "agenda_status": null,
-     "items": []
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "1.",
+       "heading": "PROCEDURAL ITEMS — Procedural Items",
+       "title": "Resolution Declaring Results of the November 3, 2026, General Municipal Election",
+       "file": "2026-42",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Resolution",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=1000)"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "PROCEDURAL ITEMS — Procedural Items",
+       "title": "City Council Reorganization",
+       "file": "2026-205",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": null,
+       "heading": "PRESENTATIONS",
+       "title": "Introduction of New City of La Palma Employees: David Arias, Engineering Technician and Zach Tellez, Deputy City Clerk/Executive Assistant",
+       "file": "2026-207",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "1.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Waive the Reading of All Ordinances",
+       "file": "2025-436",
+       "type": null,
+       "attachments": []
+      },
+      {
+       "number": "2.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Approval of Council Minutes",
+       "file": "2025-437",
+       "type": null,
+       "attachments": [
+        {
+         "name": "November 10, 2026 City Council Meeting Minutes",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=998)"
+        }
+       ]
+      },
+      {
+       "number": "3.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Approval of Register of Demands",
+       "file": "2025-438",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Resolution",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=987)"
+        },
+        {
+         "name": "Warrant Register 11/17/2026",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=988)"
+        },
+        {
+         "name": "Warrant Register 12/01/2026",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=989)"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Second Reading and Adoption of Ordinance No. 2026-02 Repealing and Replacing La Palma Municipal Code Section 44-111 and Amending Related Provisions of Chapter 44 Regarding Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs)",
+       "file": "2026-203",
+       "type": null,
+       "attachments": [
+        {
+         "name": "Attachment 1 - ORD 2026-02 - La Palma ADU JADU Ordinance",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=990)"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "REGULAR ITEMS",
+       "title": "Appointments to External Committees and Internal Subcommittees",
+       "file": "2026-206",
+       "type": null,
+       "attachments": [
+        {
+         "name": "2026 Committee Appointments",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=994)"
+        },
+        {
+         "name": "2027 Committee Listing",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=995)"
+        },
+        {
+         "name": "OCMVCD Appointment Letter",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=996)"
+        },
+        {
+         "name": "OCFA Board Appointment Resolution",
+         "url": "https://lapalmaca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=999)"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -63,10 +219,555 @@
      "date": "2026-12-08",
      "time": "5:00 PM",
      "location": null,
-     "agenda_url": null,
-     "meeting_url": "https://lagunabeachcity.primegov.com/public/portal",
-     "agenda_status": null,
-     "items": []
+     "agenda_url": "https://lagunabeachcity.primegov.com/Public/CompiledDocument?meetingTemplateId=1131&compileOutputType=1",
+     "meeting_url": "https://lagunabeachcity.primegov.com/Portal/Meeting?meetingTemplateId=1131",
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "4.",
+       "heading": "E. PRESENTATIONS.",
+       "title": "CERTIFICATION OF THE RESULTS OF THE NOVEMBER 3, 2026, GENERAL MUNICIPAL ELECTION, SWEARING-IN CEREMONY, AND THE SELECTION OF MAYOR AND MAYOR PRO TEM",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=58939c28-48e1-4c66-b5a4-c273bda242ff"
+        },
+        {
+         "name": "Attach 1 - Resolution - Certifying the Election",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=944a9e38-736d-43e1-bd27-d74c2e36d589"
+        },
+        {
+         "name": "Attach 1 - Exhibit A - OC ROV Certification of Results Laguna Beach",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0516b40d-0b18-41b2-8276-57e6a15e6bed"
+        },
+        {
+         "name": "Attach 1 - Exhibit B - Ordinance - Term Limits",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=646d5434-4f27-40aa-9633-e64baf433dd3"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "MINUTES OF THE CITY COUNCIL MEETINGS",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c3705125-467f-4d80-a9ba-74d4671b4451"
+        },
+        {
+         "name": "Attach 1 - 11-10-2026 DRAFT City Council Regular Meeting Minutes",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=eb2e7d13-4e9d-4c37-91fe-f96774ee1331"
+        }
+       ]
+      },
+      {
+       "number": "6.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "APPROVAL OF GENERAL WARRANTS AND PAYROLL DISTRIBUTIONS",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8b48a865-0d53-4a02-957f-a902b67396cc"
+        },
+        {
+         "name": "Attach 1 - Payroll Wires #8 FY27",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ccce19cb-f103-4ce1-8d0e-5a0ffd3a7160"
+        },
+        {
+         "name": "Attach 2 - Payroll Wires #8-1 FY27",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4ca12ad3-1044-4779-a5fa-99d044eff597"
+        },
+        {
+         "name": "Attach 3 - Payroll Wires #9 FY27",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=cdaaae4d-d691-4ca3-af8c-54ab13aeb603"
+        },
+        {
+         "name": "Attach 4 - Payroll Wires #9M FY27",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ea109be6-511f-4433-b637-59aae77586a1"
+        },
+        {
+         "name": "Attach 5 - Check Register For Council 2026-10-10 to 2026-11-06",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1977ccca-73c5-4e86-8749-a9d006a571de"
+        }
+       ]
+      },
+      {
+       "number": "7.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "MONTHLY TREASURER’S AND INVESTMENT REPORT (OCTOBER 2026)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a979de7a-4681-4e11-8022-189d50496849"
+        },
+        {
+         "name": "Attach 1 - October 2026 Treasurers Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=21e3b0b9-ffcc-4136-8ace-1d00ac232bd0"
+        },
+        {
+         "name": "Attach 2 - September 2026 Treasurers Report Supplement",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a9688761-50bc-42ea-bc67-6dd9ce395f12"
+        },
+        {
+         "name": "Attach 3 - October Meeder Investment Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a8293b1d-1871-4d95-a5ea-6e8af0ae494a"
+        }
+       ]
+      },
+      {
+       "number": "8.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "CLAIMS AGAINST THE CITY",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=73d1da2d-9dfa-41d2-b97e-f4299175c049"
+        }
+       ]
+      },
+      {
+       "number": "9.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "ARTS COMMISSION PUBLIC PROJECTS",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fbae4c7c-8a14-477e-bfc8-2275607be7a2"
+        },
+        {
+         "name": "Attachment 1. Arts Commission minutes 11.9.26",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2e4c6981-a4cc-42a2-a1ab-25f1a0f4d50e"
+        },
+        {
+         "name": "Attachment 2. Proposed installation",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9338078a-9b50-4a1b-9561-7d8ccf213e8a"
+        },
+        {
+         "name": "Attachment 3. Arts Commission minutes 10.26.26",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=44ac6c04-96ad-463e-ace3-e7e64b8b6a3c"
+        },
+        {
+         "name": "Attachment 4 - Arts Commission Minutes 11.23.26",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=19681482-7148-4a3d-974a-2be7ed1556f7"
+        },
+        {
+         "name": "Attachment 5. Arts Commission minutes 9.28.26",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0d26617-7581-4432-8dbb-20a9bf355daf"
+        }
+       ]
+      },
+      {
+       "number": "10.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "RESOLUTION ADOPTING MEASURE M2 EXPENDITURE REPORT FOR FISCAL YEAR 2025-26",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9fe644de-51ac-498a-9507-fb3e3fb21e71"
+        },
+        {
+         "name": "Attach 1 - Resolution - M2 Expenditure Report for FY 2025-2026",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a114954c-dfc3-4dd0-ab19-f08c60280f51"
+        },
+        {
+         "name": "Attach 2 - Exhibit A - FY 25-26 Expenditure Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=75b448e7-cccb-4995-ba75-0cbecc15e09c"
+        }
+       ]
+      },
+      {
+       "number": "11.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "AWARD OF CONSTRUCTION CONTRACT FOR GLENNEYRE PARKING STRUCTURE REPAIRS & RESTRIPING",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=91e8bdcb-05c8-4933-a406-b81e1400265f"
+        },
+        {
+         "name": "Attach 1 - Angelus Waterproofing & Restoration Contract",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b428099d-2c18-4076-b7d7-677019dedf2b"
+        }
+       ]
+      },
+      {
+       "number": "12.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "AWARD OF CONSTRUCTION CONTRACT AND APPROPRIATION OF ANIMAL SHELTER DONATION FUNDS FOR ANIMAL SHELTER TENANT IMPROVEMENTS PROJECT",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1570f8c0-3ca3-45f4-a37b-72dbd31b0b1e"
+        },
+        {
+         "name": "Attach 1 - LBAS Tenant Improvements Construction - Contract",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=13fabc8e-037e-4fac-8f3a-2ee9093381df"
+        }
+       ]
+      },
+      {
+       "number": "13.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "AWARD OF CONSTRUCTION CONTRACT FOR COAST HIGHWAY MEDIANS LANDSCAPE UPGRADES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5ead1e02-8ad9-46ed-be48-ecde04cd8c86"
+        },
+        {
+         "name": "Attach 1 - Southern California Landscape, Inc Contract",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=60e4aa16-e3aa-4361-9a92-dcc1db517443"
+        }
+       ]
+      },
+      {
+       "number": "14.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "PARKING, TRAFFIC, AND CIRCULATION COMMITTEE RECOMMENDATIONS",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6780fdd0-9926-4218-b4cf-3177e851a467"
+        },
+        {
+         "name": "Attach 1 - Resolution - Golf Cart Parking on Diamond St",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c1ff9da3-ca8b-4452-be90-bf042a35320c"
+        },
+        {
+         "name": "Attach 1 - Exhibit A - Golf Cart Parking Diamond St at Ocean Way",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=72659c9c-17d3-4539-9e1f-527d9a938281"
+        },
+        {
+         "name": "Attach 2 - Resolution - Parking Restrictions on Nyes Place",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=feab0a1b-1e5a-4810-ba58-b92edece6eb6"
+        },
+        {
+         "name": "Attach 2 - Exhibit A - Parking Restrictions Nyes Place",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=747f3d35-3d24-413a-8167-15328dabfb68"
+        },
+        {
+         "name": "Attach 3 - Resolution - No Parking Signs Loma Terrace",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c774737d-aca2-4ca4-aaac-936d46c11ee6"
+        }
+       ]
+      },
+      {
+       "number": "15.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "ORDINANCE OF THE CITY COUNCIL OF THE CITY OF LAGUNA BEACH, CALIFORNIA, AMENDING ITS MUNICIPAL CODE TO MODIFY CHAPTER 1.04 (CODE) AND CHAPTER 7.24 (NUISANCE ABATEMENT) TO STREAMLINE CODE ENFORCEMENT PROCEEDINGS WITHIN THE CITY; AND FINDING SAID ACTION EXEMPT FROM THE CALIFORNIA ENVIRONMENTAL QUALITY ACT UNDER CEQA GUIDELINES SECTION 15301",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=379ff1d6-593b-40c8-9ee6-8572229e04e7"
+        },
+        {
+         "name": "Attach 1 - Ordinance - RE Nuisance Abatement Cost Recovery",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=82640486-0253-4843-8109-8433168f44c9"
+        }
+       ]
+      },
+      {
+       "number": "16.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "FIRST AMENDMENT TO LOAN AGREEMENT AND FIRST AMENDMENT TO PROMISSORY NOTE WITH THE LAGUNA BEACH COMMUNITY LAND TRUST FOR 2307 AND 2535 LAGUNA CANYON ROAD",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=16959512-57d8-473d-9611-7ea4c0c657f6"
+        },
+        {
+         "name": "Attachment 1 - First Amendment to Loan Agreement - LBCLT",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4b238344-04eb-410d-95e9-e92b37b4041f"
+        },
+        {
+         "name": "Attachment 2 - First Amendment to Secured Promissory Note - LBCLT (v2)",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7b8221f1-d7e2-4967-847d-e07de66ec4a5"
+        }
+       ]
+      },
+      {
+       "number": "17.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "PURCHASE OF SIX RADAR MESSAGE SIGN AND TRAILER SYSTEMS FOR THE POLICE DEPARTMENT",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bfcd9687-f1fc-4140-89bf-1c1bf2a7eb7d"
+        },
+        {
+         "name": "Attach 1 - SpeedAlert 24 ATS 5 TraffiCloud Remote",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=65da750a-bfb6-4b2f-b84e-7605745d26b7"
+        },
+        {
+         "name": "Attach 2 - SpeedAlert 24 ATS 5 TraffiCloud Remote",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=515d7101-c34e-4d1b-9bbc-b3089fb03689"
+        }
+       ]
+      },
+      {
+       "number": "18.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "APPROVE REIMBURSEMENT AGREEMENT BETWEEN THE CITY OF LAGUNA BEACH AND DUNE DRIFTER LLC FOR SLEEPY HOLLOW LANE SEWER MAIN REPAIR AND REPLACEMENT PROJECT",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=05662e21-d2f7-4969-a2ef-eeb984293aa6"
+        },
+        {
+         "name": "Attach 1 - Resolution - Dune Drifter Reimbursement",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8b5fb4ab-dc03-4b95-a5da-f10e68de650d"
+        }
+       ]
+      },
+      {
+       "number": "19.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "ESTABLISHMENT OF A CITY COUNCIL AD HOC COMMITTEE AND GENERAL PLAN ADVISORY COMMITTEE FOR THE COMPREHENSIVE GENERAL PLAN UPDATE",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=52f6ba7f-9c12-4aee-88e1-08f3dfc6cfa9"
+        },
+        {
+         "name": "Attach 1 - Resolution - Establishing the General Plan Advisory Committee",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e3b10fb9-60c9-4c75-8dc4-e53c9f35ccee"
+        },
+        {
+         "name": "Attach 2 - GPAC Application of Interest",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=16e9eab5-270d-4e98-b36e-1233c93e6552"
+        },
+        {
+         "name": "Attach 3 - General Plan Update - Public Outreach Plan",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f338f3ef-5996-4305-bad4-07cb16a65e1e"
+        },
+        {
+         "name": "Attach 4 - City Council Study Session Staff Report - September 22, 2026",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=63b615b1-2296-4f92-a33c-5b0a164ca3af"
+        },
+        {
+         "name": "Attach 5 - Draft Request for Proposals for the CGPU",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e9de6946-a230-4d16-8a95-580b3c8d3af4"
+        }
+       ]
+      },
+      {
+       "number": "20.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "AUTHORIZATION TO RESTORE FUNDING FOR THE COMMUNICATIONS MANAGER POSITION AND CORRECT CLERICAL ERRORS IN THE CITY’S SALARY SCHEDULES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4a1823c9-4159-45d8-9231-6ff5af6364a2"
+        },
+        {
+         "name": "Attach 1 - Resolution - Salary Schedule Update",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3690209d-532f-4d58-b11f-2cbe49037365"
+        },
+        {
+         "name": "Attach 1 - Exhibit A - Salary Table FY 2027",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=775a9311-c2a7-4fee-90e1-e5374f955149"
+        },
+        {
+         "name": "Attach 2 - Communications Manager Job Description",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8fb84dc5-541b-45b7-8b64-d2427a906a6f"
+        }
+       ]
+      },
+      {
+       "number": "21.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "GEOGRAPHIC INFORMATION SYSTEMS (GIS) PROFESSIONAL SUPPORT SERVICES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a03c384d-79c4-4067-a947-1aa3c45224ac"
+        },
+        {
+         "name": "Attach 1 - Proposal from Infinity Technologies",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=227fc92d-5801-4a0d-8811-19cf72ce4e03"
+        },
+        {
+         "name": "Attach 2 - Professional Services Agreement",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4ac26335-a408-41bf-9a61-52f816c96b6e"
+        }
+       ]
+      },
+      {
+       "number": "22.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "REPLACE THE CITY OF LAGUNA BEACH’S ENGINEERING COMMITTEE REPRESENTATIVE FOR THE SOUTH ORANGE COUNTY WASTEWATER AUTHORITY",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dccc72f5-d83b-4c07-97e7-dafc19c7965e"
+        }
+       ]
+      },
+      {
+       "number": "23.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "UPDATE ON THE SKYLINE WINTERIZATION WORK AND AMENDMENT TO CITY COUNCIL POLICY 4.4",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7c6f810b-12b5-4853-8a0a-635648798bac"
+        },
+        {
+         "name": "Attach 1 - Resolution - Amending CC Policy No. 4.4",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f594038b-d9c0-4fc8-8401-3a9c677e7b49"
+        },
+        {
+         "name": "Attach 1 - Exhbit A - Amended CC Policy Manual 4.4_Emergency Work Under Public Contract Code 22050",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c03215af-728e-46a1-9ef2-b5fc3b65038a"
+        }
+       ]
+      },
+      {
+       "number": "24.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "APPROVE PURCHASE OF HURST EXTRICATION TOOLS AND RELATED EQUIPMENT FROM L.N. CURTIS & SONS UTILIZING SOURCEWELL COOPERATIVE CONTRACT NO. 020124-LNC",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=60761de7-1dea-49a3-95ab-b946dabf2ce9"
+        },
+        {
+         "name": "Attach 1 - Proposed Cooperative Purchase Agreement",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6fb7f9f2-c703-4180-aa9b-90a0995f9871"
+        },
+        {
+         "name": "Attach 2 - Sourcewell Contract & Documents",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1b4d234c-8ab6-4a63-b475-ff320567f3aa"
+        },
+        {
+         "name": "Attach 3 - 10.13. 26 Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2675133b-b8f9-45e7-9a7e-f155bfca9f6a"
+        },
+        {
+         "name": "Attach 4 - 10.13.26 Minutes",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6993d797-a022-4b72-a2e3-ad8308941e54"
+        }
+       ]
+      },
+      {
+       "number": "25.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "RESOLUTION RATIFYING SIDE LETTER OF AGREEMENT WITH THE LAGUNA BEACH MUNICIPAL EMPLOYEES’ ASSOCIATION FOR THE 2026 HOLIDAY CLOSURE",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e54c2bd2-2086-4b7e-96e0-32b86e307a4c"
+        },
+        {
+         "name": "Attach 1 - Resolution - 2026 Holiday Closure",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=629cadc6-0e3d-4a36-82ed-9888968c5cae"
+        },
+        {
+         "name": "Attach 1 - Exhibit A - Side Letter of Agreement re Holiday Closure with LBMEA -",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fd412870-0ccc-4bbf-8602-487671d28958"
+        }
+       ]
+      },
+      {
+       "number": "26.",
+       "heading": "H. CONSENT CALENDAR.",
+       "title": "CITY COUNCIL REPRESENTATION FOR VARIOUS ORGANIZATIONS AND COMMITTEES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c4d4c88a-407a-4f84-aeb0-46ca9576638d"
+        },
+        {
+         "name": "2027 Organizations & Committees Represented by City Council",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f080d30f-22f1-4fe1-8712-4a59e7f70746"
+        },
+        {
+         "name": "City Council Ad Hoc Commitees",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6918fa4f-8e33-46ee-9443-dc016a2b51d5"
+        }
+       ]
+      },
+      {
+       "number": "27.",
+       "heading": "I. REGULAR BUSINESS.",
+       "title": "CONSIDERATION OF MILLS ACT PROGRAM AND POLICY UPDATES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=27102df3-8d16-46d4-b10f-fd4f9ca862a7"
+        },
+        {
+         "name": "Attach 1 - July 21, 2026 Joint Study Session Report",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=51f391e2-b778-4e78-aa5b-191f15e3aedb"
+        },
+        {
+         "name": "Attach 2 - Peer Cities Comparison",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=89696651-c5ba-49ce-b511-2a35652b0699"
+        },
+        {
+         "name": "Attach 3 - Draft Mills Act Application",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8c5d96f1-5791-4460-850f-b1f549e9a48e"
+        },
+        {
+         "name": "Attach 4 - Draft Consultant Review Checklist",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6d48c12c-3b4f-41bc-9ced-422bbae13f84"
+        },
+        {
+         "name": "Attach 5 - Draft Annual Reporting Form",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2c48394d-9c24-4de3-a1bf-4dc84f218e12"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -109,21 +810,326 @@
    "source": "https://lakeforest.primegov.com/public/portal",
    "meetings": []
   },
-  "Newport Beach": {
-   "source": "https://newportbeach.legistar.com/Calendar.aspx",
-   "meetings": []
-  },
   "Orange": {
    "source": "https://cityoforange.legistar.com/Calendar.aspx",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "Orange City Council",
+     "date": "2026-12-08",
+     "time": "6:00 PM",
+     "location": "City Council Chamber\r\n300 E. Chapman Avenue\r\nOrange, CA 92866",
+     "agenda_url": "https://cityoforange.legistar1.com/cityoforange/meetings/2026/12/1736_A_Orange_City_Council_26-12-08_Meeting_Agenda.pdf",
+     "meeting_url": "https://cityoforange.legistar.com/MeetingDetail.aspx?LEGID=1736&GID=789&G=33E5CC64-478F-44EE-9632-A74750EF2F41",
+     "agenda_status": "Final",
+     "items": [
+      {
+       "number": "3.1.",
+       "heading": "Consent Calendar",
+       "title": "Waive reading in full of all ordinances on the Agenda.",
+       "file": "26-0626",
+       "type": "Consent - Waive Reading of Ordinances",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/07c1cdc0-34f8-4bb0-93d9-7eee1ba9369b.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.2.",
+       "heading": "Consent Calendar",
+       "title": "Confirmation of accounts payable warrant registers dated November 5, 12, 19, and 26, 2026 and payroll check warrants dated November 6 and 20, 2026",
+       "file": "26-0622",
+       "type": "Consent - Warrant Register",
+       "attachments": [
+        {
+         "name": "Attachment 1 - November 5, 2026 Accounts Payable Register",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/91633ca9-edd4-43fa-9004-13720cdb7418.pdf"
+        },
+        {
+         "name": "Attachment 5 - November 6 2026 Payroll Register",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/a3907e79-ffe7-4015-b2f9-56dddf7b900a.pdf"
+        },
+        {
+         "name": "Attachment 6 - November 20 2026 Payroll Register",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/74c2bc43-ec08-4af2-9193-8aacb6f0a069.pdf"
+        },
+        {
+         "name": "Attachment 2 - November 12, 2026 Accounts Payable Register",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/270b74df-4153-4e03-9ef7-99921bf503a7.pdf"
+        },
+        {
+         "name": "Attachment 3 - November 19, 2026 Accounts Payable Register",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/e3798077-2f74-417e-99ad-9e0d6645de54.pdf"
+        },
+        {
+         "name": "Attachment 4 - November 25, 2026 Accounts Payable Register",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/34493526-aa13-4c9d-9eb4-ccf0953cd9d8.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.3.",
+       "heading": "Consent Calendar",
+       "title": "Approval of minutes of the City of Orange City Council Regular Meeting held on November 24, 2026",
+       "file": "26-0627",
+       "type": "Minutes",
+       "attachments": [
+        {
+         "name": "November 24, 2026, Regular Meeting minutes",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/09e19395-7606-4fa9-9775-741dee4b22e7.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/d891e247-f2e3-40b2-84ba-a1769652f91c.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.4.",
+       "heading": "Consent Calendar",
+       "title": "Agreement and blanket purchase order with Siemens Industry, Inc. for Genetec security system maintenance, parts, and labor",
+       "file": "26-0658",
+       "type": "Consent - Agreements",
+       "attachments": [
+        {
+         "name": "Agreement with Siemens Industry, Inc.",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/68c3f52f-35ad-4340-a35d-8c3cb64989fb.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/58fc48f4-8312-4927-a7b6-a3e3010a88fc.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.5.",
+       "heading": "Consent Calendar",
+       "title": "Acceptance and appropriation of $20,080 from the Fiscal Year 2025 Emergency Management Performance Grant",
+       "file": "26-0300",
+       "type": "Consent - Appropriations",
+       "attachments": [
+        {
+         "name": "FY25 Subaward Letter",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/837e816a-36f2-40ee-8d39-2651e4c97676.pdf"
+        },
+        {
+         "name": "Agreement to Transfer Funds",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/5fa53e58-4112-4d6f-878e-3a7c9857ea27.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/47d3c3cb-c5ab-4f90-97eb-e9a22ca70fcc.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.6.",
+       "heading": "Consent Calendar",
+       "title": "Declaration of election results for the November 3, 2026, General Municipal Election",
+       "file": "26-0542",
+       "type": "Consent - Resolution",
+       "attachments": [
+        {
+         "name": "Attachment 2 Ordinance No. 03-26",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/12cda8ca-8f57-4f97-922a-63d2b98bbe2a.pdf"
+        },
+        {
+         "name": "Attachment 3 Ordinance No. 09-26",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/e7026228-bf0b-4e26-86a4-56450619ae70.pdf"
+        },
+        {
+         "name": "Attachment 1 Resolution No. 11729",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/6701816b-6eab-4a91-84b2-626fcd82ec67.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/a52eef7c-0668-41c9-924b-ba36150589bc.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.7.",
+       "heading": "Consent Calendar",
+       "title": "Update membership and meeting information for City Boards, Committees, and Commissions and establish membership criteria and other requirements for the Heritage Commission and Independent Oversight Committee",
+       "file": "26-0571",
+       "type": "Consent - Resolution",
+       "attachments": [
+        {
+         "name": "Resolution No. 11730",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/1d838589-9735-437e-b5b4-5e26c56c752e.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/b2afb98f-9e2c-4bb9-85b4-2b1dfe20f37f.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.8.",
+       "heading": "Consent Calendar",
+       "title": "Adoption of Fiscal Year ended June 30, 2026 Measure M2 Expenditure Report",
+       "file": "26-0667",
+       "type": "Consent - Resolution",
+       "attachments": [
+        {
+         "name": "City of Orange M2 Expenditure Report for the Fiscal Year Ended June 30, 2026",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/4d7593fd-8d38-4fdb-82b6-0f756b844dcf.pdf"
+        },
+        {
+         "name": "Resolution No. 11734",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/c3d188a5-6b9f-4f5c-8aab-80c5fd667198.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/13d13e25-b58e-4354-aff9-8c001de81bc2.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.9.",
+       "heading": "Consent Calendar",
+       "title": "Agreements with the California Department of Tax and Fee Administration to implement the local transactions and use tax and authorize examination of tax records, and Agreement with Hinderliter de Llamas and Associates for sales tax audit and information services",
+       "file": "26-0645",
+       "type": "Consent - Resolution",
+       "attachments": [
+        {
+         "name": "Resolution No. 11731",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/5c2f1d26-f066-4a74-ae80-887388d4f510.pdf"
+        },
+        {
+         "name": "Measure I HdL Agreement",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/f29b5134-57ea-40af-854e-a1fb237cd0c4.pdf"
+        },
+        {
+         "name": "Resolution No. 11733",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/084b7cfb-fc2e-4432-be25-667f3a01ecfd.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/29ef9623-1d21-42b1-8b4b-cbeb5c529e11.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.10.",
+       "heading": "Successor Agency To The Orange Redevelopment Agency",
+       "title": "Adoption of a Resolution updating the authorized representatives designated to conduct transactions on behalf of the Successor Agency to the Orange Redevelopment Agency",
+       "file": "26-0663",
+       "type": "Consent - SAORA Items",
+       "attachments": [
+        {
+         "name": "Resolution No. SAORA-041",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/377d0cdd-e960-4d42-a95b-7fab8a300f6d.pdf"
+        },
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/7d8e73b3-f7e9-4892-bcee-82b724245902.pdf"
+        }
+       ]
+      },
+      {
+       "number": "3.11.",
+       "heading": "Items Related To The Industrial Development Authority",
+       "title": "Industrial Development Authority of the City of Orange Report",
+       "file": "26-0670",
+       "type": "Items Related to IDA",
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://cityoforange.legistar1.com/cityoforange/attachments/31ad61e8-cf53-4dd3-8495-1bda3a1d1f64.pdf"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "San Clemente": {
    "source": "https://san-clemente.legistar.com/Calendar.aspx",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "City Council",
+     "date": "2026-12-08",
+     "time": "4:30 PM",
+     "location": "Council Chambers",
+     "agenda_url": "https://san-clemente.legistar1.com/san-clemente/meetings/2026/12/1076_A_City_Council_26-12-08_Regular_Meeting_Agenda.pdf",
+     "meeting_url": "https://san-clemente.legistar.com/MeetingDetail.aspx?LEGID=1076&GID=928&G=13F2F20F-0D07-45EB-86F7-9A85F7B5C222",
+     "agenda_status": "Closed",
+     "items": []
+    }
+   ]
   },
   "Santa Ana": {
    "source": "https://santa-ana.primegov.com/public/portal",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "Special City Council Meeting",
+     "date": "2026-12-08",
+     "time": "6:00 PM",
+     "location": "22 Civic Center Plaza Santa Ana, CA 92701",
+     "agenda_url": "https://santa-ana.primegov.com/Public/CompiledDocument?meetingTemplateId=25879&compileOutputType=1",
+     "meeting_url": "https://santa-ana.primegov.com/Portal/Meeting?meetingTemplateId=25879",
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "1.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "Resolution Declaring the Results of the November 3, 2026 General Municipal Election – Measure N and the Election of Certain Officers",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8ec024ae-ce60-4e04-ab53-0469fd0be22f"
+        },
+        {
+         "name": "1. Resolution Certifying Election with Certificate of Registrar of Voters",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0b439ed-b003-4a85-9045-c4d7a92b2a53"
+        },
+        {
+         "name": "2. Ordinance No. NS-3108 (Measure N)",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7392b408-df3c-485a-ac71-99337d4530fe"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "Selection of Mayor Pro Tem for 2027 Pursuant to Santa Ana City Charter Section 405, With Early Effective Date of December 8, 2026",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=53dd206c-4fde-4ca7-a7a4-590ab538d5e2"
+        },
+        {
+         "name": "1. Mayor Pro Tem History",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=afcfbe41-8b8b-415e-bd2f-1553268f6882"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "Ward 3 Councilmember Vacancy",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=82ad2f89-faa1-4e0c-b4eb-545a922b87de"
+        },
+        {
+         "name": "APPLICATION FOR APPOINTMENT - WARD 3",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ecbb9e4a-5873-4ab3-a5d8-777e817ff69b"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
