@@ -1964,3 +1964,7 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
   .table-scroll .poll-table th, .table-scroll .poll-table td { padding: 0.35rem 0.3rem; }
   .table-scroll .poll-table .nowrap { white-space: normal; }
 }
+@media (max-width: 480px) {
+  .table-scroll .poll-table th .sort { padding: 2px 4px; font-size: inherit; white-space: normal; }
+  .table-scroll .poll-table td:nth-child(2) { min-width: 4.5rem; }
+}
