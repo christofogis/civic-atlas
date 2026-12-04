@@ -1956,3 +1956,11 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
 .cmp-headrow > span { white-space: nowrap; }
 .vr-tally { white-space: nowrap; }
 .member-side dl.rows > div { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr); }
+
+/* Members' approval table on a phone: tighter cells and dates that can wrap, so approve and
+   disapprove stay in view without sideways scrolling. */
+@media (max-width: 480px) {
+  .table-scroll .poll-table { font-size: 0.82rem; }
+  .table-scroll .poll-table th, .table-scroll .poll-table td { padding: 0.35rem 0.3rem; }
+  .table-scroll .poll-table .nowrap { white-space: normal; }
+}
