@@ -776,7 +776,9 @@ export default function Methods() {
         <strong>Which pollsters qualify.</strong> A pollster qualifies if it is a member of the American Association
         for Public Opinion Research's <a href="https://aapor.org/standards-and-ethics/transparency-initiative/">Transparency
         Initiative</a>, checked against AAPOR's current member list, or is Gallup or Pew Research Center, two
-        long-running pollsters that publish their methods. The rule is the same for every official and every party;
+        long-running pollsters that publish their methods. The member list was copied from aapor.org on December 4,
+        2026, and is kept with its date in the polls data file; it is rechecked periodically, and a weekly check
+        warns when the last check is about six months old. A pollster is added only when it is on that list. The rule is the same for every official and every party;
         no pollster is added or left out for its results.
       </p>
       <p>
@@ -784,7 +786,7 @@ export default function Methods() {
         population (all adults, registered voters or likely voters) and margin of error. For each official, we show
         the latest result from each qualifying pollster whose fieldwork ended within the last 12 months; a result
         drops off the page automatically once it is older than that, and a weekly check flags it so the list is
-        refreshed. Approve and disapprove are shown as the pollster published them, with no recalculation. Every
+        refreshed. When a release reports more than one population, we show the one for which the release prints both the sample size and the margin of error, registered voters before likely voters before all adults if more than one qualifies. Approve and disapprove are shown as the pollster published them, with no recalculation. Every
         number is checked against the pollster's own release page or PDF, not news coverage, and that release is
         linked. Where no qualifying poll exists, the page says so in the same words for every official.
       </p>
@@ -1154,11 +1156,8 @@ export default function Methods() {
         <li><strong>Bills, cosponsors, summaries:</strong> GovInfo Bill Status records from the Library of Congress. Summaries are written by the nonpartisan Congressional Research Service.</li>
         <li><strong>Stock trades:</strong> Periodic Transaction Reports from the Clerk of the House and the Senate's electronic financial disclosure system.</li>
         <li><strong>Campaign finance:</strong> the Federal Election Commission, totals by two-year cycle.</li>
-<<<<<<< HEAD
         <li><strong>Approval polls:</strong> each qualifying pollster's own release, entered by hand and checked against it (<a href="#polls">details</a>).</li>
-=======
         <li><strong>Electoral votes:</strong> the National Archives; populations from the Census Bureau's 2020 apportionment tables (<a href="#electoral">details</a>).</li>
->>>>>>> origin/main
         <li><strong>Election results:</strong> the FEC's Federal Elections publications of certified results, or the House Clerk's election statistics until the FEC publishes a year (<a href="#election-results">details</a>).</li>
         <li><strong>Your district:</strong> Geocodio, using Census Bureau district boundaries. Your address is used only for the lookup and is never stored by us. When address suggestions are on, what you type in the address box is sent to Google Places to suggest matching addresses.</li>
         <li><strong>Visits:</strong> Cloudflare Web Analytics counts page views and visits without cookies and without collecting personal data, so it can't tell who you are or whether you've visited before.</li>

@@ -4,7 +4,7 @@
 // pollster hasn't been added. Also fails if the file's shape is wrong.
 //   node scripts/checks/polls-stale.mjs [YYYY-MM-DD]
 import { readFileSync } from "node:fs";
-import { staleResults, validate, windowStart } from "../../lib/polls.js";
+import { staleResults, validate, windowStart, aaporListOverdue, AAPOR_RECHECK_MONTHS } from "../../lib/polls.js";
 
 const today = process.argv[2] ?? new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 const data = JSON.parse(readFileSync(new URL("../../public/data/polls.json", import.meta.url), "utf8"));
@@ -16,6 +16,9 @@ for (const r of stale) console.log(`Older than 12 months (fieldwork ended ${r.fi
 // months old usually means a newer one is out.
 const twoMonths = new Date(Date.parse(`${today}T12:00:00Z`) - 61 * 864e5).toISOString().slice(0, 10);
 for (const r of data.results) if (r.fieldwork_end < twoMonths && !stale.includes(r)) console.log(`Reminder: ${r.official} / ${r.pollster} is from ${r.fieldwork_end}; check the pollster for a newer release.`);
-if (!data.aapor_ti?.checked) console.log("Note: the AAPOR Transparency Initiative member list hasn't been checked; only Gallup and Pew qualify until it is.");
+// The AAPOR Transparency Initiative list is rechecked periodically: warn (not fail) once the check is
+// about 6 months old, or if it was never made (then only Gallup and Pew qualify).
+if (!data.aapor_ti?.checked) console.log("Warning: the AAPOR Transparency Initiative member list hasn't been checked; only Gallup and Pew qualify until it is.");
+else if (aaporListOverdue(data, today)) console.log(`Warning: the AAPOR Transparency Initiative member list was last checked ${data.aapor_ti.checked}, more than ${AAPOR_RECHECK_MONTHS} months before ${today}. Recheck ${data.aapor_ti.list_url} and update aapor_ti in polls.json.`);
 if (problems.length || stale.length) process.exit(1);
 console.log(`${data.results.length} poll results, all within 12 months as of ${today}.`);

@@ -820,7 +820,9 @@ export default function MethodsEs() {
         <a href="https://aapor.org/standards-and-ethics/transparency-initiative/">Iniciativa de Transparencia</a> de la
         Asociación Estadounidense de Investigación de la Opinión Pública (AAPOR), verificado en la lista actual de
         miembros de AAPOR, o si es Gallup o Pew Research Center, dos encuestadoras de larga trayectoria que publican
-        sus métodos. La regla es la misma para todo funcionario y todo partido; ninguna encuestadora se agrega ni se
+        sus métodos. La lista de miembros se copió de aapor.org el 4 de diciembre de 2026 y se guarda con su fecha en el
+        archivo de datos de encuestas; se vuelve a verificar periódicamente, y una revisión semanal avisa cuando la última
+        verificación tiene unos seis meses. Una encuestadora se agrega solo cuando figura en esa lista. La regla es la misma para todo funcionario y todo partido; ninguna encuestadora se agrega ni se
         excluye por sus resultados.
       </p>
       <p>
@@ -828,7 +830,7 @@ export default function MethodsEs() {
         tamaño de muestra, población (todos los adultos, votantes inscritos o votantes probables) y margen de error.
         Para cada funcionario mostramos el resultado más reciente de cada encuestadora que cumple la regla cuyo trabajo
         de campo terminó en los últimos 12 meses; un resultado sale de la página automáticamente cuando es más antiguo,
-        y una revisión semanal lo señala para actualizar la lista. Aprueba y desaprueba se muestran tal como los
+        y una revisión semanal lo señala para actualizar la lista. Cuando una publicación informa más de una población, mostramos aquella para la cual la publicación imprime tanto el tamaño de muestra como el margen de error, votantes inscritos antes que votantes probables y estos antes que todos los adultos si más de una cumple. Aprueba y desaprueba se muestran tal como los
         publicó la encuestadora, sin recalcular. Cada cifra se verifica con la publicación o el PDF de la propia
         encuestadora, no con la cobertura de prensa, y esa publicación se enlaza. Cuando no hay ninguna encuesta que
         cumpla la regla, la página lo dice con las mismas palabras para todo funcionario.

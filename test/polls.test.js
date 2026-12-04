@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { windowStart, isCurrent, latestPerPollster, currentByOfficial, staleResults, validate, parseGallupDates, pollsterNamer } from "../lib/polls.js";
+import { aaporListOverdue, windowStart, isCurrent, latestPerPollster, currentByOfficial, staleResults, validate, parseGallupDates, pollsterNamer } from "../lib/polls.js";
 
 const data = JSON.parse(readFileSync(new URL("../public/data/polls.json", import.meta.url), "utf8"));
 const r = (over) => ({
@@ -56,6 +56,26 @@ test("shape checks catch missing details and unknown pollsters", () => {
   ] });
   for (const needle of ["margin", "population", "qualifying list", "official must be", "url"]) assert.ok(bad.some((e) => e.includes(needle)), needle);
   assert.ok(validate({ pollsters: [{ id: "x", name: "X", basis: "aapor-ti", methods_url: "https://example.org" }], results: [] })[0].includes("checked"));
+});
+
+test("the AAPOR list: pollsters must be on it, and the check goes overdue after about 6 months", () => {
+  const ti = { list_url: "https://example.org/ti", checked: "2026-12-04", members: [{ name: "Marist Poll", joined: "2015-01-01", charter: false }] };
+  const ok = { pollsters: [{ id: "marist", name: "Marist Poll", basis: "aapor-ti", aapor_listed_as: "Marist Poll", aapor_checked: "2026-12-04", methods_url: "https://example.org/m" }], aapor_ti: ti, results: [] };
+  assert.deepEqual(validate(ok), []);
+  const off = validate({ ...ok, pollsters: [{ ...ok.pollsters[0], aapor_listed_as: "Not On It" }] });
+  assert.ok(off.some((e) => e.includes("recorded AAPOR list")));
+  assert.ok(validate({ ...ok, pollsters: [{ ...ok.pollsters[0], aapor_checked: "2026-01-01" }] }).some((e) => e.includes("aapor_checked")));
+  assert.equal(aaporListOverdue(ok, "2027-06-04"), false);
+  assert.equal(aaporListOverdue(ok, "2027-06-05"), true);
+  assert.equal(aaporListOverdue({ pollsters: [] }, "2026-12-04"), true);
+});
+
+test("the recorded AAPOR list is complete, dated and names every aapor-ti pollster", () => {
+  const ti = data.aapor_ti;
+  assert.equal(ti.checked, "2026-12-04");
+  assert.ok(ti.members.length > 80);
+  for (const n of ["Gallup Organization", "Pew Research Center", "Marist Poll", "Quinnipiac University"]) assert.ok(ti.members.some((m) => m.name === n), n);
+  for (const p of data.pollsters.filter((x) => x.basis === "aapor-ti")) assert.equal(p.aapor_checked, ti.checked);
 });
 
 test("Gallup's printed dates become ISO ranges", () => {

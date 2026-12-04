@@ -54,6 +54,12 @@ export function PollCard({ r, name }) {
       <p className="fine poll-meta">
         {dateRange(r.fieldwork_start, r.fieldwork_end)} · {num(r.sample_size)} {population(r.population)} · {tr(`margin of error ±${r.margin} points`, `margen de error ±${r.margin} puntos`)}
       </p>
+      {(r.sponsor || r.mode) && (
+        <p className="fine poll-meta">
+          {r.sponsor && <>{tr("Sponsor", "Patrocinador")}: {r.sponsor}</>}{r.sponsor && r.mode && " · "}
+          {r.mode && <>{tr("Mode, as published", "Modo, tal como se publicó, en inglés")}: {r.mode}</>}
+        </p>
+      )}
       <p className="fine poll-question">{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</p>
       <p className="fine"><a href={r.url} rel="noopener">{tr(`${name}'s release`, `Publicación de ${name}`)}</a></p>
     </li>
