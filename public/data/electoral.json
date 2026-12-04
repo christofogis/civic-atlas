@@ -1,0 +1,85 @@
+{
+ "note": "Electoral votes by state and the District of Columbia for the 2024 and 2028 presidential elections, with 2020 Census populations. Read from the sources below in GitHub Actions (scripts/probe/electoral_sources.py) and checked by test/electoral.test.js.",
+ "retrieved": "2026-12-02",
+ "elections": [
+  2024,
+  2028
+ ],
+ "total": 538,
+ "majority": 270,
+ "next_change": {
+  "census": 2030,
+  "first_election": 2032
+ },
+ "sources": {
+  "electoral_votes": {
+   "title": "National Archives, Distribution of Electoral Votes",
+   "url": "https://www.archives.gov/electoral-college/allocation",
+   "quote": "The allocations below are based on the 2020 Census. They are effective for the 2024 and 2028 presidential elections."
+  },
+  "apportionment_population": {
+   "title": "U.S. Census Bureau, 2020 Census apportionment results, Table 1: Apportionment population and number of representatives by state",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.xlsx",
+   "page": "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
+   "quote": "The apportionment population excludes the population of the District of Columbia."
+  },
+  "resident_population": {
+   "title": "U.S. Census Bureau, 2020 Census apportionment results, Table 2: Resident population for the 50 states, the District of Columbia, and Puerto Rico",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.xlsx",
+   "page": "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html"
+  }
+ },
+ "states": [
+  {"st": "AL", "name": "Alabama", "electoral_votes": 9, "house_seats": 7, "population": 5030053, "population_basis": "apportionment"},
+  {"st": "AK", "name": "Alaska", "electoral_votes": 3, "house_seats": 1, "population": 736081, "population_basis": "apportionment"},
+  {"st": "AZ", "name": "Arizona", "electoral_votes": 11, "house_seats": 9, "population": 7158923, "population_basis": "apportionment"},
+  {"st": "AR", "name": "Arkansas", "electoral_votes": 6, "house_seats": 4, "population": 3013756, "population_basis": "apportionment"},
+  {"st": "CA", "name": "California", "electoral_votes": 54, "house_seats": 52, "population": 39576757, "population_basis": "apportionment"},
+  {"st": "CO", "name": "Colorado", "electoral_votes": 10, "house_seats": 8, "population": 5782171, "population_basis": "apportionment"},
+  {"st": "CT", "name": "Connecticut", "electoral_votes": 7, "house_seats": 5, "population": 3608298, "population_basis": "apportionment"},
+  {"st": "DE", "name": "Delaware", "electoral_votes": 3, "house_seats": 1, "population": 990837, "population_basis": "apportionment"},
+  {"st": "DC", "name": "District of Columbia", "electoral_votes": 3, "house_seats": null, "population": 689545, "population_basis": "resident"},
+  {"st": "FL", "name": "Florida", "electoral_votes": 30, "house_seats": 28, "population": 21570527, "population_basis": "apportionment"},
+  {"st": "GA", "name": "Georgia", "electoral_votes": 16, "house_seats": 14, "population": 10725274, "population_basis": "apportionment"},
+  {"st": "HI", "name": "Hawaii", "electoral_votes": 4, "house_seats": 2, "population": 1460137, "population_basis": "apportionment"},
+  {"st": "ID", "name": "Idaho", "electoral_votes": 4, "house_seats": 2, "population": 1841377, "population_basis": "apportionment"},
+  {"st": "IL", "name": "Illinois", "electoral_votes": 19, "house_seats": 17, "population": 12822739, "population_basis": "apportionment"},
+  {"st": "IN", "name": "Indiana", "electoral_votes": 11, "house_seats": 9, "population": 6790280, "population_basis": "apportionment"},
+  {"st": "IA", "name": "Iowa", "electoral_votes": 6, "house_seats": 4, "population": 3192406, "population_basis": "apportionment"},
+  {"st": "KS", "name": "Kansas", "electoral_votes": 6, "house_seats": 4, "population": 2940865, "population_basis": "apportionment"},
+  {"st": "KY", "name": "Kentucky", "electoral_votes": 8, "house_seats": 6, "population": 4509342, "population_basis": "apportionment"},
+  {"st": "LA", "name": "Louisiana", "electoral_votes": 8, "house_seats": 6, "population": 4661468, "population_basis": "apportionment"},
+  {"st": "ME", "name": "Maine", "electoral_votes": 4, "house_seats": 2, "population": 1363582, "population_basis": "apportionment"},
+  {"st": "MD", "name": "Maryland", "electoral_votes": 10, "house_seats": 8, "population": 6185278, "population_basis": "apportionment"},
+  {"st": "MA", "name": "Massachusetts", "electoral_votes": 11, "house_seats": 9, "population": 7033469, "population_basis": "apportionment"},
+  {"st": "MI", "name": "Michigan", "electoral_votes": 15, "house_seats": 13, "population": 10084442, "population_basis": "apportionment"},
+  {"st": "MN", "name": "Minnesota", "electoral_votes": 10, "house_seats": 8, "population": 5709752, "population_basis": "apportionment"},
+  {"st": "MS", "name": "Mississippi", "electoral_votes": 6, "house_seats": 4, "population": 2963914, "population_basis": "apportionment"},
+  {"st": "MO", "name": "Missouri", "electoral_votes": 10, "house_seats": 8, "population": 6160281, "population_basis": "apportionment"},
+  {"st": "MT", "name": "Montana", "electoral_votes": 4, "house_seats": 2, "population": 1085407, "population_basis": "apportionment"},
+  {"st": "NE", "name": "Nebraska", "electoral_votes": 5, "house_seats": 3, "population": 1963333, "population_basis": "apportionment"},
+  {"st": "NV", "name": "Nevada", "electoral_votes": 6, "house_seats": 4, "population": 3108462, "population_basis": "apportionment"},
+  {"st": "NH", "name": "New Hampshire", "electoral_votes": 4, "house_seats": 2, "population": 1379089, "population_basis": "apportionment"},
+  {"st": "NJ", "name": "New Jersey", "electoral_votes": 14, "house_seats": 12, "population": 9294493, "population_basis": "apportionment"},
+  {"st": "NM", "name": "New Mexico", "electoral_votes": 5, "house_seats": 3, "population": 2120220, "population_basis": "apportionment"},
+  {"st": "NY", "name": "New York", "electoral_votes": 28, "house_seats": 26, "population": 20215751, "population_basis": "apportionment"},
+  {"st": "NC", "name": "North Carolina", "electoral_votes": 16, "house_seats": 14, "population": 10453948, "population_basis": "apportionment"},
+  {"st": "ND", "name": "North Dakota", "electoral_votes": 3, "house_seats": 1, "population": 779702, "population_basis": "apportionment"},
+  {"st": "OH", "name": "Ohio", "electoral_votes": 17, "house_seats": 15, "population": 11808848, "population_basis": "apportionment"},
+  {"st": "OK", "name": "Oklahoma", "electoral_votes": 7, "house_seats": 5, "population": 3963516, "population_basis": "apportionment"},
+  {"st": "OR", "name": "Oregon", "electoral_votes": 8, "house_seats": 6, "population": 4241500, "population_basis": "apportionment"},
+  {"st": "PA", "name": "Pennsylvania", "electoral_votes": 19, "house_seats": 17, "population": 13011844, "population_basis": "apportionment"},
+  {"st": "RI", "name": "Rhode Island", "electoral_votes": 4, "house_seats": 2, "population": 1098163, "population_basis": "apportionment"},
+  {"st": "SC", "name": "South Carolina", "electoral_votes": 9, "house_seats": 7, "population": 5124712, "population_basis": "apportionment"},
+  {"st": "SD", "name": "South Dakota", "electoral_votes": 3, "house_seats": 1, "population": 887770, "population_basis": "apportionment"},
+  {"st": "TN", "name": "Tennessee", "electoral_votes": 11, "house_seats": 9, "population": 6916897, "population_basis": "apportionment"},
+  {"st": "TX", "name": "Texas", "electoral_votes": 40, "house_seats": 38, "population": 29183290, "population_basis": "apportionment"},
+  {"st": "UT", "name": "Utah", "electoral_votes": 6, "house_seats": 4, "population": 3275252, "population_basis": "apportionment"},
+  {"st": "VT", "name": "Vermont", "electoral_votes": 3, "house_seats": 1, "population": 643503, "population_basis": "apportionment"},
+  {"st": "VA", "name": "Virginia", "electoral_votes": 13, "house_seats": 11, "population": 8654542, "population_basis": "apportionment"},
+  {"st": "WA", "name": "Washington", "electoral_votes": 12, "house_seats": 10, "population": 7715946, "population_basis": "apportionment"},
+  {"st": "WV", "name": "West Virginia", "electoral_votes": 4, "house_seats": 2, "population": 1795045, "population_basis": "apportionment"},
+  {"st": "WI", "name": "Wisconsin", "electoral_votes": 10, "house_seats": 8, "population": 5897473, "population_basis": "apportionment"},
+  {"st": "WY", "name": "Wyoming", "electoral_votes": 3, "house_seats": 1, "population": 577719, "population_basis": "apportionment"}
+ ]
+}

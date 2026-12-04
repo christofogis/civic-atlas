@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LINK } from "../../lib/linkText.js";
 import { useLang } from "../../lib/i18n.jsx";
 import { date, partyName } from "../../lib/format.js";
 import { Explain } from "../../components/Explain.jsx";
@@ -40,7 +41,7 @@ function WhoRepresentsYou() {
         "El mismo título puede ser trabajos distintos. Un senador de EE. UU. vota leyes federales en Washington; un senador estatal vota leyes estatales en la capital de su estado. Cuántos funcionarios tiene cada estado, condado y ciudad, y por cuánto tiempo, lo fija su propia constitución o carta orgánica.")}</p>
       <Live>
         <LevelsDiagram />
-        <p><Link className="button-primary" to="/">{t("Look up your address", "Busque su dirección")}</Link></p>
+        <p><Link className="button-primary" to="/">{t(...LINK.home)}</Link></p>
         <p className="fine">{t("Your lookup shows your own officials at every level we cover: Congress and state officials everywhere, and county and city officials in Orange County, California.",
           "Su búsqueda muestra a sus propios funcionarios en cada nivel que cubrimos: el Congreso y los funcionarios estatales en todas partes, y los del condado y la ciudad en el Condado de Orange, California.")}</p>
       </Live>
@@ -309,7 +310,7 @@ function MoneyInPolitics() {
         <Example title={t("Your members' campaign money", "El dinero de campaña de sus miembros")}>
           <p>{t("Every member page has a Campaign money section with FEC totals by cycle, gifts by size, top employers of donors, PACs and outside spending.",
             "Cada página de miembro tiene una sección de Dinero de campaña con los totales de la FEC por ciclo, las donaciones por tamaño, los principales empleadores de los donantes, los PAC y el gasto externo.")}</p>
-          <p><Link to="/">{t("Look up your address", "Busque su dirección")}</Link> · <Link to="/members">{t("All members of Congress", "Todos los miembros del Congreso")}</Link></p>
+          <p><Link to="/">{t(...LINK.home)}</Link> · <Link to="/members">{t("All members of Congress", "Todos los miembros del Congreso")}</Link></p>
         </Example>
       </Live>
       <Deeper>
@@ -409,6 +410,8 @@ function Elections() {
           ": elige quién estará en la boleta de la elección general. Algunos estados solo dejan votar en la primaria de un partido a sus miembros inscritos; otros la abren a todos. California usa una primaria de \"los dos primeros\", en la que avanzan los dos candidatos con más votos, sea cual sea su partido.")}{" "}
           (<Src href="https://www.eac.gov/voters/primary-election-types">EAC</Src>)</li>
         <li><strong>{t("General election", "Elección general")}</strong>{t(": for federal offices, the Tuesday after the first Monday in November in even-numbered years. All House seats and about a third of Senate seats are on the ballot each time.", ": para cargos federales, el martes después del primer lunes de noviembre en años pares. Todos los escaños de la Cámara y cerca de un tercio de los del Senado están en la boleta cada vez.")}</li>
+        <li><strong>{t("President", "Presidente")}</strong>{t(": chosen every four years by 538 electors, as many per state as its members of Congress, plus 3 for DC; 270 wins. ", ": se elige cada cuatro años por 538 electores, tantos por estado como sus miembros del Congreso, más 3 por DC; 270 ganan. ")}
+          (<Link to="/electoral-college">{t("The Electoral College, state by state", "El Colegio Electoral, estado por estado")}</Link>)</li>
         <li><strong>{t("District lines", "Los distritos")}</strong>{t(": after each census, House seats are divided among the states by population, and states redraw district lines. In some states the legislature draws them; in others, a commission. Some states redrew lines again mid-decade.",
           ": después de cada censo, los escaños de la Cámara se reparten entre los estados según la población, y los estados vuelven a trazar los distritos. En algunos estados los traza la legislatura; en otros, una comisión. Algunos estados volvieron a trazarlos a mitad de década.")}{" "}
           (<Src href="https://www.census.gov/programs-surveys/decennial-census/about/rdo.html">{t("Census Bureau", "Oficina del Censo")}</Src>)</li>
@@ -420,11 +423,12 @@ function Elections() {
         </Example>
         <Example title={t("Is your district changing?", "¿Cambia su distrito?")}>
           <p>{t("Look up your address: if your House district changes when the next Congress begins, the results show your current and new district side by side.", "Busque su dirección: si su distrito de la Cámara cambia cuando empiece el próximo Congreso, los resultados muestran su distrito actual y el nuevo lado a lado.")}</p>
-          <p><Link to="/">{t("Look up your address", "Busque su dirección")}</Link> · <Link to="/map">{t("District map", "Mapa de distritos")}</Link></p>
+          <p><Link to="/">{t(...LINK.home)}</Link> · <Link to="/map">{t("District map", "Mapa de distritos")}</Link></p>
         </Example>
       </Live>
       <Deeper>
         <li><Link to="/first-time-voter">{t("First time voting? Three steps", "¿Va a votar por primera vez? Tres pasos")}</Link></li>
+        <li><Link to="/electoral-college">{t("The Electoral College: maps and people per electoral vote", "El Colegio Electoral: mapas y personas por voto electoral")}</Link></li>
         <li><Src href={t("https://vote.gov/", "https://vote.gov/es/")}>{t("Register to vote (vote.gov)", "Inscribirse para votar (vote.gov)")}</Src></li>
         <li><Src href="https://usa.gov/midterm-state-and-local-elections">{t("Congressional, state and local elections (USA.gov)", "Elecciones al Congreso, estatales y locales (USA.gov)")}</Src></li>
         <li><Link to="/methods#new-lines">{t("How this site finds your new district", "Cómo este sitio encuentra su nuevo distrito")}</Link></li>

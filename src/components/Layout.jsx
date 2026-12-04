@@ -8,6 +8,8 @@ import SearchSuggest from "./SearchSuggest.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { useAccount } from "../lib/auth.js";
 import { LEARN_TOPICS } from "../lib/learnTopics.js";
+import { savedDistricts } from "../lib/savedDistricts.js";
+import { LINK } from "../lib/linkText.js";
 
 // Site header on every page: name, main sections, and a search box for members and bills.
 const TITLES = {
@@ -18,8 +20,13 @@ const TITLES = {
   "/quiz": ["Quiz", "Cuestionario"], "/topics": ["Topics", "Temas"], "/topic": ["Topic", "Tema"],
   "/issues": ["Issues you care about", "Los temas que le importan"],
   "/elections": ["2028 candidates", "Candidatos de 2028"], "/on-the-ballot": ["On the ballot", "En la boleta"], "/my-ballot": ["Your 2028 ballot", "Su boleta de 2028"], "/corrections": ["Corrections", "Correcciones"],
+<<<<<<< HEAD
   "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/approval": ["Approval polls", "Encuestas de aprobación"], "/story": ["Look up a news story", "Buscar una noticia"],
   "/hearing": ["Hearing", "Audiencia"], "/map": ["Map", "Mapa"],
+=======
+  "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/story": ["Look up a news story", "Buscar una noticia"],
+  "/hearing": ["Hearing", "Audiencia"], "/map": ["Map", "Mapa"], "/electoral-college": ["The Electoral College", "El Colegio Electoral"],
+>>>>>>> origin/main
   "/government": ["Three branches of government", "Los tres poderes del gobierno"], "/constitution": ["The Constitution", "La Constitución"], "/who-does-what": ["Who does what", "Quién hace qué"], "/learn": ["Learn", "Aprender"],
   "/budget": ["Federal budget", "Presupuesto federal"], "/money": ["Campaign money", "Dinero de campaña"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
   "/officials": ["Elected officials", "Funcionarios electos"], "/local": ["Local officials", "Funcionarios locales"],
@@ -44,7 +51,7 @@ const MENU_GROUPS = [
     ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] },
   { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], links: [
     ["/learn", "How government works: start here", "Cómo funciona el gobierno: empiece aquí"],
-    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"],
+    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"],
     ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
     ["/story", "Look up a news story", "Buscar una noticia"]] },
   { id: "about", title: ["About this site", "Sobre este sitio"], links: [
@@ -53,12 +60,81 @@ const MENU_GROUPS = [
 ];
 
 // Site pages the search box can suggest by title: the menu's links, the three at its top, and the Learn explainers.
-const SITE_PAGES = [
+export const SITE_PAGES = [
   { to: "/", title: ["Find your officials", "Sus funcionarios"] }, { to: "/your-week", title: ["Your week", "Su semana"] },
   { to: "/week", title: ["This week in Congress", "Esta semana en el Congreso"] },
   ...MENU_GROUPS.flatMap((g) => g.links.map(([to, en, es]) => ({ to, title: [en, es] }))),
   ...LEARN_TOPICS.map((x) => ({ to: `/learn/${x.slug}`, title: x.title })),
 ];
+
+// The wide-screen menu: the same groups as the phone menu, one button each, opening a panel of links.
+// Click, Enter or Space opens; arrows move between links; Escape closes and returns focus to the button.
+function groupHoldsPath(g, pathname) {
+  return [...g.links.map(([to]) => to), ...(g.also ?? [])].some((to) => pathname.startsWith(to));
+}
+function TopNav({ pathname, search }) {
+  const { t } = useLang();
+  const [open, setOpen] = useState(null);
+  const root = useRef(null);
+  const buttons = useRef({});
+  useEffect(() => setOpen(null), [pathname, search]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const outside = (e) => { if (!root.current?.contains(e.target)) setOpen(null); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  const focusLink = (id, which) => {
+    const links = [...(root.current?.querySelectorAll(`#topnav-${id} a`) ?? [])];
+    const i = which === "last" ? links.length - 1 : which;
+    links[Math.max(0, Math.min(links.length - 1, i))]?.focus();
+  };
+  function onButtonKey(e, g) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(g.id);
+      setTimeout(() => focusLink(g.id, 0), 0);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setOpen(g.id);
+      setTimeout(() => focusLink(g.id, "last"), 0);
+    } else if (e.key === "Escape" && open) setOpen(null);
+  }
+  function onPanelKey(e, g) {
+    const links = [...e.currentTarget.querySelectorAll("a")];
+    const i = links.indexOf(document.activeElement);
+    const go = (n) => { e.preventDefault(); links[(n + links.length) % links.length]?.focus(); };
+    if (e.key === "ArrowDown") go(i + 1);
+    else if (e.key === "ArrowUp") go(i - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(links.length - 1);
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(null); buttons.current[g.id]?.focus(); }
+    else if (e.key === "Tab") setOpen(null);
+  }
+  return (
+    <nav className="top-nav" aria-label={t("Main", "Principal")} ref={root}>
+      <NavLink to="/" end>{t("Find your officials", "Sus funcionarios")}</NavLink>
+      <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
+      <NavLink to="/week">{t("This week in Congress", "Esta semana en el Congreso")}</NavLink>
+      {MENU_GROUPS.map((g) => {
+        const isOpen = open === g.id;
+        return (
+          <div key={g.id} className="top-group">
+            <button type="button" ref={(el) => { buttons.current[g.id] = el; }} className={`top-button${groupHoldsPath(g, pathname) ? " current" : ""}`}
+              aria-expanded={isOpen} aria-controls={`topnav-${g.id}`} onClick={() => setOpen(isOpen ? null : g.id)} onKeyDown={(e) => onButtonKey(e, g)}>
+              {t(...g.title)}
+            </button>
+            {isOpen && (
+              <div id={`topnav-${g.id}`} className="top-panel" onKeyDown={(e) => onPanelKey(e, g)}>
+                {g.links.map(([to, en, es]) => <NavLink key={to} to={to}>{t(en, es)}</NavLink>)}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -125,6 +201,7 @@ export default function Layout() {
             </svg>
           </button>
           <Link to="/" className="brand">Civic Atlas</Link>
+          <TopNav pathname={location.pathname} search={location.search} />
           {location.pathname !== "/search" && (
             <form onSubmit={submit} role="search" className="site-search header-search">
               <SearchSuggest id="hs" value={q} onValueChange={setQ} pages={SITE_PAGES}
@@ -135,6 +212,8 @@ export default function Layout() {
           <div id="site-menu" className={`site-menu${menuOpen ? " open" : ""}`} ref={menuRef}>
           <nav aria-label={t("Main", "Principal")}>
             <NavLink to="/" end>{t("Find your officials", "Sus funcionarios")}</NavLink>
+            {/* For a visitor who has already looked up an address on this device: their officials, one tap away. */}
+            {savedDistricts() && <NavLink to={`/officials?${savedDistricts()}`}>{t(...LINK.officials)}</NavLink>}
             <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
             <NavLink to="/week">{t("This week in Congress", "Esta semana en el Congreso")}</NavLink>
             {MENU_GROUPS.map((g) => (

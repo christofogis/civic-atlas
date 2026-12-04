@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import BillLink from "./BillLink.jsx";
 import { db } from "../lib/db.js";
-import { billLabel, date, easternDay } from "../lib/format.js";
+import { date, easternDay } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { voteKind } from "../lib/voteKind.js";
 import { VoteMeaning } from "./Explain.jsx";
@@ -22,7 +22,7 @@ const MONTH = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(tr("en-US
 
 async function loadWindow(id, from, to) {
   const [votes, bills, laws, trades] = await Promise.all([
-    db.from("member_votes").select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
+    db.from("member_votes").select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_congress,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
       .eq("bioguide_id", id).gte("voted_at", from).lt("voted_at", back(to, -1)).order("voted_at", { ascending: false }).limit(1000),
     db.from("bills").select("congress,bill_type,number,title,short_title,introduced_date")
       .eq("sponsor_bioguide_id", id).gte("introduced_date", from).lte("introduced_date", to).order("introduced_date", { ascending: false }).limit(500),
@@ -59,6 +59,7 @@ function Entry({ e }) {
         <span>
           <VoteMeaning v={v} showFallback />
           <strong lang="en">{v.position}</strong>{" "}{tr("on", "en")} {k.label.toLowerCase()}{what && <>: <span lang="en" className="clamp2-inline">{what}</span></>}
+          {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
           <span className="fine"> · <VoteResult v={v} /> · <a href={voteUrl(v.source_url)} rel="noopener">{tr("Roll call", "Votación")}</a></span>
         </span>
       </>
@@ -71,7 +72,7 @@ function Entry({ e }) {
         <span className="tl-kind">{e.type === "law" ? tr("Law", "Ley") : tr("Bill", "Proyecto")}</span>
         <span>
           {e.type === "law" ? tr("Their bill became law: ", "Su proyecto se convirtió en ley: ") : tr("Introduced ", "Presentó ")}
-          <Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{billLabel(b)}</Link>{" "}
+          <BillLink b={b} />{" "}
           <span lang="en" className="clamp2-inline">{b.short_title ?? b.title}</span>
           {e.type === "law" && b.law_number && <span className="fine"> · {tr("Public Law", "Ley Pública")} {b.law_number}</span>}
         </span>

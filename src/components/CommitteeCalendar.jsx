@@ -7,6 +7,7 @@ import { meetingHeading } from "../../lib/meetings.js";
 import { itemsLabel } from "../lib/meetingLabels.js";
 import ComingUp from "./ComingUp.jsx";
 import { MineCommittee } from "./Mine.jsx";
+import { parentCommitteePath } from "../lib/paths.js";
 
 // Committee hearings and markups as a calendar: a week with time slots (like a work calendar), a
 // month with each day's meetings, or the list. All times are Eastern, as Congress publishes them.
@@ -62,6 +63,8 @@ function useCommitteeNames() {
 }
 
 const committeeOf = (m, names) => names[m.committee_ids?.[0]?.slice(0, 4)] ?? "";
+// The committee's name as a link to its page (the week grid's blocks are links themselves, so they keep plain text).
+const committeeLink = (m, names) => (committeeOf(m, names) && m.committee_ids?.[0] ? <Link to={parentCommitteePath(m.committee_ids[0])}>{committeeOf(m, names)}</Link> : committeeOf(m, names));
 const isMine = (m, mine) => (m.committee_ids ?? []).some((c) => mine.has(c) || mine.has(c.slice(0, 4)));
 const heading = (m) => meetingHeading(m.title, m.meeting_type, itemsLabel).heading;
 
@@ -107,7 +110,7 @@ function WeekGrid({ start, mine, onGoTo }) {
   };
   return (
     <>
-      <p className="fine cal-key"><span className="cal-swatch house" /> {tr("House", "Cámara")} <span className="cal-swatch senate" /> {tr("Senate", "Senado")}{mine.size > 0 && <> <span className="cal-swatch mine" /> {tr("your representatives' committees", "comités de sus representantes")}</>}</p>
+      <p className="fine cal-key"><span className="cal-key-item"><span className="cal-swatch house" />{tr("House", "Cámara")}</span> <span className="cal-key-item"><span className="cal-swatch senate" />{tr("Senate", "Senado")}</span>{mine.size > 0 && <> <span className="cal-key-item"><span className="cal-swatch mine" />{tr("your representatives' committees", "comités de sus representantes")}</span></>}</p>
       {rows.length === 0 && (
         <p className="cal-empty">
           {tr(`No committee meetings on record for ${dateRange(start, end, { year: false })}.`,
@@ -155,8 +158,8 @@ function WeekGrid({ start, mine, onGoTo }) {
                   {isMine(m, mine) && <MineCommittee />}
                   <span className="event-time">{m.min ? timeLabel(m.min) : ""}</span>
                   <span className="event-body">
-                    <span className="event-meta">{committeeOf(m, names)}<span className="fine"> · {m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</span></span>
-                    <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 1 }}>{heading(m)}</Link>
+                    <span className="event-meta">{committeeLink(m, names)}<span className="fine"> · {m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</span></span>
+                    <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 2 }}>{heading(m)}</Link>
                   </span>
                 </li>
               ))}
@@ -209,8 +212,8 @@ function MonthGrid({ month, mine }) {
                 {isMine(m, mine) && <MineCommittee />}
                 <span className="event-time">{m.min ? timeLabel(m.min) : ""}</span>
                 <span className="event-body">
-                  <span className="event-meta">{committeeOf(m, names)}<span className="fine"> · {m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}{m.meeting_type && ` · ${m.meeting_type}`}{m.status && !/^scheduled$/i.test(m.status) && ` · ${m.status}`}</span></span>
-                  <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 1 }}>{heading(m)}</Link>
+                  <span className="event-meta">{committeeLink(m, names)}<span className="fine"> · {m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}{m.meeting_type && ` · ${m.meeting_type}`}{m.status && !/^scheduled$/i.test(m.status) && ` · ${m.status}`}</span></span>
+                  <Link to={`/hearing/${m.event_id}`} className="clamp" style={{ WebkitLineClamp: 2 }}>{heading(m)}</Link>
                 </span>
               </li>
             ))}

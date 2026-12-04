@@ -1,7 +1,8 @@
 name: Floor debates
 
 # "What each side said on the floor": opening statements from the Congressional Record (GovInfo,
-# no key) for each recorded passage vote, then short AI summaries of them through Anthropic's Batch
+# no key) for each recorded passage vote, an index of every member's speaking turns for "Their words
+# and their votes" (no AI), then short AI summaries of the opening statements through Anthropic's Batch
 # API, checked before publishing. Daily after the votes job (4:47am/pm PT) and the Record's
 # overnight publication; each run reads only the Record issues that new votes need.
 on:
@@ -34,6 +35,10 @@ on:
         description: "With a dry run: send the dry run's statements for summaries and print them (writes nothing to the database)"
         type: boolean
         default: false
+      show_members:
+        description: "With a dry run: print these members' indexed speaking turns (bioguide IDs, comma-separated)"
+        type: string
+        default: ""
       wait:
         description: "Minutes to wait for the summary batch before leaving it for the next run"
         type: string
@@ -68,8 +73,10 @@ jobs:
           LIMIT: ${{ inputs.limit }}
           REDO: ${{ inputs.redo && '--redo' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          SHOW: ${{ inputs.show_members }}
         run: |
           ARGS=()
+          if [[ "$SHOW" =~ ^[A-Z0-9,]+$ ]]; then ARGS+=(--show-members "$SHOW"); fi
           if [ -n "$BILLS" ]; then ARGS+=(--bills "$BILLS"); fi
           if [[ "$LIMIT" =~ ^[0-9]+$ ]]; then ARGS+=(--limit "$LIMIT"); fi
           if [ -n "$DRY_RUN" ]; then ARGS+=(--out /tmp/floor-dry.json); fi

@@ -6,12 +6,17 @@ import { db } from "../lib/db.js";
 import MeetingList from "../components/MeetingList.jsx";
 import Follow from "../components/Follow.jsx";
 import { congressOn, congressYears } from "../../lib/congress.js";
-import { billLabel, ordinal, partyTag, date } from "../lib/format.js";
+import { ordinal, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
-import { PartyTag } from "../components/PartyTag.jsx";
 import Clamp from "../components/Clamp.jsx";
-import { Empty } from "../components/SectionCard.jsx";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import LinkedText from "../components/LinkedText.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import BillLink from "../components/BillLink.jsx";
+import { LINK } from "../lib/linkText.js";
+import { useHearingIds } from "../lib/useHearingIds.js";
+import { committeePath, hearingPath, memberPath } from "../lib/paths.js";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -32,6 +37,8 @@ export default function Committee() {
   const [bills, setBills] = useState({ status: "loading", rows: [] });
   const [shown, setShown] = useState(PAGE);
   const { open, toggle } = useFolds(["upcoming", "meetings", "members", "bills", "subcommittees"], info.status === "done", id);
+  const hearingIds = useHearingIds(info.events ?? []);
+  const [floor, setFloor] = useState(null);
   const set = (k, v) => { const n = new URLSearchParams(params); n.set(k, v); setParams(n, { replace: true }); setShown(PAGE); };
 
   useEffect(() => {
@@ -42,7 +49,7 @@ export default function Committee() {
         db.from("committees").select("committee_id,name").eq("parent_id", id).order("name"),
         db.from("committee_memberships").select("bioguide_id,side,rank,title,congress").eq("committee_id", id)
           .order("congress", { ascending: false }).order("side").order("rank"),
-        db.from("upcoming_events").select("event_id,kind,event_date,event_time,committee_id,committee_name,title,status,source_url")
+        db.from("upcoming_events").select("event_id,chamber,kind,event_date,event_time,committee_id,committee_name,title,status,source_url")
           .like("committee_id", `${id}%`).gte("event_date", new Date().toISOString().slice(0, 10)).order("event_date").limit(50),
       ]);
       if (c.error || !c.data) { setInfo({ status: c.error ? "error" : "missing" }); return; }
@@ -71,6 +78,17 @@ export default function Committee() {
       .then(({ data, error, count }) => setBills(error ? { status: "error", rows: [] } : { status: "done", rows: data, count }));
   }, [id, congress, sort]);
 
+  // Bills referred here that passed a chamber (a floor action), most recent first; shown at the end of the page.
+  useEffect(() => {
+    if (!/^[A-Z]{4}\d{0,2}$/.test(id ?? "")) return;
+    setFloor(null);
+    db.from("bills").select("congress,bill_type,number,title,short_title,passed_house_date,passed_senate_date,latest_action_date,bill_committees!inner(committee_id)")
+      .eq("bill_committees.committee_id", id).eq("congress", congress)
+      .or("passed_house_date.not.is.null,passed_senate_date.not.is.null")
+      .order("latest_action_date", { ascending: false, nullsFirst: false }).limit(8)
+      .then(({ data, error }) => setFloor(error ? [] : data ?? []), () => setFloor([]));
+  }, [id, congress]);
+
   if (info.status === "missing") return <main className="page"><h1>{tr("Committee not found", "Comité no encontrado")}</h1><p><Link to="/committees">{tr("All committees", "Todos los comités")}</Link></p></main>;
   if (info.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this committee right now.", "No se pudo cargar este comité en este momento.")}</p></main>;
   if (info.status === "loading") return <main className="page"><p>{tr("Loading…", "Cargando…")}</p></main>;
@@ -98,7 +116,7 @@ export default function Committee() {
             {events.map((e) => (
               <li key={e.event_id}>
                 <strong>{date(e.event_date)}</strong>{e.event_time && <> {e.event_time} {tr("ET", "(hora del Este)")}</>} · {e.kind === "markup" ? tr("Markup", "Sesión de enmiendas") : e.kind === "hearing" ? tr("Hearing", "Audiencia") : tr("Meeting", "Reunión")}
-                {e.committee_id !== c.committee_id && <> · {e.committee_name}</>}: <a href={e.source_url}>{e.title}</a>
+                {e.committee_id !== c.committee_id && <> · <Link to={committeePath(e.committee_id)}>{e.committee_name}</Link></>}: {hearingIds.get(e.event_id) ? <><Link to={hearingPath(hearingIds.get(e.event_id))}>{e.title}</Link> <a className="fine" href={e.source_url}>{tr("Official notice", "Aviso oficial")}</a></> : <a href={e.source_url}>{e.title}</a>}
                 {e.status && e.status !== "Scheduled" && <strong> ({e.status})</strong>}
               </li>
             ))}
@@ -119,7 +137,7 @@ export default function Committee() {
       {subs.length > 0 && (
         <Fold id="subcommittees" title={tr("Subcommittees", "Subcomités")} open={open.has("subcommittees")} onToggle={toggle}
           summary={tr(`${subs.length} subcommittee${subs.length === 1 ? "" : "s"}`, `${subs.length} subcomité${subs.length === 1 ? "" : "s"}`)}>
-          <ul className="plain columns">{subs.map((s) => <li key={s.committee_id}><Link to={`/committee/${s.committee_id}`}>{s.name}</Link></li>)}</ul>
+          <ul className="plain columns">{subs.map((s) => <li key={s.committee_id}><Link to={committeePath(s.committee_id)}>{s.name}</Link></li>)}</ul>
         </Fold>
       )}
 
@@ -133,8 +151,7 @@ export default function Committee() {
             <ul className="plain columns">
               {list.map((r) => (
                 <li key={r.bioguide_id}>
-                  <Link to={`/member/${r.bioguide_id}`}>{r.person?.name ?? r.bioguide_id}</Link>
-                  {r.person && <> <PartyTag p={r.person} /></>}{r.title && <span className="fine"> · {r.title}</span>}
+                  {r.person ? <MemberLink p={r.person} withTag /> : <Link to={memberPath(r.bioguide_id)}>{r.bioguide_id}</Link>}{r.title && <span className="fine"> · {r.title}</span>}
                 </li>
               ))}
             </ul>
@@ -167,10 +184,10 @@ export default function Committee() {
             <tbody>
               {bills.rows.slice(0, shown).map((b) => (
                 <tr key={`${b.bill_type}-${b.number}`}>
-                  <td><Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}`}>{billLabel(b)}</Link> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
-                    {b.sponsor_name && <div className="fine">{tr("Sponsor", "Patrocinador")}: <Link to={`/member/${b.sponsor_bioguide_id}`}>{b.sponsor_name}</Link></div>}</td>
+                  <td><BillLink b={b} /> <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                    {b.sponsor_name && <div className="fine">{tr("Sponsor", "Patrocinador")}: <MemberLink p={{ bioguide_id: b.sponsor_bioguide_id, name: b.sponsor_name }} /></div>}</td>
                   <td className="fine">{date(b.first_activity_date)}</td>
-                  <td><span className="fine">{date(b.latest_action_date)}</span><div>{b.latest_action_text}</div></td>
+                  <td><span className="fine">{date(b.latest_action_date)}</span><div><LinkedText text={b.latest_action_text} congress={b.congress} /></div></td>
                   {sort === "lobbying" && <td>{b.lobbying_clients.toLocaleString()}</td>}
                 </tr>
               ))}
@@ -179,10 +196,22 @@ export default function Committee() {
         )}
         {bills.rows.length > shown && <p><button className="link" onClick={() => setShown(shown + PAGE)}>{tr("Show more", "Mostrar más")}</button></p>}
         {bills.count > bills.rows.length && <p className="fine">{tr("Showing the first 1,000.", "Se muestran los primeros 1,000.")}</p>}
-        {sort === "lobbying" && <p className="fine">{tr("Lobbying counts are organizations whose LD-2 reports, retrieved from LDA.gov, name the bill. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "Los conteos de cabildeo son organizaciones cuyos informes LD-2, obtenidos de LDA.gov, mencionan el proyecto. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr("About this data", "Sobre estos datos")}</Link>.</p>}
+        {sort === "lobbying" && <p className="fine">{tr("Lobbying counts are organizations whose LD-2 reports, retrieved from LDA.gov, name the bill. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "Los conteos de cabildeo son organizaciones cuyos informes LD-2, obtenidos de LDA.gov, mencionan el proyecto. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")} <Link to="/methods#lobbying">{tr(...LINK.aboutData)}</Link>.</p>}
       </section>
       </Fold>
       </div>
+      {floor?.length > 0 && (
+        <SectionCard className="related" title={tr("Related", "Relacionado")}>
+          <h3 className="small">{tr(`Referred here and passed a chamber, ${ordinal(congress)} Congress`, `Remitidos aquí y aprobados por una cámara, ${ordinal(congress)} Congreso`)}</h3>
+          <ul className="plain">
+            {floor.map((b) => (
+              <li key={`${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{b.short_title ?? b.title}</Clamp>
+                <span className="fine"> · {[b.passed_house_date && tr(`passed House ${date(b.passed_house_date)}`, `aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`passed Senate ${date(b.passed_senate_date)}`, `aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join("; ")}</span></li>
+            ))}
+          </ul>
+          <p className="fine"><Link to="/week#committees">{tr(...LINK.committeeCalendar)}</Link></p>
+        </SectionCard>
+      )}
       <NotesList />
     </main>
   );

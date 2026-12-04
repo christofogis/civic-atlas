@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import DownloadCsv from "../components/DownloadCsv.jsx";
 import { KindLabel, VoteMeaning } from "../components/Explain.jsx";
-import { billLabel, ordinal, partyTag, date, easternDay } from "../lib/format.js";
+import { ordinal, date, easternDay } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyTag } from "../components/PartyTag.jsx";
 import VoteResult from "../components/VoteResult.jsx";
@@ -11,6 +11,9 @@ import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import MemberLink from "../components/MemberLink.jsx";
+import BillLink from "../components/BillLink.jsx";
+import VoteList from "../components/VoteList.jsx";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const pct = (n, d) => (d ? `${Math.round((1000 * n) / d) / 10}%` : "—");
@@ -27,7 +30,7 @@ function Picker({ label, value, members, onPick }) {
       <label>{label}{" "}
         <input type="search" value={text} placeholder={chosen ? chosen.name : tr("Type a name", "Escriba un nombre")} onChange={(e) => setText(e.target.value)} />
       </label>
-      {chosen && !text && <div className="fine">{chosen.name} <PartyTag p={chosen} />, {chosen.chamber === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara")}</div>}
+      {chosen && !text && <div className="fine"><MemberLink p={chosen} withTag />, {chosen.chamber === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara")}</div>}
       {matches.length > 0 && (
         <ul className="plain">
           {matches.map((m) => (
@@ -86,7 +89,7 @@ export default function Compare() {
           ? <p className="notice">{tr("These two members haven't voted on any of the same roll calls since 2023. Members can only be compared within the same chamber.", "Estos dos miembros no han votado en las mismas votaciones desde 2023. Solo se pueden comparar miembros de la misma cámara.")}</p>
           : (
             <>
-              <SectionCard title={<>{ma?.name} {tr("and", "y")} {mb?.name}</>}>
+              <SectionCard title={<>{ma ? <MemberLink p={ma} /> : a} {tr("and", "y")} {mb ? <MemberLink p={mb} /> : b}</>}>
                 <table>
                   <thead><tr><th>{tr("Congress", "Congreso")}</th><th>{tr("Both voted Yea or Nay", "Ambos votaron sí o no")}</th><th>{tr("Same vote", "Mismo voto")}</th><th>{tr("Different vote", "Voto distinto")}</th></tr></thead>
                   <tbody>
@@ -108,30 +111,9 @@ export default function Compare() {
               <SectionCard title={tr("Votes where they differed", "Votaciones en que votaron distinto")}>
                 {result.differed.length === 0 ? <Empty>{tr("No votes where they differed.", "No hay votaciones en que votaran distinto.")}</Empty> : (
                   <>
-                    <table className="vote-table">
-                      <thead><tr><th>{tr("Date", "Fecha")}</th><th>{tr("Question", "Asunto")}</th><th>{short(ma)}</th><th>{short(mb)}</th></tr></thead>
-                      <tbody>
-                        {result.differed.slice(0, shown).map((v) => {
-                          return (
-                            <tr key={v.vote_id}>
-                              <td className="vt-date">{date(v.voted_at)}</td>
-                              <td className="vt-q">
-                                <VoteMeaning v={v} />
-                                <KindLabel v={v} />
-                                <a href={voteUrl(v.source_url)} lang="en">{v.question}</a>
-                                <div className="fine">
-                                  {v.bill_type ? <Link to={`/bill/${v.bill_congress}/${v.bill_type}/${v.bill_number}`}>{billLabel({ bill_type: v.bill_type, number: v.bill_number })}</Link> : v.description}
-                                  {" · "}<VoteResult v={v} />
-                                </div>
-                                <PlainLead map={plain} bill={voteBill(v)} />
-                              </td>
-                              <td data-label={`${short(ma)}:`}>{v.a_position}</td>
-                              <td data-label={`${short(mb)}:`}>{v.b_position}</td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+                    <VoteList votes={result.differed.slice(0, shown)} position={(v) => <>{short(ma)} {v.a_position} · {short(mb)} {v.b_position}</>} positionLabel={tr("Votes", "Votos")}
+                      extra={(v) => (v.bill_type ? <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /> : v.description)}
+                      detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
                     <DownloadCsv rows={result.differed} filename={`votes-differed-${a}-${b}`} columns={[
                       ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],
                       ["Bill", (v) => (v.bill_type ? `${v.bill_type.toUpperCase()} ${v.bill_number}` : "")], ["Result", (v) => v.result],

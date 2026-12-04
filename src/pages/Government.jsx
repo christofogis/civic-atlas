@@ -6,6 +6,9 @@ import { date, partyName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import { Capitol, WhiteHouse, SupremeCourt } from "../components/BranchDrawing.jsx";
+import { casePath, justicePath, splitLabel } from "../lib/court.js";
+
+const rosterKey = (j) => j.name.replace(/,?\s+Jr\.?$/, "").trim().split(/\s+/).pop().toLowerCase().replace(/[’']/g, "");
 import LearnLink from "../components/LearnLink.jsx";
 import { PollBlock } from "../components/Polls.jsx";
 
@@ -31,6 +34,7 @@ export default function Government() {
   const [orders, setOrders] = useState([]);
   const [orderCount, setOrderCount] = useState(null);
   const [court, setCourt] = useState(null);
+  const [rulings, setRulings] = useState([]);
 
   useEffect(() => {
     document.title = tr("Three branches of government · Civic Atlas", "Los tres poderes del gobierno · Civic Atlas");
@@ -40,6 +44,8 @@ export default function Government() {
     db.from("executive_orders").select("document_number,eo_number,title,signing_date,president,citation,html_url").order("signing_date", { ascending: false }).order("eo_number", { ascending: false }).limit(5)
       .then(({ data }) => setOrders(data ?? []));
     fetch("/data/justices.json").then((r) => r.json()).then(setCourt).catch(() => {});
+    db.from("court_cases").select("term,docket,case_name,decided,vote_majority,vote_dissent,vote_partial").order("decided", { ascending: false }).order("list_number", { ascending: false }).limit(5)
+      .then(({ data }) => setRulings(data ?? []));
   }, []);
 
   const president = exec.find((e) => e.type === "prez");
@@ -90,7 +96,7 @@ export default function Government() {
         <section className="branch" aria-labelledby="b-exec">
           <WhiteHouse />
           <h2 id="b-exec">{tr("Executive branch", "Poder ejecutivo")}</h2>
-          <p className="fine">{tr("The President · ", "El Presidente · ")}<Link to="/constitution#art2-s1">{tr("Article II of the Constitution", "Artículo II de la Constitución")}</Link></p>
+          <p className="fine">{tr("The President · ", "El Presidente · ")}<Link to="/constitution#art2-s1">{tr("Article II of the Constitution", "Artículo II de la Constitución")}</Link>{" · "}<Link to="/electoral-college">{tr("How the President is elected: the Electoral College", "Cómo se elige al Presidente: el Colegio Electoral")}</Link></p>
           <p>{tr("Carries out and enforces federal laws, commands the armed forces, conducts foreign policy and runs federal departments and agencies. The Vice President presides over the Senate and breaks tie votes there.",
             "Ejecuta y hace cumplir las leyes federales, dirige las fuerzas armadas, conduce la política exterior y administra los departamentos y agencias federales. El Vicepresidente preside el Senado y desempata sus votaciones.")}</p>
           <h3 className="small">{tr("Who serves now", "Quiénes sirven ahora")}</h3>
@@ -127,11 +133,20 @@ export default function Government() {
           <ul className="plain">
             {(court?.justices ?? []).map((j) => (
               <li key={j.name}>
-                <strong>{j.name}</strong>{j.title === "chief" && <>, {tr("Chief Justice", "Presidente de la Corte")}</>}
-                <span className="fine"> · {tr(`since ${date(j.seated)}, nominated by ${j.nominated_by}`, `desde el ${date(j.seated)}, nominado(a) por ${j.nominated_by}`)}</span>
+                <Link to={justicePath(rosterKey(j))}><strong>{j.name}</strong></Link>{j.title === "chief" && <>, {tr("Chief Justice", "Presidente de la Corte")}</>}
+                <span className="fine"> · {tr(`since ${date(j.seated)}, nominated by ${j.nominated_by}`, `desde el ${date(j.seated)}, ${/^la /.test(j.es_noun ?? "") ? "nominada" : "nominado"} por ${j.nominated_by}`)}</span>
               </li>
             ))}
           </ul>
+          <h3 className="small">{tr("Recent rulings", "Fallos recientes")}</h3>
+          <ul className="plain items">
+            {rulings.map((c) => (
+              <li key={`${c.term}|${c.docket}`}>
+                <Link to={casePath(c)} lang="en">{c.case_name}</Link> <span className="fine">{tr("decided", "decidido el")} {date(c.decided)}{splitLabel(c) ? ` · ${splitLabel(c)}` : ""}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="fine"><Link to="/court">{tr("All Supreme Court rulings since October 2023, with summaries and each justice's record", "Todos los fallos de la Corte Suprema desde octubre de 2023, con resúmenes y el historial de cada magistrado")}</Link></p>
           <h3 className="small">{tr("Checks on the other branches", "Límites a los otros poderes")}</h3>
           <ul className="plain">
             <li>{tr("Can rule that a law or an executive action violates the Constitution.", "Puede decidir que una ley o una acción del ejecutivo viola la Constitución.")}</li>

@@ -9,7 +9,8 @@ import { PartyName } from "./PartyTag.jsx";
 import Seat from "./Seat.jsx";
 import OfficeLine from "./OfficeLine.jsx";
 
-export const statePersonPath = (id) => `/state/person/${id.replace(/^ocd-person\//, "")}`;
+export { statePersonPath } from "../lib/paths.js";
+import { statePersonPath } from "../lib/paths.js";
 
 // One state official in the lookup results. Same layout as federal cards, for every party.
 export default function StateOfficialCard({ official, state }) {

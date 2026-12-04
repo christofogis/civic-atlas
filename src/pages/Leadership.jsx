@@ -13,7 +13,12 @@ import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerE
 import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+<<<<<<< HEAD
 import { PollLine } from "../components/Polls.jsx";
+=======
+import MemberLink from "../components/MemberLink.jsx";
+import { memberPath, committeePath } from "../lib/paths.js";
+>>>>>>> origin/main
 
 const CURRENT = congressOn();
 const photo = (id) => `https://unitedstates.github.io/images/congress/225x275/${id}.jpg`;
@@ -130,9 +135,7 @@ export default function Leadership() {
   );
 }
 
-function PersonLink({ id, person }) {
-  return <><Link to={`/member/${id}`}>{person?.name ?? id}</Link>{person && <> <PartyTag p={person} /></>}</>;
-}
+const PersonLink = ({ id, person }) => (person ? <MemberLink p={person} withTag /> : <Link to={memberPath(id)}>{id}</Link>);
 
 function LeaderCard({ role, person }) {
   return (
@@ -209,16 +212,16 @@ function CommitteeLeaders({ committees, posts, people }) {
     return (
       <section key={chamber} className="section">
         <h3>{label()}</h3>
-        <table>
+        <table className="committee-leaders">
           <thead><tr><th>{tr("Committee", "Comité")}</th><th>{tr("Chair", "Presidencia")}</th><th>{tr("Ranking member", "Miembro de mayor rango de la minoría")}</th></tr></thead>
           <tbody>
             {rows.map((c) => {
               const list = byCommittee.get(c.committee_id);
               return (
                 <tr key={c.committee_id}>
-                  <td><Link to={`/committee/${c.committee_id}`}>{c.name}</Link></td>
-                  <td>{cell(who(list, isChair))}</td>
-                  <td>{cell(who(list, isRanking))}</td>
+                  <td><Link to={committeePath(c.committee_id)}>{c.name}</Link></td>
+                  <td data-label={tr("Chair", "Presidencia")}>{cell(who(list, isChair))}</td>
+                  <td data-label={tr("Ranking member", "Miembro de mayor rango de la minoría")}>{cell(who(list, isRanking))}</td>
                 </tr>
               );
             })}

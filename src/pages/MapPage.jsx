@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { feature } from "topojson-client";
 import { db } from "../lib/db.js";
 import { stateName, ordinal } from "../lib/format.js";
+import { comparePath, electionsPath, membersPath } from "../lib/paths.js";
 import { locale, tr } from "../lib/lang.js";
 import { congressOn } from "../../lib/congress.js";
 import { myRepresentatives } from "../lib/myReps.js";
@@ -413,6 +414,8 @@ export default function MapPage() {
           ? tr("), so each gets the same space; tiles are grouped by state and placed roughly where the states are. ", "), así que cada uno ocupa el mismo espacio; las casillas se agrupan por estado y se ubican aproximadamente donde están los estados. ")
           : tr("). The equal-population view gives each district the same space. ", "). La vista de población igual le da a cada distrito el mismo espacio. ")}
         {tr("Senate seats are per state (two each), not per person.", "Los escaños del Senado son por estado (dos cada uno), no por persona.")}{" "}
+        {tr("Together, a state's House and Senate seats set its electoral votes for President: ", "Juntos, los escaños de un estado en la Cámara y el Senado fijan sus votos electorales para Presidente: ")}
+        <Link to="/electoral-college">{tr("the Electoral College map", "el mapa del Colegio Electoral")}</Link>.{" "}
         <Link to="/methods#map">{tr("How these views are made", "Cómo se hacen estas vistas")}</Link>.
       </p>
       {myDistrict && <p className="fine"><span className="swatch-mine" aria-hidden="true" /> {tr("Outlined in yellow: your district, from your last lookup on this device.", "Contorno amarillo: su distrito, según su última búsqueda en este dispositivo.")}</p>}
@@ -457,6 +460,12 @@ export default function MapPage() {
               {sel.cd != null && !house.some((p) => (p.district ?? 0) === sel.cd) && house.length > 0 && (
                 <p className="fine">{tr("This seat is vacant or its new member is being added.", "Este escaño está vacante o se está agregando a su nuevo miembro.")}</p>
               )}
+              <p className="fine">
+                <Link to={membersPath({ state: sel.st })}>{tr(`All members from ${stateName(sel.st)}`, `Todos los miembros de ${stateName(sel.st)}`)}</Link>
+                {" · "}<Link to={electionsPath(sel.st)}>{tr(`Candidates in ${stateName(sel.st)}`, `Candidatos en ${stateName(sel.st)}`)}</Link>
+                {" · "}<Link to="/on-the-ballot">{tr("What's on the ballot", "Qué está en la boleta")}</Link>
+                {senators.length === 2 && <>{" · "}<Link to={comparePath(senators[0].bioguide_id, senators[1].bioguide_id)}>{tr("Compare the two senators", "Comparar a los dos senadores")}</Link></>}
+              </p>
             </>
           )}
         </SectionCard>

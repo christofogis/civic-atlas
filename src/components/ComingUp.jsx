@@ -10,6 +10,8 @@ import { MineCommittee } from "./Mine.jsx";
 import { PlainLead } from "./PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { Empty } from "./SectionCard.jsx";
+import { useHearingIds } from "../lib/useHearingIds.js";
+import { committeePath, hearingPath } from "../lib/paths.js";
 
 const todayEastern = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 const KIND = () => ({ hearing: tr("Hearing", "Audiencia"), markup: tr("Markup", "Sesión de enmiendas"), meeting: tr("Meeting", "Reunión") });
@@ -76,6 +78,7 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
       });
   }, []);
 
+  const hearingIds = useHearingIds(state.meetings ?? []);
   if (state.status === "loading") return <p>{tr("Loading…", "Cargando…")}</p>;
   if (state.status === "error") return <p className="notice">{tr("Couldn't load the schedule right now.", "No se pudo cargar la agenda en este momento.")}</p>;
   const { floor, convene, meetings } = state;
@@ -115,12 +118,14 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
                 <span className="event-time">{tidy(e.event_time)}</span>
                 <span className="event-body">
                   <span className="event-meta">
-                    {e.committee_id ? <Link to={`/committee/${e.committee_id}`}>{shortCommittee(e.committee_name)}</Link> : shortCommittee(e.committee_name)}
+                    {e.committee_id ? <Link to={committeePath(e.committee_id)}>{shortCommittee(e.committee_name)}</Link> : shortCommittee(e.committee_name)}
                     <span className="fine"> · {e.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} · {KIND()[e.kind]}</span>
                     {e.status && e.status !== "Scheduled" && <strong className="fine"> · {e.status}</strong>}
                     {(myCommittees.has(e.committee_id) || myCommittees.has(e.committee_id?.slice(0, 4))) && <span className="fine"> · {tr("your representative's committee", "comité de su representante")}</span>}
                   </span>
-                  <Clamp lines={1}><a href={e.source_url}>{e.title}</a></Clamp>
+                  {hearingIds.get(e.event_id)
+                    ? <><Clamp lines={1}><Link to={hearingPath(hearingIds.get(e.event_id))}>{e.title}</Link></Clamp> <a className="fine" href={e.source_url}>{tr("Official notice", "Aviso oficial")}</a></>
+                    : <Clamp lines={1}><a href={e.source_url}>{e.title}</a></Clamp>}
                 </span>
               </li>
             ))}

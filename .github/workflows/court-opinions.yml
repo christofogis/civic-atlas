@@ -1,0 +1,99 @@
+name: Supreme Court opinions
+
+# Supreme Court rulings from supremecourt.gov (opinion lists and opinion PDFs, no key), then AI
+# summaries through Anthropic's Batch API, checked before publishing. The Court announces opinions on
+# set days, usually around 10am Eastern, from October to early July: during that time this runs
+# twice a day; from July 10 through September it reads the lists once a week (Mondays), for
+# replacements by preliminary prints. Each run reads only PDFs the lists link that it hasn't read.
+on:
+  schedule:
+    - cron: "43 16 * * *"   # 8:43am PST / 9:43am PDT, after a morning release
+    - cron: "43 21 * * *"   # 1:43pm PST / 2:43pm PDT
+  workflow_dispatch:
+    inputs:
+      terms:
+        description: "October Terms to read, e.g. 2024,2025 (blank: 2023 to the current term)"
+        type: string
+        default: ""
+      dockets:
+        description: "Only these dockets, e.g. 22-451,23-939 (blank: all)"
+        type: string
+        default: ""
+      all:
+        description: "Read every PDF again, not only new or replaced ones"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Read and print; write nothing, send nothing"
+        type: boolean
+        default: false
+      summaries:
+        description: "Also write AI summaries"
+        type: boolean
+        default: true
+      sample_summaries:
+        description: "With a dry run: write, check and print summaries of the dockets read (stores nothing)"
+        type: boolean
+        default: false
+      wait:
+        description: "Minutes to wait for the summary batch before leaving it for the next run"
+        type: string
+        default: "90"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: court-opinions
+  cancel-in-progress: false
+
+jobs:
+  court:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ANTHROPIC_API_KEY: ${{ (!inputs.dry_run || inputs.sample_summaries) && secrets.ANTHROPIC_API_KEY || '' }}
+      PYTHON: /tmp/venv/bin/python
+    steps:
+      - name: Off-season (July 10 – September 30) reads only on Mondays
+        id: season
+        run: |
+          md=$(date -u +%m%d); dow=$(date -u +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$md" -ge 0710 ] && [ "$md" -le 0930 ] && [ "$dow" != 1 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: ${{ !steps.season.outputs.skip }}
+      - uses: actions/setup-node@v4
+        if: ${{ !steps.season.outputs.skip }}
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        if: ${{ !steps.season.outputs.skip }}
+        run: |
+          npm ci
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pypdf
+      - name: Opinions from supremecourt.gov
+        if: ${{ !steps.season.outputs.skip }}
+        env:
+          TERMS: ${{ inputs.terms }}
+          DOCKETS: ${{ inputs.dockets }}
+          ALL: ${{ inputs.all && '--all' || '' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          ARGS=()
+          if [ -n "$TERMS" ]; then ARGS+=(--terms "$TERMS"); fi
+          if [ -n "$DOCKETS" ]; then ARGS+=(--dockets "$DOCKETS"); fi
+          if [ -n "$DRY_RUN" ]; then ARGS+=(--out /tmp/court-dry.json); fi
+          node scripts/ingest/court-opinions.mjs "${ARGS[@]}" $ALL $DRY_RUN
+      - name: AI summaries
+        if: ${{ !steps.season.outputs.skip && (github.event_name == 'schedule' || inputs.summaries) }}
+        env:
+          WAIT: ${{ inputs.wait || '90' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          SAMPLE: ${{ inputs.sample_summaries && '--print-only' || '' }}
+        run: |
+          if [ -n "$DRY_RUN" ]; then node scripts/ingest/court-summaries.mjs --from-file /tmp/court-dry.json $SAMPLE --wait "$WAIT"
+          else node scripts/ingest/court-summaries.mjs --wait "$WAIT"; fi

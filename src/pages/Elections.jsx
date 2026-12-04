@@ -1,4 +1,6 @@
 import { NotesList, Ref } from "../components/Notes.jsx";
+import { PartyName } from "../components/PartyTag.jsx";
+import { mapPath, membersPath } from "../lib/paths.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -6,13 +8,10 @@ import { STATE_NAMES, stateName, money, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { displayName } from "../../lib/filers.js";
+import { nextElectionYear } from "../../lib/congress.js";
 
-// "PADILLA, ALEX" -> "Alex Padilla"; the name as filed is kept in the FEC link's title.
-export function displayName(filed) {
-  const [last, rest] = String(filed).split(/,\s*/);
-  const tc = (s) => (s ?? "").toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
-  return rest ? `${tc(rest)} ${tc(last)}` : tc(last);
-}
+export { displayName };
 
 export function CandidateRow({ c }) {
   return (
@@ -21,7 +20,7 @@ export function CandidateRow({ c }) {
         {c.bioguide_id ? <Link to={`/member/${c.bioguide_id}`}>{displayName(c.name)}</Link> : displayName(c.name)}
         {c.incumbent_challenge === "Incumbent" && <span className="fine"> · {tr("incumbent", "en el cargo")}</span>}
       </td>
-      <td>{c.party ?? "—"}</td>
+      <td>{c.party ? <PartyName party={c.party} label={c.party} /> : "—"}</td>
       <td>{c.receipts != null ? money(Number(c.receipts)) : <span className="fine">{tr("No reports yet", "Sin informes todavía")}</span>}
         {c.coverage_end_date && <div className="fine">{tr("through", "hasta el")} {date(c.coverage_end_date)}</div>}</td>
       <td><a href={`https://www.fec.gov/data/candidate/${c.fec_candidate_id}/`} title={c.name}>FEC</a></td>
@@ -49,7 +48,10 @@ export default function Elections() {
       .then(({ data, error }) => setRows(error ? false : data ?? []));
   }, []);
 
-  const year = rows?.[0]?.election_year;
+  // The next election by default; ?year= picks another one that has filers (Senate seats up in 2030, 2032).
+  const years = useMemo(() => [...new Set((rows || []).map((r) => r.election_year))].sort(), [rows]);
+  const wanted = Number(params.get("year"));
+  const year = years.includes(wanted) ? wanted : years.includes(nextElectionYear()) ? nextElectionYear() : years[0];
   const inYear = useMemo(() => (rows || []).filter((r) => r.election_year === year), [rows, year]);
   const states = useMemo(() => [...new Set(inYear.map((r) => r.state))].sort((a, z) => (STATE_NAMES[a] ?? a).localeCompare(STATE_NAMES[z] ?? z)), [inYear]);
   const here = inYear.filter((r) => r.state === state);
@@ -69,8 +71,15 @@ export default function Elections() {
       {rows === false ? <p className="notice">{tr("Couldn't load candidates right now.", "No se pudieron cargar los candidatos en este momento.")}</p> : !rows ? <p>{tr("Loading…", "Cargando…")}</p> : inYear.length === 0 ? <Empty>{tr("No candidates have filed yet.", "No hay candidatos inscritos todavía.")}</Empty> : (
         <>
           <div className="filters">
+            {years.length > 1 && (
+              <label>{tr("Election", "Elección")}{" "}
+                <select value={year} onChange={(e) => setParams({ ...(state ? { state } : {}), year: e.target.value })}>
+                  {years.map((y) => <option key={y} value={y}>{y}{y === nextElectionYear() ? "" : tr(" (Senate only)", " (solo Senado)")}</option>)}
+                </select>
+              </label>
+            )}
             <label>{tr("State", "Estado")}{" "}
-              <select value={state} onChange={(e) => setParams(e.target.value ? { state: e.target.value } : {})}>
+              <select value={state} onChange={(e) => setParams({ ...(e.target.value ? { state: e.target.value } : {}), ...(year ? { year: String(year) } : {}) })}>
                 <option value="">{tr("Choose a state", "Elija un estado")}</option>
                 {states.map((s) => <option key={s} value={s}>{stateName(s)} ({inYear.filter((r) => r.state === s).length})</option>)}
               </select>
@@ -79,13 +88,14 @@ export default function Elections() {
           {!state && <p>{tr(`${inYear.length} candidates have filed so far in ${states.length} states. Choose a state to see them.`, `Hasta ahora se han inscrito ${inYear.length} candidatos en ${states.length} estados. Elija un estado para verlos.`)}</p>}
           {state && (
             <>
+              <p className="fine"><Link to={membersPath({ state })}>{tr(`Members of Congress from ${stateName(state)}`, `Miembros del Congreso de ${stateName(state)}`)}</Link></p>
               {senate.length > 0 && (
                 <SectionCard title={tr("Senate", "Senado")}>
                   <CandidateTable list={senate} />
                 </SectionCard>
               )}
               {districts.map((d) => (
-                <SectionCard key={d} title={<>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</>}>
+                <SectionCard key={d} title={<><Link to={mapPath(state, d)}>{tr("House", "Cámara")}, {d === 0 ? tr("at-large", "distrito único") : tr(`District ${d}`, `distrito ${d}`)}</Link></>}>
                   <CandidateTable list={here.filter((r) => r.office === "H" && r.district === d)} />
                 </SectionCard>
               ))}

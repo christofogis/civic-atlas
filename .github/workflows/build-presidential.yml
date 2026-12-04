@@ -1,0 +1,33 @@
+name: Build presidential results
+
+# Presidential results by state (FEC Federal Elections workbooks, or the House Clerk's election statistics
+# until the FEC posts a year) and by county (MIT Election Data and Science Lab, Harvard Dataverse), for the
+# Electoral College page. Results don't change once certified, so this runs by hand when a source is
+# published or updated. Commits public/data/presidential/.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Election years, space-separated (blank: 2016 2020 2024)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Build
+        env:
+          YEARS: ${{ inputs.years }}
+        run: python3 scripts/data/presidential.py $(echo "$YEARS" | tr -cd '0-9 ')
+      - name: Commit
+        run: |
+          git config user.name "civic-atlas bot"
+          git config user.email "christofogis@users.noreply.github.com"
+          git add public/data/presidential
+          git diff --cached --quiet || (git commit -m "Presidential results updated from the FEC, House Clerk and MIT Election Lab" && git pull --rebase -q && git push)

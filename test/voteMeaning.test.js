@@ -135,3 +135,17 @@ test("real question wordings: under 1% of votes fall back", () => {
   assert.equal(total, 3559);
   assert.ok(fallback / total < 0.01, `${fallback} of ${total} fall back`);
 });
+
+import { shortQuestion, resultWord, voteTally } from "../src/lib/voteMeaning.js";
+test("a vote in a row: short question, result word and tally once", () => {
+  const house = { chamber: "house", question: "On Motion to Suspend the Rules and Pass", result: "Passed", bill_type: "hr", bill_number: 2347, yea_total: 354, nay_total: 66 };
+  assert.equal(shortQuestion(house, "en"), "Pass H.R. 2347");
+  assert.equal(shortQuestion(house, "es"), "Aprobar H.R. 2347");
+  assert.equal(resultWord(house), "Passed");
+  assert.equal(voteTally(house), "354–66");
+  const senate = { chamber: "senate", question: "On Passage of the Bill H.R. 1", result: "Bill Passed (51-50, Vice President of the United States, voted Yea)" };
+  assert.equal(shortQuestion(senate, "en"), "Pass H.R. 1");
+  assert.equal(resultWord(senate), "Bill Passed");
+  assert.equal(voteTally(senate), "51–50");
+  assert.equal(shortQuestion({ chamber: "house", question: "Something unrecognized" }, "en"), "Something unrecognized");
+});

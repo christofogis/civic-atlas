@@ -5,6 +5,7 @@
 //
 //   node scripts/ingest/bills.mjs                       # files changed since the last successful run
 //   node scripts/ingest/bills.mjs --full                # every file (first load, or to repair)
+//   node scripts/ingest/bills.mjs --titles              # every file, writing only bill_titles (one-time backfill)
 //   node scripts/ingest/bills.mjs --dry-run --limit 3   # list + parse a few, write nothing
 //
 // Covers the 118th Congress on, the same window as votes.
@@ -12,6 +13,7 @@ import { textVersions } from "../../lib/billtext.js";
 import { XMLParser } from "fast-xml-parser";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { billProgress } from "../../lib/billprogress.js";
+import { titleRows } from "../../lib/billTitles.js";
 
 const CONGRESSES_FROM = 118;
 const TYPES = ["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"];
@@ -93,6 +95,8 @@ export function parseBillStatus(xml) {
       ...progress,
     },
     committees: [...committees.values()],
+    // Every title as published, with acronyms derived by lib/billTitles.js.
+    titles: titleRows(titles, { congress, bill_type, number }),
     // One row per person: if someone withdrew and later re-joined, the active entry wins.
     cosponsors: [...list(b.cosponsors?.item).filter((c) => c.bioguideId).reduce((m, c) => {
       const row = {
@@ -139,6 +143,9 @@ async function main() {
   const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
   const dryRun = args.includes("--dry-run");
   const limit = arg("--limit") ? parseInt(arg("--limit"), 10) : Infinity;
+  // --titles: read every file but write only bill_titles, so the backfill doesn't rewrite the bills
+  // tables (a --full pass leaves ~50 MB of dead rows).
+  const titlesOnly = args.includes("--titles");
 
   const db = getClient();
   const run = async () => {
@@ -148,7 +155,7 @@ async function main() {
 
     // Changed since the last successful run (minus a day of overlap), unless --full.
     let since = new Date(0);
-    if (!args.includes("--full") && !dryRun) {
+    if (!args.includes("--full") && !titlesOnly && !dryRun) {
       const { data } = await db.from("ingest_runs").select("started_at").eq("job", "bills")
         .eq("status", "succeeded").order("started_at", { ascending: false }).limit(1);
       if (data?.[0]) since = new Date(new Date(data[0].started_at).getTime() - 86_400_000);
@@ -168,18 +175,36 @@ async function main() {
     const known = new Set((await fetchAll(db, "members", "bioguide_id")).map((m) => m.bioguide_id));
     const knownCommittees = new Set((await fetchAll(db, "committees", "committee_id")).map((c) => c.committee_id));
     const unknownCommittees = new Set();
-    let referrals = [], versions = [];
+    let referrals = [], versions = [], titles = [], titleKeys = [], titleCount = 0, titlesMissing = false;
+    // Titles go through replace_bill_titles (delete then insert per bill), in small calls since
+    // an omnibus can carry hundreds of titles. Until the bill_titles migration is applied the
+    // function is missing: say so once and carry on with the rest.
+    const writeTitles = async (keys, rows) => {
+      for (let i = 0; i < keys.length && !titlesMissing; i += 50) {
+        const k = keys.slice(i, i + 50);
+        const want = new Set(k.map((x) => `${x.bill_type}-${x.number}-${x.congress}`));
+        const r = rows.filter((x) => want.has(`${x.bill_type}-${x.number}-${x.congress}`));
+        const { data, error } = await db.rpc("replace_bill_titles", { keys: k, rows: r });
+        if (error && (error.code === "PGRST202" || /replace_bill_titles/.test(error.message ?? ""))) {
+          titlesMissing = true;
+          console.log("warning: replace_bill_titles not found (bill_titles migration not applied); titles not written");
+        } else if (error) throw new Error(`bill_titles: ${error.message}`);
+        else titleCount += data ?? 0;
+      }
+    };
     let bills = [], cosponsors = [], billCount = 0, cosponsorCount = 0, unknownPeople = 0, unparsed = 0;
     const flush = async () => {
       if (!bills.length) return;
-      const b = bills, c = cosponsors, r = referrals, v = versions;
-      bills = []; cosponsors = []; referrals = []; versions = [];
+      const b = bills, c = cosponsors, r = referrals, v = versions, t = titles, tk = titleKeys;
+      bills = []; cosponsors = []; referrals = []; versions = []; titles = []; titleKeys = [];
       if (dryRun) return;
+      if (titlesOnly) { await writeTitles(tk, t); return; }
       await upsertBatches(db, "bills", b, "congress,bill_type,number");
       await upsertBatches(db, "bill_cosponsors", c, "congress,bill_type,number,bioguide_id");
       await upsertBatches(db, "bill_committees", r, "congress,bill_type,number,committee_id");
       // full_text is left out so a re-read doesn't reset what bill-text.mjs found.
       await upsertBatches(db, "bill_text_versions", v, "congress,bill_type,number,version_code");
+      await writeTitles(tk, t);
     };
 
     await mapLimit(work, CONCURRENCY, async (f) => {
@@ -191,6 +216,9 @@ async function main() {
       const cos = parsed.cosponsors.filter((c) => known.has(c.bioguide_id) || (unknownPeople++, false));
       if (dryRun && billCount < 2) console.log("sample:", JSON.stringify({ ...bill, crs_summary: bill.crs_summary?.slice(0, 120) }), `cosponsors=${cos.length}`, "committees:", JSON.stringify(parsed.committees));
       bills.push(bill);
+      titles.push(...parsed.titles);
+      titleKeys.push({ congress: bill.congress, bill_type: bill.bill_type, number: bill.number });
+      if (dryRun && billCount < 2) console.log("titles:", JSON.stringify(parsed.titles.map((x) => [x.title_type, x.title.slice(0, 80), x.acronyms])));
       versions.push(...parsed.versions);
       cosponsors.push(...cos);
       referrals.push(...parsed.committees.filter((x) => knownCommittees.has(x.committee_id) || (unknownCommittees.add(x.committee_id), false)));
@@ -201,11 +229,12 @@ async function main() {
     });
     await flush();
 
-    console.log(`bills: ${billCount}, cosponsorships: ${cosponsorCount}`);
+    console.log(`bills: ${billCount}, cosponsorships: ${cosponsorCount}, titles written: ${titleCount}`);
     if (unknownPeople) console.log(`note: ${unknownPeople} sponsor/cosponsor entries not in members (left before 2023?)`);
     if (unparsed) console.log(`warning: ${unparsed} files could not be parsed`);
     if (unknownCommittees.size) console.log(`note: referrals to committees not in the current committee list (renamed or disbanded): ${[...unknownCommittees].slice(0, 20).join(", ")}`);
     if (dryRun) console.log("dry run: nothing written");
+    else if (titlesOnly) console.log("titles pass: only bill_titles written");
     else {
       const { data: statRows, error: statErr } = await db.rpc("refresh_member_bill_stats");
       if (statErr) throw new Error(`refresh bill stats: ${statErr.message}`);
@@ -214,11 +243,13 @@ async function main() {
       if (topicErr) throw new Error(`refresh topic stats: ${topicErr.message}`);
       console.log(`topic stats refreshed: ${topicRows} rows`);
     }
-    return { rows_inserted: 0, rows_updated: billCount + cosponsorCount };
+    return titlesOnly ? { rows_inserted: titleCount, rows_updated: 0 } : { rows_inserted: 0, rows_updated: billCount + cosponsorCount };
   };
 
   if (dryRun) await run();
-  else await withRun(db, "bills", run);
+  // The titles backfill is logged as its own job, so it doesn't count as a bills run (the
+  // daily run reads files changed since the last successful "bills" run).
+  else await withRun(db, titlesOnly ? "bill-titles" : "bills", run);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

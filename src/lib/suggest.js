@@ -31,7 +31,11 @@ export function prefixMatch(textWords, qWords) {
 // because nothing else is in the box.
 const BILL_RE = /^\s*(h\.?\s?con\.?\s?res|s\.?\s?con\.?\s?res|h\.?\s?j\.?\s?res|s\.?\s?j\.?\s?res|h\.?\s?res|s\.?\s?res|h\.?\s?r|s)\.?\s*(\d{1,5})\s*$/i;
 
+// A bare number ("2347") means that number in any bill type: bill_type null (Chris, Dec 1, 2026).
+export const BILL_TYPES = ["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"];
 export function parseBillQuery(q) {
+  const bare = /^\s*(\d{1,5})\s*$/.exec(String(q ?? ""));
+  if (bare) { const number = parseInt(bare[1], 10); return number ? { bill_type: null, number, digits: String(number) } : null; }
   const m = BILL_RE.exec(String(q ?? ""));
   if (!m) return null;
   const number = parseInt(m[2], 10);
@@ -170,15 +174,19 @@ export function highlightParts(text, q) {
 // one where every typed word starts a word of the short title, then the rest; most recent action
 // first within each. "farm" puts the Farm, Food, and National Security Act above newer bills that
 // only mention farmers in a long official title.
+// A bill whose derived acronyms include exactly what's typed ("BAAJA", set by the title search as
+// `acronym`) comes before all of these.
 export function rankBills(bills, q, limit = 5) {
   const qw = wordsOf(q).filter((w) => !/^(bills?|acts?|resolutions?)$/.test(w));
-  const score = (b) => {
-    const st = wordsOf(b.short_title ?? "");
+  const words = (t) => {
+    const st = wordsOf(t ?? "");
     if (!qw.length || !st.length) return 0;
     if (qw.every((w, i) => st[i] === w)) return 3;
     if (qw.every((w, i) => st[i]?.startsWith(w))) return 2;
     return prefixMatch(st, qw) ? 1 : 0;
   };
+  const named = (t) => /^(short|popular|display)/i.test(t ?? "");
+  const score = (b) => (b.acronym ? 4 : Math.max(words(b.short_title), named(b.matched_type) ? words(b.matched_title) : 0));
   return bills
     .map((b, i) => ({ b, s: score(b), i }))
     .sort((x, y) => y.s - x.s || x.i - y.i)

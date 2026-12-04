@@ -14,6 +14,7 @@ export default function SupervisorTallies({ minutes }) {
   if (!meetings.length) return null;
   const list = boardRecords(minutes);
   const inText = list[0]?.inText.length ?? 0;
+  const ITEMS = (r) => <button type="button" className="link fine" aria-expanded={who === r.name} onClick={() => setWho(who === r.name ? null : r.name)}>{who === r.name ? tr("Hide", "Ocultar") : tr("Items", "Asuntos")}</button>;
   const sel = list.find((r) => r.name === who);
   return (
     <div className="supervisor-tallies">
@@ -25,9 +26,9 @@ export default function SupervisorTallies({ minutes }) {
           <tbody>
             {list.map((r) => (
               <tr key={r.name}>
-                <td>{r.name}</td>
+                <td>{r.name}{r.other.length > 0 && <span className="tally-items-inline"><br />{ITEMS(r)}</span>}</td>
                 {KINDS.map(([k]) => <td key={k}>{r.counts[k] ?? 0}</td>)}
-                <td>{r.other.length > 0 && <button type="button" className="link fine" aria-expanded={who === r.name} onClick={() => setWho(who === r.name ? null : r.name)}>{who === r.name ? tr("Hide", "Ocultar") : tr("Items", "Asuntos")}</button>}</td>
+                <td className="tally-items-col">{r.other.length > 0 && ITEMS(r)}</td>
               </tr>
             ))}
           </tbody>

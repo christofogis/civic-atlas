@@ -21,7 +21,7 @@ export default function Methods() {
         member of Congress, and links back to its source. This page explains how.
       </p>
 
-      <h2>Party-line rate</h2>
+      <h2 id="party-line">Party-line rate</h2>
       <p>
         A <strong>party-split vote</strong> is a roll call where a majority of the Democrats who voted
         and a majority of the Republicans who voted took opposite sides. Votes without a yes-or-no
@@ -43,6 +43,25 @@ export default function Methods() {
         party's majority, nothing more. The rate isn't shown for fewer than 20 party-split votes.
       </p>
 
+      <h2 id="party-split-list">Votes that differed from most of their party</h2>
+      <p>
+        From a member's page, the list of votes that differed shows every party-split roll call (defined
+        above) where the member voted yes or no the opposite way from most of their own party. "Most"
+        means the larger side among that party's members who voted yes or no on that roll call, as the
+        party was recorded on that vote, so a member who changed parties is compared with the party they
+        belonged to on each date. Each row shows how that party's members voted, for example
+        "Democrats: 44 Yea, 3 Nay", and links to the official roll call.
+      </p>
+      <p>
+        Counting rules: the figure at the top, "N of M party-split votes", uses the same votes as the
+        party-line rate, so N plus the votes that matched their party equals M. A roll call where the member
+        was recorded as Not Voting, Present or anything other than yes or no is not counted as differing and
+        is not part of M; those are shown as a separate count. Independents and members of other parties are
+        compared with the party they caucus with (as recorded in congress-legislators) or, where none is
+        recorded, with the party's side they voted with more often in that chamber and Congress (a tie goes to the
+        Democratic side). The list is the same for every member and is computed in the database, once per member and Congress.
+      </p>
+
       <h2>Missed-vote rate</h2>
       <p>
         The share of roll calls held in the member's chamber while they served where the clerk recorded
@@ -57,6 +76,21 @@ export default function Methods() {
         Commissioner can vote only on certain amendment votes, so their figures are not compared
         with the chamber.
       </p>
+
+      <h2 id="medians">Chamber medians on member pages</h2>
+      <p>
+        Each figure under "At a glance" on a member page shows the <strong>median</strong> beside it: the
+        middle value among voting members of the same chamber, so half of them are above it and half below.
+        Delegates and the Resident Commissioner are not counted and their pages show no medians, because they
+        can't vote on most questions. A member with nothing on record for a figure counts as zero.
+      </p>
+      <ul>
+        <li><strong>Roll calls voted on and party-split votes:</strong> members of the chamber in that Congress with at least 50 roll calls, as described above.</li>
+        <li><strong>Bills introduced and bills that became law:</strong> members who held a seat in that chamber for at least 180 days of that Congress (counted to today while it is in session). The chamber is the bill's chamber.</li>
+        <li><strong>Time in Congress and stock transactions:</strong> members serving today, by their current chamber. Time counts every term in either chamber up to today. Transactions are those reported since 2025.</li>
+        <li><strong>Money raised and gifts of $200 or less:</strong> the same cycle and medians as the <Link to="/money">campaign money table</Link>. The small-gift share is of all money raised.</li>
+      </ul>
+      <p>The bill, time and stock medians are rebuilt every morning from the site's database (<code>public/data/member-medians.json</code>).</p>
 
       <h2 id="cosponsorship">Working across party lines</h2>
       <p>
@@ -314,6 +348,53 @@ export default function Methods() {
         summary is labeled as written by AI and sits next to the full statement.
       </p>
 
+      <h2 id="words-and-votes">Their words and their votes</h2>
+      <p>
+        A member's page lists each bill the member spoke about on the House or Senate floor, newest first, with the
+        date and a link to each of their remarks in the Congressional Record, and next to it their own recorded
+        votes to pass that bill, with dates. It lines up dated records only: the site does not judge whether a
+        member's remarks and votes are consistent, and does not describe any vote as a change of position. Readers
+        can follow the links and decide for themselves. Covered: the 119th Congress on.
+      </p>
+      <ul>
+        <li>
+          <strong>Which remarks.</strong> The debates read are the same ones the opening statements above come from:
+          the debate before each recorded vote to pass a bill or a joint or concurrent resolution (passage, passage
+          under suspension of the rules, adoption, concurring in the other chamber's version, a veto override, or a
+          conference report). Every member's turns in those debates are listed when the turn is about the measure (by
+          the same tests as above) and has at least 100 words besides the form of address and procedure, the same
+          minimum as for opening statements. Shorter, procedural turns (yielding time, unanimous consent requests,
+          motions) are left out. The rule is the same for every member and party; nothing about a remark's content
+          or tone enters it.
+        </li>
+        <li>
+          <strong>What is shown.</strong> For each remark: the date, the chamber, the Record page with a link, its
+          length, and its opening words (about 300 characters) as printed. No summaries are written for these
+          remarks. A bill appears only when the member spoke on it; a member who did not speak on a bill has no
+          entry for it, and nothing is said about that.
+        </li>
+        <li>
+          <strong>Which votes.</strong> Next to each bill, the member's recorded positions on the votes to pass it
+          (the same kinds of votes listed above), oldest first, as the House Clerk and Senate recorded them. When a
+          member voted more than once (for example, on House passage and again on a conference report), each vote is
+          a separate dated row.
+        </li>
+        <li>
+          <strong>Limits.</strong> The Record counts a remark as about a measure only if the Record itself ties it
+          to the measure, so a speech that discusses a bill without naming it may be missed, especially in the
+          Senate, where speeches on a bill can be spread over several days and sections. Remarks made in other
+          debates, in committee, or outside Congress are not included. Members may revise their remarks before the
+          Record is printed, and some remarks were submitted rather than spoken; the Record is shown as published.
+        </li>
+      </ul>
+      <p>
+        On a bill's page, the <strong>Votes</strong> list can add one member's recorded position to each floor roll
+        call, one line per vote (the visitor's own representatives from their last address lookup are offered first;
+        any member can be picked). When a bill has more than 12 roll calls, the list opens on the votes to pass it and
+        one tap shows every roll call. Committee votes and votes taken by voice are not included: there is no
+        member-by-member roll-call record of them in the House Clerk and Senate data this site uses.
+      </p>
+
       <h2 id="terms">Tap-to-define words</h2>
       <p>
         In the AI summaries, in the CRS summary on a bill's page and on the quiz, and in a bill's roll-call questions,
@@ -359,6 +440,104 @@ export default function Methods() {
         shown. Only summaries that pass are shown, and only while the text they were written from is unchanged.
         A part without one shows its original text open. How courts have interpreted each part is left to the
         Constitution Annotated (Library of Congress), linked from every part.
+      </p>
+
+      <h2 id="court">Supreme Court rulings</h2>
+      <p>
+        <Link to="/court">Supreme Court rulings</Link> lists every opinion on the Court's own opinion lists
+        (supremecourt.gov, "Opinions of the Court") from October Term 2023 on: decisions in argued cases and the Court's
+        per curiam (unsigned) opinions, including those on emergency applications. Orders lists and orders without an
+        opinion are not included. A job reads each list and each opinion PDF from supremecourt.gov every day while the
+        Court is releasing opinions (October through early July) and once a week otherwise, one request a second as the
+        site asks. When the Court replaces a slip opinion with its preliminary print or the bound volume, the page is read
+        again from the new file. The preliminary prints' PDFs store the letters "fi" and "fl" as a single character
+        that ordinary text readers turn into a bare "f"; we read those characters by their names in the PDF's fonts, so
+        the text is exactly as printed.
+      </p>
+      <p>
+        <strong>The syllabus.</strong> Each opinion begins with a syllabus: a summary of the case and the decision written
+        by the Court's Reporter of Decisions. It is not part of the opinion of the Court and has no legal force; it is
+        public domain. The case page shows it, as printed, in a closed panel.
+      </p>
+      <p>
+        <strong>Who wrote and who joined.</strong> At the end of the syllabus the Court prints one line naming who
+        delivered the opinion of the Court, who joined it (in full or in part), and who filed each concurring and
+        dissenting opinion and who joined those. We store that line verbatim and read each justice's position from it
+        by fixed rules, the same for every justice: <em>joined the Court's opinion</em> (wrote or joined it, in full or in
+        part); <em>joined and concurred</em> (also wrote or joined a concurrence); <em>concurred in the judgment only</em>
+        (agreed with the result without joining the Court's opinion); <em>dissented in part</em> (wrote or joined an
+        opinion dissenting in part); <em>dissented</em>; <em>took no part</em>. A per curiam opinion has no such line, so
+        positions come from the headings the Court prints on each separate opinion and from noted votes ("Justice X would
+        deny the application"); every justice who sat and is not shown writing or joining a dissent or a concurrence in
+        the judgment only is counted as joining the per curiam. If any part of the line can't be read by these rules (a
+        name that isn't a justice who sat, a justice left out, a form of words the rules don't know), or the opinions
+        it names don't match the headings in the text, the case shows the line as printed and no positions, and it is
+        left out of every count, instead of guessing. The vote shown ("6–3") counts justices on the side of the Court's
+        judgment and those who dissented in whole or in part; partial dissents are noted beside it. In cases decided
+        together, a justice may take part in one and not another; the position's note says so, as the line does.
+      </p>
+      <p>
+        <strong>Plain-language summary of the case.</strong> Written once by Claude Haiku from the syllabus (or, for a
+        per curiam opinion without one, from the opinion), in English and Spanish, in four parts: the question, what the
+        Court decided, the Court's reasoning as its opinion states it, and what happens next for the case (for example,
+        "reversed and remanded" explained in plain words). It never describes effects on people or policy, names no
+        justice, gives no vote, and uses no rating or ideological words. A second request checks it against the syllabus
+        and a program checks its wording; a flagged summary is rewritten once and checked again, and if it still fails
+        it is not shown. It is shown only while the syllabus it was written from is unchanged.
+      </p>
+      <p>
+        <strong>Summary of each opinion.</strong> Each opinion in a case, the Court's and every concurrence and dissent,
+        gets its own short summary from that opinion's own text: 2 to 4 sentences, 50 to 110 words for every opinion,
+        attributed to its author ("Justice X wrote that…", "X also wrote that…"; "wrote" is the only verb), with the
+        opinion's own characterizing words in quotation marks, and nothing about other justices or their opinions. The
+        same instructions are used for every opinion and every justice; a program refuses other reporting verbs, rating
+        words, ideological and party labels, and any other justice's name. Same check and rewrite flow as above. A case page shows these summaries only when every opinion in the case has one that passed, so one side's opinion is never summarized while another's is not.
+      </p>
+      <p>
+        <strong>Each justice's record.</strong> For each justice, counts of the opinions they wrote (by kind) and of each
+        position they took, each count linking to its cases. Per curiam opinions are unsigned and are not counted as
+        written by anyone. There are no scores, rankings or labels. Next to each justice's name, the page gives the
+        President who nominated them, as /government does.
+      </p>
+      <p>
+        <strong>Constitution links.</strong> A case links to a part of <Link to="/constitution">the Constitution page</Link>
+        when its syllabus names that part: an amendment by name ("Fourteenth Amendment") or an article with a section
+        ("Art. I, § 8"). This is a cross-reference by name, not a reading of what the case decided about that part.
+        The Court publishes no subject tags for its cases, so there is no topic filter.
+      </p>
+
+      <h2 id="bill-list">The bills list: stages and order</h2>
+      <p>
+        The Bills page lists bills and resolutions whose latest action falls in the chosen dates (the last 30 days unless
+        you pick another range, or the whole Congress). Each one is placed in a single group by the furthest milestone
+        dated in its record, using the same dates as the track on a bill page (see "Where a bill stands" below): became
+        law; vetoed; sent to the President; passed both chambers (not yet sent to the President); passed the Senate but
+        not the House; passed the House but not the Senate; reported by a committee; introduced only. Groups are shown
+        in that order, furthest along first, and within a group the most recent latest action comes first, then the lower
+        bill number. A simple resolution needs only its own chamber, so one agreed to is listed under the chamber that
+        agreed to it. A failed vote doesn't move a bill to another group; the bill's own page shows it. "Introduced only"
+        starts closed because it holds most bills. Searching the page looks at every Congress since 2023 and sets the
+        date, stage and topic choices aside.
+      </p>
+
+      <h2 id="bill-titles">Bill titles, other names and acronyms</h2>
+      <p>
+        GovInfo Bill Status lists every title a bill has carried, each with its type as published: the official title as
+        introduced and as amended by each chamber; short titles as introduced, reported, passed by each chamber and
+        enacted; short titles "for portions of this bill" (the names of parts of a larger bill); popular titles assigned by
+        the Library of Congress; and the display title Congress.gov shows. We store them all, as published, and search
+        reads every one, so a bill can be found by any of its names. A bill page shows its other short and popular titles
+        under the heading as "Also known as".
+      </p>
+      <p>
+        Search also matches acronyms, derived from the titles by one fixed rule: from each short title (not those for
+        portions of a bill), each popular title, and the display title when it is a name rather than the official title,
+        take the first letter of each word, skipping "a", "an", "and", "for", "in", "of", "on", "the" and "to", and
+        dropping a closing year ("of 2026"). Each title gives two acronyms: with "Act" and without it. Only acronyms of
+        three letters or more are kept. So the Bipartisan American Affordability and Jobs Act of 2026 can be found as
+        "BAAJA", and the One Big Beautiful Bill Act as "OBBBA". When typed text is exactly one of a bill's acronyms, that
+        bill comes first. Nicknames used by news outlets or campaigns are not added by hand; only titles in the
+        official record are used.
       </p>
 
       <h2 id="bill-stage">Where a bill stands</h2>
@@ -469,6 +648,18 @@ export default function Methods() {
         the member returned, because districts can be redrawn between Congresses. The site doesn't say anyone lost:
         a holder may not have run. Missing portraits show a plain grey silhouette.
         Candidates who have filed are on the 2028 candidates page.
+        Who has filed: each seat's page lists everyone the FEC shows as an active candidate for that seat's next
+        election. The weekly job loads the House for the next election (2028) and the Senate for the next three (2028,
+        2030, 2032), so every seat is covered. For each filer it keeps the name and party as filed, the FEC's
+        incumbent/challenger/open-seat status, "has raised funds" as the FEC records it, the date the FEC first received
+        a filing from that candidate ("With the FEC since"), and receipts for the two years ending in the election year
+        once reports exist. That date belongs to the candidate's FEC ID, so it can be earlier than the current race
+        if the person filed for an earlier election. Names are shown in reading order ("Adam Schiff"); the FEC's form
+        ("SCHIFF, ADAM") is in the link's title. The list is sorted the same way for every seat: incumbent first,
+        then earliest first filing, then name. A candidate must register with the FEC within 15 days of raising or
+        spending more than $5,000 (<a href="https://www.fec.gov/help-candidates-and-committees/filing-reports/registering-candidate/">FEC</a>).
+        Registering with the FEC is not qualifying for the ballot: each state sets its own filing deadline, linked from
+        each seat's page. New filers appear after the weekly update, and the page shows the date of the last one.
       </p>
 
       <h2 id="first-time-voter">First time voting?</h2>
@@ -657,6 +848,66 @@ export default function Methods() {
         each about five times the one before, because district densities range from about one person per square mile
         to tens of thousands. For the 120th Congress's new lines, where the Census Bureau hasn't published district
         figures, each new district shows its state's population divided by its number of districts.
+      </p>
+
+      <h2 id="electoral">The Electoral College page</h2>
+      <p>
+        Electoral votes per state and the District of Columbia are the{" "}
+        <a href="https://www.archives.gov/electoral-college/allocation">National Archives' allocation</a>, based on the 2020
+        Census and in effect for the 2024 and 2028 elections (538 in all; 270 is a majority). Each state's count is checked
+        against its House seats in the Census Bureau's apportionment table plus two. The numbers change after the 2030
+        Census, starting with the 2032 election, and the page will be updated then.
+      </p>
+      <p>
+        <strong>People per electoral vote.</strong> A state's population divided by its electoral votes. For the 50 states
+        the population is the Census Bureau's{" "}
+        <a href="https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html">2020 apportionment population</a>{" "}
+        (residents plus federal employees and military, and their families, living overseas, counted in their home
+        state), the same figure used to divide House seats. The District of Columbia has no apportionment figure, because it
+        has no House seats to apportion, so its row uses its 2020 Census resident population (689,545). The national average
+        is everyone in those figures (331,797,979) divided by 538. "Compared with the national average" is the state's
+        figure divided by that average, to two decimals; rank 1 is the state with the fewest people per electoral vote.
+        The table starts in alphabetical order. These are counts from April 1, 2020, not current estimates, and the page
+        describes the arithmetic only: it doesn't rate the system or any state.
+      </p>
+      <p>
+        <strong>Two maps.</strong> The geographic map draws the Census Bureau's state boundary files (the same ones as the
+        district map), projected so Alaska and Hawaii sit below the Southwest; states too small for a label inside are
+        labeled in a column to the east, joined by a line. The map sized by electoral votes draws each of the 538 votes as
+        a same-size hexagon, grouped into one connected block per state, with the country as one block with no gaps and
+        Alaska and Hawaii apart at the lower left. It is made by the same program as the equal-population House map
+        (scripts/maps/electoral.mjs, using scripts/maps/tiles.mjs), with the District of Columbia placed between Maryland
+        and Virginia; it is approximate, and neighbors on the tiles are not always neighbors on the ground. Neither map
+        uses party colors unless you choose presidential results (below). "People per electoral vote" shading uses one
+        green scale in six steps of 100,000 people per electoral vote.
+      </p>
+      <p>
+        <strong>Presidential results.</strong> Off by default. When chosen, each state is shaded by the candidate who won
+        its popular vote, with the party letter and the margin between the two leading candidates printed on it
+        ("R+14": the leader's share minus the runner-up's share of all votes cast for President in the state, in
+        percentage points). Color steps are under 5, 5 to 10, 10 to 20, and 20 or more points, lighter for closer results,
+        in the same blue and red as the party badges. Results come from the official compilations of certified results:
+        the FEC's <a href="https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/">Federal Elections</a>{" "}
+        publications (2016, 2020) and, until the FEC posts 2024, the House Clerk's{" "}
+        <a href="https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf">Statistics of the Presidential and Congressional Election of 2024</a>.
+        Maine and Nebraska give one elector to the winner of each congressional district; on the map sized by electoral
+        votes those tiles show the district's own winner and margin from the state's certified results where we have them
+        (a state whose district results we haven't loaded shows its statewide result, with the split in electoral votes
+        on its label). The 2016 and 2020 elections used the 2010 Census allocation, so the sized map, whose tiles follow
+        today's allocation, offers only 2024; earlier years are on the geographic map.
+      </p>
+      <p>
+        <strong>County map (coming).</strong> A map with one circle per county, its area in proportion to the ballots cast
+        there, will use the MIT Election Data and Science Lab's County Presidential Election Returns 2000-2024 (Harvard
+        Dataverse, doi:10.7910/DVN/VOQCHQ, CC0), cited by version, with links to each state's certified results, because no
+        government source compiles county results nationwide.
+      </p>
+      <p>
+        <strong>How it works.</strong> The short explanation links each point to the Constitution (Article II, Section 1;
+        the 12th, 20th and 23rd Amendments), the National Archives, Maine's and Nebraska's statutes for their
+        district-by-district electors, and the Electoral Count Reform Act of 2022 (Public Law 117-328, Division P, Title I)
+        as codified in title 3 of the U.S. Code. Key dates come from the Archives' official calendar once it is published
+        for the next election; until then the page gives the rules in law instead of dates.
       </p>
 
       <h2 id="new-lines">Your district from Jan 3, 2027</h2>
@@ -903,7 +1154,11 @@ export default function Methods() {
         <li><strong>Bills, cosponsors, summaries:</strong> GovInfo Bill Status records from the Library of Congress. Summaries are written by the nonpartisan Congressional Research Service.</li>
         <li><strong>Stock trades:</strong> Periodic Transaction Reports from the Clerk of the House and the Senate's electronic financial disclosure system.</li>
         <li><strong>Campaign finance:</strong> the Federal Election Commission, totals by two-year cycle.</li>
+<<<<<<< HEAD
         <li><strong>Approval polls:</strong> each qualifying pollster's own release, entered by hand and checked against it (<a href="#polls">details</a>).</li>
+=======
+        <li><strong>Electoral votes:</strong> the National Archives; populations from the Census Bureau's 2020 apportionment tables (<a href="#electoral">details</a>).</li>
+>>>>>>> origin/main
         <li><strong>Election results:</strong> the FEC's Federal Elections publications of certified results, or the House Clerk's election statistics until the FEC publishes a year (<a href="#election-results">details</a>).</li>
         <li><strong>Your district:</strong> Geocodio, using Census Bureau district boundaries. Your address is used only for the lookup and is never stored by us. When address suggestions are on, what you type in the address box is sent to Google Places to suggest matching addresses.</li>
         <li><strong>Visits:</strong> Cloudflare Web Analytics counts page views and visits without cookies and without collecting personal data, so it can't tell who you are or whether you've visited before.</li>

@@ -3,11 +3,11 @@
  "election": "2026-11-03",
  "election_name": "November 3, 2026, General Election",
  "status": "semi-official",
- "updated": "2026-11-30T20:27:00-08:00",
- "updated_text": "November 30, 2026, 8:27 p.m.",
+ "updated": "2026-12-03T17:07:00-08:00",
+ "updated_text": "December 3, 2026, 5:07 p.m.",
  "certified_on": null,
  "certification_scheduled": "2026-12-11",
- "retrieved": "2026-12-01T06:06:46+00:00",
+ "retrieved": "2026-12-04T04:46:41+00:00",
  "source": {
   "name": "California Secretary of State",
   "url": "https://api.sos.ca.gov/returns/",
@@ -22,19 +22,19 @@
    "source_url": "https://api.sos.ca.gov/returns/governor",
    "race_title": "Governor - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Xavier Becerra",
      "party": "Dem",
-     "votes": 8744444,
+     "votes": 8746865,
      "percent": 65.7
     },
     {
      "name": "Steve Hilton",
      "party": "Rep",
-     "votes": 4573637,
+     "votes": 4574419,
      "percent": 34.3
     }
    ]
@@ -44,19 +44,19 @@
    "source_url": "https://api.sos.ca.gov/returns/lieutenant-governor",
    "race_title": "Lieutenant Governor - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Fiona Ma",
      "party": "Dem",
-     "votes": 8609685,
+     "votes": 8612043,
      "percent": 65.6
     },
     {
      "name": "Gloria Romero",
      "party": "Rep",
-     "votes": 4520895,
+     "votes": 4521665,
      "percent": 34.4
     }
    ]
@@ -66,19 +66,19 @@
    "source_url": "https://api.sos.ca.gov/returns/secretary-of-state",
    "race_title": "Secretary of State - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Shirley N. Weber",
      "party": "Dem",
-     "votes": 8732710,
+     "votes": 8735094,
      "percent": 66.6
     },
     {
      "name": "Donald P. (Don) Wagner",
      "party": "Rep",
-     "votes": 4380644,
+     "votes": 4381371,
      "percent": 33.4
     }
    ]
@@ -88,19 +88,19 @@
    "source_url": "https://api.sos.ca.gov/returns/controller",
    "race_title": "Controller - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Malia M. Cohen",
      "party": "Dem",
-     "votes": 8555451,
+     "votes": 8557751,
      "percent": 65.6
     },
     {
      "name": "Herb W Morgan",
      "party": "Rep",
-     "votes": 4489829,
+     "votes": 4490611,
      "percent": 34.4
     }
    ]
@@ -110,19 +110,19 @@
    "source_url": "https://api.sos.ca.gov/returns/treasurer",
    "race_title": "Treasurer - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Eleni Kounalakis",
      "party": "Dem",
-     "votes": 8570054,
+     "votes": 8572387,
      "percent": 65.7
     },
     {
      "name": "Jennifer Hawks",
      "party": "Rep",
-     "votes": 4467596,
+     "votes": 4468346,
      "percent": 34.3
     }
    ]
@@ -132,19 +132,19 @@
    "source_url": "https://api.sos.ca.gov/returns/attorney-general",
    "race_title": "Attorney General - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Rob Bonta",
      "party": "Dem",
-     "votes": 8582127,
+     "votes": 8584429,
      "percent": 65.5
     },
     {
      "name": "Michael E. Gates",
      "party": "Rep",
-     "votes": 4517773,
+     "votes": 4518548,
      "percent": 34.5
     }
    ]
@@ -154,19 +154,19 @@
    "source_url": "https://api.sos.ca.gov/returns/insurance-commissioner",
    "race_title": "Insurance Commissioner - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Ben Allen",
      "party": "Dem",
-     "votes": 5208957,
+     "votes": 5210186,
      "percent": 45.7
     },
     {
      "name": "Jane Kim",
      "party": "Dem",
-     "votes": 6200969,
+     "votes": 6202509,
      "percent": 54.3
     }
    ]
@@ -176,19 +176,19 @@
    "source_url": "https://api.sos.ca.gov/returns/superintendent-of-public-instruction",
    "race_title": "Superintendent of Public Instruction - Statewide Results",
    "reporting": "100% (23,860 of 23,860) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Richard Barrera",
      "party": "Non",
-     "votes": 6635976,
+     "votes": 6637512,
      "percent": 59.0
     },
     {
      "name": "Sonja Shaw",
      "party": "Non",
-     "votes": 4604922,
+     "votes": 4605847,
      "percent": 41.0
     }
    ]
@@ -200,19 +200,19 @@
    "source_url": "https://api.sos.ca.gov/returns/board-of-equalization/district/1",
    "race_title": "Board of Equalization District 1 - Districtwide Results",
    "reporting": "100% (7,251 of 7,251) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Nelson Esparza",
      "party": "Dem",
-     "votes": 1675176,
+     "votes": 1675254,
      "percent": 55.5
     },
     {
      "name": "Shannon Grove",
      "party": "Rep",
-     "votes": 1341769,
+     "votes": 1341884,
      "percent": 44.5
     }
    ]
@@ -222,19 +222,19 @@
    "source_url": "https://api.sos.ca.gov/returns/board-of-equalization/district/2",
    "race_title": "Board of Equalization District 2 - Districtwide Results",
    "reporting": "100% (6,558 of 6,558) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Sally J. Lieber",
      "party": "Dem",
-     "votes": 1829117,
+     "votes": 1830130,
      "percent": 59.5
     },
     {
      "name": "John Pimentel",
      "party": "Dem",
-     "votes": 1246048,
+     "votes": 1247485,
      "percent": 40.5
     }
    ]
@@ -244,8 +244,8 @@
    "source_url": "https://api.sos.ca.gov/returns/board-of-equalization/district/3",
    "race_title": "Board of Equalization District 3 - Districtwide Results",
    "reporting": "100% (2,853 of 2,853) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Mike Gipson",
@@ -266,8 +266,8 @@
    "source_url": "https://api.sos.ca.gov/returns/board-of-equalization/district/4",
    "race_title": "Board of Equalization District 4 - Districtwide Results",
    "reporting": "100% (7,198 of 7,198) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Tom Umberg",
@@ -290,19 +290,19 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/1",
    "race_title": "U.S. House of Representatives District 1 - Districtwide Results",
    "reporting": "100% (788 of 788) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Mike McGuire",
      "party": "Dem",
-     "votes": 171241,
+     "votes": 171254,
      "percent": 59.0
     },
     {
      "name": "James Gallagher",
      "party": "Rep",
-     "votes": 119099,
+     "votes": 119107,
      "percent": 41.0,
      "bioguide_id": "G000607"
     }
@@ -313,20 +313,20 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/2",
    "race_title": "U.S. House of Representatives District 2 - Districtwide Results",
    "reporting": "100% (595 of 595) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Jared Huffman",
      "party": "Dem",
-     "votes": 215608,
+     "votes": 215642,
      "percent": 66.6,
      "bioguide_id": "H001068"
     },
     {
      "name": "Robin Littau",
      "party": "Rep",
-     "votes": 108102,
+     "votes": 108117,
      "percent": 33.4
     }
    ]
@@ -336,8 +336,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/3",
    "race_title": "U.S. House of Representatives District 3 - Districtwide Results",
    "reporting": "100% (531 of 531) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Ami Bera",
@@ -359,19 +359,19 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/4",
    "race_title": "U.S. House of Representatives District 4 - Districtwide Results",
    "reporting": "100% (500 of 500) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Eric Jones",
      "party": "Dem",
-     "votes": 136428,
+     "votes": 136448,
      "percent": 52.5
     },
     {
      "name": "Mike Thompson",
      "party": "Dem",
-     "votes": 123373,
+     "votes": 123386,
      "percent": 47.5,
      "bioguide_id": "T000460"
     }
@@ -382,19 +382,19 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/5",
    "race_title": "U.S. House of Representatives District 5 - Districtwide Results",
    "reporting": "100% (399 of 399) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Michael Masuda",
      "party": "Dem",
-     "votes": 132029,
+     "votes": 132046,
      "percent": 44.4
     },
     {
      "name": "Tom McClintock",
      "party": "Rep",
-     "votes": 165144,
+     "votes": 165205,
      "percent": 55.6,
      "bioguide_id": "M001177"
     }
@@ -405,8 +405,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/6",
    "race_title": "U.S. House of Representatives District 6 - Districtwide Results",
    "reporting": "100% (309 of 309) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Richard Pan",
@@ -428,8 +428,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/7",
    "race_title": "U.S. House of Representatives District 7 - Districtwide Results",
    "reporting": "100% (414 of 414) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Doris Matsui",
@@ -451,13 +451,13 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/8",
    "race_title": "U.S. House of Representatives District 8 - Districtwide Results",
    "reporting": "100% (396 of 396) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "John Garamendi",
      "party": "Dem",
-     "votes": 192693,
+     "votes": 192695,
      "percent": 73.6,
      "bioguide_id": "G000559"
     },
@@ -474,8 +474,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/9",
    "race_title": "U.S. House of Representatives District 9 - Districtwide Results",
    "reporting": "100% (322 of 322) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Josh Harder",
@@ -497,8 +497,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/10",
    "race_title": "U.S. House of Representatives District 10 - Districtwide Results",
    "reporting": "100% (728 of 728) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Mark DeSaulnier",
@@ -520,19 +520,19 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/11",
    "race_title": "U.S. House of Representatives District 11 - Districtwide Results",
    "reporting": "100% (453 of 453) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Connie Chan",
      "party": "Dem",
-     "votes": 141127,
+     "votes": 141136,
      "percent": 46.7
     },
     {
      "name": "Scott Wiener",
      "party": "Dem",
-     "votes": 161047,
+     "votes": 161057,
      "percent": 53.3
     }
    ]
@@ -542,8 +542,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/12",
    "race_title": "U.S. House of Representatives District 12 - Districtwide Results",
    "reporting": "100% (190 of 190) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Jamie Joyce",
@@ -565,8 +565,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/13",
    "race_title": "U.S. House of Representatives District 13 - Districtwide Results",
    "reporting": "100% (974 of 974) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Adam Gray",
@@ -588,8 +588,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/14",
    "race_title": "U.S. House of Representatives District 14 - Districtwide Results",
    "reporting": "100% (351 of 351) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Melissa Hernandez",
@@ -611,20 +611,20 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/15",
    "race_title": "U.S. House of Representatives District 15 - Districtwide Results",
    "reporting": "100% (299 of 299) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Kevin Mullin",
      "party": "Dem",
-     "votes": 197161,
+     "votes": 197189,
      "percent": 80.0,
      "bioguide_id": "M001225"
     },
     {
      "name": "Charles Hoelter",
      "party": "Rep",
-     "votes": 49429,
+     "votes": 49435,
      "percent": 20.0
     }
    ]
@@ -634,20 +634,20 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/16",
    "race_title": "U.S. House of Representatives District 16 - Districtwide Results",
    "reporting": "100% (337 of 337) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Sam Liccardo",
      "party": "Dem",
-     "votes": 219856,
+     "votes": 219865,
      "percent": 78.0,
      "bioguide_id": "L000607"
     },
     {
      "name": "Peter Sundin Soulé",
      "party": "Rep",
-     "votes": 62051,
+     "votes": 62052,
      "percent": 22.0
     }
    ]
@@ -657,8 +657,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/17",
    "race_title": "U.S. House of Representatives District 17 - Districtwide Results",
    "reporting": "100% (241 of 241) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Ro Khanna",
@@ -680,13 +680,13 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/18",
    "race_title": "U.S. House of Representatives District 18 - Districtwide Results",
    "reporting": "100% (376 of 376) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Zoe Lofgren",
      "party": "Dem",
-     "votes": 146383,
+     "votes": 146385,
      "percent": 73.1,
      "bioguide_id": "L000397"
     },
@@ -703,20 +703,20 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/19",
    "race_title": "U.S. House of Representatives District 19 - Districtwide Results",
    "reporting": "100% (428 of 428) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Jimmy Panetta",
      "party": "Dem",
-     "votes": 225363,
+     "votes": 225646,
      "percent": 72.1,
      "bioguide_id": "P000613"
     },
     {
      "name": "Peter Coe Verbica",
      "party": "Rep",
-     "votes": 87327,
+     "votes": 87508,
      "percent": 27.9
     }
    ]
@@ -726,19 +726,19 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/20",
    "race_title": "U.S. House of Representatives District 20 - Districtwide Results",
    "reporting": "100% (764 of 764) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Sandra Van Scotter",
      "party": "Dem",
-     "votes": 98748,
+     "votes": 98765,
      "percent": 39.0
     },
     {
      "name": "Vince Fong",
      "party": "Rep",
-     "votes": 154520,
+     "votes": 154547,
      "percent": 61.0,
      "bioguide_id": "F000480"
     }
@@ -749,20 +749,20 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/21",
    "race_title": "U.S. House of Representatives District 21 - Districtwide Results",
    "reporting": "100% (323 of 323) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Jim Costa",
      "party": "Dem",
-     "votes": 111191,
+     "votes": 111199,
      "percent": 65.1,
      "bioguide_id": "C001059"
     },
     {
      "name": "Kyle Kirkland",
      "party": "Rep",
-     "votes": 59546,
+     "votes": 59547,
      "percent": 34.9
     }
    ]
@@ -772,19 +772,19 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/22",
    "race_title": "U.S. House of Representatives District 22 - Districtwide Results",
    "reporting": "100% (575 of 575) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Randy Villegas",
      "party": "Dem",
-     "votes": 103961,
+     "votes": 103976,
      "percent": 68.2
     },
     {
      "name": "David G. Valadao",
      "party": "Rep",
-     "votes": 48467,
+     "votes": 48471,
      "percent": 31.8,
      "bioguide_id": "V000129"
     }
@@ -795,8 +795,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/23",
    "race_title": "U.S. House of Representatives District 23 - Districtwide Results",
    "reporting": "100% (1,324 of 1,324) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Tessa Lynn Hodge",
@@ -818,21 +818,21 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/24",
    "race_title": "U.S. House of Representatives District 24 - Districtwide Results",
    "reporting": "100% (627 of 627) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Salud Carbajal",
      "party": "Dem",
-     "votes": 197248,
-     "percent": 66.4,
+     "votes": 199086,
+     "percent": 66.6,
      "bioguide_id": "C001112"
     },
     {
      "name": "Bob Smith",
      "party": "Rep",
-     "votes": 99655,
-     "percent": 33.6
+     "votes": 100038,
+     "percent": 33.4
     }
    ]
   },
@@ -841,8 +841,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/25",
    "race_title": "U.S. House of Representatives District 25 - Districtwide Results",
    "reporting": "100% (656 of 656) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Raul Ruiz",
@@ -864,8 +864,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/26",
    "race_title": "U.S. House of Representatives District 26 - Districtwide Results",
    "reporting": "100% (1,087 of 1,087) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Jacqui Irwin",
@@ -886,8 +886,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/27",
    "race_title": "U.S. House of Representatives District 27 - Districtwide Results",
    "reporting": "100% (378 of 378) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "George Whitesides",
@@ -909,8 +909,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/28",
    "race_title": "U.S. House of Representatives District 28 - Districtwide Results",
    "reporting": "100% (391 of 391) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Judy Chu",
@@ -932,8 +932,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/29",
    "race_title": "U.S. House of Representatives District 29 - Districtwide Results",
    "reporting": "100% (115 of 115) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Angélica María Dueñas",
@@ -955,8 +955,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/30",
    "race_title": "U.S. House of Representatives District 30 - Districtwide Results",
    "reporting": "100% (193 of 193) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Laura Friedman",
@@ -978,8 +978,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/31",
    "race_title": "U.S. House of Representatives District 31 - Districtwide Results",
    "reporting": "100% (360 of 360) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Gil Cisneros",
@@ -1001,8 +1001,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/32",
    "race_title": "U.S. House of Representatives District 32 - Districtwide Results",
    "reporting": "100% (268 of 268) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Brad Sherman",
@@ -1024,8 +1024,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/33",
    "race_title": "U.S. House of Representatives District 33 - Districtwide Results",
    "reporting": "100% (491 of 491) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Pete Aguilar",
@@ -1047,8 +1047,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/34",
    "race_title": "U.S. House of Representatives District 34 - Districtwide Results",
    "reporting": "100% (116 of 116) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Jimmy Gomez",
@@ -1070,8 +1070,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/35",
    "race_title": "U.S. House of Representatives District 35 - Districtwide Results",
    "reporting": "100% (272 of 272) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Norma J. Torres",
@@ -1093,8 +1093,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/36",
    "race_title": "U.S. House of Representatives District 36 - Districtwide Results",
    "reporting": "100% (156 of 156) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Ted W. Lieu",
@@ -1115,8 +1115,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/37",
    "race_title": "U.S. House of Representatives District 37 - Districtwide Results",
    "reporting": "100% (140 of 140) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Sydney Kamlager-Dove",
@@ -1138,8 +1138,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/38",
    "race_title": "U.S. House of Representatives District 38 - Districtwide Results",
    "reporting": "100% (415 of 415) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Hilda Solis",
@@ -1160,8 +1160,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/39",
    "race_title": "U.S. House of Representatives District 39 - Districtwide Results",
    "reporting": "100% (210 of 210) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Mark Takano",
@@ -1183,8 +1183,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/40",
    "race_title": "U.S. House of Representatives District 40 - Districtwide Results",
    "reporting": "100% (558 of 558) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Ken Calvert",
@@ -1207,8 +1207,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/41",
    "race_title": "U.S. House of Representatives District 41 - Districtwide Results",
    "reporting": "100% (281 of 281) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Linda Sánchez",
@@ -1230,8 +1230,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/42",
    "race_title": "U.S. House of Representatives District 42 - Districtwide Results",
    "reporting": "100% (402 of 402) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Robert Garcia",
@@ -1253,8 +1253,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/43",
    "race_title": "U.S. House of Representatives District 43 - Districtwide Results",
    "reporting": "100% (193 of 193) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Maxine Waters",
@@ -1276,8 +1276,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/44",
    "race_title": "U.S. House of Representatives District 44 - Districtwide Results",
    "reporting": "100% (179 of 179) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Nanette Diaz Barragan",
@@ -1299,8 +1299,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/45",
    "race_title": "U.S. House of Representatives District 45 - Districtwide Results",
    "reporting": "100% (424 of 424) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Derek Tran",
@@ -1322,8 +1322,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/46",
    "race_title": "U.S. House of Representatives District 46 - Districtwide Results",
    "reporting": "100% (423 of 423) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Lou Correa",
@@ -1345,8 +1345,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/47",
    "race_title": "U.S. House of Representatives District 47 - Districtwide Results",
    "reporting": "100% (561 of 561) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Dave Min",
@@ -1368,8 +1368,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/48",
    "race_title": "U.S. House of Representatives District 48 - Districtwide Results",
    "reporting": "100% (692 of 692) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Marni von Wilpert",
@@ -1390,8 +1390,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/49",
    "race_title": "U.S. House of Representatives District 49 - Districtwide Results",
    "reporting": "100% (699 of 699) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Mike Levin",
@@ -1413,8 +1413,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/50",
    "race_title": "U.S. House of Representatives District 50 - Districtwide Results",
    "reporting": "100% (713 of 713) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Scott Peters",
@@ -1436,8 +1436,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/51",
    "race_title": "U.S. House of Representatives District 51 - Districtwide Results",
    "reporting": "100% (663 of 663) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Sara Jacobs",
@@ -1459,8 +1459,8 @@
    "source_url": "https://api.sos.ca.gov/returns/us-rep/district/52",
    "race_title": "U.S. House of Representatives District 52 - Districtwide Results",
    "reporting": "100% (580 of 580) precincts reporting",
-   "updated_text": "November 30, 2026, 8:27 p.m.",
-   "updated": "2026-11-30T20:27:00-08:00",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
    "candidates": [
     {
      "name": "Juan Vargas",
@@ -1482,126 +1482,126 @@
   {
    "number": "1",
    "title": "Authorizes Bonds For Housing Affordability Programs. Legislative Statute.",
-   "yes_votes": 7916240,
+   "yes_votes": 7918652,
    "yes_percent": 61.2,
-   "no_votes": 5015446,
+   "no_votes": 5016159,
    "no_percent": 38.8,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "2",
    "title": "Increases State's Rainy Day Fund. Legislative Constitutional Amendment.",
-   "yes_votes": 7922359,
+   "yes_votes": 7924690,
    "yes_percent": 61.3,
-   "no_votes": 4997348,
+   "no_votes": 4998135,
    "no_percent": 38.7,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "3",
    "title": "Provides Permanent Funding For Schools And Health Care By Extending Existing Tax On High Incomes. Initiative Constitutional Amendment.",
-   "yes_votes": 7937359,
+   "yes_votes": 7939713,
    "yes_percent": 60.9,
-   "no_votes": 5101878,
+   "no_votes": 5102664,
    "no_percent": 39.1,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "4",
    "title": "Repeals Prohibition Against Public Funding Of Election Campaigns. Legislative Statute.",
-   "yes_votes": 6357273,
+   "yes_votes": 6359196,
    "yes_percent": 49.8,
-   "no_votes": 6402065,
+   "no_votes": 6403190,
    "no_percent": 50.2,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "5",
    "title": "Changes Recall Election Process For Statewide Officers. Legislative Constitutional Amendment.",
-   "yes_votes": 6514010,
+   "yes_votes": 6515852,
    "yes_percent": 52.0,
-   "no_votes": 6024184,
+   "no_votes": 6025278,
    "no_percent": 48.0,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "37",
    "title": "Creates Loan Program For Middle-Income Buyers Of Qualified New Homes. Initiative Statute.",
-   "yes_votes": 8045945,
+   "yes_votes": 8048228,
    "yes_percent": 62.6,
-   "no_votes": 4814243,
+   "no_votes": 4815025,
    "no_percent": 37.4,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "38",
    "title": "Authorizes Bonds For Immunology Medical Research. Initiative Statute.",
-   "yes_votes": 6949244,
+   "yes_votes": 6950842,
    "yes_percent": 53.9,
-   "no_votes": 5941165,
+   "no_votes": 5942625,
    "no_percent": 46.1,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "39",
    "title": "Prohibits Citizens From Voting Unless They Present Government-Issued Identification. Initiative Constitutional Amendment.",
-   "yes_votes": 5175704,
+   "yes_votes": 5176727,
    "yes_percent": 39.5,
-   "no_votes": 7941301,
+   "no_votes": 7943412,
    "no_percent": 60.5,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "40",
    "title": "Imposes One-Time Tax On Certain Taxpayers. Initiative Constitutional Amendment And Statute.",
-   "yes_votes": 6301688,
+   "yes_votes": 6303852,
    "yes_percent": 48.0,
-   "no_votes": 6835162,
+   "no_votes": 6836153,
    "no_percent": 52.0,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "41",
    "title": "Prohibits New State Taxes That Exclude Revenues From State Spending Limit. Requires Audits For New State Special Taxes. Initiative Constitutional Amendment.",
-   "yes_votes": 5769365,
+   "yes_votes": 5770329,
    "yes_percent": 44.7,
-   "no_votes": 7125138,
+   "no_votes": 7127227,
    "no_percent": 55.3,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "42",
    "title": "Prohibits New State Personal Property Taxes And Certain Retroactive State Taxes. Initiative Constitutional Amendment.",
-   "yes_votes": 6660330,
-   "yes_percent": 51.2,
-   "no_votes": 6360108,
-   "no_percent": 48.8,
+   "yes_votes": 6661449,
+   "yes_percent": 51.1,
+   "no_votes": 6362091,
+   "no_percent": 48.9,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "43",
    "title": "Limits Voters' Ability To Raise Revenues For Local Government Services. Legislative Constitutional Amendment.",
-   "yes_votes": 5413143,
+   "yes_votes": 5414007,
    "yes_percent": 42.3,
-   "no_votes": 7391827,
+   "no_votes": 7393962,
    "no_percent": 57.7,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "44",
    "title": "Requires Community Health Clinics Spend 90% Of Revenue On Program Services. Initiative Statute.",
-   "yes_votes": 2299444,
+   "yes_votes": 2300033,
    "yes_percent": 18.0,
-   "no_votes": 10480152,
+   "no_votes": 10482588,
    "no_percent": 82.0,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   },
   {
    "number": "45",
    "title": "Modifies Environmental Review For Certain Projects. Initiative Statute.",
-   "yes_votes": 5544827,
+   "yes_votes": 5545779,
    "yes_percent": 43.5,
-   "no_votes": 7198290,
+   "no_votes": 7200393,
    "no_percent": 56.5,
    "source_url": "https://api.sos.ca.gov/returns/ballot-measures"
   }

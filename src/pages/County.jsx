@@ -11,6 +11,8 @@ import { savedDistricts } from "../lib/savedDistricts.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { LINK, onTheBallotText } from "../lib/linkText.js";
+import { electionsPath, membersPath, onTheBallotPath } from "../lib/paths.js";
 
 // A county's elected officials (pilot: Orange County, CA). Data: a small file kept from the
 // county's own pages, checked weekly against them; districts from the county's GIS layer.
@@ -24,7 +26,7 @@ export default function County() {
     loadLocal(id).then((d) => { setData(d); document.title = `${d.county} · Civic Atlas`; }).catch(() => setData(null));
   }, [id]);
   if (data === undefined) return <main className="page"><p className="fine">{tr("Loading…", "Cargando…")}</p></main>;
-  if (data === null) return <main className="page"><h1>{tr("County not found", "Condado no encontrado")}</h1><p><Link to="/">{tr("Look up your address", "Buscar su dirección")}</Link></p></main>;
+  if (data === null) return <main className="page"><h1>{tr("County not found", "Condado no encontrado")}</h1><p><Link to="/">{tr(...LINK.home)}</Link></p></main>;
   const notes = [
     { id: "sources", text: <>{tr(`Officials and terms are kept by hand from the county's own pages and checked against them weekly; last checked ${date(data.checked)}. Sources: `, `Los funcionarios y sus períodos se toman a mano de las páginas del condado y se comparan con ellas cada semana; última verificación: ${date(data.checked)}. Fuentes: `)}
       {data.sources.map((s, i) => <span key={s.url}>{i ? "; " : ""}<a href={s.url} rel="noopener">{s.label}</a></span>)}.</> },
@@ -36,7 +38,7 @@ export default function County() {
   return (
     <NotesProvider notes={notes}>
     <main className="page wide">
-      <p className="fine"><Link to="/">{tr("Home", "Inicio")}</Link> / California</p>
+      <p className="fine"><Link to="/">{tr("Home", "Inicio")}</Link> / <Link to={electionsPath("CA")}>California</Link></p>
       <h1>{tr(data.county, countyEs(data.county))}<Ref id="sources" /></h1>
       <p className="lede">
         {tr("A five-member Board of Supervisors, each elected by one district, sets the county budget and policy and runs county services, including in unincorporated areas. Six more officials are elected countywide. All county offices in California are nonpartisan.",
@@ -44,7 +46,7 @@ export default function County() {
       </p>
       <LearnLink topic="state-and-local" />
       <SectionCard title={tr("Board of Supervisors", "Junta de Supervisores")}>
-      <ul className="cards">{data.supervisors.map((s) => <SupervisorCard key={s.district} s={s} county={data.county} minutes={minutes} />)}</ul>
+      <ul className="cards">{data.supervisors.map((s) => <SupervisorCard key={s.district} s={s} county={data.county} minutes={minutes} localId={id} />)}</ul>
       <p className="branch-links">
         <a href={data.meetings_url} rel="noopener">{tr("Meetings and agendas", "Reuniones y agendas")}</a>
         <a href={data.results_url} rel="noopener">{tr("Election results (Registrar of Voters)", "Resultados electorales (Registro de Votantes)")}</a>
@@ -61,7 +63,7 @@ export default function County() {
         <section key={c.id} id={c.id}>
           <h3>{tr(`${c.name} City Council`, `Concejo Municipal de ${c.name}`)}</h3>
           <p className="fine">{tr("Five members, each elected by one district for four years. Each December the council chooses one member as mayor.", "Cinco miembros, cada uno elegido por un distrito por cuatro años. Cada diciembre el concejo elige a uno de sus miembros como alcalde.")} {tr("Meets:", "Se reúne:")} {tr(c.meetings.en, c.meetings.es)}.</p>
-          <ul className="cards">{c.members.map((m) => <CouncilCard key={m.district} m={m} city={c} />)}</ul>
+          <ul className="cards">{c.members.map((m) => <CouncilCard key={m.district} m={m} city={c} localId={id} />)}</ul>
           <LocalMeetings data={data} city={c} showBoard={false} heading={false} level={3} />
           <p className="branch-links">
             <a href={c.agendas_url} rel="noopener">{tr("Agendas and minutes", "Agendas y actas")}</a>
@@ -84,6 +86,13 @@ export default function County() {
       )}
       </SectionCard>
       <p className="notice">{tr("City council votes, and campaign money for county and city officials, aren't on Civic Atlas yet.", "Los votos de los concejos municipales y los fondos de campaña de los funcionarios del condado y de la ciudad aún no están en Civic Atlas.")}</p>
+      <SectionCard className="related" title={tr("Related", "Relacionado")}>
+        <ul className="plain">
+          <li><Link to={membersPath({ state: "CA" })}>{tr("Members of Congress from California", "Miembros del Congreso de California")}</Link></li>
+          <li><Link to="/my-ballot">{tr(...LINK.myBallot)}</Link> · <Link to="/measures">{tr(...LINK.measures)}</Link></li>
+          <li><Link to={onTheBallotPath(2028)}>{tr(...onTheBallotText(2028))}</Link></li>
+        </ul>
+      </SectionCard>
       <NotesList />
     </main>
     </NotesProvider>

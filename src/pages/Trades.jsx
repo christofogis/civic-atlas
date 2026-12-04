@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import DownloadCsv from "../components/DownloadCsv.jsx";
 import { PartyBadge } from "../components/PartyTag.jsx";
-import SectionCard from "../components/SectionCard.jsx";
+import SectionCard, { Stat, Stats } from "../components/SectionCard.jsx";
 import { STATE_NAMES, stateName, partyBadge, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PERIODS, addRanges, isLate, periodBounds, rangeText, sortRows } from "../../lib/trades.js";
@@ -179,14 +179,14 @@ export default function Trades() {
         <SectionCard title={tr("Summary", "Resumen")} sub={<>{tr("Source", "Fuente")}: {SOURCES}. <Link to="/methods#trades">{tr("About this data", "Sobre estos datos")}</Link>.</>}>
           {s.trades === 0 ? <p className="empty">{tr(`No transactions on record dated in ${periodName}.`, `No hay transacciones registradas con fecha en ${periodName}.`)}</p> : (
             <>
-              <dl className="trades-figures">
-                <div><dt>{tr("Transactions reported", "Transacciones informadas")}</dt><dd>{nf(s.trades)}</dd></div>
-                <div><dt>{tr("Members who reported any", "Miembros que informaron alguna")}</dt><dd>{nf(s.members)}</dd></div>
-                <div><dt>{tr("Purchases", "Compras")}</dt><dd>{nf(s.purchases)}</dd></div>
-                <div><dt>{tr("Sales (including partial)", "Ventas (incluidas parciales)")}</dt><dd>{nf(s.sales)}</dd></div>
-                {s.exchanges > 0 && <div><dt>{tr("Exchanges", "Intercambios")}</dt><dd>{nf(s.exchanges)}</dd></div>}
-                <div><dt>{tr("Reported more than 45 days after the transaction", "Informadas más de 45 días después de la transacción")}</dt><dd>{nf(s.late)} <span className="fine">{tr("of", "de")} {nf(s.original)}</span></dd></div>
-              </dl>
+              <Stats>
+                <Stat n={nf(s.trades)} label={tr("transactions reported", "transacciones informadas")} />
+                <Stat n={nf(s.members)} label={tr("members who reported any", "miembros que informaron alguna")} />
+                <Stat n={nf(s.purchases)} label={tr("purchases", "compras")} />
+                <Stat n={nf(s.sales)} label={tr("sales, including partial", "ventas, incluidas parciales")} />
+                {s.exchanges > 0 && <Stat n={nf(s.exchanges)} label={tr("exchanges", "intercambios")} />}
+                <Stat n={nf(s.late)} label={tr(`of ${nf(s.original)} reported more than 45 days after the transaction`, `de ${nf(s.original)} informadas más de 45 días después de la transacción`)} />
+              </Stats>
               <p><strong>{tr("Value as reported", "Valor informado")}: {range(rangeOf(s))}</strong></p>
               <p className="fine">{tr("Members report each transaction only as a range, such as $1,001 – $15,000, never an exact amount. The total adds every lower bound and every upper bound, so the true total is somewhere between the two; it is not a figure the filings state.", "Los miembros informan cada transacción solo como un rango, por ejemplo $1,001 – $15,000, nunca un monto exacto. El total suma todos los límites inferiores y todos los superiores, así que el total real está entre ambos; no es una cifra que declaren los informes.")}
                 {s.open_ended > 0 && " " + tr(`${s.open_ended} filed range${s.open_ended === 1 ? " has" : "s have"} no upper limit (“Over $1,000,000”), so the upper total can't be given.`, `${s.open_ended} rango${s.open_ended === 1 ? " presentado no tiene" : "s presentados no tienen"} límite superior (“Más de $1,000,000”), por lo que no se puede dar el total superior.`)}</p>
@@ -217,7 +217,7 @@ export default function Trades() {
               </select></label>
           </div>
           <p className="fine">{tr(`${shown.length} member${shown.length === 1 ? "" : "s"}, ${nf(mTotal.n)} transaction${mTotal.n === 1 ? "" : "s"}, value as reported ${range(mTotal.value)}.`, `${shown.length} miembro${shown.length === 1 ? "" : "s"}, ${nf(mTotal.n)} transacci${mTotal.n === 1 ? "ón" : "ones"}, valor informado ${range(mTotal.value)}.`)}</p>
-          <table>
+          <table className="trades-members">
             <thead><tr>
               {memberTh(tr("Member", "Miembro"), "name")}{memberTh(tr("Chamber", "Cámara"), "chamber")}{memberTh(tr("State", "Estado"), "state")}
               {memberTh(tr("Transactions", "Transacciones"), "n", "right")}{memberTh(tr("Purchases", "Compras"), "purchases", "right")}{memberTh(tr("Sales", "Ventas"), "sales", "right")}
@@ -226,10 +226,10 @@ export default function Trades() {
             <tbody>
               {mRows.map((m) => (
                 <tr key={m.id}>
-                  <td><Link to={`/member/${m.id}#trades`}>{m.name}</Link> <PartyBadge party={m.party} /></td>
-                  <td>{chamberText(m.chamber)}</td><td>{m.state}</td>
-                  <td className="num">{nf(m.n)}</td><td className="num">{nf(m.purchases)}</td><td className="num">{nf(m.sales)}</td>
-                  <td>{range(rangeOf(m))}</td><td className="num">{nf(m.tickers)}</td><td>{date(m.last_date)}</td><td className="num">{nf(m.late)}</td>
+                  <td className="tm-name"><Link to={`/member/${m.id}#trades`}>{m.name}</Link> <PartyBadge party={m.party} /></td>
+                  <td className="tm-where" data-label="">{chamberText(m.chamber)}</td><td className="tm-where">{m.state}</td>
+                  <td className="num" data-label={tr("Transactions", "Transacciones")}>{nf(m.n)}</td><td className="num" data-label={tr("Purchases", "Compras")}>{nf(m.purchases)}</td><td className="num" data-label={tr("Sales", "Ventas")}>{nf(m.sales)}</td>
+                  <td className="tm-value" data-label={tr("Value as reported", "Valor informado")}>{range(rangeOf(m))}</td><td className="num" data-label={tr("Tickers", "Símbolos")}>{nf(m.tickers)}</td><td data-label={tr("Latest trade", "Última transacción")}>{date(m.last_date)}</td><td className="num" data-label={tr("Over 45 days", "Más de 45 días")}>{nf(m.late)}</td>
                 </tr>
               ))}
             </tbody>

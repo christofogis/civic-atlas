@@ -21,7 +21,11 @@ export function loadWeeklyPicks() {
 }
 export const loadCurrentPick = loadWeeklyPicks;
 
-export const storyPath = (b) => `/bill-of-the-week/${b.congress}/${b.bill_type}/${b.number}`;
+// The weekly pick this bill was, if any (newest first). The picks file is small and kept for the visit.
+export const pickFor = (b) => loadWeeklyPicks().then((f) => f.picks.find((p) => p.pick && p.pick.bill.congress === b.congress
+  && p.pick.bill.bill_type === (b.bill_type ?? b.type) && p.pick.bill.number === b.number) ?? null);
+
+export { storyPath } from "./paths.js";
 
 // "Nov 16–22, 2026" (or "Nov 30 – Dec 6, 2026") for a week starting on a Monday.
 export const weekSpan = (mon) => dateRange(mon, weekEnd(mon));

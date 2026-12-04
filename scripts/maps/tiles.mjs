@@ -27,7 +27,7 @@ const OUT = "public/maps/tiles.json";
 const DELEGATES = ["DC", "PR", "GU", "VI", "AS", "MP"];
 const COS = Math.cos((38 * Math.PI) / 180);
 // Rough relative positions (column, row; rows go down). Our own arrangement, not geography to scale.
-const SEED = {
+export const SEED = {
   WA: [0, 0], MT: [2.1, 0], ND: [3.3, 0], MN: [4.3, 0.2], WI: [5.3, 0.5], MI: [6.4, 0.5], VT: [9.1, -0.2], NH: [9.7, 0], ME: [10.4, -0.6],
   OR: [0, 1.2], ID: [1.1, 0.8], WY: [2.1, 1.1], SD: [3.3, 1], IA: [4.4, 1.4], IL: [5.2, 1.9], IN: [6, 2], OH: [6.9, 1.8], PA: [7.9, 1.6], NY: [8.5, 0.6],
   MA: [9.8, 0.8], CT: [9.3, 1.4], RI: [10, 1.5], NJ: [8.8, 2.1],
@@ -64,9 +64,9 @@ function centroid(geom) {
 }
 
 // Pointy-top hexagons in "odd-r" offset coordinates: odd rows shift half a tile right.
-const key = (c, r) => `${c},${r}`;
-const center = (c, r) => [Math.sqrt(3) * (c + 0.5 * (r & 1)), 1.5 * r];
-const neighbors = (c, r) => (r & 1
+export const key = (c, r) => `${c},${r}`;
+export const center = (c, r) => [Math.sqrt(3) * (c + 0.5 * (r & 1)), 1.5 * r];
+export const neighbors = (c, r) => (r & 1
   ? [[c + 1, r], [c - 1, r], [c, r - 1], [c + 1, r - 1], [c, r + 1], [c + 1, r + 1]]
   : [[c + 1, r], [c - 1, r], [c - 1, r - 1], [c, r - 1], [c - 1, r + 1], [c, r + 1]]);
 
@@ -147,9 +147,11 @@ function pieces(cells) {
   return out.sort((a, b) => b.length - a.length);
 }
 
-export function layoutStates(seats) {
+// seats: { ST: tiles } for the mainland. seeds: rough positions (SEED by default; a caller can add places
+// SEED lacks, such as DC for the Electoral College map).
+export function layoutStates(seats, seeds = SEED) {
   const sts = Object.keys(seats).sort();
-  const seed0 = Object.fromEntries(sts.map((st) => [st, [SEED[st][0] * SPREAD * XSTRETCH, SEED[st][1] * SPREAD]]));
+  const seed0 = Object.fromEntries(sts.map((st) => [st, [seeds[st][0] * SPREAD * XSTRETCH, seeds[st][1] * SPREAD]]));
   const total = sts.reduce((a, st) => a + seats[st], 0);
   // Shape: cells nearest to the seed disks.
   const xs = sts.map((st) => seed0[st][0]), ys = sts.map((st) => seed0[st][1]);
@@ -210,14 +212,9 @@ export function layoutStates(seats) {
   return blocks;
 }
 
-export function build() {
-  const congresses = [119, 120].filter((n) => existsSync(`public/maps/cd${n}/us.json`));
-  const us = readTopo(`public/maps/cd${congresses[0]}/us.json`);
-  const seats = {};
-  for (const f of us.features) if (!DELEGATES.includes(f.properties.st)) seats[f.properties.st] = (seats[f.properties.st] ?? 0) + 1;
-  const { AK: ak, HI: hi, ...mainland } = seats;
-  const blocks = layoutStates(mainland);
-  // Alaska and Hawaii: compact blocks at the lower left, one empty cell away from the mainland.
+// Alaska and Hawaii: compact blocks at the lower left, one empty cell away from the mainland. Adds them
+// to blocks (mainland state -> cells) in place.
+export function placeAlaskaHawaii(blocks, { AK: ak, HI: hi }) {
   const occ = new Set(Object.values(blocks).flat().map(([c, r]) => key(c, r)));
   const near = (c, r) => neighbors(c, r).some(([a, b]) => occ.has(key(a, b)) || neighbors(a, b).some(([x, y]) => occ.has(key(x, y))));
   const all0 = Object.values(blocks).flat();
@@ -238,7 +235,16 @@ export function build() {
   const corner = center(minC0, maxR0);
   if (ak) blocks.AK = place(ak, [corner[0] + 2, corner[1] - 2]);
   if (hi) blocks.HI = place(hi, [corner[0] + 7, corner[1] + 1]);
+}
 
+export function build() {
+  const congresses = [119, 120].filter((n) => existsSync(`public/maps/cd${n}/us.json`));
+  const us = readTopo(`public/maps/cd${congresses[0]}/us.json`);
+  const seats = {};
+  for (const f of us.features) if (!DELEGATES.includes(f.properties.st)) seats[f.properties.st] = (seats[f.properties.st] ?? 0) + 1;
+  const { AK: ak, HI: hi, ...mainland } = seats;
+  const blocks = layoutStates(mainland);
+  placeAlaskaHawaii(blocks, { AK: ak, HI: hi });
   // Shift so the smallest column and row are 0 (rows keep their parity so the hex offsets stay right).
   const all = Object.values(blocks).flat();
   let minC = Math.min(...all.map(([c]) => c)), minR = Math.min(...all.map(([, r]) => r));

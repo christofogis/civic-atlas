@@ -53,7 +53,8 @@ const Topic = lazy(() => import("./pages/Topic.jsx"));
 const Elections = lazy(() => import("./pages/Elections.jsx"));
 const UpForElection = lazy(() => import("./pages/UpForElection.jsx"));
 const MyBallot = lazy(() => import("./pages/MyBallot.jsx"));
-const StyleTest = lazy(() => import("./pages/StyleTest.jsx"));
+// The style sheet page is for development only; production builds leave it out.
+const StyleTest = import.meta.env.DEV ? lazy(() => import("./pages/StyleTest.jsx")) : null;
 const Corrections = lazy(() => import("./pages/Corrections.jsx"));
 const Nominations = lazy(() => import("./pages/Nominations.jsx"));
 const Trades = lazy(() => import("./pages/Trades.jsx"));
@@ -64,6 +65,9 @@ const Hearing = lazy(() => import("./pages/Hearing.jsx"));
 const Government = lazy(() => import("./pages/Government.jsx"));
 const WhoDoesWhat = lazy(() => import("./pages/WhoDoesWhat.jsx"));
 const Constitution = lazy(() => import("./pages/Constitution.jsx"));
+const Court = lazy(() => import("./pages/Court.jsx"));
+const CourtCase = lazy(() => import("./pages/CourtCase.jsx"));
+const CourtJustice = lazy(() => import("./pages/CourtJustice.jsx"));
 const Learn = lazy(() => import("./pages/Learn.jsx"));
 const LearnTopic = lazy(() => import("./pages/LearnTopic.jsx"));
 const Budget = lazy(() => import("./pages/Budget.jsx"));
@@ -75,6 +79,7 @@ const County = lazy(() => import("./pages/County.jsx"));
 const StatePerson = lazy(() => import("./pages/StatePerson.jsx"));
 const EmbedMember = lazy(() => import("./pages/EmbedMember.jsx"));
 const MapPage = lazy(() => import("./pages/MapPage.jsx"));
+const ElectoralCollege = lazy(() => import("./pages/ElectoralCollege.jsx"));
 const Account = lazy(() => import("./pages/Account.jsx"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
@@ -103,7 +108,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/elections" element={<Elections />} />
         <Route path="/on-the-ballot" element={<UpForElection />} />
         <Route path="/my-ballot" element={<MyBallot />} />
-        <Route path="/style-test" element={<StyleTest />} />
+        {StyleTest && <Route path="/style-test" element={<StyleTest />} />}
         <Route path="/corrections" element={<Corrections />} />
         <Route path="/nominations" element={<Nominations />} />
         <Route path="/leadership" element={<Leadership />} />
@@ -112,9 +117,13 @@ createRoot(document.getElementById("root")).render(
         <Route path="/story" element={<ExplainStory />} />
         <Route path="/hearing/:id" element={<Hearing />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/electoral-college" element={<ElectoralCollege />} />
         <Route path="/government" element={<Government />} />
         <Route path="/who-does-what" element={<WhoDoesWhat />} />
         <Route path="/constitution" element={<Constitution />} />
+        <Route path="/court" element={<Court />} />
+        <Route path="/court/justice/:key" element={<CourtJustice />} />
+        <Route path="/court/:term/:docket" element={<CourtCase />} />
         <Route path="/learn" element={<Learn />} />
         <Route path="/learn/:slug" element={<LearnTopic />} />
         <Route path="/budget" element={<Budget />} />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { date, stateName } from "../lib/format.js";
 import { useLang } from "../lib/i18n.jsx";
@@ -85,7 +86,7 @@ export default function FirstTimeVoter() {
           ) : (
             <>
               <p>{t("Enter your address to see everyone elected to represent it, from Congress to your state.", "Escriba su dirección para ver a todos los elegidos para representarla, del Congreso a su estado.")}</p>
-              <p><Link className="button-primary" to="/">{t("Look up your address", "Buscar su dirección")}</Link></p>
+              <p><Link className="button-primary" to="/">{t(...LINK.home)}</Link></p>
             </>
           )}
         </li>

@@ -18,6 +18,7 @@
 //   preformatted text. A paragraph starts with two spaces; headings are centered; "[[Page H2236]]"
 //   marks a new page; "{time} 1415" marks the time.
 import { XMLParser } from "fast-xml-parser";
+import { excerpt } from "../../lib/wordsVotes.js";
 
 const parser = new XMLParser({
   ignoreAttributes: false, attributeNamePrefix: "@", parseTagValue: false, trimValues: true, removeNSPrefix: true,
@@ -249,10 +250,12 @@ export function matchController(c, speakers, stateNames = {}) {
 //   House: a side's floor manager (named in the control sentence) when there is one of that party:
 //          that member's first statement. Otherwise the first statement by any member of the party.
 //   Senate: the first statement by a member of the party in a section about the measure.
+// Each turn is first cut at a paragraph that is not the speaker's own words (ownTurn, below).
 export function selectStatements(items, sides) {
   const out = {};
+  const own = items.map((x) => ({ ...x, turn: ownTurn(x.turn) }));
   for (const side of sides) {
-    const ofParty = items.filter((x) => x.onMeasure && x.turn.speaker?.party === side && isStatement(x.turn));
+    const ofParty = own.filter((x) => x.onMeasure && x.turn.speaker?.party === side && isStatement(x.turn));
     const managers = ofParty.filter((x) => x.controller);
     const pick = managers[0] ?? ofParty[0] ?? null;
     out[side] = pick ? { item: pick, how: managers[0] ? "manager" : "first" } : null;
@@ -264,12 +267,29 @@ export function selectStatements(items, sides) {
 export const rollMarker = (chamber, roll) => chamber === "house"
   ? new RegExp(`\\[\\s*Roll\\s+No\\.\\s+${roll}\\s*\\]`) : new RegExp(`\\[\\s*Rollcall\\s+Vote\\s+No\\.\\s+${roll}(?:\\s+Leg\\.)?\\s*\\]`);
 
-// Which votes count as passage or adoption (the question as the clerk worded it).
-export function isPassageQuestion(chamber, q) {
-  const s = String(q ?? "");
-  return chamber === "house"
-    ? /^(On Passage|On Motion to Suspend the Rules and Pass|On Motion to Suspend the Rules and Agree|On Agreeing to the (Concurrent |Joint )?Resolution|On Motion to (Suspend the Rules and )?Concur|Passage, Objections)/i.test(s)
-    : /^(On Passage of the Bill|On the Joint Resolution|On the Concurrent Resolution|On the Motion to Concur|On the Motion \(Motion to Concur|On Overriding the Veto|On the Motion \(Motion to Override|Passage, Objections)/i.test(s);
+// Which votes count as passage or adoption (the question as the clerk worded it): in lib/wordsVotes.js,
+// shared with the site.
+export { isPassageQuestion, isPassageType } from "../../lib/wordsVotes.js";
+
+// The speaking-turn index ("Their words and their votes" on member pages): every turn in a debate
+// that the rule above reads, by any member, that is on the measure and counts as a statement (the
+// same 100-word substance rule). `items` as for selectStatements, each with `seq` (its index among
+// its article's turns). The same for every member and party; nothing about content is read.
+//
+// A turn ends at a paragraph the turn parser doesn't treat as a new turn but which
+// is not the speaker's own words (checked against the Record, Dec 1, 2026): a member's name printed
+// with a colon instead of a period (a misprint: "Mr. CLYDE:" on H797, Feb 25, 2025, which otherwise
+// left his remarks inside Mr. Arrington's turn), and the chair's and clerk's cloture-motion lines
+// printed without the chair's label ("The cloture motion having been presented under rule XXII...",
+// "The senior assistant bill clerk read as follows:", S287, Jan 27, 2026). The words before it are
+// kept; the rest is left out rather than credited to anyone. Used by the index and by selectStatements.
+const MID_BREAK = /^(?:(?:Mr|Ms|Mrs|Miss)\. (?:[A-Z][a-z]{0,2})?[A-Z][A-Z'\-]+(?: [A-Z][A-Z'\-]+)*(?: of [A-Z][a-z]+(?: [A-Z][a-z]+)*)?:\s|The cloture motion having been presented|The (?:senior |assistant |senior assistant |acting )?(?:bill|legislative|journal) clerk read)/;
+export function ownTurn(turn) {
+  const i = (turn.paras ?? []).findIndex((p, k) => k > 0 && MID_BREAK.test(p));
+  return i < 0 ? turn : { ...turn, paras: turn.paras.slice(0, i) };
+}
+export function speakingTurns(items) {
+  return (items ?? []).map((x) => ({ ...x, turn: ownTurn(x.turn) })).filter((x) => x.onMeasure && isStatement(x.turn));
 }
 
 // govinfo links for a granule.
@@ -278,3 +298,16 @@ export const granuleUrls = (day, id) => ({
   html: `https://www.govinfo.gov/content/pkg/CREC-${day}/html/${id}.htm`,
   pdf: `https://www.govinfo.gov/content/pkg/CREC-${day}/pdf/${id}.pdf`,
 });
+
+// One indexed turn -> a floor_turns row: where it is, how long, and its opening words as printed.
+export function turnIndexRow(v, bill, item) {
+  const { turn, day, g, seq } = item;
+  const text = turnText(turn);
+  const urls = granuleUrls(day, g.id);
+  return {
+    granule_id: g.id, seq, congress: bill.congress, bill_type: bill.bill_type, number: bill.number, vote_id: v.vote_id,
+    chamber: v.chamber, bioguide_id: turn.speaker.bioguide, party: turn.speaker.party ?? null, printed_name: turn.label,
+    record_date: day, page: turn.page ?? g.startPage ?? null, source_url: urls.details, pdf_url: urls.pdf,
+    word_count: wordCount(text), substantive_words: substantiveWords(text), excerpt: excerpt(text),
+  };
+}

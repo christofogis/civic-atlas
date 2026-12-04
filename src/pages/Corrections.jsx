@@ -63,6 +63,7 @@ export default function Corrections() {
           </li>
         ))}
       </ul>
+      <p className="fine"><Link to="/status">{tr("Site status", "Estado del sitio")}</Link> · <Link to="/methods">{tr("How this site works", "Cómo funciona este sitio")}</Link></p>
     </main>
   );
 }

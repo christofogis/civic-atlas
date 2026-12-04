@@ -12,7 +12,7 @@ export default function MethodsEs() {
         cada miembro del Congreso y enlaza a su fuente. Esta página explica cómo.
       </p>
 
-      <h2>Tasa de voto con el partido</h2>
+      <h2 id="party-line">Tasa de voto con el partido</h2>
       <p>
         Una <strong>votación dividida por partido</strong> es una votación nominal en la que la mayoría de los
         demócratas que votaron y la mayoría de los republicanos que votaron tomaron lados opuestos. Las votaciones
@@ -34,6 +34,26 @@ export default function MethodsEs() {
         mayoría de su partido, nada más. La tasa no se muestra con menos de 20 votaciones divididas por partido.
       </p>
 
+      <h2 id="party-split-list">Votos distintos a los de la mayoría de su partido</h2>
+      <p>
+        En la página de un miembro, la lista de votos distintos muestra cada votación dividida por partido (definida
+        arriba) en la que el miembro votó sí o no al revés de la mayoría de su propio partido. "Mayoría" es el lado
+        más numeroso entre los miembros de ese partido que votaron sí o no en esa votación, con el partido tal como
+        se registró en ese voto; quien cambió de partido se compara con el partido al que pertenecía en cada fecha.
+        Cada fila muestra cómo votaron los miembros de ese partido, por ejemplo "Demócratas: 44 Yea, 3 Nay", y enlaza
+        a la votación oficial.
+      </p>
+      <p>
+        Reglas de conteo: la cifra de arriba, "N de M votaciones divididas por partido", usa las mismas votaciones
+        que la tasa de voto con el partido, de modo que N más las votaciones que coincidieron con su partido suman M.
+        Una votación en la que el miembro figura como Not Voting, Present o cualquier cosa distinta de sí o no no
+        cuenta como voto distinto ni forma parte de M; se muestra como un conteo aparte. Los independientes y los
+        miembros de otros partidos se comparan con el partido con el que se agrupan (según congress-legislators) o, si
+        no hay uno registrado, con el lado del partido con el que votaron más a menudo en esa cámara y Congreso (un
+        empate se asigna al lado demócrata). La lista es igual para todos los miembros y se calcula en la base de datos,
+        una vez por miembro y Congreso.
+      </p>
+
       <h2>Tasa de votos no emitidos</h2>
       <p>
         La proporción de votaciones nominales de la cámara del miembro, durante su servicio, en las que el secretario
@@ -47,6 +67,21 @@ export default function MethodsEs() {
         debajo. Se excluyen los miembros con menos de 50 votaciones en un Congreso. Los delegados y el Comisionado
         Residente solo pueden votar en ciertas votaciones de enmiendas, así que sus cifras no se comparan con la cámara.
       </p>
+
+      <h2 id="medians">Medianas de la cámara en las páginas de los miembros</h2>
+      <p>
+        Cada cifra de "En resumen" en la página de un miembro muestra la <strong>mediana</strong> a su lado: el
+        valor del medio entre los miembros con voto de la misma cámara, de modo que la mitad está por encima y la
+        mitad por debajo. Los delegados y el Comisionado Residente no se cuentan y sus páginas no muestran medianas,
+        porque no pueden votar en la mayoría de las cuestiones. Un miembro sin registros para una cifra cuenta como cero.
+      </p>
+      <ul>
+        <li><strong>Votaciones nominales con voto y votaciones divididas por partido:</strong> miembros de la cámara en ese Congreso con al menos 50 votaciones nominales, como se describe arriba.</li>
+        <li><strong>Proyectos presentados y proyectos que se convirtieron en ley:</strong> miembros que ocuparon un escaño en esa cámara durante al menos 180 días de ese Congreso (contados hasta hoy mientras está en sesión). La cámara es la del proyecto.</li>
+        <li><strong>Tiempo en el Congreso y transacciones de acciones:</strong> miembros en el cargo hoy, según su cámara actual. El tiempo cuenta cada período en cualquiera de las cámaras hasta hoy. Las transacciones son las informadas desde 2025.</li>
+        <li><strong>Dinero recaudado y donaciones de $200 o menos:</strong> el mismo ciclo y las mismas medianas que la <Link to="/money">tabla de dinero de campaña</Link>. La proporción de donaciones pequeñas es sobre todo lo recaudado.</li>
+      </ul>
+      <p>Las medianas de proyectos, tiempo y acciones se recalculan cada mañana a partir de la base de datos del sitio (<code>public/data/member-medians.json</code>).</p>
 
       <h2 id="cosponsorship">Trabajo entre partidos</h2>
       <p>
@@ -318,6 +353,58 @@ export default function MethodsEs() {
         junto a la declaración completa.
       </p>
 
+      <h2 id="words-and-votes">Sus palabras y sus votos</h2>
+      <p>
+        La página de un miembro enumera cada proyecto sobre el que habló en el pleno de la Cámara o del Senado, del
+        más reciente al más antiguo, con la fecha y un enlace a cada una de sus intervenciones en el Registro del
+        Congreso, y junto a ello sus propios votos registrados para aprobar ese proyecto, con fechas. Solo ordena
+        registros fechados: el sitio no juzga si las intervenciones y los votos de un miembro son coherentes ni
+        describe ningún voto como un cambio de posición. Los lectores pueden seguir los enlaces y sacar sus propias
+        conclusiones. Cobertura: desde el 119.º Congreso.
+      </p>
+      <ul>
+        <li>
+          <strong>Qué intervenciones.</strong> Los debates leídos son los mismos de los que provienen las
+          declaraciones iniciales descritas arriba: el debate previo a cada votación registrada para aprobar un
+          proyecto o una resolución conjunta o concurrente (aprobación, aprobación con suspensión de las reglas,
+          adopción, aceptación de la versión de la otra cámara, anulación de un veto o un informe de conferencia).
+          Se enumeran los turnos de palabra de todos los miembros en esos debates cuando el turno trata sobre la medida
+          (con las mismas pruebas de arriba) y tiene al menos 100 palabras aparte de la forma de dirigirse a quien
+          preside y de los trámites, el mismo mínimo que para las declaraciones iniciales. Se omiten los turnos más
+          cortos y de trámite (ceder tiempo, solicitudes de consentimiento unánime, mociones). La regla es la misma
+          para todos los miembros y partidos; el contenido o el tono de una intervención no influye en ella.
+        </li>
+        <li>
+          <strong>Qué se muestra.</strong> Para cada intervención: la fecha, la cámara, la página del Registro con un
+          enlace, su extensión y sus primeras palabras (unos 300 caracteres) tal como se publicaron, en inglés. No se
+          escriben resúmenes de estas intervenciones. Un proyecto aparece solo cuando el miembro habló sobre él; un
+          miembro que no habló sobre un proyecto no tiene una entrada para él, y no se dice nada al respecto.
+        </li>
+        <li>
+          <strong>Qué votos.</strong> Junto a cada proyecto, los votos registrados del miembro en las votaciones
+          para aprobarlo (los mismos tipos de votación de arriba), del más antiguo al más reciente, tal como los
+          registraron el Secretario de la Cámara y el Senado. Cuando un miembro votó más de una vez (por ejemplo, en
+          la aprobación de la Cámara y de nuevo en un informe de conferencia), cada voto es una fila aparte con su
+          fecha.
+        </li>
+        <li>
+          <strong>Límites.</strong> El Registro solo cuenta una intervención como referida a una medida si el propio
+          Registro la vincula con ella, de modo que puede omitirse un discurso que trata un proyecto sin nombrarlo,
+          sobre todo en el Senado, donde los discursos sobre un proyecto pueden repartirse en varios días y secciones.
+          No se incluyen las intervenciones en otros debates, en comités ni fuera del Congreso. Los miembros pueden
+          revisar sus palabras antes de que se imprima el Registro, y algunas intervenciones se presentaron por
+          escrito en lugar de pronunciarse; el Registro se muestra tal como se publicó.
+        </li>
+      </ul>
+      <p>
+        En la página de un proyecto, la lista de <strong>Votaciones</strong> puede añadir el voto registrado de un
+        miembro a cada votación nominal en el pleno, una línea por votación (primero se ofrecen los representantes del
+        visitante según su última búsqueda de dirección; se puede elegir a cualquier miembro). Cuando un proyecto tiene
+        más de 12 votaciones nominales, la lista se abre con las votaciones para aprobarlo y un toque muestra todas. No
+        se incluyen las votaciones en comités ni las votaciones a viva voz: no hay un registro nominal miembro por
+        miembro de ellas en los datos del Secretario de la Cámara y del Senado que usa este sitio.
+      </p>
+
       <h2 id="terms">Palabras con definición</h2>
       <p>
         En los resúmenes hechos por IA, en el resumen del CRS de la página de un proyecto y del cuestionario, y en las
@@ -366,6 +453,111 @@ export default function MethodsEs() {
         muestra. Solo se muestran los resúmenes que pasan, y solo mientras el texto del que se escribieron no cambie.
         Una parte sin resumen muestra su texto original abierto. Cómo han interpretado los tribunales cada parte se
         deja a la Constitución Anotada (Biblioteca del Congreso), enlazada desde cada parte.
+      </p>
+
+      <h2 id="court">Fallos de la Corte Suprema</h2>
+      <p>
+        <Link to="/court">Fallos de la Corte Suprema</Link> lista cada opinión de las propias listas de opiniones de la
+        Corte (supremecourt.gov, "Opinions of the Court") desde el período de octubre de 2023: decisiones en casos con
+        argumentos orales y las opiniones per curiam (sin firma) de la Corte, incluidas las de solicitudes de emergencia.
+        No se incluyen las listas de órdenes ni las órdenes sin opinión. Un proceso lee cada lista y cada PDF de
+        supremecourt.gov todos los días mientras la Corte publica opiniones (de octubre a principios de julio) y una vez
+        por semana el resto del año, una solicitud por segundo como pide el sitio. Cuando la Corte reemplaza una opinión
+        provisional (slip opinion) por su edición preliminar o el volumen encuadernado, la página se vuelve a leer del
+        archivo nuevo. Los PDF de las ediciones preliminares guardan las letras "fi" y "fl" como un solo carácter que los
+        lectores de texto comunes convierten en una "f" sola; leemos esos caracteres por sus nombres en las fuentes del
+        PDF, así que el texto queda exactamente como se imprimió.
+      </p>
+      <p>
+        <strong>El syllabus.</strong> Cada opinión comienza con un syllabus: un resumen del caso y de la decisión escrito
+        por el Relator de Decisiones de la Corte. No forma parte de la opinión de la Corte ni tiene fuerza legal; es de
+        dominio público. La página del caso lo muestra, tal como se imprimió (en inglés), en un panel cerrado.
+      </p>
+      <p>
+        <strong>Quién escribió y quién se unió.</strong> Al final del syllabus la Corte imprime una línea que nombra
+        quién emitió la opinión de la Corte, quién se unió a ella (en todo o en parte) y quién presentó cada opinión
+        concurrente y disidente y quién se unió a ellas. Guardamos esa línea tal cual y leemos de ella la posición de
+        cada magistrado con reglas fijas, las mismas para todos: <em>se unió a la opinión de la Corte</em> (la escribió o
+        se unió a ella, en todo o en parte); <em>se unió y concurrió</em> (además escribió o se unió a una opinión
+        concurrente); <em>concurrió solo en el fallo</em> (estuvo de acuerdo con el resultado sin unirse a la opinión de
+        la Corte); <em>disintió en parte</em> (escribió o se unió a una opinión disidente en parte); <em>disintió</em>;
+        <em> no participó</em>. Una opinión per curiam no tiene esa línea, así que las posiciones salen de los
+        encabezados que la Corte imprime en cada opinión separada y de los votos anotados ("Justice X would deny the
+        application"); cada magistrado que participó y que no aparece escribiendo o uniéndose a una disidencia o a una
+        concurrencia solo en el fallo se cuenta como unido a la per curiam. Si alguna parte de la línea no se puede leer
+        con estas reglas (un nombre que no es de un magistrado que participó, un magistrado omitido, una forma de
+        redacción que las reglas no conocen), o las opiniones que nombra no coinciden con los encabezados del texto, el
+        caso muestra la línea tal como se imprimió y ninguna posición, y queda fuera de todos los conteos, en vez de
+        adivinar. La votación que se muestra ("6–3") cuenta a los magistrados del lado del fallo de la Corte y a los que
+        disintieron en todo o en parte; las disidencias parciales se indican al lado. En casos decididos juntos, un
+        magistrado puede participar en uno y no en otro; la nota de la posición lo dice, como lo dice la línea.
+      </p>
+      <p>
+        <strong>Resumen del caso en lenguaje sencillo.</strong> Lo escribe una vez Claude Haiku a partir del syllabus (o,
+        para una opinión per curiam sin syllabus, de la opinión), en inglés y español, en cuatro partes: la pregunta, lo
+        que decidió la Corte, el razonamiento de la Corte según su opinión, y qué sigue para el caso (por ejemplo,
+        "reversed and remanded" explicado en palabras sencillas). Nunca describe efectos sobre personas o políticas, no
+        nombra a ningún magistrado, no da la votación y no usa palabras que califiquen ni etiquetas ideológicas. Una
+        segunda solicitud lo verifica contra el syllabus y un programa revisa su redacción; un resumen señalado se
+        reescribe una vez y se verifica de nuevo, y si vuelve a fallar no se muestra. Se muestra solo mientras el
+        syllabus del que se escribió no cambie.
+      </p>
+      <p>
+        <strong>Resumen de cada opinión.</strong> Cada opinión de un caso, la de la Corte y cada concurrente y disidente,
+        tiene su propio resumen breve del texto de esa opinión: de 2 a 4 oraciones, de 50 a 110 palabras para todas las
+        opiniones, atribuido a su autor ("El magistrado X escribió que…", "X también escribió que…"; "escribió" es el
+        único verbo), con las palabras calificativas de la propia opinión entre comillas, y nada sobre otros magistrados
+        o sus opiniones. Se usan las mismas instrucciones para cada opinión y cada magistrado; un programa rechaza otros
+        verbos de atribución, palabras que califican, etiquetas ideológicas y de partido, y el nombre de cualquier otro
+        magistrado. El mismo proceso de verificación y reescritura de arriba. La página de un caso muestra estos resúmenes solo cuando cada opinión del caso tiene uno que pasó, para que nunca se resuma la opinión de un lado y no la del otro.
+      </p>
+      <p>
+        <strong>El historial de cada magistrado.</strong> Para cada magistrado, conteos de las opiniones que escribió (por
+        tipo) y de cada posición que tomó, cada conteo con enlace a sus casos. Las opiniones per curiam no llevan firma y
+        no se cuentan como escritas por nadie. No hay puntajes, clasificaciones ni etiquetas. Junto al nombre de cada
+        magistrado, la página da el Presidente que lo nominó, como en /government.
+      </p>
+      <p>
+        <strong>Enlaces a la Constitución.</strong> Un caso enlaza a una parte de <Link to="/constitution">la página de
+        la Constitución</Link> cuando su syllabus nombra esa parte: una enmienda por su nombre ("Fourteenth Amendment") o
+        un artículo con su sección ("Art. I, § 8"). Es una referencia cruzada por nombre, no una lectura de lo que el
+        caso decidió sobre esa parte. La Corte no publica etiquetas de tema para sus casos, así que no hay filtro por tema.
+      </p>
+
+      <h2 id="bill-list">La lista de proyectos: etapas y orden</h2>
+      <p>
+        La página de proyectos muestra los proyectos y resoluciones cuya última acción cae en las fechas elegidas (los
+        últimos 30 días, salvo que elija otro rango o todo el Congreso). Cada uno se coloca en un solo grupo según la
+        etapa más avanzada con fecha en su registro, con las mismas fechas que las etapas de la página de cada proyecto
+        (vea "En qué etapa está un proyecto" más abajo): se convirtió en ley; vetado; enviado al Presidente; aprobado por
+        ambas cámaras (todavía no enviado al Presidente); aprobado por el Senado pero no por la Cámara; aprobado por la
+        Cámara pero no por el Senado; informado por un comité; solo presentado. Los grupos se muestran en ese orden,
+        primero los más avanzados, y dentro de cada grupo primero la última acción más reciente y luego el número más
+        bajo. Una resolución simple solo necesita su propia cámara, así que una adoptada aparece bajo la cámara que la
+        adoptó. Una votación rechazada no mueve un proyecto a otro grupo; la página del proyecto la muestra. "Solo
+        presentado" empieza cerrado porque contiene la mayoría de los proyectos. Una búsqueda en la página abarca todos
+        los Congresos desde 2023 y deja de lado las fechas, la etapa y el tema elegidos.
+      </p>
+
+      <h2 id="bill-titles">Títulos de los proyectos, otros nombres y siglas</h2>
+      <p>
+        GovInfo Bill Status enumera todos los títulos que ha tenido un proyecto, cada uno con su tipo tal como se publica:
+        el título oficial al presentarse y según lo enmendó cada cámara; los títulos cortos al presentarse, al ser
+        informado, al aprobarlo cada cámara y al promulgarse; los títulos cortos "de partes de este proyecto" (los
+        nombres de partes de un proyecto más grande); los títulos populares que asigna la Biblioteca del Congreso; y el
+        título que muestra Congress.gov. Los guardamos todos, tal como se publican, y la búsqueda los lee todos, así que
+        un proyecto se puede encontrar por cualquiera de sus nombres. La página de un proyecto muestra sus otros títulos
+        cortos y populares bajo el encabezado, como "También conocido como".
+      </p>
+      <p>
+        La búsqueda también reconoce siglas, derivadas de los títulos con una regla fija: de cada título corto (no los de
+        partes de un proyecto), de cada título popular y del título que muestra Congress.gov cuando es un nombre y no el
+        título oficial, se toma la primera letra de cada palabra, omitiendo "a", "an", "and", "for", "in", "of", "on", "the"
+        y "to", y quitando un año al final ("of 2026"). Cada título da dos siglas: con "Act" y sin él. Solo se guardan
+        las siglas de tres letras o más. Así, la Bipartisan American Affordability and Jobs Act of 2026 se encuentra como
+        "BAAJA", y la One Big Beautiful Bill Act como "OBBBA". Cuando el texto escrito es exactamente una de las siglas de
+        un proyecto, ese proyecto aparece primero. No se agregan a mano apodos que usan los medios o las campañas; solo se
+        usan los títulos del registro oficial.
       </p>
 
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
@@ -483,6 +675,20 @@ export default function MethodsEs() {
         se indica si el miembro regresó, porque los distritos pueden cambiar entre un Congreso y otro. El sitio no dice
         que alguien perdió: puede que no se haya presentado. Los retratos que faltan se muestran como una silueta gris.
         Los candidatos inscritos están en la página de candidatos de 2028.
+        Quién se ha inscrito: la página de cada escaño lista a todos los que la FEC muestra como candidatos activos para la
+        próxima elección de ese escaño. El proceso semanal carga la Cámara para la próxima elección (2028) y el Senado
+        para las próximas tres (2028, 2030, 2032), de modo que todos los escaños quedan cubiertos. De cada inscrito se
+        guarda el nombre y el partido tal como constan, el estado de titular, aspirante o escaño abierto según la FEC,
+        "ha recaudado fondos" según la FEC, la fecha en que la FEC recibió por primera vez un documento de ese candidato
+        ("Con la FEC desde") y, cuando hay informes, los ingresos de los dos años que terminan en el año de la elección.
+        Esa fecha corresponde al número de identificación del candidato en la FEC, por lo que puede ser anterior a la
+        contienda actual si la persona se inscribió para una elección anterior. Los nombres se muestran en orden de
+        lectura ("Adam Schiff"); la forma de la FEC ("SCHIFF, ADAM") está en el título del enlace. La lista se ordena
+        igual para todos los escaños: primero el titular, luego la inscripción más antigua y después el nombre. Un
+        candidato debe inscribirse ante la FEC dentro de los 15 días de recaudar o gastar más de $5,000
+        (<a href="https://www.fec.gov/help-candidates-and-committees/filing-reports/registering-candidate/">FEC</a>).
+        Inscribirse ante la FEC no es calificar para la boleta: cada estado fija su propio plazo, con enlace en la página
+        de cada escaño. Los nuevos inscritos aparecen tras la actualización semanal, y la página muestra la fecha de la última.
       </p>
 
       <h2 id="first-time-voter">¿Va a votar por primera vez?</h2>
@@ -695,6 +901,67 @@ export default function MethodsEs() {
         persona por milla cuadrada hasta decenas de miles. Para las líneas nuevas del 120.º Congreso, donde la Oficina
         del Censo no ha publicado cifras por distrito, cada distrito nuevo muestra la población de su estado dividida
         por su número de distritos.
+      </p>
+
+      <h2 id="electoral">La página del Colegio Electoral</h2>
+      <p>
+        Los votos electorales de cada estado y del Distrito de Columbia son la{" "}
+        <a href="https://www.archives.gov/electoral-college/allocation">asignación de los Archivos Nacionales</a>, basada en el
+        Censo de 2020 y vigente para las elecciones de 2024 y 2028 (538 en total; 270 es la mayoría). La cifra de cada estado
+        se comprueba con sus escaños en la Cámara según la tabla de prorrateo de la Oficina del Censo, más dos. Los números
+        cambian después del Censo de 2030, a partir de la elección de 2032, y la página se actualizará entonces.
+      </p>
+      <p>
+        <strong>Personas por voto electoral.</strong> La población de un estado dividida por sus votos electorales. Para los 50
+        estados, la población es la{" "}
+        <a href="https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html">población de prorrateo de 2020</a>{" "}
+        de la Oficina del Censo (residentes más empleados federales y militares, y sus familias, que viven en el extranjero,
+        contados en su estado de origen), la misma cifra con la que se reparten los escaños de la Cámara. El Distrito de
+        Columbia no tiene cifra de prorrateo, porque no tiene escaños en la Cámara que repartir, así que su fila usa su
+        población residente del Censo de 2020 (689,545). El promedio nacional es el total de esas cifras (331,797,979) dividido
+        por 538. "Comparado con el promedio nacional" es la cifra del estado dividida por ese promedio, con dos decimales; el
+        puesto 1 es el estado con menos personas por voto electoral. La tabla empieza en orden alfabético. Son conteos del 1
+        de abril de 2020, no estimaciones actuales, y la página solo describe la aritmética: no califica el sistema ni a
+        ningún estado.
+      </p>
+      <p>
+        <strong>Dos mapas.</strong> El mapa geográfico dibuja los archivos de límites estatales de la Oficina del Censo (los
+        mismos del mapa de distritos), proyectados de modo que Alaska y Hawái quedan debajo del suroeste; los estados demasiado
+        pequeños para una etiqueta interior se rotulan en una columna al este, unidos por una línea. El mapa según los votos
+        electorales dibuja cada uno de los 538 votos como un hexágono del mismo tamaño, agrupados en un bloque conectado por
+        estado, con el país como un solo bloque sin huecos y Alaska y Hawái aparte abajo a la izquierda. Lo hace el mismo
+        programa que el mapa de población igual de la Cámara (scripts/maps/electoral.mjs, con scripts/maps/tiles.mjs), con el
+        Distrito de Columbia entre Maryland y Virginia; es aproximado, y los vecinos en las casillas no siempre son vecinos en
+        el terreno. Ningún mapa usa colores de partido salvo que usted elija los resultados presidenciales (abajo). El
+        sombreado de "personas por voto electoral" usa una escala verde de seis escalones de 100,000 personas por voto electoral.
+      </p>
+      <p>
+        <strong>Resultados presidenciales.</strong> Desactivados por defecto. Al elegirlos, cada estado se sombrea según el
+        candidato que ganó su voto popular, con la letra del partido y el margen entre los dos candidatos principales impresos
+        ("R+14": el porcentaje del primero menos el del segundo sobre todos los votos para Presidente en el estado, en puntos).
+        Los escalones son menos de 5, de 5 a 10, de 10 a 20 y 20 puntos o más, más claros cuanto más reñido, en el mismo azul y
+        rojo de las insignias de partido. Los resultados vienen de las recopilaciones oficiales de resultados certificados:
+        las publicaciones <a href="https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/">Federal Elections</a>{" "}
+        de la FEC (2016, 2020) y, hasta que la FEC publique 2024, las{" "}
+        <a href="https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf">estadísticas de la elección de 2024</a> de la Secretaría de la Cámara.
+        Maine y Nebraska dan un elector al ganador de cada distrito del Congreso; en el mapa según los votos electorales esas
+        casillas muestran el ganador y el margen del propio distrito según los resultados certificados del estado cuando los
+        tenemos (un estado cuyos resultados por distrito aún no se han cargado muestra su resultado estatal, con el reparto de
+        votos electorales en su etiqueta). Las elecciones de 2016 y 2020 usaron la asignación del Censo de 2010, así que el mapa
+        según los votos, cuyas casillas siguen la asignación actual, solo ofrece 2024; los años anteriores están en el mapa geográfico.
+      </p>
+      <p>
+        <strong>Mapa por condado (próximamente).</strong> Un mapa con un círculo por condado, con el área proporcional a las
+        boletas emitidas allí, usará los datos County Presidential Election Returns 2000-2024 del MIT Election Data and Science
+        Lab (Harvard Dataverse, doi:10.7910/DVN/VOQCHQ, CC0), citados por versión, con enlaces a los resultados certificados de
+        cada estado, porque ninguna fuente del gobierno recopila resultados por condado en todo el país.
+      </p>
+      <p>
+        <strong>Cómo funciona.</strong> La explicación breve enlaza cada punto con la Constitución (Artículo II, Sección 1;
+        Enmiendas 12, 20 y 23), los Archivos Nacionales, las leyes de Maine y Nebraska sobre sus electores por distrito, y la
+        Ley de Reforma del Conteo Electoral de 2022 (Ley Pública 117-328, División P, Título I) tal como está en el título 3 del
+        Código de EE. UU. Las fechas clave vienen del calendario oficial de los Archivos cuando se publica para la próxima
+        elección; hasta entonces la página da las reglas de la ley en lugar de fechas.
       </p>
 
       <h2 id="new-lines">Su distrito desde el 3 de enero de 2027</h2>
@@ -949,6 +1216,7 @@ export default function MethodsEs() {
         <li><strong>Compraventa de acciones:</strong> Informes Periódicos de Transacciones del Secretario de la Cámara y del sistema electrónico de divulgación financiera del Senado.</li>
         <li><strong>Encuestas de aprobación:</strong> la publicación de cada encuestadora que cumple la regla, copiada a mano y verificada con ella (<a href="#polls">detalles</a>).</li>
         <li><strong>Finanzas de campaña:</strong> la Comisión Federal de Elecciones, totales por ciclo de dos años.</li>
+        <li><strong>Votos electorales:</strong> los Archivos Nacionales; poblaciones de las tablas de prorrateo de 2020 de la Oficina del Censo (<a href="#electoral">detalles</a>).</li>
         <li><strong>Resultados electorales:</strong> las publicaciones Federal Elections de la FEC con resultados certificados, o las estadísticas electorales de la Secretaría de la Cámara hasta que la FEC publique un año (<a href="#election-results">detalles</a>).</li>
         <li><strong>Su distrito:</strong> Geocodio, con los límites de distritos de la Oficina del Censo. Su dirección se usa solo para la búsqueda y nunca la guardamos. Cuando las sugerencias de dirección están activas, lo que escribe en la casilla de dirección se envía a Google Places para sugerir direcciones.</li>
         <li><strong>Visitas:</strong> Cloudflare Web Analytics cuenta páginas vistas y visitas sin cookies y sin recopilar datos personales, así que no puede saber quién es usted ni si ya visitó el sitio antes.</li>

@@ -1,6 +1,7 @@
 import { db } from "./db.js";
 import { congressOn } from "../../lib/congress.js";
-import { parseBillQuery, numberPrefixRanges, rangesFilter, congressesSince118, prefixTsquery, rankBills, wordsOf } from "./suggest.js";
+import { acronymQuery } from "../../lib/billTitles.js";
+import { BILL_TYPES, parseBillQuery, numberPrefixRanges, rangesFilter, congressesSince118, prefixTsquery, rankBills, wordsOf } from "./suggest.js";
 
 // Data for the header search suggestions. Members and full committees are small lists (about 700
 // and 50 rows), loaded once per visit when the box is first focused and matched in the browser, so
@@ -42,9 +43,10 @@ export async function fetchBills(q, signal) {
   const ref = parseBillQuery(q);
   if (ref) {
     const current = congressOn();
+    const types = ref.bill_type ? [ref.bill_type] : BILL_TYPES;
     const exactQ = db.from("bills").select(BILL_COLUMNS).in("congress", congressesSince118(current))
-      .eq("bill_type", ref.bill_type).eq("number", ref.number).order("congress", { ascending: false });
-    const ranges = numberPrefixRanges(ref.number);
+      .in("bill_type", types).eq("number", ref.number).order("congress", { ascending: false });
+    const ranges = ref.bill_type ? numberPrefixRanges(ref.number) : [];
     const prefixQ = ranges.length
       ? db.from("bills").select(BILL_COLUMNS).eq("congress", current).eq("bill_type", ref.bill_type)
         .or(rangesFilter(ranges)).order("number").limit(4)
@@ -52,7 +54,10 @@ export async function fetchBills(q, signal) {
     const [exact, prefix] = await Promise.all([exactQ.abortSignal(signal), prefixQ?.abortSignal(signal)]);
     if (exact.error) throw exact.error;
     if (prefix?.error) throw prefix.error;
-    return { byNumber: true, ref, bills: [...exact.data, ...(prefix?.data ?? [])] };
+    // A bare number: newest Congress first, then bills and joint resolutions before simple ones.
+    const exactRows = ref.bill_type ? exact.data
+      : [...exact.data].sort((a, b) => b.congress - a.congress || BILL_TYPES.indexOf(a.bill_type) - BILL_TYPES.indexOf(b.bill_type));
+    return { byNumber: true, ref, bills: [...exactRows, ...(prefix?.data ?? [])] };
   }
   const words = async (tsq) => {
     const { data, error } = await db.from("bills").select(BILL_COLUMNS)
@@ -63,6 +68,15 @@ export async function fetchBills(q, signal) {
   };
   const tsq = prefixTsquery(q);
   if (!tsq) return { byNumber: false, bills: [] };
+  // Every title and derived acronym (bill_titles); the bills-table search below is the fallback
+  // until that table exists.
+  const viaTitles = await searchBillTitles(q, { limit: 25, signal });
+  if (viaTitles) {
+    let bills = rankBills(viaTitles, q, 5);
+    const shorter = prefixTsquery(q, { trim: 2 });
+    if (!bills.length && shorter && shorter !== tsq) bills = rankBills(await searchBillTitles(q, { limit: 25, signal, trim: 2 }) ?? [], q, 5);
+    return { byNumber: false, bills };
+  }
   // Short titles that start with what's typed (trigram index on short_title), so the bill a
   // title names comes up even when newer bills mention the word.
   const lead = wordsOf(q).join(" ").replace(/[%_\\]/g, "");
@@ -81,6 +95,23 @@ export async function fetchBills(q, signal) {
   const shorter = prefixTsquery(q, { trim: 2 });
   if (!bills.length && shorter && shorter !== tsq) bills = rankBills(await words(shorter), q, 5);
   return { byNumber: false, bills };
+}
+
+// Bills whose titles of any type, or acronyms derived from them, match what's typed: one request
+// to search_bill_titles (GIN index on bill_titles.search). An exact acronym match comes first.
+// Rows carry matched_title / matched_type / acronym. Returns null when the function isn't there
+// (migration not applied), so callers can fall back to the bills-table search.
+export async function searchBillTitles(q, { congress = null, limit = 30, signal, trim = 0 } = {}) {
+  const tsq = prefixTsquery(q, { trim });
+  if (!tsq) return [];
+  let call = db.rpc("search_bill_titles", { p_tsquery: tsq, p_acronym: acronymQuery(q), p_congress: congress, p_limit: limit });
+  if (signal) call = call.abortSignal(signal);
+  const { data, error } = await call;
+  if (error) {
+    if (error.code === "PGRST202" || error.code === "42883") return null;
+    throw error;
+  }
+  return data;
 }
 
 // State officials (every state alike) whose name contains each typed word, with their current

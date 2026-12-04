@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { billLabel, date, partyTag } from "../lib/format.js";
@@ -134,7 +135,7 @@ export default function Quiz() {
         <h1>{tr("Your results", "Sus resultados")}</h1>
         <p className="lede">{tr(`You answered ${results.answered} of ${qs.length} questions with Yes or No.`, `Respondió ${results.answered} de ${qs.length} preguntas con Sí o No.`)}</p>
         <SectionCard title={tr("Your representatives", "Sus representantes")}>
-          {mine.size === 0 ? <p><Link to="/">{tr("Look up your address", "Busque su dirección")}</Link>{tr(", then come back to compare with your own representatives.", " y luego vuelva para compararse con sus representantes.")}</p>
+          {mine.size === 0 ? <p><Link to="/">{tr(...LINK.home)}</Link>{tr(", then come back to compare with your own representatives.", " y luego vuelva para compararse con sus representantes.")}</p>
             : results.mine.length === 0 ? <p>{tr("Your representatives didn't vote Yea or Nay on the questions you answered.", "Sus representantes no votaron sí ni no en las preguntas que usted respondió.")}</p>
             : <ul className="plain">{results.mine.map(row)}</ul>}
         </SectionCard>

@@ -341,3 +341,26 @@ test("lint: remarks about the other party are refused, paraphrased or quoted", a
   for (const t of ["el otro partido se niega", "los republicanos", "los demócratas"]) assert.match(t, OTHER_SIDE_ES, t);
   assert.doesNotMatch("la mayoría de los estadounidenses", OTHER_SIDE_ES);
 });
+
+test("statements: a misprinted 'Mr. NAME:' paragraph or unlabeled cloture text is never part of a statement", async () => {
+  const { selectStatements: pick } = await import("../scripts/ingest/floorRecord.mjs");
+  // The yielding member's turn swallowed Rep. Clyde's remarks (H797, Feb 25, 2025): not a statement.
+  const yielding = item({ label: "Mr. ARRINGTON", speaker: { bioguide: "A000375", party: "R" }, officer: false,
+    paras: ["Mr. Chair, I yield an additional 15 seconds to the gentleman from Georgia.", `Mr. CLYDE: Mr. Chair, ${words(300)}.`] });
+  const later = item(T("R", "R2", 150));
+  assert.equal(pick([yielding, later], ["R"]).R.item.turn.speaker.bioguide, "R2");
+  // A statement followed by the chair's cloture lines keeps only the speaker's words.
+  const st = item({ label: "Mr. THUNE", speaker: { bioguide: "T000250", party: "R" }, officer: false,
+    paras: [`Mr. President, ${words(150)}.`, "The cloture motion having been presented under rule XXII, the Chair directs the clerk to read the motion.",
+      "The senior assistant bill clerk read as follows:", `We, the undersigned Senators, ${words(50)}.`] });
+  const got = pick([st], ["R"]).R.item.turn;
+  assert.equal(got.paras.length, 1);
+  assert.equal(turnText(got), `Mr. President, ${words(150)}.`);
+});
+
+test("the turn cut doesn't fire on ordinary sentences that start with a name and contain a colon", async () => {
+  const { ownTurn } = await import("../scripts/ingest/floorRecord.mjs");
+  const t = { paras: ["Mr. President, today we vote.", "Mr. Bove's entire career has been built on one thing--one thing: fealty.", "Mr. President: a second point."] };
+  assert.equal(ownTurn(t).paras.length, 3);
+  assert.equal(ownTurn({ paras: ["I yield.", "Ms. LEE of Florida: Mr. Speaker, words."] }).paras.length, 1);
+});
