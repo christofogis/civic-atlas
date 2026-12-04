@@ -1976,7 +1976,7 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 560px) {
   .poll-stack thead tr { display: flex; flex-wrap: wrap; gap: 4px 12px; }
   .poll-stack thead th { border: 0; padding: 0 0 6px; }
-  .poll-stack thead th:nth-child(n+5) { display: none; }
+  .poll-stack thead th:nth-last-child(-n+2) { display: none; }
   .poll-stack, .poll-stack tbody, .poll-stack tr, .poll-stack th[scope="row"], .poll-stack td { display: block; width: 100%; }
   .poll-stack tbody tr { border-top: 1px solid var(--border); padding: 8px 0; }
   .poll-stack th[scope="row"], .poll-stack td { border: 0; padding: 1px 0 !important; text-align: left !important; }
