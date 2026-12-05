@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04",
+ "built_at": "2026-12-05",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Costa Mesa": {
@@ -2011,9 +2011,9 @@
      "date": "2026-12-08",
      "time": "4:30 PM",
      "location": "Council Chambers",
-     "agenda_url": "https://san-clemente.legistar1.com/san-clemente/meetings/2026/12/1076_A_City_Council_26-12-08_Regular_Meeting_Agenda.pdf",
+     "agenda_url": "https://san-clemente.legistar1.com/san-clemente/meetings/2026/12/1076_A_City_Council_26-12-08_REVISED_Regular_Meeting_Agenda.pdf",
      "meeting_url": "https://san-clemente.legistar.com/MeetingDetail.aspx?LEGID=1076&GID=928&G=13F2F20F-0D07-45EB-86F7-9A85F7B5C222",
-     "agenda_status": "Closed",
+     "agenda_status": "Final-revised",
      "items": []
     }
    ]
