@@ -43,12 +43,12 @@ export function useOfficialPolls(official) {
 
 // Sample and margin exactly as the pollster printed them: "not stated" when the release has none.
 // A margin may carry the pollster's own term (e.g. "credibility interval").
-export const sampleText = (g) => (g.sample_size == null ? tr("sample not stated", "muestra no indicada") : num(g.sample_size));
+export const sampleText = (g) => (g.sample_size == null ? null : num(g.sample_size));
 export const marginText = (g) => (g.margin == null
   ? tr("margin not stated", "margen no indicado")
   : g.margin_note ? tr(`±${g.margin} points (${g.margin_note})`, `±${g.margin} puntos (${g.margin_note}, en inglés)`)
     : tr(`margin of error ±${g.margin} points`, `margen de error ±${g.margin} puntos`));
-export const groupText = (g) => `${sampleText(g)} ${population(g.population)} · ${marginText(g)}`;
+export const groupText = (g) => `${g.sample_size == null ? `${population(g.population)}, ${tr("sample not stated", "muestra no indicada")}` : `${sampleText(g)} ${population(g.population)}`} · ${marginText(g)}`;
 
 // One result: pollster, then every group the release reports (adults, registered voters, likely
 // voters) with approve and disapprove as published and its own sample and margin, then the dates,
