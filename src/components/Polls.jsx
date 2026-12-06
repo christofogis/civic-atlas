@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { tr } from "../lib/lang.js";
 import { dateRange } from "../lib/format.js";
 import { Empty } from "./SectionCard.jsx";
-import { latestPerPollster, pollsterNamer } from "../../lib/polls.js";
+import { groupsOf, latestPerPollster, pollsterNamer } from "../../lib/polls.js";
 
 // Approval polls (public/data/polls.json). Each qualifying pollster's latest result in the last 12
 // months is shown on its own, side by side, with its dates, sample, margin, question and a link to
@@ -41,26 +41,41 @@ export function useOfficialPolls(official) {
   return { data, results: latestPerPollster(data.results, official, todayEastern(), pollsterNamer(data)) };
 }
 
-// One result: pollster, approve and disapprove as published, then the details that let a reader
-// judge it (dates, who was asked and how many, margin of error), the question and the release.
+// Sample and margin exactly as the pollster printed them: "not stated" when the release has none.
+// A margin may carry the pollster's own term (e.g. "credibility interval").
+export const sampleText = (g) => (g.sample_size == null ? tr("sample not stated", "muestra no indicada") : num(g.sample_size));
+export const marginText = (g) => (g.margin == null
+  ? tr("margin not stated", "margen no indicado")
+  : g.margin_note ? tr(`±${g.margin} points (${g.margin_note})`, `±${g.margin} puntos (${g.margin_note}, en inglés)`)
+    : tr(`margin of error ±${g.margin} points`, `margen de error ±${g.margin} puntos`));
+export const groupText = (g) => `${sampleText(g)} ${population(g.population)} · ${marginText(g)}`;
+
+// One result: pollster, then every group the release reports (adults, registered voters, likely
+// voters) with approve and disapprove as published and its own sample and margin, then the dates,
+// the question and the release.
 export function PollCard({ r, name }) {
   return (
     <li className="poll-card">
       <h4 className="poll-pollster">{name}</h4>
-      <p className="poll-figures">
-        <span><strong>{pct(r.approve)}</strong> {tr("approve", "aprueba")}</span>
-        <span><strong>{pct(r.disapprove)}</strong> {tr("disapprove", "desaprueba")}</span>
-      </p>
-      <p className="fine poll-meta">
-        {dateRange(r.fieldwork_start, r.fieldwork_end)} · {num(r.sample_size)} {population(r.population)} · {tr(`margin of error ±${r.margin} points`, `margen de error ±${r.margin} puntos`)}
-      </p>
+      {groupsOf(r).map((g) => (
+        <div key={g.population} className="poll-group">
+          <p className="poll-figures">
+            <span><strong>{pct(g.approve)}</strong> {tr("approve", "aprueba")}</span>
+            <span><strong>{pct(g.disapprove)}</strong> {tr("disapprove", "desaprueba")}</span>
+          </p>
+          <p className="fine poll-meta">{groupText(g)}</p>
+        </div>
+      ))}
+      <p className="fine poll-meta">{dateRange(r.fieldwork_start, r.fieldwork_end)}</p>
       {(r.sponsor || r.mode) && (
         <p className="fine poll-meta">
           {r.sponsor && <>{tr("Sponsor", "Patrocinador")}: {r.sponsor}</>}{r.sponsor && r.mode && " · "}
           {r.mode && <>{tr("Mode, as published", "Modo, tal como se publicó, en inglés")}: {r.mode}</>}
         </p>
       )}
-      <p className="fine poll-question">{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</p>
+      <p className="fine poll-question">{r.question
+        ? <>{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</>
+        : tr("Question wording not published", "Redacción de la pregunta no publicada")}</p>
       <p className="fine"><a href={r.url} rel="noopener">{tr(`${name}'s release`, `Publicación de ${name}`)}</a></p>
     </li>
   );
@@ -128,7 +143,7 @@ export function PollLine({ bioguide }) {
     <p className="fine poll-line">
       {tr("Approval polls", "Encuestas de aprobación")}:{" "}
       {results.length
-        ? results.map((r, i) => <span key={r.pollster}>{i ? "; " : ""}{name(r.pollster)}, {dateRange(r.fieldwork_start, r.fieldwork_end)}: {tr(`${r.approve}% approve, ${r.disapprove}% disapprove`, `${r.approve}% aprueba, ${r.disapprove}% desaprueba`)}</span>)
+        ? results.map((r, i) => <span key={r.pollster}>{i ? "; " : ""}{name(r.pollster)}, {dateRange(r.fieldwork_start, r.fieldwork_end)}: {groupsOf(r).map((g, j) => <span key={g.population}>{j ? ", " : ""}{tr(`${g.approve}% approve, ${g.disapprove}% disapprove`, `${g.approve}% aprueba, ${g.disapprove}% desaprueba`)} ({population(g.population)})</span>)}</span>)
         : tr("none qualifying in the last 12 months", "ninguna que cumpla la regla en los últimos 12 meses")}
       {" "}<Link to={`/member/${bioguide}#polls`}>{tr("Details", "Detalles")}</Link>
     </p>

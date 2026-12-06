@@ -1983,3 +1983,4 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
   .poll-stack td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--muted); }
   .poll-stack .nowrap { white-space: normal; }
 }
+.poll-group { margin: 0.4rem 0; } .poll-group > * { margin: 0.15rem 0; }

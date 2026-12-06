@@ -7,8 +7,8 @@ import { PartyTag } from "../components/PartyTag.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
-import { usePolls, todayEastern, PollBlock, TrendChart, population } from "../components/Polls.jsx";
-import { currentByOfficial, pollsterNamer, NON_MEMBER_OFFICIALS, WINDOW_MONTHS } from "../../lib/polls.js";
+import { usePolls, todayEastern, PollBlock, TrendChart, population, groupText } from "../components/Polls.jsx";
+import { groupsOf, currentByOfficial, pollsterNamer, NON_MEMBER_OFFICIALS, WINDOW_MONTHS } from "../../lib/polls.js";
 
 // /approval: every approval poll result the site shows, side by side and never averaged. Congress as
 // a whole (Gallup's trend since 1974, then each qualifying pollster's latest), the President, then
@@ -28,8 +28,8 @@ export default function Approval() {
           "Una encuesta de aprobación pregunta a una muestra de personas si aprueban o desaprueban cómo un funcionario o una institución hace su trabajo. Mide la opinión en el momento de la encuesta, no el historial del funcionario. Los resultados varían según la encuestadora y el método: a quién se preguntó (todos los adultos, votantes inscritos o votantes probables), cómo se les contactó y cómo se redactó la pregunta. Por eso cada resultado se muestra por separado, con sus detalles y un enlace a la publicación de la encuestadora; no los promediamos ni combinamos.")}
       </p>
       <p className="fine">
-        {tr(`Which polls are shown: pollsters that are members of the AAPOR Transparency Initiative, plus Gallup and Pew Research Center; only results published with their dates, sample size, population and margin of error; the latest result from each pollster whose fieldwork ended in the last ${WINDOW_MONTHS} months. `,
-          `Qué encuestas se muestran: encuestadoras que son miembros de la Iniciativa de Transparencia de AAPOR, además de Gallup y Pew Research Center; solo resultados publicados con sus fechas, tamaño de muestra, población y margen de error; el resultado más reciente de cada encuestadora cuyo trabajo de campo terminó en los últimos ${WINDOW_MONTHS} meses. `)}
+        {tr(`Which polls are shown: pollsters that are members of the AAPOR Transparency Initiative, plus Gallup and Pew Research Center; sample size and margin of error shown as the pollster printed them, or "not stated"; every group a release reports (adults, registered voters, likely voters); the latest result from each pollster whose fieldwork ended in the last ${WINDOW_MONTHS} months. `,
+          `Qué encuestas se muestran: encuestadoras que son miembros de la Iniciativa de Transparencia de AAPOR, además de Gallup y Pew Research Center; tamaño de muestra y margen de error tal como los imprimió la encuestadora, o "no indicado"; cada grupo que informa una publicación (adultos, votantes inscritos, votantes probables); el resultado más reciente de cada encuestadora cuyo trabajo de campo terminó en los últimos ${WINDOW_MONTHS} meses. `)}
         <Link to="/methods#polls">{tr("The full rule", "La regla completa")}</Link>
       </p>
 
@@ -120,7 +120,7 @@ function MembersTable({ data, name }) {
   if (people === undefined) return <p>{tr("Loading…", "Cargando…")}</p>;
   if (people === null) return <p className="notice">{tr("Couldn't load members right now. Try again shortly.", "No se pudieron cargar los miembros. Inténtelo de nuevo en un momento.")}</p>;
 
-  const all = ids.flatMap((id) => (byOfficial.get(id) ?? []).map((r) => ({ ...r, m: people.get(id) ?? { bioguide_id: id, name: id, last_name: id } })));
+  const all = ids.flatMap((id) => (byOfficial.get(id) ?? []).flatMap((r) => groupsOf(r).map((g) => ({ ...r, ...g, m: people.get(id) ?? { bioguide_id: id, name: id, last_name: id } }))));
   const states = [...new Set(all.map((r) => r.m.state).filter(Boolean))].sort((a, z) => stateName(a).localeCompare(stateName(z)));
   const val = (r, k) => (k === "pollster" ? name(r.pollster) : k === "date" ? r.fieldwork_end : r[k]);
   const alpha = (a, z) => (a.m.last_name ?? a.m.name).localeCompare(z.m.last_name ?? z.m.name) || a.m.name.localeCompare(z.m.name) || name(a.pollster).localeCompare(name(z.pollster));
@@ -179,13 +179,13 @@ function MembersTable({ data, name }) {
             </tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={`${r.official}-${r.pollster}`}>
+                <tr key={`${r.official}-${r.pollster}-${r.population}`}>
                   <th scope="row"><Link to={`/member/${r.official}#polls`}>{r.m.name}</Link> <PartyTag p={r.m} /></th>
                   <td data-label={tr("Pollster", "Encuestadora")}>{name(r.pollster)}</td>
                   <td className="nowrap" data-label={tr("Dates", "Fechas")}>{dateRange(r.fieldwork_start, r.fieldwork_end)}</td>
                   <td className="num" data-label={tr("Approve", "Aprueba")}>{r.approve}%</td>
                   <td className="num" data-label={tr("Disapprove", "Desaprueba")}>{r.disapprove}%</td>
-                  <td data-label={tr("Sample", "Muestra")}>{r.sample_size.toLocaleString()} {population(r.population)}, ±{r.margin}</td>
+                  <td data-label={tr("Sample", "Muestra")}>{groupText(r)}</td>
                   <td data-label="">{" "}<a href={r.url} rel="noopener">{tr("Release", "Publicación")}</a></td>
                 </tr>
               ))}

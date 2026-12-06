@@ -111,6 +111,14 @@
    "methods_url": "https://apnorc.org/wp-content/uploads/2026/10/October-2026-Topline-final-1.pdf"
   },
   {
+   "id": "emerson",
+   "name": "Emerson College Polling",
+   "basis": "aapor-ti",
+   "aapor_listed_as": "Emerson College Polling Society",
+   "aapor_checked": "2026-12-04",
+   "methods_url": "https://emersoncollegepolling.com/october-2026-national-poll-democrats-hold-10-point-midterm-advantage/"
+  },
+  {
    "id": "gallup",
    "name": "Gallup",
    "basis": "gallup",
@@ -156,14 +164,18 @@
    "question": "Do you approve or disapprove of the way Congress is handling its job?",
    "fieldwork_start": "2026-11-04",
    "fieldwork_end": "2026-11-19",
-   "sample_size": 1002,
-   "population": "adults",
-   "margin": 4,
-   "approve": 13,
-   "disapprove": 80,
    "url": "https://news.gallup.com/file/poll/717374/2026_11_30_National%20Mood%20Topline.pdf",
    "retrieved": "2026-12-04",
-   "mode": "telephone (landline and cellphone)"
+   "mode": "telephone (landline and cellphone)",
+   "groups": [
+    {
+     "population": "adults",
+     "sample_size": 1002,
+     "margin": 4,
+     "approve": 13,
+     "disapprove": 80
+    }
+   ]
   },
   {
    "official": "president",
@@ -171,14 +183,18 @@
    "question": "Do you approve or disapprove of the way Donald Trump is handling his job as president?",
    "fieldwork_start": "2026-09-28",
    "fieldwork_end": "2026-10-04",
-   "sample_size": 5062,
-   "population": "adults",
-   "margin": 1.6,
-   "approve": 30,
-   "disapprove": 68,
    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/10/PP_2026.10.8_midterms-economy_topline.pdf",
    "methods_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/10/PP_2026.10.8_midterms_report.pdf",
-   "retrieved": "2026-12-01"
+   "retrieved": "2026-12-01",
+   "groups": [
+    {
+     "population": "adults",
+     "sample_size": 5062,
+     "margin": 1.6,
+     "approve": 30,
+     "disapprove": 68
+    }
+   ]
   },
   {
    "official": "president",
@@ -187,14 +203,25 @@
    "question": "How much do you approve or disapprove of the job Donald Trump is doing as president?",
    "fieldwork_start": "2026-10-19",
    "fieldwork_end": "2026-10-20",
-   "sample_size": 1289,
-   "population": "registered voters",
-   "margin": 3.7,
-   "approve": 38,
-   "disapprove": 61,
    "mode": "live phone interviewers, text or online",
    "url": "https://maristpoll.marist.edu/wp-content/uploads/2026/10/NPR_PBS-News_Marist-Poll_USA-NOS-and-Tables_202610211808AS.pdf",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "groups": [
+    {
+     "population": "registered voters",
+     "sample_size": 1289,
+     "margin": 3.7,
+     "approve": 38,
+     "disapprove": 61
+    },
+    {
+     "population": "likely voters",
+     "sample_size": null,
+     "margin": 3.8,
+     "approve": 40,
+     "disapprove": 59
+    }
+   ]
   },
   {
    "official": "F000479",
@@ -202,14 +229,18 @@
    "question": "Do you approve or disapprove of the way John Fetterman is handling his job as United States Senator?",
    "fieldwork_start": "2026-07-09",
    "fieldwork_end": "2026-07-13",
-   "sample_size": 895,
-   "population": "registered voters",
-   "margin": 4.3,
-   "approve": 48,
-   "disapprove": 41,
    "mode": "live-interviewer telephone (landline and cell), random digit dialing",
    "url": "https://poll.qu.edu/images/polling/pa/pa07152026_peaq78.pdf",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "groups": [
+    {
+     "population": "registered voters",
+     "sample_size": 895,
+     "margin": 4.3,
+     "approve": 48,
+     "disapprove": 41
+    }
+   ]
   },
   {
    "official": "M001243",
@@ -217,14 +248,18 @@
    "question": "Do you approve or disapprove of the way Dave McCormick is handling his job as United States Senator?",
    "fieldwork_start": "2026-07-09",
    "fieldwork_end": "2026-07-13",
-   "sample_size": 895,
-   "population": "registered voters",
-   "margin": 4.3,
-   "approve": 40,
-   "disapprove": 33,
    "mode": "live-interviewer telephone (landline and cell), random digit dialing",
    "url": "https://poll.qu.edu/images/polling/pa/pa07152026_peaq78.pdf",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "groups": [
+    {
+     "population": "registered voters",
+     "sample_size": 895,
+     "margin": 4.3,
+     "approve": 40,
+     "disapprove": 33
+    }
+   ]
   },
   {
    "official": "president",
@@ -232,14 +267,18 @@
    "question": "Overall, do you approve or disapprove of the way Donald Trump is handling his job as president?",
    "fieldwork_start": "2026-10-08",
    "fieldwork_end": "2026-10-12",
-   "sample_size": 1119,
-   "population": "adults",
-   "margin": 3.9,
-   "approve": 35,
-   "disapprove": 64,
    "mode": "web (1,070) and telephone (49), AmeriSpeak panel",
    "url": "https://apnorc.org/wp-content/uploads/2026/10/October-2026-Topline-final-1.pdf",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "groups": [
+    {
+     "population": "adults",
+     "sample_size": 1119,
+     "margin": 3.9,
+     "approve": 35,
+     "disapprove": 64
+    }
+   ]
   },
   {
    "official": "president",
@@ -248,14 +287,38 @@
    "question": "Overall, do you approve or disapprove of the way Donald Trump is handling his job as president?",
    "fieldwork_start": "2026-11-13",
    "fieldwork_end": "2026-11-16",
-   "sample_size": 1521,
-   "population": "adults",
-   "margin": 2.6,
-   "approve": 32,
-   "disapprove": 66,
    "mode": "online, KnowledgePanel",
    "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-11/Reuters%20Ipsos%20November%202026%20Core%20Political%20Topline.pdf",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "groups": [
+    {
+     "population": "adults",
+     "sample_size": 1521,
+     "margin": 2.6,
+     "approve": 32,
+     "disapprove": 66
+    }
+   ]
+  },
+  {
+   "official": "president",
+   "pollster": "emerson",
+   "question": null,
+   "fieldwork_start": "2026-10-24",
+   "fieldwork_end": "2026-10-26",
+   "groups": [
+    {
+     "population": "likely voters",
+     "sample_size": 1000,
+     "margin": 3,
+     "margin_note": "credibility interval",
+     "approve": 37,
+     "disapprove": 57
+    }
+   ],
+   "mode": "text-to-web (Consensus Strategies probability-based panel) and PureSpectrum panel, English and Spanish",
+   "url": "https://emersoncollegepolling.com/october-2026-national-poll-democrats-hold-10-point-midterm-advantage/",
+   "retrieved": "2026-12-06"
   }
  ],
  "series": {

@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aaporListOverdue, windowStart, isCurrent, latestPerPollster, currentByOfficial, staleResults, validate, parseGallupDates, pollsterNamer } from "../lib/polls.js";
+import { groupsOf, aaporListOverdue, windowStart, isCurrent, latestPerPollster, currentByOfficial, staleResults, validate, parseGallupDates, pollsterNamer } from "../lib/polls.js";
 
 const data = JSON.parse(readFileSync(new URL("../public/data/polls.json", import.meta.url), "utf8"));
 const r = (over) => ({
   official: "S000001", pollster: "gallup", question: "Do you approve or disapprove of the way X is handling their job?",
-  fieldwork_start: "2026-03-01", fieldwork_end: "2026-03-10", sample_size: 800, population: "registered voters",
-  margin: 3.5, approve: 44, disapprove: 41, url: "https://example.org/release", retrieved: "2026-12-01", ...over,
+  fieldwork_start: "2026-03-01", fieldwork_end: "2026-03-10",
+  groups: [{ population: "registered voters", sample_size: 800, margin: 3.5, approve: 44, disapprove: 41 }], url: "https://example.org/release", retrieved: "2026-12-01", ...over,
 });
 const base = { pollsters: [
   { id: "gallup", name: "Gallup", basis: "gallup", methods_url: "https://example.org/m" },
@@ -51,7 +51,7 @@ test("officials with no current result aren't listed; stale results are reported
 test("shape checks catch missing details and unknown pollsters", () => {
   assert.deepEqual(validate({ ...base, results: [r({})] }), []);
   const bad = validate({ ...base, results: [
-    r({ margin: undefined }), r({ population: "voters", fieldwork_end: "2026-03-11" }), r({ pollster: "someone", fieldwork_end: "2026-03-12" }),
+    r({ groups: [{ population: "registered voters", sample_size: 800, margin: 99, approve: 44, disapprove: 41 }] }), r({ groups: [{ population: "voters", approve: 44, disapprove: 41 }], fieldwork_end: "2026-03-11" }), r({ pollster: "someone", fieldwork_end: "2026-03-12" }),
     r({ official: "Senator Smith", fieldwork_end: "2026-03-13" }), r({ url: "http://example.org", fieldwork_end: "2026-03-14" }),
   ] });
   for (const needle of ["margin", "population", "qualifying list", "official must be", "url"]) assert.ok(bad.some((e) => e.includes(needle)), needle);
@@ -78,6 +78,16 @@ test("the recorded AAPOR list is complete, dated and names every aapor-ti pollst
   for (const p of data.pollsters.filter((x) => x.basis === "aapor-ti")) assert.equal(p.aapor_checked, ti.checked);
 });
 
+test("margin, sample and question may be absent (not stated); every group is kept", () => {
+  const g = (population, extra) => ({ population, approve: 40, disapprove: 59, ...extra });
+  const ok = validate({ ...base, results: [r({ question: null, groups: [g("registered voters", { sample_size: 1289, margin: 3.7 }), g("likely voters", { sample_size: null, margin: 3.8 }), g("adults", { margin: null })] }),
+    r({ fieldwork_end: "2026-03-11", groups: [g("likely voters", { sample_size: 1000, margin: 3, margin_note: "credibility interval" })] })] });
+  assert.deepEqual(ok, []);
+  assert.ok(validate({ ...base, results: [r({ groups: [] })] }).some((e) => e.includes("groups")));
+  assert.ok(validate({ ...base, results: [r({ groups: [g("adults"), g("adults")] })] }).some((e) => e.includes("twice")));
+  assert.deepEqual(groupsOf({ groups: [g("likely voters"), g("adults"), g("registered voters")] }).map((x) => x.population), ["adults", "registered voters", "likely voters"]);
+});
+
 test("Gallup's printed dates become ISO ranges", () => {
   assert.deepEqual(parseGallupDates("2026 Oct 1-19"), { start: "2026-10-01", end: "2026-10-19" });
   assert.deepEqual(parseGallupDates("2022 Nov 9-Dec 2"), { start: "2022-11-09", end: "2022-12-02" });
@@ -96,5 +106,5 @@ test("polls.json passes its shape checks", () => {
   for (const p of s.points) assert.ok(p.approve + p.disapprove + p.no_opinion >= 97 && p.approve + p.disapprove + p.no_opinion <= 103, p.label);
   // The trend's latest reading and Gallup's latest Congress result agree.
   const g = data.results.find((x) => x.official === "congress" && x.pollster === "gallup");
-  if (g && s.points.at(-1).end === g.fieldwork_end) assert.deepEqual([s.points.at(-1).approve, s.points.at(-1).disapprove], [g.approve, g.disapprove]);
+  if (g && s.points.at(-1).end === g.fieldwork_end) assert.deepEqual([s.points.at(-1).approve, s.points.at(-1).disapprove], [g.groups[0].approve, g.groups[0].disapprove]);
 });

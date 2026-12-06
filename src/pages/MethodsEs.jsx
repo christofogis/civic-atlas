@@ -826,11 +826,11 @@ export default function MethodsEs() {
         excluye por sus resultados.
       </p>
       <p>
-        <strong>Qué resultados se muestran.</strong> Solo resultados publicados con sus fechas de trabajo de campo,
-        tamaño de muestra, población (todos los adultos, votantes inscritos o votantes probables) y margen de error.
+        <strong>Qué resultados se muestran.</strong> Solo resultados publicados con sus fechas de trabajo de campo y sus
+        cifras de aprueba y desaprueba. El tamaño de muestra y el margen de error se muestran exactamente como los imprimió la encuestadora, con su propio término (por ejemplo, intervalo de credibilidad), y dicen "no indicado" cuando la publicación no los trae; lo mismo vale para la redacción de la pregunta ("Redacción de la pregunta no publicada").
         Para cada funcionario mostramos el resultado más reciente de cada encuestadora que cumple la regla cuyo trabajo
         de campo terminó en los últimos 12 meses; un resultado sale de la página automáticamente cuando es más antiguo,
-        y una revisión semanal lo señala para actualizar la lista. Cuando una publicación informa más de una población, mostramos aquella para la cual la publicación imprime tanto el tamaño de muestra como el margen de error, votantes inscritos antes que votantes probables y estos antes que todos los adultos si más de una cumple. Aprueba y desaprueba se muestran tal como los
+        y una revisión semanal lo señala para actualizar la lista. Cuando una publicación informa resultados para más de un grupo (todos los adultos, votantes inscritos, votantes probables), se muestra cada grupo con cifras impresas de aprueba y desaprueba, cada uno con su propio tamaño de muestra y margen de error y en el mismo orden fijo para toda encuesta. Aprueba y desaprueba se muestran tal como los
         publicó la encuestadora, sin recalcular. Cada cifra se verifica con la publicación o el PDF de la propia
         encuestadora, no con la cobertura de prensa, y esa publicación se enlaza. Cuando no hay ninguna encuesta que
         cumpla la regla, la página lo dice con las mismas palabras para todo funcionario.

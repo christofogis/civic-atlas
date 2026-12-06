@@ -768,7 +768,7 @@ export default function Methods() {
         Approval polls measure opinion at the time of a survey, not an official's record, and they are labeled that
         way wherever they appear. Results differ by pollster and by method (who was asked, how they were reached, how
         the question was worded), so each result is shown on its own, side by side, with its pollster, fieldwork dates,
-        sample size and population, margin of error, the question as published and a link to the pollster's own
+        sample size and population, margin of error (or "not stated"), the question as published and a link to the pollster's own
         release. We never average, combine or adjust results, and lists of officials are never ordered by approval
         unless a reader sorts them that way; they start in alphabetical order.
       </p>
@@ -782,11 +782,10 @@ export default function Methods() {
         no pollster is added or left out for its results.
       </p>
       <p>
-        <strong>Which results are shown.</strong> Only results published with their fieldwork dates, sample size,
-        population (all adults, registered voters or likely voters) and margin of error. For each official, we show
+        <strong>Which results are shown.</strong> Only results published with their fieldwork dates and approve and disapprove figures. Sample size and margin of error are shown exactly as the pollster printed them, with the pollster's own term (for example, a credibility interval), and read "not stated" when the release has none; the same goes for the question wording ("Question wording not published"). For each official, we show
         the latest result from each qualifying pollster whose fieldwork ended within the last 12 months; a result
         drops off the page automatically once it is older than that, and a weekly check flags it so the list is
-        refreshed. When a release reports more than one population, we show the one for which the release prints both the sample size and the margin of error, registered voters before likely voters before all adults if more than one qualifies. Approve and disapprove are shown as the pollster published them, with no recalculation. Every
+        refreshed. When a release reports results for more than one group (all adults, registered voters, likely voters), every group with printed approve and disapprove figures is shown, each with its own sample size and margin of error and in the same fixed order for every poll. Approve and disapprove are shown as the pollster published them, with no recalculation. Every
         number is checked against the pollster's own release page or PDF, not news coverage, and that release is
         linked. Where no qualifying poll exists, the page says so in the same words for every official.
       </p>
