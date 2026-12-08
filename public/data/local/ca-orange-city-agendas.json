@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07",
+ "built_at": "2026-12-08",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -163,19 +163,19 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=58939c28-48e1-4c66-b5a4-c273bda242ff"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2c5738f2-abdf-4763-96de-36850107384a"
         },
         {
          "name": "Attach 1 - Resolution - Certifying the Election",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=944a9e38-736d-43e1-bd27-d74c2e36d589"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=597c9a77-1aa1-4ad1-b11a-1f9c4dc485d0"
         },
         {
          "name": "Attach 1 - Exhibit A - OC ROV Certification of Results Laguna Beach",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0516b40d-0b18-41b2-8276-57e6a15e6bed"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b1d30bdf-fbd6-4103-8fa2-bc8b87cb38b9"
         },
         {
          "name": "Attach 1 - Exhibit B - Ordinance - Term Limits",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=646d5434-4f27-40aa-9633-e64baf433dd3"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=02832b0d-b19a-437d-8fe7-c4516d3f85d4"
         }
        ]
       },
@@ -188,11 +188,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c3705125-467f-4d80-a9ba-74d4671b4451"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a39c706c-7d25-43da-a43e-e9b3efdc0b4d"
         },
         {
          "name": "Attach 1 - 11-10-2026 DRAFT City Council Regular Meeting Minutes",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=eb2e7d13-4e9d-4c37-91fe-f96774ee1331"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1d1176da-d5d4-44e6-842a-638bc5243357"
         }
        ]
       },
@@ -205,27 +205,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8b48a865-0d53-4a02-957f-a902b67396cc"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a97dd2f5-5e39-4434-b48d-06b49116ea7c"
         },
         {
          "name": "Attach 1 - Payroll Wires #8 FY27",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ccce19cb-f103-4ce1-8d0e-5a0ffd3a7160"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a695fe32-95a6-4b0a-b79c-29bdbb979e53"
         },
         {
          "name": "Attach 2 - Payroll Wires #8-1 FY27",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4ca12ad3-1044-4779-a5fa-99d044eff597"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=79754487-f916-416d-a821-824724b017fa"
         },
         {
          "name": "Attach 3 - Payroll Wires #9 FY27",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=cdaaae4d-d691-4ca3-af8c-54ab13aeb603"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6da79969-0460-43a4-88bc-8d1b9a88fa0f"
         },
         {
          "name": "Attach 4 - Payroll Wires #9M FY27",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ea109be6-511f-4433-b637-59aae77586a1"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6c7a7b79-d661-4910-8aa2-517455e884ca"
         },
         {
          "name": "Attach 5 - Check Register For Council 2026-10-10 to 2026-11-06",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1977ccca-73c5-4e86-8749-a9d006a571de"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8c55069a-2837-4dd8-a0cd-8ea60ef9e801"
         }
        ]
       },
@@ -238,19 +238,23 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a979de7a-4681-4e11-8022-189d50496849"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b305a5a1-2903-4ba8-90d7-58bd3faf87cc"
         },
         {
          "name": "Attach 1 - October 2026 Treasurers Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=21e3b0b9-ffcc-4136-8ace-1d00ac232bd0"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7f3cb067-fb9d-4d45-b819-8975e4813612"
         },
         {
          "name": "Attach 2 - September 2026 Treasurers Report Supplement",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a9688761-50bc-42ea-bc67-6dd9ce395f12"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=239a685f-8397-4f99-b2cc-bf991d070958"
         },
         {
          "name": "Attach 3 - October Meeder Investment Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a8293b1d-1871-4d95-a5ea-6e8af0ae494a"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2db7d4cf-09fd-41c9-8a51-1117dfc62754"
+        },
+        {
+         "name": "public comment",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9a447d56-0c78-4f2d-87eb-772d8834b508"
         }
        ]
       },
@@ -263,7 +267,7 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=73d1da2d-9dfa-41d2-b97e-f4299175c049"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=eca3911c-1c6b-4a13-9770-58c9a68f89ba"
         }
        ]
       },
@@ -276,27 +280,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fbae4c7c-8a14-477e-bfc8-2275607be7a2"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=88ff5b2f-8271-48dd-86ea-f000f87cd9f1"
         },
         {
          "name": "Attachment 1. Arts Commission minutes 11.9.26",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2e4c6981-a4cc-42a2-a1ab-25f1a0f4d50e"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4d8f2327-7600-4cb3-9719-85bcf712f442"
         },
         {
          "name": "Attachment 2. Proposed installation",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9338078a-9b50-4a1b-9561-7d8ccf213e8a"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=96f3da65-10b3-4d9a-ae51-c7ebc9bc5efe"
         },
         {
          "name": "Attachment 3. Arts Commission minutes 10.26.26",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=44ac6c04-96ad-463e-ace3-e7e64b8b6a3c"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fcdd623c-1b26-4f24-a122-8f19f7461194"
         },
         {
          "name": "Attachment 4 - Arts Commission Minutes 11.23.26",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=19681482-7148-4a3d-974a-2be7ed1556f7"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ab88250b-5bc4-468f-b1e5-4c00bbbe7b0d"
         },
         {
          "name": "Attachment 5. Arts Commission minutes 9.28.26",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0d26617-7581-4432-8dbb-20a9bf355daf"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f4a8f1df-31e5-4385-afea-95398be738fb"
         }
        ]
       },
@@ -309,15 +313,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9fe644de-51ac-498a-9507-fb3e3fb21e71"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2de495fe-8eeb-42f4-b8df-fd9b0ee25055"
         },
         {
          "name": "Attach 1 - Resolution - M2 Expenditure Report for FY 2025-2026",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a114954c-dfc3-4dd0-ab19-f08c60280f51"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ea630c0c-ad97-43b8-b103-0c8ec982fa69"
         },
         {
          "name": "Attach 2 - Exhibit A - FY 25-26 Expenditure Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=75b448e7-cccb-4995-ba75-0cbecc15e09c"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3f889fb0-0c37-4085-a7ad-f34ac235de42"
         }
        ]
       },
@@ -330,11 +334,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=91e8bdcb-05c8-4933-a406-b81e1400265f"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9b20679f-edf5-4c4b-aa7e-12fcb0d460f6"
         },
         {
          "name": "Attach 1 - Angelus Waterproofing & Restoration Contract",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b428099d-2c18-4076-b7d7-677019dedf2b"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ec8f2b42-003d-4c5f-a78a-3ab05f25d638"
         }
        ]
       },
@@ -347,11 +351,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1570f8c0-3ca3-45f4-a37b-72dbd31b0b1e"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=edb6fa7c-611d-4626-9161-20f7040e33b2"
         },
         {
          "name": "Attach 1 - LBAS Tenant Improvements Construction - Contract",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=13fabc8e-037e-4fac-8f3a-2ee9093381df"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5fe57bbe-318b-4b29-b19c-bc0f58d7aecc"
+        },
+        {
+         "name": "public comment",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6bfe8f64-f6ae-4b92-906f-dcdfc1847d9f"
         }
        ]
       },
@@ -364,11 +372,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5ead1e02-8ad9-46ed-be48-ecde04cd8c86"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6077551b-9c68-4912-8646-b228a27de4ad"
         },
         {
          "name": "Attach 1 - Southern California Landscape, Inc Contract",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=60e4aa16-e3aa-4361-9a92-dcc1db517443"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=81c94ac2-5066-47ad-b564-47805e1f11a3"
         }
        ]
       },
@@ -381,27 +389,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6780fdd0-9926-4218-b4cf-3177e851a467"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=329f4e47-f54d-4d00-906e-769d82f5e31b"
         },
         {
          "name": "Attach 1 - Resolution - Golf Cart Parking on Diamond St",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c1ff9da3-ca8b-4452-be90-bf042a35320c"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4b007b19-c8a8-4c62-ae2e-ffaa76e6460c"
         },
         {
          "name": "Attach 1 - Exhibit A - Golf Cart Parking Diamond St at Ocean Way",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=72659c9c-17d3-4539-9e1f-527d9a938281"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dcc7503f-c75c-4557-b195-817427678501"
         },
         {
          "name": "Attach 2 - Resolution - Parking Restrictions on Nyes Place",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=feab0a1b-1e5a-4810-ba58-b92edece6eb6"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6e241407-693d-462d-870a-305417078179"
         },
         {
          "name": "Attach 2 - Exhibit A - Parking Restrictions Nyes Place",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=747f3d35-3d24-413a-8167-15328dabfb68"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=081faa07-62f6-442c-a951-ed6b9bc9243c"
         },
         {
          "name": "Attach 3 - Resolution - No Parking Signs Loma Terrace",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c774737d-aca2-4ca4-aaac-936d46c11ee6"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=12285bd2-c1f2-4383-a192-111f25620e14"
         }
        ]
       },
@@ -414,11 +422,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=379ff1d6-593b-40c8-9ee6-8572229e04e7"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=18a354ab-1785-45ef-a73f-fbdbc249005b"
         },
         {
          "name": "Attach 1 - Ordinance - RE Nuisance Abatement Cost Recovery",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=82640486-0253-4843-8109-8433168f44c9"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a0d6b9af-3087-4ce5-ba0e-b49dc3592397"
         }
        ]
       },
@@ -431,15 +439,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=16959512-57d8-473d-9611-7ea4c0c657f6"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e30857f6-4bee-4661-a28b-704569c79a3e"
         },
         {
          "name": "Attachment 1 - First Amendment to Loan Agreement - LBCLT",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4b238344-04eb-410d-95e9-e92b37b4041f"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bd817a49-d94f-4ed5-bc89-e146f846d6a9"
         },
         {
          "name": "Attachment 2 - First Amendment to Secured Promissory Note - LBCLT (v2)",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7b8221f1-d7e2-4967-847d-e07de66ec4a5"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a0b45256-e09c-4723-9815-1c1d723ccff2"
         }
        ]
       },
@@ -452,15 +460,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bfcd9687-f1fc-4140-89bf-1c1bf2a7eb7d"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=667fc660-bc3a-42cc-8cc9-a35da8590c90"
         },
         {
          "name": "Attach 1 - SpeedAlert 24 ATS 5 TraffiCloud Remote",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=65da750a-bfb6-4b2f-b84e-7605745d26b7"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=23337fa4-7e7f-4c8f-9548-2b502de81642"
         },
         {
          "name": "Attach 2 - SpeedAlert 24 ATS 5 TraffiCloud Remote",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=515d7101-c34e-4d1b-9bbc-b3089fb03689"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e06d41bb-6cdb-439e-a56c-bbd05ccfe784"
         }
        ]
       },
@@ -473,11 +481,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=05662e21-d2f7-4969-a2ef-eeb984293aa6"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5c0ea151-f9b8-41be-901f-e36963a139fe"
         },
         {
          "name": "Attach 1 - Resolution - Dune Drifter Reimbursement",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8b5fb4ab-dc03-4b95-a5da-f10e68de650d"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8a670061-b7e0-4b5a-a470-1c3fbef1f557"
         }
        ]
       },
@@ -490,27 +498,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=52f6ba7f-9c12-4aee-88e1-08f3dfc6cfa9"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4367e730-4a54-49e7-8cf3-0b0f92467b31"
         },
         {
          "name": "Attach 1 - Resolution - Establishing the General Plan Advisory Committee",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e3b10fb9-60c9-4c75-8dc4-e53c9f35ccee"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1bf19c42-525f-4c37-8b8d-963327d868d9"
         },
         {
          "name": "Attach 2 - GPAC Application of Interest",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=16e9eab5-270d-4e98-b36e-1233c93e6552"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0ab3ae3d-4d14-47b3-9d13-2e87e5f0b336"
         },
         {
          "name": "Attach 3 - General Plan Update - Public Outreach Plan",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f338f3ef-5996-4305-bad4-07cb16a65e1e"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5b2864d6-8678-4e88-8c7f-66181409297b"
         },
         {
          "name": "Attach 4 - City Council Study Session Staff Report - September 22, 2026",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=63b615b1-2296-4f92-a33c-5b0a164ca3af"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f66e4687-b8b4-46dc-8acb-23d8c9e768bd"
         },
         {
          "name": "Attach 5 - Draft Request for Proposals for the CGPU",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e9de6946-a230-4d16-8a95-580b3c8d3af4"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fdf85699-b544-4928-bc5b-28ad008e3d79"
         }
        ]
       },
@@ -523,19 +531,19 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4a1823c9-4159-45d8-9231-6ff5af6364a2"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dda5ebf9-21c7-4c78-94bb-23b0bf0829ce"
         },
         {
          "name": "Attach 1 - Resolution - Salary Schedule Update",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3690209d-532f-4d58-b11f-2cbe49037365"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7974bb0e-4825-475b-b945-03d99fa3fb5a"
         },
         {
          "name": "Attach 1 - Exhibit A - Salary Table FY 2027",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=775a9311-c2a7-4fee-90e1-e5374f955149"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3047c672-d797-4e57-aa15-6ff343c29b9d"
         },
         {
          "name": "Attach 2 - Communications Manager Job Description",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8fb84dc5-541b-45b7-8b64-d2427a906a6f"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=22c2bf02-9c7a-46f4-9b61-dab1855a590a"
         }
        ]
       },
@@ -548,15 +556,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a03c384d-79c4-4067-a947-1aa3c45224ac"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1cf2eef5-339e-41b8-a595-72d8423c42d2"
         },
         {
          "name": "Attach 1 - Proposal from Infinity Technologies",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=227fc92d-5801-4a0d-8811-19cf72ce4e03"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=61f0d81e-b5c1-4397-85fc-d04742fb36f8"
         },
         {
          "name": "Attach 2 - Professional Services Agreement",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4ac26335-a408-41bf-9a61-52f816c96b6e"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f624b30d-4818-4863-afd9-42278fb6888e"
         }
        ]
       },
@@ -569,7 +577,7 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dccc72f5-d83b-4c07-97e7-dafc19c7965e"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bab2959e-7827-4597-b647-1d19536b1017"
         }
        ]
       },
@@ -582,15 +590,19 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7c6f810b-12b5-4853-8a0a-635648798bac"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f44d6772-7df4-46b7-8ec7-10345eaf82ed"
+        },
+        {
+         "name": "Staff Report Addendum - Skyline Winterization",
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1de8d463-d8eb-4fc9-afa2-c74c0723a0c7"
         },
         {
          "name": "Attach 1 - Resolution - Amending CC Policy No. 4.4",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f594038b-d9c0-4fc8-8401-3a9c677e7b49"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f9e4a291-9b85-4914-b4da-116d3b1068f6"
         },
         {
          "name": "Attach 1 - Exhbit A - Amended CC Policy Manual 4.4_Emergency Work Under Public Contract Code 22050",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c03215af-728e-46a1-9ef2-b5fc3b65038a"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=26a4e6ec-39ff-4cba-8e31-fca8288ad933"
         }
        ]
       },
@@ -603,23 +615,23 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=60761de7-1dea-49a3-95ab-b946dabf2ce9"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5058a102-453d-427d-bc87-98d32b17b234"
         },
         {
          "name": "Attach 1 - Proposed Cooperative Purchase Agreement",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6fb7f9f2-c703-4180-aa9b-90a0995f9871"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=02999966-1dbb-4b61-96c2-a5a0da4a478b"
         },
         {
          "name": "Attach 2 - Sourcewell Contract & Documents",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1b4d234c-8ab6-4a63-b475-ff320567f3aa"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=07a1e78f-28c0-4bc6-a0c3-dd1cdaf975d0"
         },
         {
          "name": "Attach 3 - 10.13. 26 Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2675133b-b8f9-45e7-9a7e-f155bfca9f6a"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d579b71c-d935-4e80-a3b3-2ab0732cb354"
         },
         {
          "name": "Attach 4 - 10.13.26 Minutes",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6993d797-a022-4b72-a2e3-ad8308941e54"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=81c9594f-497d-4408-aa06-586ff8af5850"
         }
        ]
       },
@@ -632,15 +644,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e54c2bd2-2086-4b7e-96e0-32b86e307a4c"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=043cb92d-a49a-440d-a1f6-9b88fe936635"
         },
         {
          "name": "Attach 1 - Resolution - 2026 Holiday Closure",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=629cadc6-0e3d-4a36-82ed-9888968c5cae"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=93ae4022-ae8b-4cd2-83dd-171362136bf7"
         },
         {
          "name": "Attach 1 - Exhibit A - Side Letter of Agreement re Holiday Closure with LBMEA -",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fd412870-0ccc-4bbf-8602-487671d28958"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=09faa28d-504f-4f54-b9c4-279afa54bbf8"
         }
        ]
       },
@@ -653,15 +665,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c4d4c88a-407a-4f84-aeb0-46ca9576638d"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4409c4ce-765a-49c0-83d0-a6b746059b01"
         },
         {
          "name": "2027 Organizations & Committees Represented by City Council",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f080d30f-22f1-4fe1-8712-4a59e7f70746"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a8b8414a-9bb5-4781-92e8-47de00223332"
         },
         {
          "name": "City Council Ad Hoc Commitees",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6918fa4f-8e33-46ee-9443-dc016a2b51d5"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4327f740-14df-46cd-a1f6-2459e2efb007"
         }
        ]
       },
@@ -674,27 +686,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=27102df3-8d16-46d4-b10f-fd4f9ca862a7"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c259dc01-192f-49dc-9daf-278981ef35a1"
         },
         {
          "name": "Attach 1 - July 21, 2026 Joint Study Session Report",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=51f391e2-b778-4e78-aa5b-191f15e3aedb"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c2c1f24f-a615-41f0-bbe9-a0ab00666ab5"
         },
         {
          "name": "Attach 2 - Peer Cities Comparison",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=89696651-c5ba-49ce-b511-2a35652b0699"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2952a761-3884-478b-b1f2-c9627e3eaf53"
         },
         {
          "name": "Attach 3 - Draft Mills Act Application",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8c5d96f1-5791-4460-850f-b1f549e9a48e"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a20e87fa-88d0-4c2d-b3cc-239336fb77f2"
         },
         {
          "name": "Attach 4 - Draft Consultant Review Checklist",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6d48c12c-3b4f-41bc-9ced-422bbae13f84"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fff19a60-acf3-4691-a519-4ad69975bd7f"
         },
         {
          "name": "Attach 5 - Draft Annual Reporting Form",
-         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2c48394d-9c24-4de3-a1bf-4dc84f218e12"
+         "url": "https://lagunabeachcity.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a0e58d18-f693-4989-ba11-1444b292e852"
         }
        ]
       }
@@ -847,7 +859,12 @@
        "title": "Laguna Hills High School Student Liaison Report",
        "file": "2026-1242",
        "type": null,
-       "attachments": []
+       "attachments": [
+        {
+         "name": "Student Liaison Update 12_8_Uploaded 2026-12-07",
+         "url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetAttachmentFile(fileId=2399)"
+        }
+       ]
       },
       {
        "number": "1.",
@@ -1210,15 +1227,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8ec024ae-ce60-4e04-ab53-0469fd0be22f"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=49f07f87-7a53-4663-8439-0ad8e790a0a8"
         },
         {
          "name": "1. Resolution Certifying Election with Certificate of Registrar of Voters",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0b439ed-b003-4a85-9045-c4d7a92b2a53"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bcd51ab8-93f0-4ca7-826e-e7f04a4cd672"
         },
         {
          "name": "2. Ordinance No. NS-3108 (Measure N)",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7392b408-df3c-485a-ac71-99337d4530fe"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d228c3fc-c752-458f-a7ae-d8859c8bbb6b"
         }
        ]
       },
@@ -1231,11 +1248,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=53dd206c-4fde-4ca7-a7a4-590ab538d5e2"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=996327a7-9f59-47b5-9921-d91594015ac3"
         },
         {
          "name": "1. Mayor Pro Tem History",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=afcfbe41-8b8b-415e-bd2f-1553268f6882"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fec74aec-e6ce-4f78-90eb-d3e69550a641"
         }
        ]
       },
@@ -1248,11 +1265,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=82ad2f89-faa1-4e0c-b4eb-545a922b87de"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=378f2bed-196c-47e1-89c1-30a1cbeda3f7"
         },
         {
          "name": "APPLICATION FOR APPOINTMENT - WARD 3",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ecbb9e4a-5873-4ab3-a5d8-777e817ff69b"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6ab22601-6b43-4573-a78f-f986a1eb874d"
         }
        ]
       }
@@ -1262,44 +1279,7 @@
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
-   "meetings": [
-    {
-     "body": "Special Meeting of the City Council",
-     "date": "2026-12-07",
-     "time": "6:00 PM",
-     "location": null,
-     "agenda_url": "https://sealbeach.primegov.com/Public/CompiledDocument?meetingTemplateId=8687&compileOutputType=1",
-     "meeting_url": "https://sealbeach.primegov.com/Portal/Meeting?meetingTemplateId=8689",
-     "agenda_status": "Published",
-     "items": [
-      {
-       "number": "A.",
-       "heading": "COUNCIL ITEMS",
-       "title": "Declare Results of the November 3, 2026 General Municipal Election and Provide for a Mailed Ballot Run-Off Election in District 1 - That the City Council adopt Resolution 7834: 1. Declaring the results of the November 3, 2026, General Municipal Election; and, 2. Confirming the need for a mailed ballot Run-Off Election in District 1 on Tuesday, January 26, 2027, and authorizing the City Clerk to contract for election services from the Registrar of Voters (ROV) for the Run-Off Election; and, 3. Approving Budget Amendment BA # 27-06-02 in the amount of $238,370.00.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report final",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=84448b23-f13a-4959-89a2-36f2b909ec67"
-        },
-        {
-         "name": "A. Resolution 7834",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d77f68de-543a-473e-b538-842551ba2303"
-        },
-        {
-         "name": "B.  Exhibit B CERTIFIED STATEMENT OF THE VOTES CAST 11.3.2026",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=32728700-cfc5-47c8-b9d6-a4950945d23f"
-        },
-        {
-         "name": "C. Exhibit C  Cost Estimate",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1868aa18-57e8-4ae2-874f-3cdeed6d7e52"
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "meetings": []
   }
  }
 }
