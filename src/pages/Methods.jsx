@@ -771,6 +771,25 @@ export default function Methods() {
         central record; Senate committees post them on their own websites, so Senate hearing pages link there instead.
         A meeting's bills are the ones the record lists, which may not include every bill discussed.
       </p>
+      <p>
+        Each meeting has its own page showing the title, date, committee, witnesses with the position and organization
+        as published, written statements, documents and video. When the Government Publishing Office has printed the
+        hearing's transcript, the page links it on GovInfo (the link is built from the jacket number in the Congress.gov
+        record), and also from Congress.gov. The <Link to="/hearings">hearings list</Link> can be filtered by committee,
+        chamber, Congress, type and date, and searched by the organization or title a witness gave, for example a company's
+        name, so every hearing where someone from it testified can be found. The search reads the witness lists, so it covers
+        House hearings only; a Senate hearing won't appear even if someone from the organization testified. Names of individual
+        witnesses are not searched.
+      </p>
+      <p>
+        <strong>Committee members at the time</strong> is the committee's roster for that Congress, from
+        unitedstates/congress-legislators, with the majority and the minority each listed in alphabetical order by last name,
+        the same for both. A roster is not attendance:
+        committees don't publish an official attendance list. Who asked questions is in the printed transcript, which the
+        Government Publishing Office usually posts months later. A member's page links to the meetings of the committees
+        and subcommittees they sit on, in the same way for every member; that list shows their committees' meetings, not who
+        attended or took part.
+      </p>
 
       <h2 id="map">The map</h2>
       <p>
@@ -941,6 +960,16 @@ export default function Methods() {
         <li><strong>Outside spending</strong> totals independent expenditures for and against the candidate from the FEC's processed Schedule E data, which can trail the 24- and 48-hour reports filed in the weeks before an election.</li>
       </ul>
       <p><strong>What these figures can't show:</strong> who gave $200 or less; who funds groups that don't disclose their donors, such as 501(c)(4) and 501(c)(6) organizations; who funds an LLC or nonprofit that gives to a super PAC; a member's leadership PAC (a separate committee, not yet on this site); party coordinated spending; and anything filed after each row's "through" date. The comparison is rebuilt weekly after the FEC jobs run. <Link to="/money#not-disclosed">More on what isn't disclosed</Link>.</p>
+
+      <h3 id="employer-lookup">Looking up an employer or a company PAC</h3>
+      <ul className="plain">
+        <li><strong>What the employer lookup adds up.</strong> For each serving member's principal campaign committee (for the chamber they serve in), in the latest cycle with money and the one before, every employer total from the FEC's itemized individual contributions (OpenFEC schedule A by employer), as the donor wrote it. The lists are read from the FEC over several days when a cycle starts and re-read weekly for the latest cycle; the page says how many committee-cycles have been read. Each committee's total itemized gifts from individuals (FEC committee totals) is shown beside the employer's total so the size of one can be read against the other.</li>
+        <li><strong>The FEC's limits.</strong> The by-employer totals cover itemized contributions only: those from donors who gave more than $200 to the committee in the cycle. Smaller gifts have no employer on file. The employer is self-reported text, so one company appears under many spellings ("NVIDIA", "Nvidia Corp.", "NVIDIA CORPORATION"), misspellings and subsidiaries' names, and some donors leave it blank or write something else.</li>
+        <li><strong>Spellings are never combined silently.</strong> The lookup lists every spelling that contains the text typed. Those where the typed words appear as whole, consecutive words (ignoring capitals and punctuation) start checked; the rest are listed unchecked. The table adds up exactly the checked spellings, and each spelling has its own checkbox. Entries that don't name an employer (Retired, Self-employed, Not employed, Homemaker, Student, Information requested, N/A and blanks) are not stored.</li>
+        <li><strong>Individuals, not companies.</strong> Companies can't give to federal campaigns. The figures are gifts from individual people, who give their own money; the FEC doesn't check the employer they list, and a person who lists an employer isn't acting for it. No individual donor is named on this site; each row links to the FEC's own itemized records for that committee and spelling. FEC rules bar using donor names for soliciting contributions or commercial purposes.</li>
+        <li><strong>PACs.</strong> A PAC search finds committees whose name or connected organization (as the FEC records it) contains the text typed, using the FEC's committee master file; the committee and organization categories shown are the FEC's own codes. Gifts come from the FEC's bulk file of committees' contributions to candidates, with the same rules as the member page's PAC list (direct and in-kind contributions to the candidate's principal or authorized committees, refunds netted, earmark entries left out). Only committees whose FEC record names a connected organization are searchable, which leaves out most super PACs and leadership PACs. A company's PAC is a separate committee funded by individuals, not the company itself.</li>
+        <li><strong>Money only, the same for every member.</strong> The tables are sortable and open in alphabetical order, with the same columns and wording for every member. Neither lookup shows votes or hearings, and no hearing or vote page shows money; nothing on the site links a contribution to a vote, a bill or a hearing.</li>
+      </ul>
 
       <h2 id="budget">Federal budget</h2>
       <p>

@@ -814,6 +814,24 @@ export default function MethodsEs() {
         publican en sus propios sitios web, así que las páginas de audiencias del Senado enlazan allí. Los proyectos de una
         reunión son los que indica el registro, que puede no incluir todos los que se trataron.
       </p>
+      <p>
+        Cada reunión tiene su propia página con el título, la fecha, el comité, los testigos con el cargo y la organización
+        tal como se publican, las declaraciones escritas, los documentos y el video. Cuando la Oficina de Publicaciones del
+        Gobierno (GPO) ha impreso la transcripción de la audiencia, la página la enlaza en GovInfo (el enlace se arma con el
+        número de expediente del registro de Congress.gov) y también desde Congress.gov. La <Link to="/hearings">lista de
+        audiencias</Link> se puede filtrar por comité, cámara, Congreso, tipo y fecha, y buscar por la organización o el cargo
+        que indicó un testigo, por ejemplo el nombre de una empresa, para hallar todas las audiencias en las que habló alguien
+        de ella. La búsqueda lee las listas de testigos, así que cubre solo las audiencias de la Cámara; una audiencia del
+        Senado no aparecerá aunque haya hablado alguien de la organización. No se buscan los nombres de los testigos.
+      </p>
+      <p>
+        <strong>Miembros del comité en ese momento</strong> es la lista del comité para ese Congreso, de
+        unitedstates/congress-legislators, con la mayoría y la minoría en orden alfabético por apellido, igual para ambas.
+        Una lista no es asistencia: los comités no publican una lista oficial de asistencia. Quién hizo preguntas consta en la
+        transcripción impresa, que la Oficina de Publicaciones del Gobierno suele publicar meses después. La página de cada
+        miembro enlaza a las reuniones de los comités y subcomités de los que forma parte, de la misma manera para todos;
+        esa lista muestra las reuniones de sus comités, no quién asistió ni participó.
+      </p>
 
       <h2 id="map">El mapa</h2>
       <p>
@@ -993,6 +1011,16 @@ export default function MethodsEs() {
         <li><strong>Gasto externo</strong> suma los gastos independientes a favor y en contra del candidato según los datos procesados del Anexo E de la FEC, que pueden ir por detrás de los informes de 24 y 48 horas presentados en las semanas previas a una elección.</li>
       </ul>
       <p><strong>Lo que estas cifras no pueden mostrar:</strong> quién dio $200 o menos; quién financia a grupos que no divulgan a sus donantes, como las organizaciones 501(c)(4) y 501(c)(6); quién financia una LLC o entidad sin fines de lucro que da a un super PAC; el PAC de liderazgo de un miembro (un comité aparte, aún no incluido en este sitio); el gasto coordinado de los partidos; y todo lo presentado después de la fecha "hasta" de cada fila. La comparación se reconstruye cada semana después de los trabajos de la FEC. <Link to="/money#not-disclosed">Más sobre lo que no se divulga</Link>.</p>
+
+      <h3 id="employer-lookup">Buscar un empleador o el PAC de una empresa</h3>
+      <ul className="plain">
+        <li><strong>Qué suma la búsqueda de empleadores.</strong> Para el comité de campaña principal de cada miembro en funciones (de la cámara en la que sirve), en el último ciclo con dinero y el anterior, cada total por empleador de las contribuciones individuales detalladas de la FEC (Anexo A de OpenFEC por empleador), tal como lo escribió el donante. Las listas se leen de la FEC durante varios días cuando comienza un ciclo y se vuelven a leer cada semana para el último ciclo; la página indica cuántos comités por ciclo se han leído. El total de donaciones detalladas de personas de cada comité (totales de comités de la FEC) se muestra junto al total del empleador para poder leer uno frente al otro.</li>
+        <li><strong>Los límites de la FEC.</strong> Los totales por empleador cubren solo las contribuciones detalladas: las de donantes que dieron más de $200 al comité en el ciclo. Las donaciones menores no tienen empleador registrado. El empleador es texto escrito por el propio donante, así que una misma empresa aparece con muchas variantes ("NVIDIA", "Nvidia Corp.", "NVIDIA CORPORATION"), errores de ortografía y nombres de filiales, y algunos donantes lo dejan en blanco o escriben otra cosa.</li>
+        <li><strong>Las variantes nunca se combinan en silencio.</strong> La búsqueda lista todas las variantes que contienen el texto escrito. Aquellas en las que las palabras escritas aparecen como palabras completas y consecutivas (sin distinguir mayúsculas ni puntuación) comienzan marcadas; las demás se listan sin marcar. La tabla suma exactamente las variantes marcadas, y cada una tiene su casilla. No se guardan las entradas que no nombran un empleador (Retired, Self-employed, Not employed, Homemaker, Student, Information requested, N/A y espacios en blanco).</li>
+        <li><strong>Personas, no empresas.</strong> Las empresas no pueden dar a campañas federales. Las cifras son donaciones de personas, que dan su propio dinero; la FEC no verifica el empleador que indican, y una persona que indica un empleador no actúa en su nombre. En este sitio no se nombra a ningún donante; cada fila enlaza a los registros detallados de la propia FEC para ese comité y variante. Las reglas de la FEC prohíben usar los nombres de donantes para solicitar contribuciones o con fines comerciales.</li>
+        <li><strong>PAC.</strong> La búsqueda de PAC halla los comités cuyo nombre u organización conectada (como los registra la FEC) contiene el texto escrito, con el archivo maestro de comités de la FEC; las categorías de comité y de organización que se muestran son los códigos de la propia FEC. Las donaciones salen del archivo masivo de la FEC de contribuciones de comités a candidatos, con las mismas reglas que la lista de PAC de la página del miembro (contribuciones directas y en especie a los comités principales o autorizados del candidato, reembolsos netos, sin entradas de fondos canalizados). Solo se pueden buscar los comités cuyo registro en la FEC indica una organización conectada, lo que deja fuera a la mayoría de los super PAC y PAC de liderazgo. El PAC de una empresa es un comité aparte financiado por personas, no la empresa misma.</li>
+        <li><strong>Solo dinero, igual para todos los miembros.</strong> Las tablas se pueden ordenar y se abren en orden alfabético, con las mismas columnas y palabras para todos los miembros. Ninguna de las dos búsquedas muestra votos ni audiencias, y ninguna página de audiencia o de votación muestra dinero; nada en el sitio vincula una contribución con un voto, un proyecto o una audiencia.</li>
+      </ul>
 
       <h2 id="budget">Presupuesto federal</h2>
       <p>

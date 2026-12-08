@@ -68,3 +68,23 @@ test("ranking: largest first, ties by name, cut never inside a tie, refunded giv
   assert.equal(rankGivers(by, new Map()).find((r) => r.id === "C2").name, "C2"); // unknown name -> ID
   assert.deepEqual(rankGivers(undefined, names), []);
 });
+
+import { parseCm, addGift } from "../scripts/ingest/fec-pas2.mjs";
+
+test("committee master rows: connected organization as the FEC records it", () => {
+  const c = parseCm("C00000001|NVIDIA CORP PAC|J SMITH|1 MAIN|| SANTA CLARA|CA|95051|B|Q||M|C|NVIDIA CORPORATION|");
+  assert.deepEqual(c, { committee_id: "C00000001", name: "NVIDIA CORP PAC", designation: "B", committee_type: "Q", org_type: "C", connected_org: "NVIDIA CORPORATION" });
+  assert.equal(parseCm("C00000002|SOME CANDIDATE|X|||A|CA|9|P|H||M||||H0XX").connected_org, null);
+  assert.equal(parseCm("short"), null);
+});
+
+test("gifts from committees with a connected organization, per recipient, refunds netted", () => {
+  const authorized = authorizedIndex(CCL, new Set(["S0DE00092"]));
+  const totals = new Map();
+  const givers = new Set(["C00761957", "C00369751"]);
+  for (const l of ROWS) addGift(totals, parsePas2(l), authorized, givers);
+  const got = Object.fromEntries([...totals.values()].map((g) => [g.giver, [g.recipient, g.cand, g.cents, g.contributions]]));
+  assert.deepEqual(got["C00761957"], ["C00475392", "S0DE00092", 1000000, 3]);   // 5,000 x3 less a 5,000 refund
+  assert.deepEqual(got["C00369751"], ["C00475392", "S0DE00092", 150000, 2]);   // 24K memo row and 24Z in-kind
+  assert.equal(totals.size, 2, "a committee without a connected organization is not stored");
+});
