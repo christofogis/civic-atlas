@@ -42,7 +42,7 @@ import SeatLink from "../components/SeatLink.jsx";
 import BillLink from "../components/BillLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
-import { billsPath, committeePath, memberVotesPath } from "../lib/paths.js";
+import { billsPath, committeePath, hearingsPath, memberVotesPath } from "../lib/paths.js";
 import { seeDifferedText } from "../lib/partySplit.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
@@ -707,6 +707,10 @@ export default function Member() {
               </li>
             ))}
           </ul>
+        )}
+        {fullCommittees.length > 0 && (
+          <p><Link to={hearingsPath({ member: m.bioguide_id })}>{tr("Hearings of the committees they sit on", "Audiencias de los comités de los que forma parte")}</Link>
+            <span className="fine"> · {tr("Committees don't publish an official attendance list, so this shows meetings of their committees, not who attended.", "Los comités no publican una lista oficial de asistencia, así que esto muestra las reuniones de sus comités, no quién asistió.")}</span></p>
         )}
         <LearnLink topic="congress-day-to-day" />
       </Section>

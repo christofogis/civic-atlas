@@ -20,6 +20,8 @@ export const topicPath = (slug, congress) => `/topic/${slug}${q({ congress })}`;
 // The same, from a policy area's name as the Library of Congress publishes it.
 export const areaPath = (area, congress) => topicPath(topicSlug(area), congress);
 export const hearingPath = (eventId) => `/hearing/${eventId}`;
+// The hearings index. params: committee (code), member (bioguide ID: the committees they sit on), chamber, from, to, witness (organization text), type, congress.
+export const hearingsPath = (params = {}) => `/hearings${q(params)}`;
 // A state official by Open States ID, with or without the "ocd-person/" prefix.
 export const statePersonPath = (id) => `/state/person/${String(id).replace(/^ocd-person\//, "")}`;
 export const mapPath = (state, district) => `/map${q({ state, district })}`;

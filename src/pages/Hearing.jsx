@@ -11,7 +11,7 @@ import { tr } from "../lib/lang.js";
 import SectionCard from "../components/SectionCard.jsx";
 import BillLink from "../components/BillLink.jsx";
 import { LINK } from "../lib/linkText.js";
-import { committeePath, hearingPath, nominationsPath } from "../lib/paths.js";
+import { committeePath, hearingPath, hearingsPath, nominationsPath } from "../lib/paths.js";
 import { date } from "../lib/format.js";
 
 const videoLabel = (url) => /youtube\.com|youtu\.be/.test(url) ? "Video (YouTube)"
@@ -89,6 +89,7 @@ export default function Hearing() {
                   <li key={i}>
                     <strong>{w.name}</strong>{[w.position, w.organization].filter(Boolean).length > 0 && <>, {[w.position, w.organization].filter(Boolean).join(", ")}</>}
                     {st && <> · <a href={st}>{tr("Written statement", "Declaración escrita (en inglés)")}</a></>}
+                    {w.organization && <> · <Link className="fine" to={hearingsPath({ witness: w.organization })}>{tr("Other hearings with a witness from this organization", "Otras audiencias con un testigo de esta organización")}</Link></>}
                   </li>
                 );
               })}
@@ -122,7 +123,12 @@ export default function Hearing() {
       )}
 
       {/* The subcommittee's roster for a subcommittee meeting, otherwise the full committee's. */}
-      <CommitteeRoster committeeIds={[...m.committee_ids.filter((c) => c.length > 4), ...m.committee_ids.filter((c) => c.length === 4)]} congress={m.congress} />
+      <CommitteeRoster committeeIds={[...m.committee_ids.filter((c) => c.length > 4), ...m.committee_ids.filter((c) => c.length === 4)]} congress={m.congress}
+        title={tr("Committee members at the time", "Miembros del comité en ese momento")} alphabetical
+        note={<>{tr(`Everyone on the committee's roster for the ${ordinal(m.congress)} Congress, majority and minority as the committee lists them, each in alphabetical order by last name. `,
+          `Todos los integrantes de la lista del comité en el ${m.congress}.º Congreso, mayoría y minoría como las presenta el comité, cada una en orden alfabético por apellido. `)}
+          <strong>{tr("Committees don't publish an official attendance list. Who asked questions is in the printed transcript, which the Government Publishing Office usually posts months later.",
+            "Los comités no publican una lista oficial de asistencia. Quién hizo preguntas consta en la transcripción impresa, que la Oficina de Publicaciones del Gobierno (GPO) suele publicar meses después.")}</strong></>} />
 
       {m.documents.length > 0 && (
         <SectionCard title={tr("Documents", "Documentos")}>
@@ -134,7 +140,18 @@ export default function Hearing() {
         </SectionCard>
       )}
 
-      {m.has_transcript && <p>{tr("A printed transcript has been published; it's linked from the", "Se publicó una transcripción impresa; está enlazada desde la")} <a href={m.source_url}>{tr("Congress.gov page", "página de Congress.gov")}</a>.</p>}
+      {(m.transcripts ?? []).length > 0 ? (
+        <SectionCard title={tr("Printed transcript", "Transcripción impresa")}>
+          <ul className="plain">
+            {m.transcripts.map((t) => <li key={t.jacket}><a href={t.url}>{tr("Hearing transcript on GovInfo (Government Publishing Office)", "Transcripción de la audiencia en GovInfo (Oficina de Publicaciones del Gobierno)")}{t.part ? ` · ${tr("part", "parte")} ${t.part}` : ""}</a></li>)}
+          </ul>
+          <p className="fine">{tr("Also linked from the", "También enlazada desde la")} <a href={m.source_url}>{tr("Congress.gov page", "página de Congress.gov")}</a>.</p>
+        </SectionCard>
+      ) : m.has_transcript ? (
+        <p>{tr("A printed transcript has been published; it's linked from the", "Se publicó una transcripción impresa; está enlazada desde la")} <a href={m.source_url}>{tr("Congress.gov page", "página de Congress.gov")}</a>.</p>
+      ) : isHearing && (
+        <p className="fine">{tr("No printed transcript is listed yet. The Government Publishing Office usually posts it months after the hearing.", "Aún no hay transcripción impresa. La Oficina de Publicaciones del Gobierno suele publicarla meses después de la audiencia.")}</p>
+      )}
 
       <HearingRelated m={m} />
       <NotesList />
@@ -169,7 +186,7 @@ function HearingRelated({ m }) {
       {rows?.prev.length > 0 && <><h3 className="small">{tr("Previous meetings of this committee", "Reuniones anteriores de este comité")}</h3>{list(rows.prev)}</>}
       <p className="fine">
         {parent && <><Link to={committeePath(parent)}>{tr("The committee's page", "La página del comité")}</Link> · </>}
-        <Link to="/week#committees">{tr(...LINK.committeeCalendar)}</Link>
+        <Link to={hearingsPath({ committee: parent })}>{tr("All hearings and meetings of this committee", "Todas las audiencias y reuniones de este comité")}</Link> · <Link to="/week#committees">{tr(...LINK.committeeCalendar)}</Link>
       </p>
     </SectionCard>
   );
