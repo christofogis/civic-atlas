@@ -35,6 +35,8 @@ const JOBS = [
   ["fec-summaries", ["Campaign finance totals", "Totales de finanzas de campaña"], "weekly", 8.5 * 24],
   ["fec-candidates", ["Campaign finance candidates", "Candidatos en finanzas de campaña"], "weekly", 8.5 * 24],
   ["fec-detail", ["Campaign finance detail (donor sizes, employers, PACs)", "Detalle de finanzas de campaña (tamaño de donaciones, empleadores, PAC)"], "weekly", 8.5 * 24],
+  ["fec-employers", ["Campaign finance employer lists (every employer total)", "Listas de empleadores en finanzas de campaña (todos los totales)"], "weekly", 8.5 * 24],
+  ["fec-pac-gifts", ["Gifts from company-connected PACs", "Donaciones de PAC vinculados a empresas"], "weekly", 8.5 * 24],
   ...Array.from({ length: CURRENT - 118 }, (_, i) => CURRENT - 1 - i).map((c) =>
     [`votes-${c}`, [`Roll-call votes, ${th(c)} Congress (complete)`, `Votaciones nominales, ${c}.º Congreso (completo)`], "done", null]),
 ];

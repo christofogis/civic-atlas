@@ -58,3 +58,18 @@ test("agenda-style titles", async () => {
     { heading: "Legislative Hearing on 2 bills", agenda: ["H.R. 1 (Rep. A), “X”", "S. 2 (Sen. B), “Y”"] });
   assert.equal(meetingHeading("Oversight of X", "Hearing").heading, "Oversight of X");
 });
+
+test("printed transcripts link to GovInfo", async () => {
+  const { transcriptEntry, witnessMatches } = await import("../lib/meetings.js");
+  const m = parseMeeting(house);
+  assert.deepEqual(m.transcripts, [{ jacket: "63779", part: null, url: "https://www.govinfo.gov/app/details/CHRG-119hhrg63779" }]);
+  assert.equal(transcriptEntry({ jacketNumber: 51234 }, 118, ["SSBK"], "senate").url, "https://www.govinfo.gov/app/details/CHRG-118shrg51234");
+  assert.equal(transcriptEntry({ jacketNumber: 51234 }, 118, ["JSEC"], "house").url, "https://www.govinfo.gov/app/details/CHRG-118jhrg51234");
+  assert.equal(transcriptEntry({}, 118), null);
+  assert.deepEqual(parseMeeting({ ...house, hearingTranscript: [{}] }).transcripts, []);
+  assert.equal(parseMeeting({ ...house, hearingTranscript: [{}] }).has_transcript, true);
+  // witness search matches organization and position, never names
+  const w = [{ name: "Jensen Smith", organization: "NVIDIA Corporation", position: "CEO" }, { name: "Nvidia Jones", organization: "Acme", position: "Dean" }];
+  assert.deepEqual(witnessMatches(w, " nvidia ").map((x) => x.name), ["Jensen Smith"]);
+  assert.deepEqual(witnessMatches(w, ""), []);
+});

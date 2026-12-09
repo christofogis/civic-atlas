@@ -61,6 +61,7 @@ const Trades = lazy(() => import("./pages/Trades.jsx"));
 const Leadership = lazy(() => import("./pages/Leadership.jsx"));
 const ExplainStory = lazy(() => import("./pages/ExplainStory.jsx"));
 const Hearing = lazy(() => import("./pages/Hearing.jsx"));
+const Hearings = lazy(() => import("./pages/Hearings.jsx"));
 const Government = lazy(() => import("./pages/Government.jsx"));
 const WhoDoesWhat = lazy(() => import("./pages/WhoDoesWhat.jsx"));
 const Constitution = lazy(() => import("./pages/Constitution.jsx"));
@@ -114,6 +115,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/trades" element={<Trades />} />
         <Route path="/story" element={<ExplainStory />} />
         <Route path="/hearing/:id" element={<Hearing />} />
+        <Route path="/hearings" element={<Hearings />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/electoral-college" element={<ElectoralCollege />} />
         <Route path="/government" element={<Government />} />

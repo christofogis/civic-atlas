@@ -1,7 +1,7 @@
 // Committee hearings, markups and business meetings in both chambers, from the Congress.gov
 // API (committee-meeting). Lists every meeting each run and reads only those new or updated
 // since we last saw them, so it is safe to re-run and resumes where a capped run stopped.
-//   node scripts/ingest/meetings.mjs [--limit N] [--dry-run]
+//   node scripts/ingest/meetings.mjs [--limit N] [--dry-run] [--refresh-transcripts]
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { congressOn } from "../../lib/congress.js";
 import { parseMeeting } from "../../lib/meetings.js";
@@ -9,6 +9,7 @@ import { parseMeeting } from "../../lib/meetings.js";
 const args = process.argv.slice(2);
 const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
 const DRY = args.includes("--dry-run");
+const REFRESH = args.includes("--refresh-transcripts");
 const LIMIT = arg("--limit") ? parseInt(arg("--limit"), 10) : 2500;   // detail reads per run
 const KEY = process.env.DATA_GOV_API_KEY;
 const FROM = 118;
@@ -35,8 +36,12 @@ async function api(url) {
 
 const db = getClient();
 const run = async () => {
-  const seen = new Map((await fetchAll(db, "committee_meetings", "event_id,updated_at_source"))
-    .map((m) => [m.event_id, m.updated_at_source ? new Date(m.updated_at_source).getTime() : 0]));
+  const seenAll = (await fetchAll(db, "committee_meetings", "event_id,updated_at_source,has_transcript,transcripts"));
+  // --refresh-transcripts (run once after migration 20261208000100): meetings stored before transcript
+  // links existed are read again to pick up their GPO jacket numbers. Not on every run, because a meeting
+  // whose record lists a transcript without a jacket number would be read again each time.
+  const seenRows = seenAll.map((m) => [m.event_id, REFRESH && m.has_transcript && !(m.transcripts ?? []).length ? 0 : m.updated_at_source ? new Date(m.updated_at_source).getTime() : 0]);
+  const seen = new Map(seenRows);
   const todo = [];
   for (let c = congressOn(); c >= FROM; c--) {
     for (const chamber of ["house", "senate"]) {

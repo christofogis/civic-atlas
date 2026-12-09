@@ -16,7 +16,7 @@ import MemberLink from "../components/MemberLink.jsx";
 import BillLink from "../components/BillLink.jsx";
 import { LINK } from "../lib/linkText.js";
 import { useHearingIds } from "../lib/useHearingIds.js";
-import { committeePath, hearingPath, memberPath } from "../lib/paths.js";
+import { committeePath, hearingPath, hearingsPath, memberPath } from "../lib/paths.js";
 import { billName } from "../../lib/billTitles.js";
 
 const PAGE = 50;
@@ -131,6 +131,7 @@ export default function Committee() {
         <section className="section">
           <h3>{tr("Recent hearings and meetings", "Audiencias y reuniones recientes")}<Ref id="src-meetings" text={<>{tr("Source: Congress.gov committee meeting records. The 25 most recent are listed; each links to video, documents and, for House hearings, witnesses.", "Fuente: registros de reuniones de comités de Congress.gov. Se listan las 25 más recientes; cada una enlaza a video, documentos y, en audiencias de la Cámara, testigos.")}</>} /></h3>
           <MeetingList meetings={meetings} showCommittee committees={{ [c.committee_id]: tr("Full committee", "Comité en pleno"), ...subNames }} />
+          <p className="fine"><Link to={hearingsPath({ committee: c.committee_id })}>{tr("Every hearing and meeting of this committee and its subcommittees, with filters", "Todas las audiencias y reuniones de este comité y sus subcomités, con filtros")}</Link></p>
         </section>
         </Fold>
       )}

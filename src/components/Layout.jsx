@@ -21,7 +21,7 @@ const TITLES = {
   "/issues": ["Issues you care about", "Los temas que le importan"],
   "/elections": ["2028 candidates", "Candidatos de 2028"], "/on-the-ballot": ["On the ballot", "En la boleta"], "/my-ballot": ["Your 2028 ballot", "Su boleta de 2028"], "/corrections": ["Corrections", "Correcciones"],
   "/nominations": ["Nominations", "Nominaciones"], "/trades": ["Stock trades", "Compraventa de acciones"], "/leadership": ["Congressional leadership", "Liderazgo del Congreso"], "/story": ["Look up a news story", "Buscar una noticia"],
-  "/hearing": ["Hearing", "Audiencia"], "/map": ["Map", "Mapa"], "/electoral-college": ["The Electoral College", "El Colegio Electoral"],
+  "/hearing": ["Hearing", "Audiencia"], "/hearings": ["Hearings and meetings", "Audiencias y reuniones"], "/map": ["Map", "Mapa"], "/electoral-college": ["The Electoral College", "El Colegio Electoral"],
   "/government": ["Three branches of government", "Los tres poderes del gobierno"], "/constitution": ["The Constitution", "La Constitución"], "/who-does-what": ["Who does what", "Quién hace qué"], "/learn": ["Learn", "Aprender"],
   "/budget": ["Federal budget", "Presupuesto federal"], "/money": ["Campaign money", "Dinero de campaña"], "/measures": ["California ballot measures", "Medidas en la boleta de California"],
   "/officials": ["Elected officials", "Funcionarios electos"], "/local": ["Local officials", "Funcionarios locales"],
@@ -36,9 +36,9 @@ const TITLES = {
 // The menu: the three things most visitors come for, then everything else in a few groups that open
 // and close. The group holding the current page starts open.
 const MENU_GROUPS = [
-  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/topic/", "/bill-of-the-week/"], links: [
+  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/hearings", "/topic/", "/bill-of-the-week/"], links: [
     ["/members", "Members", "Miembros"], ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
-    ["/committees", "Committees", "Comités"], ["/leadership", "Leadership", "Liderazgo"], ["/nominations", "Nominations", "Nominaciones"], ["/trades", "Stock trades", "Compraventa de acciones"],
+    ["/committees", "Committees", "Comités"], ["/hearings", "Hearings and meetings", "Audiencias y reuniones"], ["/leadership", "Leadership", "Liderazgo"], ["/nominations", "Nominations", "Nominaciones"], ["/trades", "Stock trades", "Compraventa de acciones"],
     ["/compare", "Compare two members", "Comparar dos miembros"], ["/map", "Map", "Mapa"]] },
   { id: "elections", title: ["Elections", "Elecciones"], links: [
     ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],

@@ -11,6 +11,10 @@ on:
         description: "Meeting records to read this run (backfill in chunks; ~3,300 an hour)"
         type: string
         default: "2500"
+      refresh_transcripts:
+        description: "Once, after the hearing-search migration: re-read stored meetings that list a transcript, to add their GovInfo links"
+        type: boolean
+        default: false
       dry_run:
         description: "Read a few records; write nothing"
         type: boolean
@@ -42,6 +46,8 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           LIMIT: ${{ inputs.limit || '2500' }}
+          REFRESH: ${{ inputs.refresh_transcripts }}
         run: |
-          if [ "$DRY_RUN" = "true" ]; then node scripts/ingest/meetings.mjs --dry-run --limit 3
-          else node scripts/ingest/meetings.mjs --limit "$LIMIT"; fi
+          EXTRA=""; if [ "$REFRESH" = "true" ]; then EXTRA="--refresh-transcripts"; fi
+          if [ "$DRY_RUN" = "true" ]; then node scripts/ingest/meetings.mjs --dry-run --limit 3 $EXTRA
+          else node scripts/ingest/meetings.mjs --limit "$LIMIT" $EXTRA; fi

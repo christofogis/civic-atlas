@@ -1,0 +1,67 @@
+name: Ingest FEC employers and PAC gifts
+
+# Powers the employer and PAC lookups on /money. Aggregates only; no donor names are stored.
+#  - PAC gifts: FEC bulk files, no API calls, a few minutes. Wednesday evening, after the FEC detail job.
+#  - Employers: OpenFEC by_employer for every member's principal campaign committee, latest cycle and the one
+#    before. About 1,100 committee-cycles and ~14,000 calls the first time (about 15 hours at ~950 calls/hour),
+#    so each run reads what it can in ~5 hours and the next run continues; after that, only the latest cycle's
+#    lists older than 6 days are re-read. Runs Thursday to Sunday evenings, after the Wednesday FEC detail job,
+#    so the two never share the key's hourly limit.
+on:
+  schedule:
+    - cron: "41 4 * * 4"            # PAC gifts: Wednesday ~9:41pm Pacific (04:41 UTC Thursday)
+    - cron: "11 3 * * 5,6,0,1"      # employers: Thursday to Sunday evenings Pacific
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pac: committees' gifts (bulk files); employers: OpenFEC employer lists"
+        type: choice
+        options: [employers, pac]
+        default: employers
+      budget:
+        description: "Employers only: API calls this run (about 950 an hour)"
+        type: string
+        default: "4800"
+      dry_run:
+        description: "Read and print; write nothing"
+        type: boolean
+        default: false
+      probe:
+        description: "Employers only: Bioguide ID; read that member's committee, print a summary, write nothing"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-fec-employers
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: FEC employers or PAC gifts
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode }}
+          BUDGET: ${{ inputs.budget || '4800' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          if [ "$SCHEDULE" = "41 4 * * 4" ] || [ "$MODE" = "pac" ]; then FLAGS="--pac"; else FLAGS="--budget $BUDGET"; fi
+          if [ "$DRY_RUN" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          if [[ "$PROBE" =~ ^[A-Z][0-9]{6}$ ]]; then FLAGS="$FLAGS --probe $PROBE"; fi
+          node scripts/ingest/fec-employers.mjs $FLAGS

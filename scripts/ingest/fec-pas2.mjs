@@ -143,3 +143,65 @@ export async function committeeGifts(cycle, candIds, log = console.log) {
     rmSync(dir, { recursive: true, force: true });
   }
 }
+
+// ---- Every giver, for the /money PAC lookup ---------------------------------------------------------------
+
+// Committee master rows (cm{yy}): CMTE_ID|CMTE_NM|TRES_NM|CMTE_ST1|CMTE_ST2|CMTE_CITY|CMTE_ST|CMTE_ZIP|CMTE_DSGN|
+// CMTE_TP|CMTE_PTY_AFFILIATION|CMTE_FILING_FREQ|ORG_TP|CONNECTED_ORG_NM|CAND_ID
+export function parseCm(line) {
+  const f = line.split("|");
+  if (f.length < 14 || !f[0]) return null;
+  const t = (i) => (f[i] ?? "").trim() || null;
+  return { committee_id: f[0].trim(), name: (f[1] ?? "").trim(), designation: t(8), committee_type: t(9), org_type: t(12), connected_org: t(13) };
+}
+
+// Add one pas2 row to the running totals Map "giver|recipient" -> { giver, recipient, cand, cents, contributions },
+// for committees that name a connected organization only (`givers`: Set of committee IDs). Same rules as addRow:
+// 24K and 24Z, no earmark rows, recipient is a candidate's principal or authorized committee, refunds netted.
+export function addGift(totals, row, authorized, givers) {
+  if (!row || !DIRECT_TYPES.has(row.TRANSACTION_TP) || EARMARK.test(row.MEMO_TEXT ?? "")) return false;
+  const cands = authorized.get(row.OTHER_ID);
+  if (!cands || !givers.has(row.CMTE_ID)) return false;
+  const cents = Math.round(Number(row.TRANSACTION_AMT || 0) * 100);
+  if (!Number.isFinite(cents)) return false;
+  const key = `${row.CMTE_ID}|${row.OTHER_ID}`;
+  const cur = totals.get(key) ?? { giver: row.CMTE_ID, recipient: row.OTHER_ID, cand: [...cands][0], cents: 0, contributions: 0 };
+  cur.cents += cents;
+  if (cents > 0) cur.contributions++;
+  totals.set(key, cur);
+  return true;
+}
+
+// For one cycle: every net gift from a committee with a connected organization to a wanted candidate's own
+// committee. Returns { asOf, gifts: [{ giver, recipient, cand, cents, contributions }], committees: Map id -> cm row }.
+export async function allCommitteeGifts(cycle, candIds, log = console.log) {
+  const dir = mkdtempSync(join(tmpdir(), "pas2-"));
+  try {
+    const y = yy(cycle);
+    await download(`${BULK}/${cycle}/ccl${y}.zip`, join(dir, "ccl.zip"));
+    const ccl = [];
+    for await (const line of zipLines(join(dir, "ccl.zip"))) ccl.push(line);
+    const authorized = authorizedIndex(ccl, new Set(candIds));
+
+    await download(`${BULK}/${cycle}/cm${y}.zip`, join(dir, "cm.zip"));
+    const master = new Map();
+    for await (const line of zipLines(join(dir, "cm.zip"))) {
+      const c = parseCm(line);
+      if (c && c.connected_org) master.set(c.committee_id, c);
+    }
+
+    const asOf = await download(`${BULK}/${cycle}/pas2${y}.zip`, join(dir, "pas2.zip"));
+    const totals = new Map();
+    const givers = new Set(master.keys());
+    let read = 0, counted = 0;
+    for await (const line of zipLines(join(dir, "pas2.zip"))) {
+      read++;
+      if (addGift(totals, parsePas2(line), authorized, givers)) counted++;
+    }
+    const gifts = [...totals.values()].filter((g) => g.cents > 0);
+    log(`pas2 ${cycle} (FEC file dated ${asOf ?? "?"}): ${read} rows, ${counted} gifts from ${master.size} committees with a connected organization; ${gifts.length} giver-recipient totals above zero`);
+    return { asOf, gifts, committees: new Map([...master].filter(([id]) => gifts.some((g) => g.giver === id))) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}

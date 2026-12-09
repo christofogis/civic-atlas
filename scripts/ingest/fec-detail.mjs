@@ -12,16 +12,15 @@
 //   node scripts/ingest/fec-detail.mjs --probe C001055    # print raw fields for one member, write nothing
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { committeeGifts, rankGivers } from "./fec-pas2.mjs";
+import { isNotAnEmployer } from "../../lib/employers.js";
 
 const API = "https://api.open.fec.gov/v1";
 const PAUSE_MS = 3800;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const money = (v) => (v == null || v === "" ? null : Number(v));
-// Entries donors write in the employer field that don't name an employer. Listed on /methods.
-// Compared with punctuation and spaces removed, so "SELF - EMPLOYED" and "RETIRED." match; common
-// misspellings of self-employed ("SELF EMPLYED", "SELF-EMPOLOYED") are caught by the SELFE...D pattern.
-const NOT_AN_EMPLOYER_WORDS = /^(|NA|NULL|NONE|RETIRED|NARETIRED|SELF|SELFE[A-Z]{3,7}D|NOTEMPLOYED|UNEMPLOYED|HOMEMAKER|STUDENT|INFORMATIONREQUESTED.*|REQUESTED|ENTREPRENEUR)$/;
-const NOT_AN_EMPLOYER = { test: (s) => NOT_AN_EMPLOYER_WORDS.test(String(s).toUpperCase().replace(/[^A-Z]/g, "")) };
+// Entries donors write in the employer field that don't name an employer are left out of the top lists
+// (the list is in lib/employers.js and on /methods).
+const NOT_AN_EMPLOYER = { test: isNotAnEmployer };
 
 // Shared pacer: request *starts* are spaced PAUSE_MS apart across all workers, so slow FEC
 // responses overlap without exceeding the hourly limit.
