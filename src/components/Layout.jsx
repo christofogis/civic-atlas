@@ -46,9 +46,11 @@ const MENU_GROUPS = [
     ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],
     ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/on-the-ballot", "On the ballot", "En la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
     ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] },
+  { id: "local", title: ["State and local", "Estatal y local"], also: ["/local/", "/state/"], links: [
+    ["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] },
   { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], links: [
     ["/learn", "How government works: start here", "Cómo funciona el gobierno: empiece aquí"],
-    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"],
+    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"], ["/money/compare", "Compare a group with an employer or PAC", "Comparar un grupo con un empleador o PAC"],
     ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
     ["/story", "Look up a news story", "Buscar una noticia"]] },
   { id: "about", title: ["About this site", "Sobre este sitio"], links: [
