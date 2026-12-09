@@ -63,7 +63,7 @@ const MENU_GROUPS = [
     { title: ["Tools", "Herramientas"], links: [
       ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
       ["/story", "Look up a news story", "Buscar una noticia"]] }] },
-  { id: "about", title: ["About this site", "Sobre este sitio"], sections: [
+  { id: "about", title: ["About this site", "Sobre este sitio"], short: ["About", "Acerca"], sections: [
     { links: [
       ["/methods", "How this site works", "Cómo funciona este sitio"], ["/corrections", "Corrections", "Correcciones"],
       ["/status", "Site status", "Estado del sitio"]] }] },
@@ -133,16 +133,16 @@ function TopNav({ pathname, search }) {
   }
   return (
     <nav className="top-nav" aria-label={t("Main", "Principal")} ref={root}>
-      <NavLink to="/" end>{t("Find your officials", "Sus funcionarios")}</NavLink>
+      <NavLink to="/" end>{t("Your officials", "Sus funcionarios")}</NavLink>
       <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
-      <NavLink to="/week">{t("This week in Congress", "Esta semana en el Congreso")}</NavLink>
+      <NavLink to="/week" title={t("This week in Congress", "Esta semana en el Congreso")}>{t("This week", "Esta semana")}</NavLink>
       {MENU_GROUPS.map((g) => {
         const isOpen = open === g.id;
         return (
           <div key={g.id} className="top-group">
             <button type="button" ref={(el) => { buttons.current[g.id] = el; }} className={`top-button${groupHoldsPath(g, pathname) ? " current" : ""}`}
               aria-expanded={isOpen} aria-controls={`topnav-${g.id}`} onClick={() => setOpen(isOpen ? null : g.id)} onKeyDown={(e) => onButtonKey(e, g)}>
-              {t(...g.title)}
+              {t(...(g.short ?? g.title))}
             </button>
             {isOpen && (
               <div id={`topnav-${g.id}`} className={`top-panel${g.sections.length > 1 ? " cols" : ""}${MENU_GROUPS.indexOf(g) >= 4 ? " right" : ""}`} onKeyDown={(e) => onPanelKey(e, g)}>
