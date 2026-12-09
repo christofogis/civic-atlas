@@ -14,7 +14,7 @@ import { classifySpellings, addByMember, addPacByMember, sortRows, fecEmployerUr
 // Nothing here names an individual donor, and nothing links the figures to votes or hearings.
 
 const cycleLabel = (c) => `${c - 1}–${c}`;
-const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, (i + 1) * n));
+export const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, (i + 1) * n));
 
 // Every row of a query, past the API's 1,000-row page.
 async function allRows(build) {
@@ -121,7 +121,7 @@ function useLookup(param) {
   return { q, sortKey, desc, setQ, onSort };
 }
 
-function SearchBox({ q, setQ, label, placeholder, hint }) {
+export function SearchBox({ q, setQ, label, placeholder, hint }) {
   const [text, setText] = useState(q);
   useEffect(() => setText(q), [q]);
   return (
@@ -135,7 +135,7 @@ function SearchBox({ q, setQ, label, placeholder, hint }) {
 }
 
 // Checkbox list of what matched: nothing is merged, and nothing is dropped.
-function MatchList({ items, include, setInclude, id, text, more, truncated, rule }) {
+export function MatchList({ items, include, setInclude, id, text, more, truncated, rule }) {
   const toggle = (k) => setInclude((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const whole = items.filter((i) => i.whole), other = items.filter((i) => !i.whole);
   const all = (on, list) => setInclude((s) => { const n = new Set(s); for (const i of list) (on ? n.add(i[id]) : n.delete(i[id])); return n; });

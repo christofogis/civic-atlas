@@ -17,6 +17,7 @@ import BillLink from "../components/BillLink.jsx";
 import { LINK } from "../lib/linkText.js";
 import { useHearingIds } from "../lib/useHearingIds.js";
 import { committeePath, hearingPath, hearingsPath, memberPath } from "../lib/paths.js";
+import { comparePath } from "../../lib/moneyGroup.js";
 import { billName } from "../../lib/billTitles.js";
 
 const PAGE = 50;
@@ -159,6 +160,7 @@ export default function Committee() {
             </ul>
           </div>
         ))}
+        <p className="fine"><Link to={comparePath({ committee: c.committee_id, congress: rosterCongress })}>{tr("Compare a group with an employer or PAC", "Comparar un grupo con un empleador o un PAC")}</Link></p>
       </section>
       </Fold>
 
