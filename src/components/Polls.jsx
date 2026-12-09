@@ -170,7 +170,7 @@ export function TrendChart({ series }) {
   const narrow = useNarrow();
   const pts = series.points;
   // On a phone the drawing is narrower, so its labels stay readable at the screen's width.
-  const W = narrow ? 360 : 640, H = narrow ? 220 : 260, L = 36, R = 10, Tp = 10, Bt = 24;
+  const W = narrow ? 360 : 640, H = narrow ? 220 : 260, L = 44, R = 10, Tp = 10, Bt = 24;
   const t = (d) => Date.parse(`${d}T12:00:00Z`);
   const t0 = t(pts[0].end), t1 = t(pts.at(-1).end);
   const x = (p) => L + ((t(p.end) - t0) / (t1 - t0)) * (W - L - R);
