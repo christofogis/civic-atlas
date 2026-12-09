@@ -8,7 +8,7 @@ import { BILL_TYPES, parseBillQuery, numberPrefixRanges, rangesFilter, congresse
 // typing a name costs no request. Bills are looked up as the visitor types (debounced by the caller).
 
 const MEMBER_COLUMNS = "bioguide_id,name,last_name,nickname,chamber,state,district,party,serving";
-const BILL_COLUMNS = "congress,bill_type,number,title,short_title,latest_action_date";
+const BILL_COLUMNS = "congress,bill_type,number,title,short_title,name,latest_action_date";
 const PAGE = 1000; // PostgREST's usual row cap per request
 
 let directory = null;

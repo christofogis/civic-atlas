@@ -24,6 +24,7 @@ import { areaPath, committeePath } from "../lib/paths.js";
 import FloorDebate from "../components/FloorDebate.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 import { LINK } from "../lib/linkText.js";
+import { billName } from "../../lib/billTitles.js";
 
 const TYPES = new Set(["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"]);
 const filingUrl = (uuid) => `https://lda.gov/filings/public/filing/${uuid}/print/`;
@@ -189,7 +190,7 @@ function Archive({ picks }) {
         {shown.map((p) => (
           <li key={p.week}>
             <span className="fine">{weekSpan(p.week)}</span>{" "}
-            <Link to={storyPath(p.pick.bill)}>{billLabel(p.pick.bill)}</Link> <span lang="en">{p.pick.bill.short_title ?? p.pick.bill.title}</span>
+            <Link to={storyPath(p.pick.bill)}>{billLabel(p.pick.bill)}</Link> <span lang="en">{billName(p.pick.bill)}</span>
             <span className="fine item-meta">{tierText(p.pick)}</span>
           </li>
         ))}
@@ -249,7 +250,7 @@ export default function WeeklyBill() {
         <p className="fine story-kicker">
           {entry ? <>{isCurrent ? heading : tr("Weekly bill", "Proyecto semanal")} · {tr("week of", "semana del")} {weekSpan(entry.week)}</> : tr("Bill story", "La historia de un proyecto")}
         </p>
-        <h1 className="bill-title" lang="en">{b.short_title ?? b.title}</h1>
+        <h1 className="bill-title" lang="en">{billName(b)}</h1>
         <p className="fine">{billLabel(b)}</p>
         {/* Two titles from the same record (GovInfo Bill Status): the heading is a short title, the other is
             the record's title. We don't store which text version each came from, so each is labeled by its

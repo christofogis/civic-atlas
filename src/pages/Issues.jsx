@@ -17,8 +17,9 @@ import { congressOn } from "../../lib/congress.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import { billName } from "../../lib/billTitles.js";
 
-const STAGE = "congress,bill_type,number,title,short_title,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
+const STAGE = "congress,bill_type,number,title,short_title,name,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
 const LIST = 5;
 
 // "Issues you care about": a visitor picks up to three everyday issues and sees, for each, a one-line
@@ -132,7 +133,7 @@ function IssueSection({ issue, mine }) {
                   return (
                     <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
                       <span className="item-head">{billLink(b)}</span>
-                      <Clamp lines={2}>{b.short_title ?? b.title}</Clamp>
+                      <Clamp lines={2}>{billName(b)}</Clamp>
                       <div className="fine stage-line">{tr(s.en, s.es)}</div>
                     </li>
                   );

@@ -8,6 +8,7 @@ import LevelsDiagram from "../../components/LevelsDiagram.jsx";
 import { RULES } from "../../../lib/learnExamples.js";
 import { generalElectionDate, nextElectionYear } from "../../../lib/upForElection.js";
 import { CA, Src, useJson, Live, Example, Pending, Deeper, BillLink, VoteBlock } from "./parts.jsx";
+import { billName } from "../../../lib/billTitles.js";
 
 // The Learn explainers. Each: a short plain-language explanation (about one phone screen), then
 // "See it live" with real records picked by the fixed rules in lib/learnExamples.js, then "Go
@@ -128,7 +129,7 @@ function BillBecomesLaw({ ex }) {
       <Live>
         <Example title={t("This week's bill", "El proyecto de la semana")} rule={RULES.weekly}>
           {weekly == null ? <Pending data={null} /> : !pick ? <p className="empty">{t("No bill of the week yet.", "Todavía no hay proyecto de la semana.")}</p> : (
-            <p><BillLink b={{ ...pick, title: pick.short_title ?? pick.title }} /><br />
+            <p><BillLink b={{ ...pick, title: billName(pick) }} /><br />
               <Link to={`/bill-of-the-week/${pick.congress}/${pick.bill_type}/${pick.number}`}>{t("Its story, step by step", "Su historia, paso a paso")}</Link></p>
           )}
         </Example>

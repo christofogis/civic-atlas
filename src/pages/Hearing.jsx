@@ -13,6 +13,7 @@ import BillLink from "../components/BillLink.jsx";
 import { LINK } from "../lib/linkText.js";
 import { committeePath, hearingPath, nominationsPath } from "../lib/paths.js";
 import { date } from "../lib/format.js";
+import { billName } from "../../lib/billTitles.js";
 
 const videoLabel = (url) => /youtube\.com|youtu\.be/.test(url) ? "Video (YouTube)"
   : /senate\.gov\/isvp/.test(url) ? tr("Video (Senate)", "Video (Senado)") : /congress\.gov\/event/.test(url) ? tr("Video and record (Congress.gov)", "Video y registro (Congress.gov)") : "Video";
@@ -34,7 +35,7 @@ export default function Hearing() {
       const refs = m.bill_refs.map((r) => r.split("-")).map(([c, t, n]) => ({ congress: Number(c), bill_type: t, number: Number(n) }));
       const [committees, bills] = await Promise.all([
         m.committee_ids.length ? db.from("committees").select("committee_id,name,chamber,url,parent:parent_id(committee_id,name,url)").in("committee_id", m.committee_ids) : { data: [] },
-        refs.length ? db.from("bills").select("congress,bill_type,number,short_title,title")
+        refs.length ? db.from("bills").select("congress,bill_type,number,short_title,name,title")
           .or(refs.map((r) => `and(congress.eq.${r.congress},bill_type.eq.${r.bill_type},number.eq.${r.number})`).join(",")) : { data: [] },
       ]);
       setState({ status: "done", m, committees: committees.data ?? [], refs, bills: bills.data ?? [] });
@@ -112,7 +113,7 @@ export default function Hearing() {
               return (
                 <li key={`${r.congress}-${r.bill_type}-${r.number}`}>
                   {b ? <BillLink b={r} /> : label}
-                  {b && <> · <span lang="en">{b.short_title ?? b.title}</span></>}
+                  {b && <> · <span lang="en">{billName(b)}</span></>}
                 </li>
               );
             })}

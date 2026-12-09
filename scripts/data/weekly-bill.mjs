@@ -14,7 +14,7 @@ export const OUT = "public/data/weekly-bill.json";
 // Coverage starts with the 118th Congress (Jan 3, 2023); the Saturday-to-Friday week holding it began Dec 31, 2022.
 export const FIRST_WEEK = "2022-12-31";
 // Only what the rule, the archive list and the home card need (the card's "where it stands" reads the milestones).
-export const BILL_COLS = ["congress", "bill_type", "number", "title", "short_title", "introduced_date", "reported_date",
+export const BILL_COLS = ["congress", "bill_type", "number", "title", "short_title", "name", "introduced_date", "reported_date",
   "passed_house_date", "failed_house_date", "passed_senate_date", "failed_senate_date", "presented_date", "vetoed_date",
   "became_law_date", "law_number"];
 const VOTE_COLS = "vote_id,chamber,voted_at,question,result,bill_congress,bill_type,bill_number";

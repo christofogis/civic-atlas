@@ -2,6 +2,7 @@
 // introduced, and stock transaction reports, newest first.
 import { rss } from "../../../../lib/feeds.js";
 import { rest, cached } from "../../../../lib/rest.js";
+import { billName } from "../../../../lib/billTitles.js";
 
 const LABEL = { hr: "H.R.", s: "S.", hres: "H.Res.", sres: "S.Res.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res." };
 
@@ -15,7 +16,7 @@ export async function onRequestGet(context) {
     const name = m.official_full_name ?? `${m.first_name} ${m.last_name}`;
     const [votes, bills, filings] = await Promise.all([
       rest(`member_votes?bioguide_id=eq.${id}&select=vote_id,position,voted_at,question,result,source_url,bill_congress,bill_type,bill_number,bill_title&order=voted_at.desc&limit=40`),
-      rest(`bills?sponsor_bioguide_id=eq.${id}&select=congress,bill_type,number,title,short_title,introduced_date&order=introduced_date.desc&limit=20`),
+      rest(`bills?sponsor_bioguide_id=eq.${id}&select=congress,bill_type,number,title,short_title,name,introduced_date&order=introduced_date.desc&limit=20`),
       rest(`ptr_filings?bioguide_id=eq.${id}&select=filing_id,filed_date,source_url&order=filed_date.desc&limit=10`),
     ]);
     const items = [
@@ -27,7 +28,7 @@ export async function onRequestGet(context) {
       })),
       ...bills.map((b) => ({
         guid: `bill-${b.congress}-${b.bill_type}-${b.number}`, date: b.introduced_date,
-        title: `Introduced ${LABEL[b.bill_type] ?? b.bill_type} ${b.number}: ${b.short_title ?? b.title}`,
+        title: `Introduced ${LABEL[b.bill_type] ?? b.bill_type} ${b.number}: ${billName(b)}`,
         link: `${origin}/bill/${b.congress}/${b.bill_type}/${b.number}`,
       })),
       ...filings.map((f) => ({

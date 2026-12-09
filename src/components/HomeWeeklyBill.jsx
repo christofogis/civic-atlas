@@ -5,6 +5,7 @@ import { fetchPlainSummaries, plainKey } from "../lib/plainSummaries.js";
 import { billTrack, trackShort } from "../../lib/billTrack.js";
 import { billLabel, date } from "../lib/format.js";
 import { getLang, tr } from "../lib/lang.js";
+import { billName } from "../../lib/billTitles.js";
 
 // "This week's bill" on the home page: the current pick (lib/weeklyBill.js), its one-line AI
 // summary if one is published (labeled), where it stands, and the way into the story.
@@ -32,7 +33,7 @@ export default function HomeWeeklyBill() {
     <section className="weekly-card" aria-labelledby="weekly-card-h">
       <h2 id="weekly-card-h">{tr("This week's bill", "El proyecto de la semana")}</h2>
       <p className="fine">{tr(`From the week of ${weekSpan(s.week)}: it ${tierText(s.pick)}.`, `De la semana del ${weekSpan(s.week)}: ${tierText(s.pick)}.`)}</p>
-      <p className="weekly-title"><span lang="en">{b.short_title ?? b.title}</span> <span className="fine">{billLabel(b)}</span></p>
+      <p className="weekly-title"><span lang="en">{billName(b)}</span> <span className="fine">{billLabel(b)}</span></p>
       {lead && (
         <p className="weekly-lead">
           <Link to="/methods#bill-summaries" className="ai-tag" aria-label={tr("AI summary: how it's made", "Resumen por IA: cómo se hace")}>{tr("AI", "IA")}</Link>{" "}

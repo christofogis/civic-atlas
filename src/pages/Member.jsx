@@ -44,6 +44,7 @@ import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { billsPath, committeePath, memberVotesPath } from "../lib/paths.js";
 import { seeDifferedText } from "../lib/partySplit.js";
+import { billName } from "../../lib/billTitles.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -96,7 +97,7 @@ const SECTION_DATA = {
   }),
   bills: async (id) => {
     const [bills, sponsoredCount, cosponsoredCount, billMedians] = await Promise.all([
-      one(db.from("bills").select("congress,bill_type,number,title,short_title,introduced_date,latest_action_date,latest_action_text,source_url,law_number")
+      one(db.from("bills").select("congress,bill_type,number,title,short_title,name,introduced_date,latest_action_date,latest_action_text,source_url,law_number")
         .eq("sponsor_bioguide_id", id).order("introduced_date", { ascending: false }).limit(10)),
       db.from("bills").select("*", { count: "exact", head: true }).eq("sponsor_bioguide_id", id).then((r) => r.count),
       db.from("bill_cosponsors").select("*", { count: "exact", head: true }).eq("bioguide_id", id).is("withdrawn_date", null).then((r) => r.count),
@@ -564,7 +565,7 @@ export default function Member() {
           <ul className="plain">
             {bills.map((b) => (
               <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
-                <BillLink b={b} /> ({ordinal(b.congress)}) · <span lang="en">{b.short_title ?? b.title}</span>{b.law_number && <> · <strong>{b.law_number}</strong></>}
+                <BillLink b={b} /> ({ordinal(b.congress)}) · <span lang="en">{billName(b)}</span>{b.law_number && <> · <strong>{b.law_number}</strong></>}
                 <PlainLead map={plain} bill={b} />
                 <div className="fine">{tr("Introduced", "Presentado el")} {date(b.introduced_date)}{b.latest_action_text && <> · {tr("Latest action", "Última acción")} {date(b.latest_action_date)}: <LinkedText text={b.latest_action_text} congress={b.congress} /></>}</div>
               </li>

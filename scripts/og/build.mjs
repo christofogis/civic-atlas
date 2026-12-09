@@ -27,7 +27,7 @@ import { nextElectionYear } from "../../lib/upForElection.js";
 
 const OUT = new URL("../../dist/", import.meta.url);
 const PAGE = 1000;
-const BILL_FIELDS = "congress,bill_type,number,title,short_title,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number";
+const BILL_FIELDS = "congress,bill_type,number,title,short_title,name,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number";
 const LIMIT = Number(process.env.OG_LIMIT) || Infinity;
 const MAX_SECONDS = Number(process.env.OG_MAX_SECONDS) || 600;   // keep the deploy well inside Pages' 20-minute build limit
 const KINDS = new Set((process.env.OG_KINDS || "member,bill,committee,state,ballot").split(","));

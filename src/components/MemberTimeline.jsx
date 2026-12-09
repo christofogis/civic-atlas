@@ -9,6 +9,7 @@ import { decodeEntities } from "../../lib/ptr.js";
 import VoteResult from "./VoteResult.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 import { Empty } from "./SectionCard.jsx";
+import { billName } from "../../lib/billTitles.js";
 
 // A member's record in date order: roll-call votes (their recorded position, the clerk's wording),
 // bills they introduced, their bills that became law, and stock trades they reported. Every member
@@ -24,9 +25,9 @@ async function loadWindow(id, from, to) {
   const [votes, bills, laws, trades] = await Promise.all([
     db.from("member_votes").select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_congress,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
       .eq("bioguide_id", id).gte("voted_at", from).lt("voted_at", back(to, -1)).order("voted_at", { ascending: false }).limit(1000),
-    db.from("bills").select("congress,bill_type,number,title,short_title,introduced_date")
+    db.from("bills").select("congress,bill_type,number,title,short_title,name,introduced_date")
       .eq("sponsor_bioguide_id", id).gte("introduced_date", from).lte("introduced_date", to).order("introduced_date", { ascending: false }).limit(500),
-    db.from("bills").select("congress,bill_type,number,title,short_title,became_law_date,law_number")
+    db.from("bills").select("congress,bill_type,number,title,short_title,name,became_law_date,law_number")
       .eq("sponsor_bioguide_id", id).gte("became_law_date", from).lte("became_law_date", to).limit(100),
     db.from("stock_trades_dedup").select("filing_id,row_num,owner,asset_name,ticker,transaction_type,transaction_date,amount_text,filed_date,source_url")
       .eq("bioguide_id", id).gte("transaction_date", from).lte("transaction_date", to).limit(500),
@@ -73,7 +74,7 @@ function Entry({ e }) {
         <span>
           {e.type === "law" ? tr("Their bill became law: ", "Su proyecto se convirtió en ley: ") : tr("Introduced ", "Presentó ")}
           <BillLink b={b} />{" "}
-          <span lang="en" className="clamp2-inline">{b.short_title ?? b.title}</span>
+          <span lang="en" className="clamp2-inline">{billName(b)}</span>
           {e.type === "law" && b.law_number && <span className="fine"> · {tr("Public Law", "Ley Pública")} {b.law_number}</span>}
         </span>
       </>
