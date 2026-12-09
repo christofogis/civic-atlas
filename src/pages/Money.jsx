@@ -8,6 +8,7 @@ import MoneyGuide, { MoneyLinks } from "../components/MoneyGuide.jsx";
 import MoneyGuideEs, { MoneyLinksEs } from "../components/MoneyGuideEs.jsx";
 import { SRC } from "../lib/moneySources.js";
 import { EmployerLookup, PacLookup } from "../components/EmployerLookup.jsx";
+import { comparePath } from "../../lib/moneyGroup.js";
 
 // /money: how campaign money works (MoneyGuide / MoneyGuideEs), then every current member's campaign
 // money for one cycle, from public/data/money/congress.json (scripts/data/money-compare.mjs, rules in
@@ -233,7 +234,7 @@ export default function Money() {
       <h1>{tr("Campaign money", "Dinero de campaña")}</h1>
       <p className="lede">{tr("How federal campaigns are paid for, what the public reports show and what they leave out, and how members of Congress compare.", "Cómo se financian las campañas federales, qué muestran los informes públicos y qué dejan fuera, y cómo se comparan los miembros del Congreso.")}</p>
       <nav className="jump fine" aria-label={tr("On this page", "En esta página")}>
-        <a href="#how">{tr("How it works", "Cómo funciona")}</a> · <a href="#not-disclosed">{tr("What isn't disclosed", "Lo que no se divulga")}</a> · <a href="#see-it">{tr("See it live", "Véalo en los datos")}</a> · <a href="#compare">{tr("Compare members", "Comparar miembros")}</a> · <a href="#employer">{tr("Look up an employer", "Buscar un empleador")}</a> · <a href="#pac">{tr("Look up a company PAC", "Buscar el PAC de una empresa")}</a>
+        <a href="#how">{tr("How it works", "Cómo funciona")}</a> · <a href="#not-disclosed">{tr("What isn't disclosed", "Lo que no se divulga")}</a> · <a href="#see-it">{tr("See it live", "Véalo en los datos")}</a> · <a href="#compare">{tr("Compare members", "Comparar miembros")}</a> · <a href="#employer">{tr("Look up an employer", "Buscar un empleador")}</a> · <a href="#pac">{tr("Look up a company PAC", "Buscar el PAC de una empresa")}</a> · <Link to="/money/compare">{tr("Compare a group with an employer or PAC", "Comparar un grupo con un empleador o un PAC")}</Link>
       </nav>
       {es ? <MoneyGuideEs /> : <MoneyGuide />}
       <section className="prose">
@@ -247,11 +248,13 @@ export default function Money() {
       <section>
         <h2 id="employer">{tr("Look up an employer", "Buscar un empleador")}</h2>
         <p>{tr("Type a company or organization to see which members' campaign committees received itemized contributions from people who listed it as their employer, and how much, next to each committee's total itemized gifts from individuals.", "Escriba una empresa u organización para ver qué comités de campaña de miembros recibieron contribuciones detalladas de personas que la indicaron como su empleador, y cuánto, junto al total de donaciones detalladas de personas de cada comité.")}</p>
+        <p className="fine"><Link to={comparePath({ by: "employer" })}>{tr("Compare a group with an employer or PAC", "Comparar un grupo con un empleador o un PAC")}</Link></p>
         <EmployerLookup />
       </section>
       <section>
         <h2 id="pac">{tr("Look up a company PAC", "Buscar el PAC de una empresa")}</h2>
         <p>{tr("Type a company, union or group to find the political action committees the FEC lists as connected to it, and what they gave to each member's campaign committee.", "Escriba una empresa, sindicato o grupo para hallar los comités de acción política que la FEC lista como conectados a él, y lo que dieron al comité de campaña de cada miembro.")}</p>
+        <p className="fine"><Link to={comparePath({ by: "pac" })}>{tr("Compare a group with an employer or PAC", "Comparar un grupo con un empleador o un PAC")}</Link></p>
         <PacLookup />
       </section>
     </main>

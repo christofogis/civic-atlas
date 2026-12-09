@@ -49,6 +49,8 @@ export const PAGES = [
   ["/government", ["Three branches of government", "Legislative branch", "Executive Order", "Chief Justice", "Ketanji Brown Jackson"]],
   ["/budget", ["Federal budget", "Where the money went", "Social Security", "of every $100", "Debt to the Penny", "Notes and sources"]],
   ["/money", ["Campaign money", "How campaign money works", "What the reports don't show", "House median", "Senate median", "What each column shows", "Look up an employer", "Look up a company PAC"]],
+  ["/money/compare", ["Compare a group with an employer or PAC", "Choose a group of members", "Choose an employer or a company PAC"]],
+  ["/money/compare?lang=es", ["Comparar un grupo con un empleador o un PAC", "Elija un grupo de miembros", "Elija un empleador o el PAC de una empresa"]],
   ["/money?lang=es", ["Dinero de campaña", "Cómo funciona el dinero de campaña", "Mediana de la Cámara", "Qué muestra cada columna", "Buscar un empleador", "Buscar el PAC de una empresa"]],
   ["/budget?lang=es", ["Presupuesto federal", "En qué se gastó", "de cada $100", "Notas y fuentes"]],
   ["/government?lang=es", ["Los tres poderes del gobierno", "Poder judicial", "Orden Ejecutiva"]],

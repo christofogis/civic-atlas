@@ -12,6 +12,7 @@ import SectionCard from "../components/SectionCard.jsx";
 import BillLink from "../components/BillLink.jsx";
 import { LINK } from "../lib/linkText.js";
 import { committeePath, hearingPath, hearingsPath, nominationsPath } from "../lib/paths.js";
+import { comparePath } from "../../lib/moneyGroup.js";
 import { date } from "../lib/format.js";
 import { billName } from "../../lib/billTitles.js";
 
@@ -130,6 +131,8 @@ export default function Hearing() {
           `Todos los integrantes de la lista del comité en el ${m.congress}.º Congreso, mayoría y minoría como las presenta el comité, cada una en orden alfabético por apellido. `)}
           <strong>{tr("Committees don't publish an official attendance list. Who asked questions is in the printed transcript, which the Government Publishing Office usually posts months later.",
             "Los comités no publican una lista oficial de asistencia. Quién hizo preguntas consta en la transcripción impresa, que la Oficina de Publicaciones del Gobierno (GPO) suele publicar meses después.")}</strong></>} />
+
+      <p className="fine"><Link to={comparePath({ hearing: m.event_id })}>{tr("Compare a group with an employer or PAC", "Comparar un grupo con un empleador o un PAC")}</Link></p>
 
       {m.documents.length > 0 && (
         <SectionCard title={tr("Documents", "Documentos")}>
