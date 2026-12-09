@@ -1992,3 +1992,15 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
 .compare-group label.inline { display: inline-block; font-weight: 400; margin-right: 16px; }
 .compare-group .filters { margin: 0; }
 .compare-context { margin-bottom: 20px; }
+
+/* Menu sections: a short plain heading over each part of a big group (Congress, Learn). Phone: stacked;
+   wide screens: side by side in the group's panel. */
+.menu-subhead { margin: 8px 0 2px; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.site-menu.open .menu-group .menu-subhead { padding-left: 14px; }
+@media (min-width: 1400px) {
+  .top-panel .menu-section { display: flex; flex-direction: column; }
+  .top-panel .menu-subhead { padding: 4px 16px 2px; margin: 4px 0 0; }
+  .top-panel.cols { flex-direction: row; max-width: none; width: max-content; gap: 4px; }
+  .top-panel.cols .menu-section { min-width: 13rem; }
+  .top-panel.right { left: auto; right: -14px; }
+}

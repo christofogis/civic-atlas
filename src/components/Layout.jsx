@@ -36,27 +36,48 @@ const TITLES = {
 // The menu: the three things most visitors come for, then everything else in a few groups that open
 // and close. The group holding the current page starts open.
 const MENU_GROUPS = [
-  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/hearings", "/topic/", "/bill-of-the-week/"], links: [
-    ["/members", "Members", "Miembros"], ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
-    ["/committees", "Committees", "Comités"], ["/hearings", "Hearings and meetings", "Audiencias y reuniones"], ["/leadership", "Leadership", "Liderazgo"], ["/approval", "Approval polls", "Encuestas de aprobación"], ["/nominations", "Nominations", "Nominaciones"], ["/trades", "Stock trades", "Compraventa de acciones"],
-    ["/compare", "Compare two members", "Comparar dos miembros"], ["/map", "Map", "Mapa"]] },
-  { id: "court", title: ["Supreme Court", "Corte Suprema"], also: ["/court/"], links: [
-    ["/court", "Rulings and the justices", "Fallos y magistrados"]] },
-  { id: "elections", title: ["Elections", "Elecciones"], links: [
-    ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],
-    ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/on-the-ballot", "On the ballot", "En la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
-    ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] },
-  { id: "local", title: ["State and local", "Estatal y local"], also: ["/local/", "/state/"], links: [
-    ["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] },
-  { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], links: [
-    ["/learn", "How government works: start here", "Cómo funciona el gobierno: empiece aquí"],
-    ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"], ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"], ["/budget", "Federal budget", "Presupuesto federal"], ["/money", "Campaign money", "Dinero de campaña"], ["/money/compare", "Compare a group with an employer or PAC", "Comparar un grupo con un empleador o PAC"],
-    ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
-    ["/story", "Look up a news story", "Buscar una noticia"]] },
-  { id: "about", title: ["About this site", "Sobre este sitio"], links: [
-    ["/methods", "How this site works", "Cómo funciona este sitio"], ["/corrections", "Corrections", "Correcciones"],
-    ["/status", "Site status", "Estado del sitio"]] },
-];
+  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/hearings", "/topic/", "/bill-of-the-week/"], sections: [
+    { title: ["People", "Personas"], links: [
+      ["/members", "Members", "Miembros"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
+      ["/compare", "Compare two members", "Comparar dos miembros"], ["/approval", "Approval polls", "Encuestas de aprobación"], ["/map", "District map", "Mapa de distritos"]] },
+    { title: ["Bills and hearings", "Proyectos y audiencias"], links: [
+      ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
+      ["/hearings", "Hearings and meetings", "Audiencias y reuniones"], ["/nominations", "Nominations", "Nominaciones"]] }] },
+  { id: "money", title: ["Money", "Dinero"], also: ["/money/"], sections: [
+    { links: [
+      ["/money", "Campaign money", "Dinero de campaña"], ["/money/compare", "Compare a group with an employer or PAC", "Comparar un grupo con un empleador o PAC"],
+      ["/trades", "Stock trades by members", "Compraventa de acciones de los miembros"]] }] },
+  { id: "court", title: ["Supreme Court", "Corte Suprema"], also: ["/court/"], sections: [
+    { links: [["/court", "Rulings and the justices", "Fallos y magistrados"]] }] },
+  { id: "elections", title: ["Elections", "Elecciones"], sections: [
+    { links: [
+      ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],
+      ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/on-the-ballot", "On the ballot", "En la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
+      ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] }] },
+  { id: "local", title: ["State and local", "Estatal y local"], also: ["/local/", "/state/"], sections: [
+    { links: [["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] }] },
+  { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], sections: [
+    { title: ["How it works", "Cómo funciona"], links: [
+      ["/learn", "Start here", "Empiece aquí"], ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"],
+      ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"], ["/budget", "Federal budget", "Presupuesto federal"]] },
+    { title: ["Tools", "Herramientas"], links: [
+      ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
+      ["/story", "Look up a news story", "Buscar una noticia"]] }] },
+  { id: "about", title: ["About this site", "Sobre este sitio"], sections: [
+    { links: [
+      ["/methods", "How this site works", "Cómo funciona este sitio"], ["/corrections", "Corrections", "Correcciones"],
+      ["/status", "Site status", "Estado del sitio"]] }] },
+].map((g) => ({ ...g, links: g.sections.flatMap((x) => x.links) }));
+
+// A group's links, under a short plain heading when the group has more than one section.
+function MenuSections({ g, t }) {
+  return g.sections.map((sec, i) => (
+    <div key={i} className="menu-section">
+      {sec.title && <p className="menu-subhead">{t(...sec.title)}</p>}
+      {sec.links.map(([to, en, es]) => <NavLink key={to} to={to} end={to === "/money"}>{t(en, es)}</NavLink>)}
+    </div>
+  ));
+}
 
 // Site pages the search box can suggest by title: the menu's links, the three at its top, and the Learn explainers.
 export const SITE_PAGES = [
@@ -124,8 +145,8 @@ function TopNav({ pathname, search }) {
               {t(...g.title)}
             </button>
             {isOpen && (
-              <div id={`topnav-${g.id}`} className="top-panel" onKeyDown={(e) => onPanelKey(e, g)}>
-                {g.links.map(([to, en, es]) => <NavLink key={to} to={to}>{t(en, es)}</NavLink>)}
+              <div id={`topnav-${g.id}`} className={`top-panel${g.sections.length > 1 ? " cols" : ""}${MENU_GROUPS.indexOf(g) >= 4 ? " right" : ""}`} onKeyDown={(e) => onPanelKey(e, g)}>
+                <MenuSections g={g} t={t} />
               </div>
             )}
           </div>
@@ -218,7 +239,7 @@ export default function Layout() {
             {MENU_GROUPS.map((g) => (
               <details key={g.id} className="menu-group" open={[...g.links.map(([to]) => to), ...(g.also ?? [])].some((to) => location.pathname.startsWith(to)) || undefined}>
                 <summary>{t(...g.title)}</summary>
-                {g.links.map(([to, en, es]) => <NavLink key={to} to={to}>{t(en, es)}</NavLink>)}
+                <MenuSections g={g} t={t} />
               </details>
             ))}
             {account.status !== "off" && <div className="menu-account"><NavLink to="/account">{accountLabel}</NavLink></div>}
