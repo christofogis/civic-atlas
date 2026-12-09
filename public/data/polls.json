@@ -142,11 +142,27 @@
    "methods_url": "https://maristpoll.marist.edu/wp-content/uploads/2026/10/NPR_PBS-News_Marist-Poll_USA-NOS-and-Tables_202610211808AS.pdf"
   },
   {
+   "id": "marquette",
+   "name": "Marquette Law School Poll",
+   "basis": "aapor-ti",
+   "aapor_listed_as": "Marquette University Law School Poll",
+   "aapor_checked": "2026-12-04",
+   "methods_url": "https://law.marquette.edu/assets/community/poll/MLSPSC34/MLSPSC34PressRlease_NationalTopics.pdf"
+  },
+  {
    "id": "pew",
    "name": "Pew Research Center",
    "basis": "pew",
    "aapor_listed_as": "Pew Research Center",
    "methods_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/10/PP_2026.10.8_midterms_report.pdf"
+  },
+  {
+   "id": "prri",
+   "name": "Public Religion Research Institute",
+   "basis": "aapor-ti",
+   "aapor_listed_as": "Public Religion Research Institute",
+   "aapor_checked": "2026-12-04",
+   "methods_url": "https://prri.org/wp-content/uploads/2026/10/PRRI-Oct-2026-AVS-web-updateB.pdf"
   },
   {
    "id": "quinnipiac",
@@ -297,13 +313,20 @@
      "margin": 2.6,
      "approve": 32,
      "disapprove": 66
+    },
+    {
+     "population": "registered voters",
+     "sample_size": 1199,
+     "margin": 2.9,
+     "approve": 34,
+     "disapprove": 65
     }
    ]
   },
   {
    "official": "president",
    "pollster": "emerson",
-   "question": null,
+   "question": "Do you approve or disapprove of the job Donald Trump is doing as President?",
    "fieldwork_start": "2026-10-24",
    "fieldwork_end": "2026-10-26",
    "groups": [
@@ -318,7 +341,60 @@
    ],
    "mode": "text-to-web (Consensus Strategies probability-based panel) and PureSpectrum panel, English and Spanish",
    "url": "https://emersoncollegepolling.com/october-2026-national-poll-democrats-hold-10-point-midterm-advantage/",
-   "retrieved": "2026-12-06"
+   "retrieved": "2026-12-06",
+   "extra_links": [
+    {
+     "label_en": "Full results spreadsheet (question wording)",
+     "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+     "url": "https://docs.google.com/spreadsheets/d/1LK-sn229somRxouNr_bA4DxoKdq85GAf/edit?gid=392815561#gid=392815561"
+    }
+   ]
+  },
+  {
+   "official": "president",
+   "pollster": "prri",
+   "question": null,
+   "fieldwork_start": "2026-08-20",
+   "fieldwork_end": "2026-09-07",
+   "groups": [
+    {
+     "population": "adults",
+     "sample_size": 5539,
+     "margin": 1.6,
+     "margin_note": "including the design effect for the survey of 1.48",
+     "approve": 35,
+     "disapprove": 61
+    }
+   ],
+   "mode": "online, Ipsos KnowledgePanel plus opt-in panels",
+   "url": "https://prri.org/wp-content/uploads/2026/10/PRRI-Oct-2026-AVS-web-updateB.pdf",
+   "retrieved": "2026-12-09"
+  },
+  {
+   "official": "president",
+   "pollster": "marquette",
+   "question": "Overall, how much do you approve or disapprove of the way Donald Trump is handling his job as president?",
+   "fieldwork_start": "2026-07-22",
+   "fieldwork_end": "2026-07-29",
+   "groups": [
+    {
+     "population": "adults",
+     "sample_size": 1076,
+     "margin": 3.2,
+     "approve": 40,
+     "disapprove": 60
+    }
+   ],
+   "mode": "online, SSRS Opinion Panel (probability sample)",
+   "extra_links": [
+    {
+     "label_en": "Press release (sample and margin of error)",
+     "label_es": "Comunicado de prensa (muestra y margen de error)",
+     "url": "https://law.marquette.edu/assets/community/poll/MLSPSC34/MLSPSC34PressRlease_NationalTopics.pdf"
+    }
+   ],
+   "url": "https://law.marquette.edu/assets/community/poll/MLSPSC34/MLSPSC34Toplines_NationalItems.html",
+   "retrieved": "2026-12-09"
   }
  ],
  "series": {

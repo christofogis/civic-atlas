@@ -76,7 +76,8 @@ export function PollCard({ r, name }) {
       <p className="fine poll-question">{r.question
         ? <>{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</>
         : tr("Question wording not published", "Redacción de la pregunta no publicada")}</p>
-      <p className="fine"><a href={r.url} rel="noopener">{tr(`${name}'s release`, `Publicación de ${name}`)}</a></p>
+      <p className="fine"><a href={r.url} rel="noopener">{tr(`${name}'s release`, `Publicación de ${name}`)}</a>
+        {(r.extra_links ?? []).map((l) => <span key={l.url}> · <a href={l.url} rel="noopener">{tr(l.label_en, l.label_es)}</a></span>)}</p>
     </li>
   );
 }
