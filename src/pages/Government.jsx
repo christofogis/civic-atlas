@@ -10,6 +10,7 @@ import { casePath, justicePath, splitLabel } from "../lib/court.js";
 
 const rosterKey = (j) => j.name.replace(/,?\s+Jr\.?$/, "").trim().split(/\s+/).pop().toLowerCase().replace(/[’']/g, "");
 import LearnLink from "../components/LearnLink.jsx";
+import { PollBlock } from "../components/Polls.jsx";
 
 // The three branches of the federal government: what each does under the Constitution, who
 // serves now, and recent official actions. Facts only; each section links to its source.
@@ -101,6 +102,8 @@ export default function Government() {
           <h3 className="small">{tr("Who serves now", "Quiénes sirven ahora")}</h3>
           {president && <p>{tr("President", "Presidente")}: <strong>{president.name}</strong> <PartyBadge party={president.party} /> <span className="fine">{tr(`term ${date(president.start_date)} – ${date(president.end_date)}`, `período ${date(president.start_date)} – ${date(president.end_date)}`)}</span></p>}
           {vp && <p>{tr("Vice President", "Vicepresidente")}: {vp.bioguide_id ? <Link to={`/member/${vp.bioguide_id}`}><strong>{vp.name}</strong></Link> : <strong>{vp.name}</strong>} <PartyBadge party={vp.party} /></p>}
+          <h3 className="small">{tr("Approval polls", "Encuestas de aprobación")}</h3>
+          <PollBlock official="president" none={tr("No qualifying public poll of the President's approval in the last 12 months.", "No hay ninguna encuesta pública que cumpla la regla sobre la aprobación del Presidente en los últimos 12 meses.")} />
           <p className="fine">{tr("The Cabinet is made up of the heads of the 15 executive departments. ", "El Gabinete está formado por los jefes de los 15 departamentos ejecutivos. ")}<a href="https://www.usa.gov/agency-index" rel="noopener">{tr("Departments and agencies (USA.gov)", "Departamentos y agencias (USA.gov)")}</a></p>
           <h3 className="small">{tr("Recent executive orders", "Órdenes ejecutivas recientes")}</h3>
           {orderCount != null && president && <p className="fine">{tr(`${orderCount.toLocaleString()} signed since ${date(president.start_date)}.`, `${orderCount.toLocaleString("es-US")} firmadas desde el ${date(president.start_date)}.`)}</p>}

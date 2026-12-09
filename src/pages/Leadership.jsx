@@ -13,6 +13,7 @@ import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerE
 import { voteUrl } from "../lib/voteUrl.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { PollLine } from "../components/Polls.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import { memberPath, committeePath } from "../lib/paths.js";
 
@@ -140,6 +141,7 @@ function LeaderCard({ role, person }) {
       <Portrait className="member-photo small" size="small" party={person?.party} src={photo(role.bioguide_id)} alt={person?.name ?? ""} width="60" height="73" loading="lazy" />
       <h3><PersonLink id={role.bioguide_id} person={person} /></h3>
       <p className="meta">{tr(`Since ${date(role.start_date)}`, `Desde el ${date(role.start_date)}`)}{role.correction_source && <> · <Corrected url={role.correction_source} /></>}</p>
+      <PollLine bioguide={role.bioguide_id} />
     </li>
   );
 }

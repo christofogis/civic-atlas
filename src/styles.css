@@ -721,7 +721,7 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .stack-detail tr.total td { border-top: 1px solid var(--text); font-weight: 600; }
 
 /* Home: at a glance */
-.glance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.glance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
 .glance-tile { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; }
 .glance-tile h3 { margin: 0 0 0.5rem; font-size: 1rem; }
 .glance-tile .glance-link { margin: auto 0 0; padding-top: 0.5rem; }
@@ -1689,6 +1689,21 @@ main table.money-shares { display: table; overflow: visible; table-layout: fixed
 .money-shares .share-line { display: block; color: var(--muted); }
 .money-shares th.row-head { white-space: normal; }
 
+/* Approval polls (src/components/Polls.jsx): one card per pollster, side by side, same frame for
+   every official. Figures in the text color: approval is opinion, not a score to highlight. */
+.poll-cards { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 12px; }
+.poll-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.poll-card > * { margin: 0.25rem 0; }
+.poll-pollster { font-size: 1rem; margin: 0 0 0.3rem; }
+.poll-figures { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.poll-figures strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; margin-right: 0.2rem; }
+.poll-question { overflow-wrap: anywhere; }
+.poll-note { margin-top: 0.5rem; }
+.poll-line { margin: 0.4rem 0 0; }
+.poll-trend svg { max-width: 40rem; }
+.poll-table { border-collapse: collapse; }
+.poll-table th, .poll-table td { padding: 4px 10px 4px 0; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.poll-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 /* Trades by member on phones and narrow screens: each member is a small card (name, chamber and
    state, then labelled figures) instead of a ten-column table that pushed the page sideways. */
 @media (max-width: 820px) {
@@ -1942,3 +1957,32 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
 .cmp-headrow > span { white-space: nowrap; }
 .vr-tally { white-space: nowrap; }
 .member-side dl.rows > div { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr); }
+
+/* Members' approval table on a phone: tighter cells and dates that can wrap, so approve and
+   disapprove stay in view without sideways scrolling. */
+@media (max-width: 480px) {
+  .table-scroll .poll-table { font-size: 0.82rem; }
+  .table-scroll .poll-table th, .table-scroll .poll-table td { padding: 0.35rem 0.3rem; }
+  .table-scroll .poll-table .nowrap { white-space: normal; }
+}
+@media (max-width: 480px) {
+  .table-scroll .poll-table th .sort { padding: 2px 4px; font-size: inherit; white-space: normal; }
+  .table-scroll .poll-table td:nth-child(2) { min-width: 4.5rem; }
+}
+.poll-table button.sort { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .table-scroll .poll-table th .sort { padding: 0; } }
+
+/* Members' approval table on a phone: each member becomes a small block (label: value), so nothing
+   is cut off; the column headers stay on top as the sort controls. */
+@media (max-width: 560px) {
+  .poll-stack thead tr { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .poll-stack thead th { border: 0; padding: 0 0 6px; }
+  .poll-stack thead th:nth-last-child(-n+2) { display: none; }
+  .poll-stack, .poll-stack tbody, .poll-stack tr, .poll-stack th[scope="row"], .poll-stack td { display: block; width: 100%; }
+  .poll-stack tbody tr { border-top: 1px solid var(--border); padding: 8px 0; }
+  .poll-stack th[scope="row"], .poll-stack td { border: 0; padding: 1px 0 !important; text-align: left !important; }
+  .poll-stack td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--muted); }
+  .poll-stack .nowrap { white-space: normal; }
+}
+.poll-group { margin: 0.4rem 0; } .poll-group > * { margin: 0.15rem 0; }
+.poll-figures { gap: 0.1rem 1rem; }

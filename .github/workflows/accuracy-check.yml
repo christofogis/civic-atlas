@@ -41,3 +41,6 @@ jobs:
       - name: California statewide officials still current
         if: always()
         run: node scripts/checks/statewide.mjs
+      - name: Approval polls within 12 months
+        if: always()
+        run: node scripts/checks/polls-stale.mjs

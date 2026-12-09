@@ -815,6 +815,42 @@ export default function MethodsEs() {
         Congreso más reciente registrado.
       </p>
 
+      <h2 id="polls">Encuestas de aprobación</h2>
+      <p>
+        Las encuestas de aprobación miden la opinión en el momento de la encuesta, no el historial de un funcionario,
+        y así se indican dondequiera que aparecen. Los resultados varían según la encuestadora y el método (a quién se
+        preguntó, cómo se le contactó, cómo se redactó la pregunta), así que cada resultado se muestra por separado,
+        uno al lado del otro, con su encuestadora, fechas del trabajo de campo, tamaño y población de la muestra,
+        margen de error, la pregunta tal como se publicó (en inglés) y un enlace a la publicación de la propia
+        encuestadora. Nunca promediamos, combinamos ni ajustamos resultados, y las listas de funcionarios nunca se
+        ordenan por aprobación a menos que el lector las ordene así; empiezan en orden alfabético.
+      </p>
+      <p>
+        <strong>Qué encuestadoras cumplen la regla.</strong> Una encuestadora cumple la regla si es miembro de la{" "}
+        <a href="https://aapor.org/standards-and-ethics/transparency-initiative/">Iniciativa de Transparencia</a> de la
+        Asociación Estadounidense de Investigación de la Opinión Pública (AAPOR), verificado en la lista actual de
+        miembros de AAPOR, o si es Gallup o Pew Research Center, dos encuestadoras de larga trayectoria que publican
+        sus métodos. La lista de miembros se copió de aapor.org el 4 de diciembre de 2026 y se guarda con su fecha en el
+        archivo de datos de encuestas; se vuelve a verificar periódicamente, y una revisión semanal avisa cuando la última
+        verificación tiene unos seis meses. Una encuestadora se agrega solo cuando figura en esa lista. La regla es la misma para todo funcionario y todo partido; ninguna encuestadora se agrega ni se
+        excluye por sus resultados.
+      </p>
+      <p>
+        <strong>Qué resultados se muestran.</strong> Solo resultados publicados con sus fechas de trabajo de campo y sus
+        cifras de aprueba y desaprueba. El tamaño de muestra y el margen de error se muestran exactamente como los imprimió la encuestadora, con su propio término (por ejemplo, intervalo de credibilidad), y dicen "no indicado" cuando la publicación no los trae; lo mismo vale para la redacción de la pregunta ("Redacción de la pregunta no publicada").
+        Para cada funcionario mostramos el resultado más reciente de cada encuestadora que cumple la regla cuyo trabajo
+        de campo terminó en los últimos 12 meses; un resultado sale de la página automáticamente cuando es más antiguo,
+        y una revisión semanal lo señala para actualizar la lista. Cuando una publicación informa resultados para más de un grupo (todos los adultos, votantes inscritos, votantes probables), se muestra cada grupo con cifras impresas de aprueba y desaprueba, cada uno con su propio tamaño de muestra y margen de error y en el mismo orden fijo para toda encuesta. Aprueba y desaprueba se muestran tal como los
+        publicó la encuestadora, sin recalcular. Cada cifra se verifica con la publicación o el PDF de la propia
+        encuestadora, no con la cobertura de prensa, y esa publicación se enlaza. Cuando no hay ninguna encuesta que
+        cumpla la regla, la página lo dice con las mismas palabras para todo funcionario.
+      </p>
+      <p>
+        El Congreso en su conjunto también tiene la tendencia de Gallup desde 1974, de la tabla de tendencia que
+        publica Gallup, en una gráfica con cada medición en una tabla al lado. Las encuestas nunca se colocan junto a
+        una votación específica. Todos los resultados están en la <Link to="/approval">página de encuestas de aprobación</Link>.
+      </p>
+
       <h2 id="hearings">Audiencias y reuniones de comités</h2>
       <p>
         Las audiencias, sesiones de enmiendas y reuniones de trabajo de ambas cámaras provienen de los registros de
@@ -1218,6 +1254,7 @@ export default function MethodsEs() {
         <li><strong>Votaciones nominales:</strong> el Secretario de la Cámara y Senate.gov, registradas tal como se publicaron.</li>
         <li><strong>Proyectos, copatrocinadores, resúmenes:</strong> registros GovInfo Bill Status de la Biblioteca del Congreso. Los resúmenes los escribe el Servicio de Investigación del Congreso, que es apartidista, y se publican en inglés.</li>
         <li><strong>Compraventa de acciones:</strong> Informes Periódicos de Transacciones del Secretario de la Cámara y del sistema electrónico de divulgación financiera del Senado.</li>
+        <li><strong>Encuestas de aprobación:</strong> la publicación de cada encuestadora que cumple la regla, copiada a mano y verificada con ella (<a href="#polls">detalles</a>).</li>
         <li><strong>Finanzas de campaña:</strong> la Comisión Federal de Elecciones, totales por ciclo de dos años.</li>
         <li><strong>Votos electorales:</strong> los Archivos Nacionales; poblaciones de las tablas de prorrateo de 2020 de la Oficina del Censo (<a href="#electoral">detalles</a>).</li>
         <li><strong>Resultados electorales:</strong> las publicaciones Federal Elections de la FEC con resultados certificados, o las estadísticas electorales de la Secretaría de la Cámara hasta que la FEC publique un año (<a href="#election-results">detalles</a>).</li>

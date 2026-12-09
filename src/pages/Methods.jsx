@@ -773,6 +773,38 @@ export default function Methods() {
         chairs and ranking members are the full committees' rosters for the latest Congress on record.
       </p>
 
+      <h2 id="polls">Approval polls</h2>
+      <p>
+        Approval polls measure opinion at the time of a survey, not an official's record, and they are labeled that
+        way wherever they appear. Results differ by pollster and by method (who was asked, how they were reached, how
+        the question was worded), so each result is shown on its own, side by side, with its pollster, fieldwork dates,
+        sample size and population, margin of error (or "not stated"), the question as published and a link to the pollster's own
+        release. We never average, combine or adjust results, and lists of officials are never ordered by approval
+        unless a reader sorts them that way; they start in alphabetical order.
+      </p>
+      <p>
+        <strong>Which pollsters qualify.</strong> A pollster qualifies if it is a member of the American Association
+        for Public Opinion Research's <a href="https://aapor.org/standards-and-ethics/transparency-initiative/">Transparency
+        Initiative</a>, checked against AAPOR's current member list, or is Gallup or Pew Research Center, two
+        long-running pollsters that publish their methods. The member list was copied from aapor.org on December 4,
+        2026, and is kept with its date in the polls data file; it is rechecked periodically, and a weekly check
+        warns when the last check is about six months old. A pollster is added only when it is on that list. The rule is the same for every official and every party;
+        no pollster is added or left out for its results.
+      </p>
+      <p>
+        <strong>Which results are shown.</strong> Only results published with their fieldwork dates and approve and disapprove figures. Sample size and margin of error are shown exactly as the pollster printed them, with the pollster's own term (for example, a credibility interval), and read "not stated" when the release has none; the same goes for the question wording ("Question wording not published"). For each official, we show
+        the latest result from each qualifying pollster whose fieldwork ended within the last 12 months; a result
+        drops off the page automatically once it is older than that, and a weekly check flags it so the list is
+        refreshed. When a release reports results for more than one group (all adults, registered voters, likely voters), every group with printed approve and disapprove figures is shown, each with its own sample size and margin of error and in the same fixed order for every poll. Approve and disapprove are shown as the pollster published them, with no recalculation. Every
+        number is checked against the pollster's own release page or PDF, not news coverage, and that release is
+        linked. Where no qualifying poll exists, the page says so in the same words for every official.
+      </p>
+      <p>
+        Congress as a whole also has Gallup's trend since 1974, from Gallup's published trend table, drawn as a chart
+        with every reading in a table beside it. Polls are never placed next to a specific vote.
+        All results are on the <Link to="/approval">approval polls page</Link>.
+      </p>
+
       <h2 id="hearings">Committee hearings and meetings</h2>
       <p>
         Hearings, markups and business meetings in both chambers come from Congress.gov's committee meeting records,
@@ -1162,6 +1194,7 @@ export default function Methods() {
         <li><strong>Bills, cosponsors, summaries:</strong> GovInfo Bill Status records from the Library of Congress. Summaries are written by the nonpartisan Congressional Research Service.</li>
         <li><strong>Stock trades:</strong> Periodic Transaction Reports from the Clerk of the House and the Senate's electronic financial disclosure system.</li>
         <li><strong>Campaign finance:</strong> the Federal Election Commission, totals by two-year cycle.</li>
+        <li><strong>Approval polls:</strong> each qualifying pollster's own release, entered by hand and checked against it (<a href="#polls">details</a>).</li>
         <li><strong>Electoral votes:</strong> the National Archives; populations from the Census Bureau's 2020 apportionment tables (<a href="#electoral">details</a>).</li>
         <li><strong>Election results:</strong> the FEC's Federal Elections publications of certified results, or the House Clerk's election statistics until the FEC publishes a year (<a href="#election-results">details</a>).</li>
         <li><strong>Your district:</strong> Geocodio, using Census Bureau district boundaries. Your address is used only for the lookup and is never stored by us. When address suggestions are on, what you type in the address box is sent to Google Places to suggest matching addresses.</li>

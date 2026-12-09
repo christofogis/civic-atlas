@@ -35,6 +35,8 @@ Two goals; every feature should serve at least one. More data sources are not a 
   averaged or combined by us. Only pollsters meeting a fixed rule written in Methods (e.g. AAPOR Transparency
   Initiative members), the latest result per pollster within 12 months. Every official's page has the same polling
   block; when no qualifying poll exists it says so. Polls measure opinion, not the record, and are labeled that way.
+  (Chris, Dec 6, 2026) Margin and sample shown as the pollster printed them, 'not stated' when absent; every group a
+  release reports (adults, RV, LV) is shown.
 
 ## Scope
 - **Milestone 1 is federal**: 535 members of Congress, keyed on `bioguide_id`.
