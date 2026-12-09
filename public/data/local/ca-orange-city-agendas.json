@@ -56,7 +56,525 @@
   },
   "Santa Ana": {
    "source": "https://santa-ana.primegov.com/public/portal",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "Regular City Council Meeting",
+     "date": "2026-12-15",
+     "time": "5:00 PM",
+     "location": "22 Civic Center Plaza Santa Ana, CA 92701",
+     "agenda_url": "https://santa-ana.primegov.com/Public/CompiledDocument?meetingTemplateId=25813&compileOutputType=1",
+     "meeting_url": "https://santa-ana.primegov.com/Portal/Meeting?meetingTemplateId=25813",
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "3.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Minutes from the Regular Meeting of November 17, 2026",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Minutes_2026-11-17 DRAFT",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=94480dd3-64d8-4e3b-bd01-63e84de7d224"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Authorization to File and Prosecute a Receivership Petition and Civil Litigation, including Nuisance Abatement Actions, Against Owners of Real Property Located in the City of Santa Ana at 1615 N. Broadway, 938 E. Second Street, and 1035 E. Fourth Street",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3ff87afc-847e-495a-962e-91c7fcc0c677"
+        },
+        {
+         "name": "Fact Sheet- 1615 Broadway",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=87f7f79f-ad7d-453d-abf9-f9e27b73e2e5"
+        },
+        {
+         "name": "Fact Sheet- 938 E. Second Street",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=db0b11d7-78e1-4da9-93f3-f37352802083"
+        },
+        {
+         "name": "Fact Sheet - 1035 E. 4th Street",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=eb0bda58-c746-4eb5-aef0-e52e85505fd8"
+        },
+        {
+         "name": "OCFA Summary",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c34fc5f9-3f16-44aa-b690-8b9561e541e8"
+        }
+       ]
+      },
+      {
+       "number": "6.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Authorization to Pay Sales and Use Taxes for Existing Software Agreements Pursuant to Senate Bill (SB) 122.",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bce6ef7d-d0ac-4bab-8d2c-62fb7926a7ab"
+        }
+       ]
+      },
+      {
+       "number": "7.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Budget Calendar and Community Engagement Plan for Fiscal Year 2027-28",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b278138e-55f4-478a-91bc-ab603b1fad36"
+        },
+        {
+         "name": "Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3c090c13-7550-413d-a919-cb627b16f190"
+        },
+        {
+         "name": "Exhibit 2",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7b8a0844-e544-4999-91c6-b193e188b786"
+        }
+       ]
+      },
+      {
+       "number": "8.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Development Review Processes Report: Observations and Opportunities for Emerging Technologies",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=339e4ea6-39e5-4d85-895e-586eddb2beb7"
+        },
+        {
+         "name": "Exhibit 1 - Development Review Processes Report Observations and Opportunities  for Emerging Technologies",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=01149d8c-6b2d-49a6-82ff-7766cd0e3520"
+        }
+       ]
+      },
+      {
+       "number": "9.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Annual Development Impact Fee Report for Fiscal Year 2025-2026",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=39949338-66bf-42f2-99ff-8c6c2812e781"
+        },
+        {
+         "name": "Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=04805407-387d-4359-b768-1abe86dcbc0e"
+        }
+       ]
+      },
+      {
+       "number": "10.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Purchase Order Contract to Brodart Company for Cataloging and Purchase of Collections and Materials for the Santa Ana Public Library (Specification No. 27-045) (General Fund)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f3ea5819-6fe5-4d63-a2b9-fd3879ff109a"
+        },
+        {
+         "name": "Exhibit 1 City of Buckeye Contract No. 32600250 - Brodart FE - Copy",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f7e4fb66-e5a8-4342-9c9f-63cc1739a59d"
+        }
+       ]
+      },
+      {
+       "number": "11.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Purchase Order to CDW-G for Adobe Acrobat Software and Subscriptions (Specification No. 27-025) (General & Non-General Fund)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a76f66e8-f46e-4ffb-8f15-9528a23ad3e0"
+        },
+        {
+         "name": "Master Agreement 2024056-01 CDWG",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f245132b-626b-44af-a202-5f7f59b2f782"
+        }
+       ]
+      },
+      {
+       "number": "12.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Amend Agreement with IK Consulting, LLC, for Accela Civic Applications Professional Services (Specification No. 24-087A) (Non-General Fund)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c1489775-9c4d-4b82-89dd-0e5c7d2ca558"
+        },
+        {
+         "name": "First Amendment to Agreement #A-2024-152",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=81b9eb50-5f78-4388-b65f-fd5f21219042"
+        }
+       ]
+      },
+      {
+       "number": "13.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Amendment to Agreement for Legal Counsel Services",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9c895054-1d21-4071-a39c-7b5aef98c6b8"
+        },
+        {
+         "name": "First Amendment- LCW A 2023-207(2259391.1) (003) - signed",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9c4d1348-b7ae-451a-a7d9-55026a90d3b3"
+        },
+        {
+         "name": "City of Santa Ana Rate Schedule 2026-27",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ebf27fb2-848f-48c1-b5ad-c9172bbec2b9"
+        }
+       ]
+      },
+      {
+       "number": "14.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Historic Property Preservation Agreements for the Properties Located at 1101 W. Riviera Drive and 2214 N. Westwood Ave.",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=cf4f7827-d5e9-4026-9d4e-a457f19f50d4"
+        },
+        {
+         "name": "Exhibit 1 - Mills Act Agreement - 1101 W Riviera Drive(2247758.1)",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4c17bde0-1282-4778-a9df-3c0d0addee5c"
+        },
+        {
+         "name": "Exhibit 2 - PC Staff Report - 1101 W. Riviera Drive",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8b9e3103-ef24-499d-ab48-dc0d83d10e06"
+        },
+        {
+         "name": "Exhibit 3 - Mills Act Agreement - 2214 N. Westwood Avenue",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=20ea0d02-6f3c-4f27-88b6-1a6a3326ac3e"
+        },
+        {
+         "name": "Exhibit 4 - HRC Staff Report - 2214 N Westwood Avenue",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=43fa169e-1a69-4ea8-98ea-806ffbe13ded"
+        },
+        {
+         "name": "Exhibit 5 - May 5, 2026 CC Staff Report - 2214 N. Westwood Avenue",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=38b8fb38-9a29-483b-971c-f93877e4d902"
+        }
+       ]
+      },
+      {
+       "number": "15.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Agreement with the Garden Grove Unified School District for School Resource Officer Services",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5ffea70e-6a73-48d4-9d04-ea6083ef14df"
+        },
+        {
+         "name": "121526 - Garden Grove USD SRO Agreement - Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5bb82040-a646-433f-b695-966549649b84"
+        }
+       ]
+      },
+      {
+       "number": "16.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Agreement with Hunter Consulting Inc. dba HCI Environmental & Engineering Service for Firing Range Maintenance and Cleaning Services (Specification No. 27-027) (General Fund)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d804ef5d-ef46-402b-bec0-f4921063d5f8"
+        },
+        {
+         "name": "121526 - HCI Agreement - Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=26421186-b5da-4b8c-946a-73e1e1f67896"
+        }
+       ]
+      },
+      {
+       "number": "17.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Resolution Authorizing the City Manager to Enter into a $1,000,000 Grant Award Agreement with CalOptima Health and a $970,000 Subrecipient Agreement with the Orange County United Way for the Creation of the Affordable Housing Access Platform in Partnership with 23 Orange County Cities (Non-General Fund)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=82843842-aaac-433e-8a3b-837ad34b81f9"
+        },
+        {
+         "name": "Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fdc17be2-1856-4931-aeeb-7aec7eb942ac"
+        }
+       ]
+      },
+      {
+       "number": "18.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Density Bonus Agreement No. 2026-02 – Fifth Street Townhome Development (3317, 3319, 3321, 3327, and 3401 West Fifth Street)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=50fb1dc7-2e81-4b70-92b4-450c8ea9691a"
+        },
+        {
+         "name": "Exhibit 1 - Resolution - Density Bonus Agreement",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c13b734d-0653-4d8d-8b47-d263b3c22c82"
+        },
+        {
+         "name": "Exhibit 2 - Draft Density Bonus Agreement",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=55b8cf6f-b2e9-4993-afa0-9c40bb10aefe"
+        },
+        {
+         "name": "Exhibit 3 - Architectural Plans",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=263993b9-1e65-45e0-acc0-38e707244d8b"
+        }
+       ]
+      },
+      {
+       "number": "19.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Resolution Authorizing the City of Santa Ana to Apply for and Accept Funding from the California Strategic Growth Council (SGC) Community Resilience Centers (CRC) Round 2 Implementation Grant",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c9ec974e-5a07-4edb-880a-9c160afb2fa5"
+        },
+        {
+         "name": "Exhibit 1 - Strategic Growth Council (SGC) Resolution",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=df95c214-2c12-4ced-90d9-5c814d90e7bd"
+        }
+       ]
+      },
+      {
+       "number": "20.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Resolution amending the City’s Classification and Compensation Plan in response to the State of California’s increased minimum wage rate effective January 1, 2027.",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=157b82bc-a5fa-40bc-99a5-2fc64a9cd2ab"
+        },
+        {
+         "name": "Final- FY 26-27 - 2027 Min Wage Increase - Reso (2257398.1)",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=955cd843-4d0e-4f5a-82ec-ba6c0bb1d765"
+        }
+       ]
+      },
+      {
+       "number": "21.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Resolutions Delegating Limited Authority to Specified City Staff",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=71ae409a-d705-4760-afa2-d6a83f6e6454"
+        },
+        {
+         "name": "Exhibit 1. Final Resolution -  Delegating Authority re MDL Litigation(2260118.1)",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=58a62ef3-c460-4abc-95b3-d0e4d3403762"
+        },
+        {
+         "name": "Exhibit 2. Final Resolution -  Delegating Authority re Subrogation Claims(2260133.1)",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=590b4226-bbe9-4b60-be64-4927e6409ce3"
+        }
+       ]
+      },
+      {
+       "number": "22.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Resolutions Authorizing Execution of Certain Documents Required by the California Department of Tax and Fee Administration for the Updated Use Tax Approved by Voters, and Approval of Amendment to the HdL Sales Tax Consultant Agreement",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=18799dab-170c-48f1-9746-a9cbb0b92bee"
+        },
+        {
+         "name": "Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=24d8dba5-4d66-4fd7-bf80-2d63d87d4325"
+        },
+        {
+         "name": "Exhibit 2",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=79918eb3-fa03-436b-b24a-6509f4e82411"
+        },
+        {
+         "name": "Exhibit 3",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=12d7828f-560c-42e3-9673-6f35074c8748"
+        },
+        {
+         "name": "Exhibit 4",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8a001489-3441-4c86-9b86-7fd83c08e913"
+        },
+        {
+         "name": "Exhibit 5",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=87eb2f63-4ea4-4096-9504-374832dd9a3b"
+        }
+       ]
+      },
+      {
+       "number": "23.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Second Reading of an Ordinance Amending the City of Santa Ana Municipal Code Article II (Water) of Chapter 39 (Water and Sewers) to Enact Lien Authority for Outstanding Water and Sewer Charges",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c0b31b30-7b33-4419-a81c-f4a2e6e0380d"
+        },
+        {
+         "name": "Exhibit 1",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d3f3d949-2e70-43f4-873e-ddafdf6131d7"
+        }
+       ]
+      },
+      {
+       "number": "24.",
+       "heading": "CONSENT CALENDAR",
+       "title": "Second Reading — Adopt Ordinance (Ordinance Amendment No. 2026-05) Repealing Article XXI (Short-Term Rentals) of Chapter 8 (Buildings and Structures) of the Santa Ana Municipal Code in Response to a Court Ruling in Santa Ana Short-Term Rental Alliance v. City of Santa Ana, Case No. 30-2024-01404861-CU-WM-CXC",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=082cd86d-f6b5-4773-bc0b-ed09a70f3efa"
+        },
+        {
+         "name": "Exhibit 1 - Ordinance",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c8df7520-fd6c-45ce-b9cc-33ac4bb8335f"
+        }
+       ]
+      },
+      {
+       "number": "25.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "Regional Board [Re]Appointments",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ae8d70b1-1dbc-41a2-a431-51f7bfbb698d"
+        },
+        {
+         "name": "1. Regional Board Descriptions",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8cc413b3-8360-4a21-9ba7-910657739d11"
+        },
+        {
+         "name": "2. Current List of Regional Board Appointments",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d403ac40-06dc-4a8d-9ec9-53b55f164fcf"
+        },
+        {
+         "name": "3. Resolution_OCFA",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d10c8985-71d3-4564-ba4d-26fd0a2b970b"
+        },
+        {
+         "name": "4. Santa Ana Continuity Letter from OC SAN",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f831f80e-6471-4878-95b2-4094b13b00f1"
+        }
+       ]
+      },
+      {
+       "number": "26.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "2027 City Council Meeting Calendar",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=552249c3-7cdc-4342-806f-e8360dc0a245"
+        },
+        {
+         "name": "1. Resolution with Proposed 2027 City Council Meeting Calendar",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0e8073db-7791-4824-acf9-3b1144c4ded0"
+        }
+       ]
+      },
+      {
+       "number": "27.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "Resolution Establishing a Policy Restricting the Use of City-Owned or City-Controlled Property for Federal Civil Immigration Enforcement Activities",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=53a1800e-6f75-45fe-ba85-473b4e809469"
+        },
+        {
+         "name": "Resolution Restricting City-Owned or City-Controlled property(ies) (ICE and Federal Immigration Actions) (CAO signed)(2260238.1)",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6f2e726a-3f45-43f9-a5e7-aca5b4c51c6d"
+        }
+       ]
+      },
+      {
+       "number": "28.",
+       "heading": "BUSINESS CALENDAR",
+       "title": "Filling Ward 3 Councilmember Vacancy",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Staff Report",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=07c0c21d-15b9-42cb-aa06-9b2078a2056c"
+        },
+        {
+         "name": "APPLICATION FOR APPOINTMENT - WARD 3",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0bcec56c-6433-4f01-8735-a1afab86709a"
+        }
+       ]
+      },
+      {
+       "number": "29.",
+       "heading": "COUNCILMEMBER REQUESTED ITEMS",
+       "title": "Discuss and Consider Providing Direction to the City Manager to Reestablish the City of Santa Ana-Santa Ana Unified School District Joint Sub-Committee and Resume Quarterly Meetings – Councilmember Benjamin Vazquez",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "Councilmember-Requested Item_Vazquez",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d9ce7f30-329d-4c14-89b3-550133889e09"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
