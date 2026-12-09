@@ -163,6 +163,7 @@ export default function Bill() {
   const aka = otherNames(titles, heading);
   if (b.short_title && b.short_title.trim().toLowerCase() !== heading.trim().toLowerCase()
       && !aka.some((x) => x.trim().toLowerCase() === b.short_title.trim().toLowerCase())) aka.unshift(b.short_title);
+  const akaShown = initials ? aka.filter((x) => x.trim().toUpperCase() !== initials.toUpperCase()) : aka;
   // Floor items are dated by the Monday of their week, so this week's stay; other events must be ahead.
   const today = new Date().toISOString().slice(0, 10);
   const ahead = scheduled.filter((e) => e.kind === "floor" || e.event_date >= today);
@@ -181,7 +182,7 @@ export default function Bill() {
       <header className="page-head">
         <p className="fine">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
         <h1 className="bill-title" lang="en">{heading}{initials && <> (<abbr className="initials" title={tr("Initials of this title", "Iniciales de este título")}>{initials}</abbr>)</>}</h1>
-        {aka.length > 0 && <p className="fine aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{aka.join("; ")}</span>{" "}
+        {akaShown.length > 0 && <p className="fine aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{akaShown.join("; ")}</span>{" "}
           (<a href={`${b.source_url}/titles`}>{tr("all titles at Congress.gov", "todos los títulos en Congress.gov")}</a>)</p>}
         {heading !== b.title && <p className="lede"><Clamp lines={3}><span className="fine">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
         {plain && b.crs_summary && (

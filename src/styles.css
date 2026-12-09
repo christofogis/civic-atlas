@@ -1188,7 +1188,8 @@ button.term:hover, button.term[aria-expanded="true"] { text-decoration-color: va
 .term-pop a { font-size: 0.84rem; }
 .plain-lead { display: block; font-size: 0.88rem; line-height: 1.45; color: var(--muted); margin-top: 0.15rem; }
 .ai-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; padding: 0 0.3em; border: 1px solid var(--border-strong); border-radius: 3px; color: var(--muted); text-decoration: none; vertical-align: 0.08em; }
-.bill-in-short { max-width: var(--measure); margin-top: -12px; }
+.bill-in-short { max-width: var(--measure); margin-top: 16px; }
+.lede + .bill-in-short { margin-top: -12px; }
 .bill-in-short h2 { font-size: 0.95rem; margin: 0 0 0.35rem; }
 /* ---- Account (optional sign-in). Neutral colors only: red and blue mean party on this site. */
 .account-form { margin: 20px 0 8px; max-width: 34rem; }
