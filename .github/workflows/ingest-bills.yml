@@ -18,6 +18,10 @@ on:
         description: "Re-read every bill file and write only bill_titles (one-time backfill after the bill_titles migration)"
         type: boolean
         default: false
+      extras:
+        description: "Re-read every bill file and write only CBO estimates, committee reports and related bills (one-time backfill after the bill extras migration; logged as job bill-extras)"
+        type: boolean
+        default: false
       text_recompute:
         description: "Compare every bill's text versions again (after a method change)"
         type: boolean
@@ -41,6 +45,7 @@ jobs:
     env:
       SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,9 +58,11 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           FULL: ${{ inputs.full }}
           TITLES: ${{ inputs.titles }}
+          EXTRAS: ${{ inputs.extras }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then node scripts/ingest/bills.mjs --dry-run --limit 3
           elif [ "$TITLES" = "true" ]; then node scripts/ingest/bills.mjs --titles
+          elif [ "$EXTRAS" = "true" ]; then node scripts/ingest/bills.mjs --extras
           elif [ "$FULL" = "true" ]; then node scripts/ingest/bills.mjs --full
           else node scripts/ingest/bills.mjs; fi
       - name: Compare text versions
