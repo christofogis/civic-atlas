@@ -32,6 +32,7 @@ const JOBS = [
   ["schedule", ["House floor schedule", "Agenda del pleno de la Cámara"], "2x", 30],
   ["meetings", ["Committee hearings and meetings", "Audiencias y reuniones de comités"], "2x", 30],
   ["trades", ["Stock trade reports", "Informes de operaciones bursátiles"], "2x", 30],
+  ["disclosures", ["Annual financial disclosure reports (links)", "Informes anuales de declaración financiera (enlaces)"], "weekly", 8.5 * 24],
   ["lobbying", ["Lobbying reports", "Informes de cabildeo"], "2x", 30],
   ["state-people", ["State legislators and officials", "Legisladores y funcionarios estatales"], "2x", 30],
   ["executive", ["Cabinet and nominations", "Gabinete y nominaciones"], "2x", 30],

@@ -1903,12 +1903,14 @@ dl.rows dd { margin: 0; }
 :is(.member-main, .member-side) > .section, .member-layout .fold-hint { margin: 0; }
 @media (max-width: 1199px) {
 .member-layout .glance { order: 1; }
-.member-layout .your-say { order: 2; }
-.member-layout .fold-hint { order: 3; margin-top: 8px; }
-.member-layout :is(#record) { order: 4; } .member-layout #contact { order: 5; } .member-layout #votes { order: 6; } .member-layout #bills { order: 7; }
-.member-layout #committees { order: 8; } .member-layout #money { order: 9; } .member-layout #trades { order: 10; } .member-layout #service { order: 11; }
-.member-layout #follow { order: 12; }
-.member-layout .related { order: 13; }
+.member-layout .latest-votes { order: 2; }
+.member-layout .member-jump { order: 3; }
+.member-layout .your-say { order: 4; }
+.member-layout .fold-hint { order: 5; margin-top: 8px; }
+.member-layout :is(#record) { order: 6; } .member-layout #contact { order: 7; } .member-layout #votes { order: 8; } .member-layout #bills { order: 9; }
+.member-layout #committees { order: 10; } .member-layout #money { order: 11; } .member-layout #trades { order: 12; } .member-layout #service { order: 13; }
+.member-layout #polls { order: 14; } .member-layout #follow { order: 15; }
+.member-layout .related { order: 16; }
 }
 .member-head + .member-layout { margin-top: 20px; }
 @media (min-width: 1200px) {
@@ -2025,3 +2027,15 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 640px) { .vote-facts { grid-template-columns: 1fr; } .vote-facts dd { margin-bottom: 0.4rem; } }
 .votes-list a.vote-row { text-decoration: none; }
 .votes-list a.vote-row:hover .vr-q { text-decoration: underline; }
+/* Member page: the latest final votes card and the jump links under it (Dec 9, 2026). */
+.member-jump { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: 0.92rem; padding: 2px 4px; }
+.member-jump a { white-space: nowrap; padding: 6px 0; }
+.final-votes { list-style: none; margin: 0; padding: 0; }
+.final-votes > li { padding: 12px 0; border-top: 1px solid var(--border); }
+.final-votes > li:first-child { border-top: 0; padding-top: 4px; }
+.fv-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 2px; }
+.fv-date { font-weight: 600; }
+.final-votes .vote-meaning { margin: 2px 0; }
+.final-votes .fv-pos { margin: 4px 0 2px; }
+.final-votes .fv-result { margin: 0; }
+.disclosure-list { margin: 0 0 8px; }
