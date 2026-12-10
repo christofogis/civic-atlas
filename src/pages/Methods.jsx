@@ -124,6 +124,21 @@ export default function Methods() {
         <li><strong>Procedural:</strong> how the chamber proceeds, such as taking up a bill, setting it aside (tabling), sending it back to committee, waiving a budget rule, or adopting a House "rule" that sets the terms of debate for another bill.</li>
       </ul>
       <p>"Final votes only" on a member page shows final passage, veto overrides and confirmations.</p>
+
+      <h2 id="final-votes">Latest final votes</h2>
+      <p>
+        The "Latest final votes" card at the top of each member page lists the member's five most recent votes on
+        final passage or adoption in the current Congress, newest first, each with its date, the one-sentence
+        description of what a Yes vote was for (see below), the member's recorded position, the result and tally as
+        the clerk recorded them, and a link to the clerk's own roll call. A roll call counts when the clerk's own
+        wording of the question puts it under "Final passage" above: passing a bill or resolution, agreeing to the
+        other chamber's version, adopting a resolution, passing a bill under suspension of the rules, or
+        overriding a veto. Confirmations, cloture, amendments, House rules for debate, motions and Speaker
+        elections do not count, so the card differs from the "Final votes only" filter, which also includes
+        confirmations. The rule is the same for every member, party and chamber. Votes where the member did not
+        vote are shown as recorded ("Not Voting"). A member with no such vote in the current Congress gets the same
+        "no final-passage votes on record" line. The card holds nothing else: no campaign money, polls or other figures.
+      </p>
       <p>
         Next to each recorded position, a short phrase says what that position meant on that kind of vote,
         such as "Nay · against ending debate" or "Yea · to send it back to committee". It describes the
@@ -1133,6 +1148,48 @@ export default function Methods() {
         soliciting money.
       </p>
 
+      <h2 id="disclosures">Annual financial disclosures</h2>
+      <p>
+        Members of Congress file an annual financial disclosure report each year for the previous calendar year,
+        due May 15; extensions of up to 90 days can be granted, and a member who leaves office files a termination
+        report. Each member page shows which reports are on file, the calendar year each covers, the date it was
+        filed and a link to the official filing, for every member of both chambers. It does not show or total
+        any asset, income, debt or net worth, and it does not itemize anything in the reports. Amendments are
+        listed as their own entries with their own dates. Filing types are shown as the official sources name
+        them: annual, amendment, new filer and termination.
+      </p>
+      <p>
+        <strong>Sources.</strong> House: the Clerk's yearly financial disclosure index
+        (<code>{"{year}FD.xml"}</code>, read from <code>{"{year}FD.zip"}</code>), which codes each filing; the codes used are
+        O (annual report), A (amendment), H (new filer) and T (termination), each checked against a filing of that
+        type on the Clerk's site. The link goes to the filing's PDF in the Clerk's public disclosure folder.
+        Senate: the Electronic Financial Disclosure search, report type "annual", which also lists amendments and
+        terminations; each report's own page is linked, and a paper filing links to its scanned copy. Other House
+        index entries (candidate reports, periodic transaction reports, extension requests, withdrawals,
+        duplicates) are not annual reports and are not shown here; the trades job reads the periodic reports.
+        Coverage starts with filings made in 2023, like the rest of the site, and the job runs weekly.
+      </p>
+      <p>
+        <strong>Matching to members.</strong> A filing is matched to a member by the filer's name (and, in the House,
+        state and district) using the same rule and the same window as stock trade reports: the member held a seat on the
+        filing date or left within the year before. For House filings the match also needs the Clerk's "Hon." prefix
+        or a first name that starts like one of the member's names, because the index also lists staff. Filings that
+        match nobody are recorded and counted in the update log, not shown on member pages.
+      </p>
+      <p>
+        <strong>What "none on file" means.</strong> For a member who held a seat at any time in the latest calendar year whose
+        report has come due, the page says "No annual report on file for that year as of" the date the job last ran
+        successfully. That is a statement about this site's copy of the official indexes: the report may not be filed, an
+        extension may be in effect, or the name may not have matched, so the page links to the official search. The rule
+        is the same for every member. Until the job's first run the page says the reports aren't loaded yet.
+      </p>
+      <p>
+        By law (5 U.S.C. § 13107), these reports may not be used for any commercial purpose other than by news media
+        for dissemination to the public, for determining anyone's credit rating, or for soliciting money. Civic Atlas
+        shows them free and non-commercially. Itemized figures from the reports are not shown, and won't be until the
+        share of scanned filings has been measured by chamber and party.
+      </p>
+
       <h2 id="local-agendas">Orange County agendas and "Your week"</h2>
       <p>
         The Board of Supervisors' agenda is read twice a day from the Clerk of the Board's agenda system.
@@ -1202,6 +1259,7 @@ export default function Methods() {
         <li><strong>Roll-call votes:</strong> the Clerk of the House and Senate.gov, recorded exactly as published.</li>
         <li><strong>Bills, cosponsors, summaries:</strong> GovInfo Bill Status records from the Library of Congress. Summaries are written by the nonpartisan Congressional Research Service.</li>
         <li><strong>Stock trades:</strong> Periodic Transaction Reports from the Clerk of the House and the Senate's electronic financial disclosure system.</li>
+        <li><strong>Annual financial disclosures:</strong> the filing index and reports of the Clerk of the House and the Senate's electronic financial disclosure system; links only (<a href="#disclosures">details</a>).</li>
         <li><strong>Campaign finance:</strong> the Federal Election Commission, totals by two-year cycle.</li>
         <li><strong>Approval polls:</strong> each qualifying pollster's own release, entered by hand and checked against it (<a href="#polls">details</a>).</li>
         <li><strong>Electoral votes:</strong> the National Archives; populations from the Census Bureau's 2020 apportionment tables (<a href="#electoral">details</a>).</li>
