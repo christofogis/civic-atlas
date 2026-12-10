@@ -19,6 +19,9 @@ const th = (n) => n + (["th", "st", "nd", "rd"][((n % 100) - 20) % 10] || ["th",
 
 // Each data job in the ingest log: what it updates, how often it runs, and when it counts as late
 // (GitHub can start scheduled jobs hours late, so the margin is generous).
+// The Court workflow reads only on Mondays from July 10 to September 30 (court-opinions.yml), so it may go a week between runs then.
+const _now = new Date(), _md = (_now.getUTCMonth() + 1) * 100 + _now.getUTCDate();
+const COURT_MAX_H = _md >= 710 && _md <= 930 ? 8.5 * 24 : 30;
 const JOBS = [
   ["members", ["Members of Congress and their terms", "Miembros del Congreso y sus períodos"], "2x", 30],
   ["committees", ["Committees and their members", "Comités y sus miembros"], "2x", 30],
@@ -37,10 +40,19 @@ const JOBS = [
   ["fec-detail", ["Campaign finance detail (donor sizes, employers, PACs)", "Detalle de finanzas de campaña (tamaño de donaciones, empleadores, PAC)"], "weekly", 8.5 * 24],
   ["fec-employers", ["Campaign finance employer lists (every employer total)", "Listas de empleadores en finanzas de campaña (todos los totales)"], "weekly", 8.5 * 24],
   ["fec-pac-gifts", ["Gifts from company-connected PACs", "Donaciones de PAC vinculados a empresas"], "weekly", 8.5 * 24],
+  // Summary and court jobs: each logs a run even when there was nothing new, so a stale one means it stopped.
+  ["bill-titles", ["Bill short titles (run by hand)", "Títulos cortos de proyectos (se ejecuta a mano)"], "manual", null],
+  ["bill-summaries", ["Bill plain-language summaries (AI)", "Resúmenes sencillos de proyectos (IA)"], "daily", 54],
+  ["bill-simple-summaries", ["Bill simple summaries (AI)", "Resúmenes simples de proyectos (IA)"], "daily", 54],
+  ["section-summaries", ["Bill section summaries (AI)", "Resúmenes por sección de proyectos (IA)"], "daily", 54],
+  ["floor-debates", ["Floor statements", "Declaraciones en el pleno"], "2x", 30],
+  ["floor-summaries", ["Floor statement summaries (AI)", "Resúmenes de declaraciones en el pleno (IA)"], "2x", 30],
+  ["court-opinions", ["Supreme Court opinions", "Opiniones de la Corte Suprema"], "2x", COURT_MAX_H],
+  ["court-summaries", ["Supreme Court opinion summaries (AI)", "Resúmenes de opiniones de la Corte Suprema (IA)"], "2x", COURT_MAX_H],
   ...Array.from({ length: CURRENT - 118 }, (_, i) => CURRENT - 1 - i).map((c) =>
     [`votes-${c}`, [`Roll-call votes, ${th(c)} Congress (complete)`, `Votaciones nominales, ${c}.º Congreso (completo)`], "done", null]),
 ];
-const OFTEN = { "2x": ["Twice a day", "Dos veces al día"], weekly: ["Weekly", "Cada semana"], done: ["No longer updated", "Ya no se actualiza"] };
+const OFTEN = { "2x": ["Twice a day", "Dos veces al día"], daily: ["Daily", "Cada día"], manual: ["When run by hand", "Cuando se ejecuta a mano"], weekly: ["Weekly", "Cada semana"], done: ["No longer updated", "Ya no se actualiza"] };
 
 // Automated checks and builds, from the public GitHub job history.
 const CHECKS = [
