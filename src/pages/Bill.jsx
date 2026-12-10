@@ -1,8 +1,8 @@
 import { topicSlug } from "../lib/policyAreas.js";
 import LinkedText from "../components/LinkedText.jsx";
 import { Disclosure, Fold, useFolds } from "../components/Fold.jsx";
-import { useEffect, useState, lazy, Suspense } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { loadBill } from "../lib/billPage.js";
 import { otherNames, billName, headingInitials } from "../../lib/billTitles.js";
 import TextVersions from "../components/TextVersions.jsx";
@@ -18,11 +18,12 @@ import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import Follow from "../components/Follow.jsx";
 import { Explain } from "../components/Explain.jsx";
-import { PlainSummary } from "../components/PlainSummary.jsx";
+import { PlainSummary, PlainPoints } from "../components/PlainSummary.jsx";
+import MyMembersVote from "../components/MyMembersVote.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import FloorDebate from "../components/FloorDebate.jsx";
 import BillVotes from "../components/BillVotes.jsx";
-import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import BillRelated from "../components/BillRelated.jsx";
@@ -70,22 +71,6 @@ function FormerOfficials({ rows }) {
       </table>
       {rows.length >= 500 && <p className="fine">{tr("Showing the first 500. Search every report at", "Se muestran los primeros 500. Busque todos los informes en")} <a href="https://lda.gov/filings/public/filing/search/">LDA.gov</a>.</p>}
     </Disclosure>
-  );
-}
-
-// A plain summary at the top of a bill page, filled in from the records in the same words for
-// every bill. Where the bill stands is in the track just above it.
-function BillGlance({ b, sponsor, cosponsors, votes, lobbyTotal }) {
-  const lines = [];
-  lines.push(sponsor
-    ? <>{tr(`Introduced ${date(b.introduced_date)} by `, `Presentado el ${date(b.introduced_date)} por `)}<MemberLink p={sponsor} />.</>
-    : tr(`Introduced ${date(b.introduced_date)}.`, `Presentado el ${date(b.introduced_date)}.`));
-  lines.push(tr(`${cosponsors} cosponsor${cosponsors === 1 ? "" : "s"}; ${votes} recorded roll-call vote${votes === 1 ? "" : "s"}.`, `${cosponsors} copatrocinador${cosponsors === 1 ? "" : "es"}; ${votes} votaci${votes === 1 ? "ón nominal registrada" : "ones nominales registradas"}.`));
-  if (lobbyTotal != null) lines.push(tr(`${lobbyTotal.toLocaleString()} organization${lobbyTotal === 1 ? "" : "s"} reported lobbying on it.`, `${lobbyTotal.toLocaleString()} organizaci${lobbyTotal === 1 ? "ón informó" : "ones informaron"} cabildeo sobre este proyecto.`));
-  return (
-    <SectionCard className="glance" title={tr("At a glance", "En resumen")}>
-      <ul>{lines.map((l, k) => <li key={k}>{l}</li>)}</ul>
-    </SectionCard>
   );
 }
 
@@ -142,6 +127,11 @@ export default function Bill() {
   const { open, toggle } = useFolds(["steps", "parts", "text", "cosponsors", "hearings", "votes", "lobbying"], state.status === "done", `${congress}-${type}-${number}`);
   const hearingIds = useHearingIds(state.data?.scheduled ?? []);
   const [allLobbying, setAllLobbying] = useState(false);
+  // The official (CRS) summary sits behind a tap when the plain one is shown; links to it open it.
+  const crsRef = useRef(null);
+  const openCrs = (e) => { e?.preventDefault(); if (crsRef.current) { crsRef.current.open = true; crsRef.current.scrollIntoView({ block: "start" }); } };
+  const { hash } = useLocation();
+  useEffect(() => { if (hash === "#crs-summary" && state.status === "done") openCrs(); }, [hash, state.status]);
 
   useEffect(() => {
     if (!valid) { setState({ status: "missing" }); return; }
@@ -179,35 +169,36 @@ export default function Bill() {
   const shownLobbying = !lobbying ? [] : allLobbying ? lobbying : lobbying.slice(0, LOBBY_PREVIEW);
   const person = (p) => <MemberLink p={p} withTag />;
 
+  const hasPlain = Boolean(plain && b.crs_summary);
+  const crsSource = <>{tr("Source: Congressional Research Service, via GovInfo Bill Status. Summaries are published in English only.", "Fuente: Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>;
+  const crsBody = b.crs_summary
+    ? <p lang="en"><LinkedText text={b.crs_summary} congress={b.congress} terms /></p>
+    : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet. The bill text is at Congress.gov.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto. El texto está en Congress.gov.")}</p>;
+
   return (
     <NotesProvider>
-    <main className="page full">
+    <main className="page full bill-page">
       <header className="page-head">
-        <p className="fine">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
+        <p className="note">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
         <h1 className="bill-title" lang="en">{heading}{initials && <> (<abbr className="initials" title={tr("Initials of this title", "Iniciales de este título")}>{initials}</abbr>)</>}</h1>
-        {akaShown.length > 0 && <p className="fine aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{akaShown.join("; ")}</span>{" "}
+        {/* The same note on every bill: the name is the sponsors' choice, not a description of the bill. */}
+        <p className="note title-note">{tr("Name chosen by its sponsors", "Nombre elegido por sus patrocinadores")}</p>
+        {akaShown.length > 0 && <p className="note aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{akaShown.join("; ")}</span>{" "}
           (<a href={`${b.source_url}/titles`}>{tr("all titles at Congress.gov", "todos los títulos en Congress.gov")}</a>)</p>}
-        {heading !== b.title && <p className="lede"><Clamp lines={3}><span className="fine">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
-        {plain && b.crs_summary && (
-          <section className="bill-in-short" aria-labelledby="in-short">
-            <h2 id="in-short">{tr("In short", "En pocas palabras")}</h2>
-            <PlainSummary row={plain} simple={simple} bill={b} />
-          </section>
-        )}
+        {heading !== b.title && <p className="lede"><Clamp lines={3}><span className="note">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
+        {/* Answer first: what the bill does, in one line (the published AI plain lead, labeled, or the
+            CRS summary when there is none), with the simpler version one tap away. */}
+        <section className="bill-answer" aria-labelledby="what-it-does">
+          <h2 id="what-it-does">{tr("What it does", "Qué hace")}</h2>
+          {hasPlain
+            ? <PlainSummary row={plain} simple={simple} bill={b} leadOnly onCrs={openCrs} />
+            : <><div className="bill-answer-crs">{b.crs_summary ? <p lang="en"><Clamp lines={4}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p> : crsBody}</div>
+              <p className="note">{tr("Official summary by the Congressional Research Service.", "Resumen oficial del Servicio de Investigación del Congreso.")} {crsSource}</p></>}
+        </section>
       </header>
 
-      <div className="split">
-      <aside className="split-aside">
-        <dl className="facts">
-          {sponsor && <><dt>{tr("Sponsor", "Patrocinador")}</dt><dd>{person(sponsor)} <Link to={memberBillPath(sponsor.bioguide_id, b)} className="fine">{tr("their record on this bill", "su registro sobre este proyecto")}</Link></dd></>}
-          <dt>{tr("Introduced", "Presentado")}</dt><dd>{date(b.introduced_date)}</dd>
-          {b.policy_area && <><dt>{tr("Policy area", "Área de política")}</dt><dd><Link to={`/topic/${topicSlug(b.policy_area)}?congress=${b.congress}`}>{areaName(b.policy_area)}</Link></dd></>}
-          {b.latest_action_text && <><dt>{tr("Latest action", "Última acción")}</dt><dd>{date(b.latest_action_date)}<div className="fine-plain"><LinkedText text={b.latest_action_text} congress={b.congress} /></div></dd></>}
-        </dl>
-        <p className="fine"><a href={b.source_url}>{tr("Full text, actions and history at Congress.gov", "Texto completo, acciones e historial en Congress.gov (en inglés)")}</a></p>
-        <Follow feed={`/api/feed/bill/${b.congress}/${b.bill_type}/${b.number}`} />
-        <CiteThis title={`${billLabel(b)}, ${ordinal(b.congress)} Congress: ${heading}`} path={`/bill/${b.congress}/${b.bill_type}/${b.number}`} asOf={latestIngest(freshness, /^(bills|votes-\d+)$/)} />
-        <SaveToggle bill={{ congress: b.congress, type: b.bill_type, number: b.number }} />
+      <div className="bill-main">
+      <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
       {scheduled.length > 0 && (
         <div className="notice">
           <strong>{tr("Scheduled", "Programado")}</strong>
@@ -217,29 +208,50 @@ export default function Bill() {
                 {e.kind === "floor"
                   ? <>{tr("On the", "En la")} <Link to="/week#floor">{tr("House floor schedule", "agenda del pleno de la Cámara")}</Link> {tr("for the week of", "para la semana del")} {date(e.event_date)}{e.category === "suspension" ? tr(" as a fast-track vote (needs two-thirds)", " como votación por vía rápida (requiere dos tercios)") : e.category === "rule" ? tr(" under a rule", " bajo una regla") : ""}.</>
                   : <>{e.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} {e.committee_id ? <Link to={committeePath(e.committee_id)}>{e.committee_name}</Link> : e.committee_name} {hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}</Link> : tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}, {date(e.event_date)}{e.event_time ? tr(` at ${e.event_time} ET`, ` a las ${e.event_time} (hora del Este)`) : ""}.</>}
-                {" "}<a href={e.source_url} className="fine">{tr("Schedule", "Agenda")}</a>
+                {" "}<a href={e.source_url} className="note">{tr("Schedule", "Agenda")}</a>
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      </aside>
+      {/* Only for a visitor with remembered members, and only when their chamber took a passage vote. */}
+      <MyMembersVote votes={votes} />
 
-      <div className="split-main">
-      <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
-
-      <BillGlance b={b} sponsor={sponsor} cosponsors={current.length} votes={votes.length} lobbyTotal={lobbying ? lobbyTotal : null} />
-
-      <div id="crs-summary">
-      <Section title={plain ? tr("Official summary (CRS)", "Resumen oficial (CRS)") : tr("Summary", "Resumen")} source={<>{tr("Congressional Research Service, via GovInfo Bill Status.", "Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>}>
-        {b.crs_summary
-          ? <p><Clamp lines={6}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p>
-          : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet. The bill text is at Congress.gov.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto. El texto está en Congress.gov.")}</p>}
-      </Section>
-      </div>
+      {hasPlain && (
+        <div className="bill-summaries">
+          {plain.points_en?.length > 0 && (
+            <Disclosure title={tr("Main points (AI summary)", "Puntos principales (resumen por IA)")}>
+              <PlainPoints row={plain} />
+              <p className="note">{tr("Written by AI and checked against the official summary. ", "Escrito por IA y verificado contra el resumen oficial. ")}<Link to="/methods#bill-summaries">{tr("How it's made", "Cómo se hace")}</Link></p>
+            </Disclosure>
+          )}
+          <details className="fold fold-inline" id="crs-summary" ref={crsRef}>
+            <summary>
+              <span className="fold-title">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}</span>
+              <span className="fold-summary">{tr("Written by the Congressional Research Service, Congress's own research staff", "Escrito por el Servicio de Investigación del Congreso, el personal de investigación del propio Congreso")}</span>
+            </summary>
+            <div className="fold-body">{crsBody}<p className="note">{crsSource}</p></div>
+          </details>
+        </div>
+      )}
 
       <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
+
+      {/* Who, when and how to follow it: below where the bill stands, not above it. */}
+      <section className="bill-meta" aria-labelledby="bill-meta-h">
+        <h2 id="bill-meta-h" className="small">{tr("About this bill", "Sobre este proyecto")}</h2>
+        <dl className="facts">
+          {sponsor && <><dt>{tr("Sponsor", "Patrocinador")}</dt><dd>{person(sponsor)} <Link to={memberBillPath(sponsor.bioguide_id, b)} className="note">{tr("their record on this bill", "su registro sobre este proyecto")}</Link></dd></>}
+          <dt>{tr("Introduced", "Presentado")}</dt><dd>{date(b.introduced_date)}</dd>
+          {b.policy_area && <><dt>{tr("Policy area", "Área de política")}</dt><dd><Link to={`/topic/${topicSlug(b.policy_area)}?congress=${b.congress}`}>{areaName(b.policy_area)}</Link></dd></>}
+          {b.latest_action_text && <><dt>{tr("Latest action", "Última acción")}</dt><dd>{date(b.latest_action_date)}<div className="fine-plain"><LinkedText text={b.latest_action_text} congress={b.congress} /></div></dd></>}
+        </dl>
+        <p className="note"><a href={b.source_url}>{tr("Full text, actions and history at Congress.gov", "Texto completo, acciones e historial en Congress.gov (en inglés)")}</a></p>
+        <Follow feed={`/api/feed/bill/${b.congress}/${b.bill_type}/${b.number}`} />
+        <CiteThis title={`${billLabel(b)}, ${ordinal(b.congress)} Congress: ${heading}`} path={`/bill/${b.congress}/${b.bill_type}/${b.number}`} asOf={latestIngest(freshness, /^(bills|votes-\d+)$/)} />
+        <SaveToggle bill={{ congress: b.congress, type: b.bill_type, number: b.number }} />
+      </section>
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">
@@ -343,7 +355,6 @@ export default function Bill() {
         <LearnLink topic="lobbying" />
       </Section>
       </Fold>
-      </div>
       </div>
       </div>
       <BillRelated bill={b} sponsor={sponsor} referrals={referrals} />

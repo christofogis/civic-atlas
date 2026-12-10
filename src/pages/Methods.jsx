@@ -21,6 +21,72 @@ export default function Methods() {
         member of Congress, and links back to its source. This page explains how.
       </p>
 
+      <h2 id="presenting">How we present things</h2>
+      <p>
+        The rules below say how pages are laid out and worded. They apply to every page, the same way for
+        every party and official, and the editorial rules (neutral words, a source on every fact, AI text
+        labeled) come first when the two ever pull apart.
+      </p>
+      <ol>
+        <li><strong>Answer first.</strong> A page or section opens with what happened, in plain words, before codes, numbers or procedure names.</li>
+        <li><strong>A vote leads with the member's position</strong> and a plain topic. The bill number and the clerk's wording go on a second line.</li>
+        <li><strong>One main action per screen.</strong> Everything else sits under a short "More" heading.</li>
+        <li><strong>About four items in view at once.</strong> More detail is one tap deeper, chosen by the same rule for every member.</li>
+        <li><strong>Plain words.</strong> Acronyms and legal terms are explained or replaced at first use, and sentences stay short (under about 25 words). Spanish pages translate the record's labels too (Sí and No, not Yea and Nay), with the official English one tap away.</li>
+        <li><strong>Every number shows its unit, a comparison and its denominator</strong>, for example "29 of 959", with the chamber median beside it.</li>
+        <li><strong>Ask before telling.</strong> "How would you have voted?" comes before the result, and the result is the recorded vote with its link. Your answer stays on the page; it isn't sent or saved.</li>
+        <li><strong>Start from your own officials</strong> once you've looked up your address on this device.</li>
+        <li><strong>Each fact carries its source on the same line</strong>, and each AI text carries one plain line saying what it is.</li>
+        <li><strong>Never</strong> urgency, loss framing, social pressure ("most of your neighbors…"), scores or badges about the reader, or a story about who wins or loses.</li>
+        <li><strong>Identical layout, length, order and wording for every party.</strong> Lists run alphabetically or by date.</li>
+        <li><strong>Judge changes by whether real readers can say what happened</strong>, never by clicks or time on the site. No text is under 14 pixels, and nothing runs off the screen; a script checks both.</li>
+      </ol>
+
+      <h3 id="presenting-evidence">The evidence behind the main ones, and where it is weaker</h3>
+      <p>
+        We cite only studies whose pages we opened and checked. Most are small or were done on other groups
+        (doctors, college students), so they are reasons to try an approach, not proof that it works here.
+      </p>
+      <ul>
+        <li>
+          <strong>Answer first (1, 2).</strong> An analysis of 45,237 page views found that people read about 20% of the
+          words on an average web page, and at most 28% (<a href="https://www.nngroup.com/articles/how-little-do-users-read/">Nielsen Norman Group, "How Little Do Users Read?"</a>,
+          using data from Weinreich and colleagues, 2008). That shows readers skim, which is why the answer goes at
+          the top. It does not show that answer-first pages are understood better.
+        </li>
+        <li>
+          <strong>Ask before telling (7).</strong> A review of ten study techniques rated practice testing, meaning trying to
+          recall or answer, as "high utility," and rereading, highlighting and summarizing as "low" (<a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky and colleagues, 2013, <em>Psychological Science in the Public Interest</em></a>).
+          Those studies tested recall of material people had studied; a "Yes or No?" question about a bill is related but not
+          the same. A separate experiment found that how curious people were about a question predicted how well they
+          remembered its answer one to two weeks later (<a href="https://pubmed.ncbi.nlm.nih.gov/19619181/">Kang and colleagues, 2009, <em>Psychological Science</em></a>).
+          That study was small, so we treat the evidence for curiosity as weak to moderate.
+        </li>
+        <li>
+          <strong>Numbers with a denominator (6).</strong> In one study of 48 physicians on a mammography question, 8% answered correctly when
+          the problem was given in probabilities and 46% when it was given as counts such as "10 of 1,000" (<a href="https://pure.mpg.de/pubman/item/item_2102742_6/component/file_2102741/GG_Overcoming_1999.pdf">Gigerenzer and Hoffrage, 1999</a>;
+          see also <a href="https://pubmed.ncbi.nlm.nih.gov/11188724/">Hoffrage and colleagues, 2000, <em>Science</em></a>). The readers were doctors and the topic was medical, so it supports
+          counts over percentages in principle; we haven't measured it on this site.
+        </li>
+        <li>
+          <strong>A source on the same line (9).</strong> Professional fact-checkers checked a claim by leaving the page and looking
+          elsewhere, while historians and Stanford students mostly stayed on it (10 fact-checkers, 10 historians, 25 students; <a href="https://purl.stanford.edu/yk133ht8603">Wineburg and McGrew, 2017</a>).
+          A civics-course experiment that taught this "lateral reading" compared 136 students with 94 who didn't take it, without random assignment (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8012470">Brodsky and colleagues, 2021</a>).
+          These studies are about how readers check things. They don't show that a link beside each fact makes people trust or understand more, only that it makes checking quick.
+        </li>
+      </ul>
+      <p>
+        <strong>Where we have no verified evidence.</strong> For plain words (5), government plain-language guidelines exist, but the ones we found cite no
+        studies, so we don't claim research backs them. We write plainly because a record people can't read can't hold anyone
+        accountable. The rules on one main action (3), about four items (4), starting from your officials (8), and judging by real readers (12) are design choices
+        we have not tested here. Rules 10 and 11 are not findings at all: they come from the neutrality rule, which applies no
+        matter what works best.
+      </p>
+      <p>
+        <strong>How these changes were drafted.</strong> We drafted them with help from simulated readers aged 16 to 77, played by an AI.
+        Those are guesses, not evidence. Rule 12 is the test: ask real readers what happened on a page, and keep a change only if more of them can say.
+      </p>
+
       <h2 id="party-line">Party-line rate</h2>
       <p>
         A <strong>party-split vote</strong> is a roll call where a majority of the Democrats who voted
