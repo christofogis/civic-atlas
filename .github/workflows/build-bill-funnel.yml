@@ -1,0 +1,34 @@
+name: Build bill funnel
+
+# Counts for the home page's "how many bills become law" bars. Reads the public bills table (no secret)
+# after the morning bills job (5:23am PT). Commits public/data/bill-funnel.json.
+on:
+  schedule:
+    - cron: "11 14 * * *"   # 6:11am Pacific (7:11am in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-bill-funnel
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/data/bill-funnel.mjs
+      - name: Commit
+        run: |
+          git config user.name "civic-atlas bot"
+          git config user.email "christofogis@users.noreply.github.com"
+          git add public/data/bill-funnel.json
+          git diff --cached --quiet || (git commit -m "Bill funnel counts rebuilt from the bills table" && git pull --rebase -q && git push)
