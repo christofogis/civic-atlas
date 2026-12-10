@@ -10,7 +10,7 @@
 //
 //   node scripts/ingest/fec-detail.mjs                    # serving members, latest cycle with money
 //   node scripts/ingest/fec-detail.mjs --probe C001055    # print raw fields for one member, write nothing
-import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
+import { getClient, fetchAll, withRun } from "./lib.mjs";
 import { committeeGifts, rankGivers } from "./fec-pas2.mjs";
 import { isNotAnEmployer } from "../../lib/employers.js";
 
@@ -96,6 +96,18 @@ async function detail(candId, cycle, bioguide, key, probe) {
   return { committee, bySize, employers, outside, byState };
 }
 
+// Delete and re-insert a candidate-cycle's rows for the given tables in ONE database transaction (replace_fec_detail,
+// migration 20261209000300). A table left out (null) keeps its rows.
+async function replaceDetail(db, w, parts) {
+  const { data, error } = await db.rpc("replace_fec_detail", {
+    p_cand: w.fec_candidate_id, p_cycle: w.cycle,
+    p_by_size: parts.bySize ?? null, p_employers: parts.employers ?? null, p_outside: parts.outside ?? null,
+    p_by_state: parts.byState ?? null, p_committees: parts.committees ?? null,
+  });
+  if (error) throw new Error(`replace FEC detail for ${w.fec_candidate_id} ${w.cycle}: ${String(error.message).slice(0, 200)}`);
+  return Number(data) || 0;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
@@ -161,24 +173,15 @@ async function main() {
     for (const w of work) {
       const list = committeesIn(w);
       if (!list) continue;
-      const { error } = await db.from("finance_committee_contributions").delete().eq("fec_candidate_id", w.fec_candidate_id).eq("cycle", w.cycle);
-      if (error) throw new Error(`clear finance_committee_contributions: ${error.message}`);
-      await upsertBatches(db, "finance_committee_contributions", list, "fec_candidate_id,cycle,rank");
-      rows += list.length;
+      rows += await replaceDetail(db, w, { committees: list });
     }
     console.log(`committee contributions: ${rows} rows for ${work.length} candidate IDs`);
     const one = async (w) => {
       const d = await detail(w.fec_candidate_id, w.cycle, w.bioguide_id, key, false);
-      // Replace this candidate-cycle's rows: rankings change from week to week.
-      for (const t of ["finance_by_size", "finance_top_employers", "outside_spending", "finance_by_state"]) {
-        const { error } = await db.from(t).delete().eq("fec_candidate_id", w.fec_candidate_id).eq("cycle", w.cycle);
-        if (error) throw new Error(`clear ${t}: ${error.message}`);
-      }
-      await upsertBatches(db, "finance_by_size", d.bySize, "fec_candidate_id,cycle,size_bucket");
-      await upsertBatches(db, "finance_top_employers", d.employers, "fec_candidate_id,cycle,rank");
-      await upsertBatches(db, "outside_spending", d.outside, "fec_candidate_id,cycle,committee_id,support_oppose");
-      await upsertBatches(db, "finance_by_state", d.byState, "fec_candidate_id,cycle,state");
-      rows += d.bySize.length + d.employers.length + d.outside.length + d.byState.length;
+      // Every API page for this candidate-cycle is already fetched (detail() threw if any failed, leaving the stored
+      // rows alone). Replace the rows in one transaction: rankings change from week to week, and a failure
+      // part-way must not leave the member with no donors.
+      rows += await replaceDetail(db, w, { bySize: d.bySize, employers: d.employers, outside: d.outside, byState: d.byState });
       if (++n % 50 === 0) console.log(`  ${n}/${work.length}`);
     };
     await Promise.all(Array.from({ length: 3 }, async () => { while (i < work.length) await one(work[i++]); }));
