@@ -16,16 +16,32 @@ const results = [];
 const record = (area, fact, ours, source, url) =>
   results.push({ area, fact, ours: String(ours), source: String(source), ok: String(ours) === String(source), url });
 
+// N distinct random rows from a query. `make()` builds a fresh query with a stable order (so an offset means
+// the same row every time); each pick is a single random offset used as range(o, o), over the full count of
+// matching rows. No row limit, so rows past any page size can still be picked.
+async function randomRows(make, n) {
+  const { count, error } = await make().select("*", { count: "exact", head: true });
+  if (error) throw error;
+  if (!count) return [];
+  const offsets = new Set();
+  while (offsets.size < Math.min(n, count)) offsets.add(Math.floor(Math.random() * count));
+  const rows = [];
+  for (const o of offsets) {
+    const { data, error: e } = await make().range(o, o);
+    if (e) throw e;
+    if (data?.[0]) rows.push(data[0]);
+  }
+  return rows;
+}
 
 // Roll-call positions.
 for (const chamber of ["house", "senate"]) {
   // Random votes across the whole record, then a random member's position on each.
-  const { data: votes, error } = await db.from("votes").select("vote_id").eq("chamber", chamber).limit(5000);
-  if (error) throw error;
+  const votes = await randomRows(() => db.from("votes").select("vote_id").eq("chamber", chamber).order("vote_id"), N);
   const picks = [];
-  for (const v of votes.sort(() => Math.random() - 0.5).slice(0, N)) {
+  for (const v of votes) {
     const { data: ps } = await db.from("vote_position_details").select("vote_id,bioguide_id,position").eq("vote_id", v.vote_id);
-    picks.push(ps[Math.floor(Math.random() * ps.length)]);
+    if (ps?.length) picks.push(ps[Math.floor(Math.random() * ps.length)]);
   }
   for (const p of picks) {
     const { data: v } = await db.from("votes").select("source_url").eq("vote_id", p.vote_id).single();
@@ -46,14 +62,12 @@ for (const chamber of ["house", "senate"]) {
 // Bills: sponsor, introduced date, active cosponsors, law number.
 {
   // Half random bills, half bills that became law (so law numbers get checked too).
-  const total = (await db.from("bills").select("*", { count: "exact", head: true })).count;
-  const rows = [];
-  for (let i = 0; i < N; i++) {
-    const q = db.from("bills").select("congress,bill_type,number,sponsor_bioguide_id,introduced_date,law_number");
-    const { data } = i % 2 ? await q.not("law_number", "is", null).range(Math.floor(Math.random() * 300), Math.floor(Math.random() * 300))
-      : await q.range(Math.floor(Math.random() * total), Math.floor(Math.random() * total));
-    if (data?.[0]) rows.push(data[0]);
-  }
+  const cols = "congress,bill_type,number,sponsor_bioguide_id,introduced_date,law_number";
+  const ordered = () => db.from("bills").select(cols).order("congress").order("bill_type").order("number");
+  const rows = [
+    ...await randomRows(ordered, Math.ceil(N / 2)),
+    ...await randomRows(() => ordered().not("law_number", "is", null), Math.floor(N / 2)),
+  ];
   for (const b of rows) {
     const url = `https://www.govinfo.gov/bulkdata/BILLSTATUS/${b.congress}/${b.bill_type}/BILLSTATUS-${b.congress}${b.bill_type}${b.number}.xml`;
     const s = parser.parse(await (await fetch(url, UA)).text())?.billStatus?.bill ?? {};
@@ -72,8 +86,8 @@ for (const chamber of ["house", "senate"]) {
 
 // Campaign finance: receipts for the cycle, from OpenFEC.
 if (process.env.DATA_GOV_API_KEY) {
-  const { data: rows } = await db.from("finance_summaries").select("fec_candidate_id,cycle,receipts").eq("cycle", 2026).limit(1000);
-  for (const f of rows.sort(() => Math.random() - 0.5).slice(0, N)) {
+  const rows = await randomRows(() => db.from("finance_summaries").select("fec_candidate_id,cycle,receipts").eq("cycle", 2026).order("fec_candidate_id"), N);
+  for (const f of rows) {
     const url = `https://api.open.fec.gov/v1/candidate/${f.fec_candidate_id}/totals/?cycle=${f.cycle}&election_full=false`;
     const res = await fetch(url, { headers: { "X-Api-Key": process.env.DATA_GOV_API_KEY } });
     const t = (await res.json())?.results?.find((r) => r.cycle === f.cycle);
