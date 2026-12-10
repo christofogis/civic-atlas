@@ -4,18 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import DownloadCsv from "../components/DownloadCsv.jsx";
-import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
+import { Explain } from "../components/Explain.jsx";
 import { date, easternDay, billLabel, ordinal } from "../lib/format.js";
 import { voteKind, isFinal } from "../lib/voteKind.js";
 import { areaName } from "../lib/policyAreas.js";
 import { tr } from "../lib/lang.js";
 import VoteResult from "../components/VoteResult.jsx";
-import { PlainLead } from "../components/PlainSummary.jsx";
-import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { voteCounts } from "../lib/votePlain.js";
 import { partyCounts } from "../lib/partySplit.js";
 import LearnLink from "../components/LearnLink.jsx";
-import BillLink from "../components/BillLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { areaPath, comparePath, memberPath } from "../lib/paths.js";
@@ -82,12 +80,20 @@ export default function MemberVotes() {
 
   const congress = Number(params.get("congress")) || congresses[0];
   const issue = params.get("issue") ?? "";
-  const finalOnly = params.get("final") === "1";
   const split = params.get("filter") === "split";
+  // Final votes are the default (?final=0 shows every roll call); the list of split votes defaults to all of them.
+  const finalOnly = split ? params.get("final") === "1" : params.get("final") !== "0";
   const q = params.get("q") ?? "";
   // A date range (days in Washington, both ends included); a reversed range is read the right way round.
   const dayParam = (k) => (/^\d{4}-\d{2}-\d{2}$/.test(params.get(k) ?? "") ? params.get(k) : "");
   const [from, to] = [dayParam("from"), dayParam("to")].sort((a, z) => (!a || !z ? 0 : a.localeCompare(z)));
+  const setFinal = (on) => {
+    const next = new URLSearchParams(params);
+    if (split) { if (on) next.set("final", "1"); else next.delete("final"); }
+    else if (on) next.delete("final"); else next.set("final", "0");
+    setParams(next, { replace: true });
+    setShown(PAGE);
+  };
   const setParam = (k, v) => {
     const next = new URLSearchParams(params);
     if (v) next.set(k, v); else next.delete(k);
@@ -132,93 +138,104 @@ export default function MemberVotes() {
       (!needle || [v.question, v.description, v.bill_title, v.document_name, v.bill_type && billLabel({ bill_type: v.bill_type, number: v.bill_number })]
         .some((t) => String(t ?? "").toLowerCase().includes(needle))));
   }, [rows, issue, finalOnly, q, from, to]);
-  const tally = useMemo(() => {
-    const t = new Map();
-    for (const v of filtered) t.set(v.position, (t.get(v.position) ?? 0) + 1);
-    return [...t].sort((a, z) => z[1] - a[1]);
-  }, [filtered]);
-  const plain = usePlainSummaries(filtered.slice(0, shown).map(voteBill).filter(Boolean));
+  const counts = useMemo(() => voteCounts(rows, isFinal), [rows]);
+  const filtersOn = !!(issue || q || from || to);
 
   if (state.status === "missing") return <main className="page"><h1>{tr("Member not found", "Miembro no encontrado")}</h1><p><Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load votes right now. Try again shortly.", "No se pudieron cargar los votos. Inténtelo de nuevo en un momento.")}</p></main>;
   const name = member ? (member.official_full_name ?? `${member.first_name} ${member.last_name}`) : "";
 
+  const n = (x) => x.toLocaleString();
   return (
-    <main className="page wide">
+    <main className="page wide mv-page">
       <p className="fine"><Link to={memberPath(bioguide)}>{name || tr("Member", "Miembro")}</Link> · <Link to={comparePath(bioguide)}>{tr(...LINK.compare)}</Link></p>
-      <h1>{split ? tr("Votes that differed from most of their party", "Votos distintos a los de la mayoría de su partido") : tr("Roll-call votes", "Votaciones nominales")}{name && <>: {name}</>}<Ref id="src" text={<>{tr("Source: House Clerk and Senate.gov roll-call records; positions as recorded. Policy areas: Library of Congress, via GovInfo Bill Status.", "Fuente: registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no). Áreas de política: Biblioteca del Congreso, vía GovInfo Bill Status.")}</>} /></h1>
+      <h1>{split ? tr("Votes that differed from most of their party", "Votos distintos a los de la mayoría de su partido") : tr("How they voted", "Cómo votó")}{name && <>: {name}</>}<Ref id="src" text={<>{tr("Source: House Clerk and Senate.gov roll-call records; positions as recorded. Policy areas: Library of Congress, via GovInfo Bill Status.", "Fuente: registros de votaciones del Secretario de la Cámara y de Senate.gov; votos tal como se registraron (Yea = sí, Nay = no). Áreas de política: Biblioteca del Congreso, vía GovInfo Bill Status.")}</>} /></h1>
+      <p>{tr("Each row is a ", "Cada fila es una ")}<Explain id="roll-call">{tr("roll call", "votación nominal")}</Explain>{tr(": a vote where the record shows how each member voted. Most roll calls are about steps along the way, such as ending debate. The final votes are the ones to pass a bill or confirm a nominee.", ": una votación en la que el registro muestra cómo votó cada miembro. La mayoría son pasos del camino, como terminar un debate. Los votos finales son los de aprobar un proyecto o confirmar a una persona nominada.")}</p>
       <LearnLink topic="how-to-read-a-vote" />
-      <p className="fine">
-        {tr("Issue is the policy area the Library of Congress assigns to the bill a vote was on. Votes on amendments and procedural motions count under their bill.", "El tema es el área de política que la Biblioteca del Congreso asigna al proyecto votado. Las votaciones sobre enmiendas y mociones de procedimiento cuentan bajo su proyecto.")}{" "}
-        <Link to="/methods#vote-issues">{tr("How votes are grouped", "Cómo se agrupan los votos")}</Link>.
-      </p>
 
-      <p className="fine">
-        {split
-          ? <button type="button" className="link" onClick={() => setParam("filter", "")}>{tr("See every vote", "Ver todos los votos")}</button>
-          : <button type="button" className="link" onClick={() => setParam("filter", "split")}>{tr("See only the votes that differed from most of their party", "Ver solo los votos distintos a los de la mayoría de su partido")}</button>}
-      </p>
-      {split && (
+      {split ? (
         <p className="fine">
+          <button type="button" className="link" onClick={() => setParam("filter", "")}>{tr("See every vote", "Ver todos los votos")}</button>
+        </p>
+      ) : (
+        <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
+          <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setFinal(true)}>{tr(`Final votes (${n(counts.finalVotes)})`, `Votos finales (${n(counts.finalVotes)})`)}</button>
+          <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinal(false)}>{tr(`All roll calls (${n(counts.rollCalls)})`, `Todas las votaciones (${n(counts.rollCalls)})`)}</button>
+        </div>
+      )}
+      {split && (
+        <p>
           {tr("Party-split roll calls (most Democrats and most Republicans on opposite sides) where this member voted the other way from the party side below. Not Voting and Present are not counted as differing.",
             "Votaciones nominales divididas por partido (la mayoría de los demócratas y la mayoría de los republicanos en lados opuestos) en las que este miembro votó al revés del lado de su partido que se indica abajo. No votar y Present no cuentan como votar distinto.")}{" "}
           <Link to="/methods#party-split-list">{tr(...LINK.howCalculated)}</Link>.
         </p>
       )}
-      <div className="filters">
-        {congresses.length > 1 && (
-          <label>{tr("Congress", "Congreso")}{" "}
-            <select value={congress ?? ""} onChange={(e) => setParam("congress", e.target.value)}>
-              {congresses.map((c) => <option key={c} value={c}>{ordinal(c)}</option>)}
+      {!split && state.status !== "loading" && (
+        <p>
+          <strong>{tr(`${n(counts.rollCalls)} roll calls, ${n(counts.finalVotes)} final votes`, `${n(counts.rollCalls)} votaciones nominales, ${n(counts.finalVotes)} votos finales`)}</strong>
+          {" · "}{tr(`Missed ${n(counts.missed)} of ${n(counts.rollCalls)}`, `No votó en ${n(counts.missed)} de ${n(counts.rollCalls)}`)}
+          {congress && <> · {ordinal(congress)} {tr("Congress", "Congreso")}</>}
+        </p>
+      )}
+      <details className="filters-fold" open={filtersOn || undefined}>
+        <summary>{tr("Filter by issue, words or dates", "Filtrar por tema, palabras o fechas")}</summary>
+        <p className="fine">
+          {tr("Issue is the policy area the Library of Congress assigns to the bill a vote was on. Votes on amendments and procedural motions count under their bill.", "El tema es el área de política que la Biblioteca del Congreso asigna al proyecto votado. Las votaciones sobre enmiendas y mociones de procedimiento cuentan bajo su proyecto.")}{" "}
+          <Link to="/methods#vote-issues">{tr("How votes are grouped", "Cómo se agrupan los votos")}</Link>.
+        </p>
+        <div className="filters">
+          {congresses.length > 1 && (
+            <label>{tr("Congress", "Congreso")}{" "}
+              <select value={congress ?? ""} onChange={(e) => setParam("congress", e.target.value)}>
+                {congresses.map((c) => <option key={c} value={c}>{ordinal(c)}</option>)}
+              </select>
+            </label>
+          )}
+          <label>{tr("Issue", "Tema")}{" "}
+            <select value={issue} onChange={(e) => setParam("issue", e.target.value)}>
+              <option value="">{tr("All issues", "Todos los temas")} ({rows.length})</option>
+              {issues.map(([k, c]) => <option key={k} value={k}>{k === NOMINATIONS ? tr(k, "Nominaciones") : k === NO_BILL ? tr(k, "Otras votaciones (sin proyecto ni persona nominada)") : areaName(k)} ({c})</option>)}
             </select>
           </label>
-        )}
-        <label>{tr("Issue", "Tema")}{" "}
-          <select value={issue} onChange={(e) => setParam("issue", e.target.value)}>
-            <option value="">{tr("All issues", "Todos los temas")} ({rows.length})</option>
-            {issues.map(([k, n]) => <option key={k} value={k}>{k === NOMINATIONS ? tr(k, "Nominaciones") : k === NO_BILL ? tr(k, "Otras votaciones (sin proyecto ni persona nominada)") : areaName(k)} ({n})</option>)}
-          </select>
-        </label>
-        <label>{tr("Search", "Buscar")}{" "}
-          <input type="search" value={q} placeholder={tr("Bill, nominee or keyword", "Proyecto, persona nominada o palabra clave")} onChange={(e) => setParam("q", e.target.value)} />
-        </label>
-        <label>{tr("From", "Desde")}{" "}
-          <input type="date" value={from} max={to || undefined} onChange={(e) => setParam("from", e.target.value)} />
-        </label>
-        <label>{tr("To", "Hasta")}{" "}
-          <input type="date" value={to} min={from || undefined} onChange={(e) => setParam("to", e.target.value)} />
-        </label>
-        <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
-          <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setParam("final", "")}>{tr("All votes", "Todos los votos")}</button>
-          <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setParam("final", "1")}>{tr("Final votes only", "Solo votos finales")}</button>
+          <label>{tr("Search", "Buscar")}{" "}
+            <input type="search" value={q} placeholder={tr("Bill, nominee or keyword", "Proyecto, persona nominada o palabra clave")} onChange={(e) => setParam("q", e.target.value)} />
+          </label>
+          <label>{tr("From", "Desde")}{" "}
+            <input type="date" value={from} max={to || undefined} onChange={(e) => setParam("from", e.target.value)} />
+          </label>
+          <label>{tr("To", "Hasta")}{" "}
+            <input type="date" value={to} min={from || undefined} onChange={(e) => setParam("to", e.target.value)} />
+          </label>
+          {split && (
+            <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
+              <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinal(false)}>{tr("All votes", "Todos los votos")}</button>
+              <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setFinal(true)}>{tr("Final votes only", "Solo votos finales")}</button>
+            </div>
+          )}
         </div>
-      </div>
+      </details>
+      {!split && (
+        <p className="fine">
+          <button type="button" className="link" onClick={() => setParam("filter", "split")}>{tr("See only the votes that differed from most of their party", "Ver solo los votos distintos a los de la mayoría de su partido")}</button>
+        </p>
+      )}
 
       {state.status === "loading" ? <p>{tr("Loading…", "Cargando…")}</p> : (
         <>
-          {split ? <SplitCount summary={state.summary} shown={filtered.length} narrowed={filtered.length !== rows.length} /> : (
-            <p>
-              {tr(`${filtered.length.toLocaleString()} vote${filtered.length === 1 ? "" : "s"}`, `${filtered.length.toLocaleString()} voto${filtered.length === 1 ? "" : "s"}`)}
-              {tally.length > 0 && <>: {tally.map(([p, n]) => `${p} ${n}`).join(", ")}</>}.
-            </p>
+          {split && <SplitCount summary={state.summary} shown={filtered.length} narrowed={filtered.length !== rows.length} />}
+          {!split && filtered.length !== (finalOnly ? counts.finalVotes : counts.rollCalls) && (
+            <p className="fine">{tr(`Showing ${n(filtered.length)} after your filters.`, `Se muestran ${n(filtered.length)} con sus filtros.`)}</p>
           )}
-          {/* The words are the Clerk's, kept as recorded; first-time readers ask why there are four. */}
-          {tally.some(([p]) => /^(Aye|No)$/.test(p)) && tally.some(([p]) => /^(Yea|Nay)$/.test(p)) && (
-            <p className="fine">{tr("Yea and Aye both mean yes, and Nay and No both mean no: the House records different words for different kinds of votes.",
-              "Yea y Aye significan sí, y Nay y No significan no: la Cámara registra palabras distintas según el tipo de votación.")}
-              {tally.some(([p]) => !/^(Yea|Aye|Nay|No|Present|Not Voting|Guilty|Not Guilty)$/i.test(p)) && tr(" A person's name is a vote for that person in an election for Speaker.", " Un nombre de persona es un voto por esa persona en una elección para Presidente de la Cámara.")}</p>
-          )}
+          {filtered.length === 0 && <p className="empty">{tr("No votes match.", "Ninguna votación coincide.")}</p>}
           {filtered.length > 0 && (
-            <VoteList votes={filtered.slice(0, shown)} position={(v) => <Position v={v} position={v.position} />}
-              extra={(v) => (
+            <VoteList votes={filtered.slice(0, shown)} positionOf={(v) => v.position}
+              extra={(v) => (!v.bill_type && !v.description && !v.policy_area && !split ? null : (
                 <>
-                  {v.bill_type
-                    ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}
-                      {" · "}<Link to={memberBillPath(bioguide, { congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })}>{tr(`Everything ${name || "this member"} did on this bill`, `Todo lo que hizo ${name || "este miembro"} sobre este proyecto`)}</Link></>
-                    : <LinkedText text={v.description} congress={v.congress} />}
+                  {!v.bill_type && v.description && <LinkedText text={v.description} congress={v.congress} />}
+                  {v.policy_area && <>{!v.bill_type && v.description ? " · " : ""}<Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}
+                  {v.bill_type && <>{v.policy_area ? " · " : ""}<Link to={memberBillPath(bioguide, { congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })}>{tr(`Everything ${name || "this member"} did on this bill`, `Todo lo que hizo ${name || "este miembro"} sobre este proyecto`)}</Link></>}
                   {split && <> · <span>{tr(partyCounts(v, "en"), partyCounts(v, "es"))}</span> · <a href={voteUrl(v.source_url)}>{tr("Official record", "Registro oficial")}</a></>}
-                </>)}
-              detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
+                </>))} />
           )}
           <DownloadCsv rows={filtered} filename={`votes-${bioguide}-${congress}`} columns={[
             ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],

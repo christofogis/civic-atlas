@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
 import { date, ordinal } from "../lib/format.js";
-import { shortQuestion, resultWord, voteTally } from "../lib/voteMeaning.js";
+import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
+import { Topic, WhatVoted, Outcome } from "../components/VoteLine.jsx";
 import { POLICY_AREAS, areaName } from "../lib/policyAreas.js";
 import { congressesSince118 } from "../lib/suggest.js";
 import { congressOn } from "../../lib/congress.js";
@@ -85,8 +86,9 @@ export default function Votes() {
 
   const narrowed = Object.keys(filterParams(f)).length > 0;
   const { rows, total } = state;
+  const plain = usePlainSummaries(rows.map(voteBill).filter(Boolean));
   return (
-    <main className="page wide">
+    <main className="page wide votes-page">
       <h1>{tr("All roll call votes", "Todas las votaciones nominales")}</h1>
       <p className="lede">{tr("Every recorded House and Senate roll call since January 2023, newest first. Open a vote to see how every member voted.", "Todas las votaciones nominales registradas de la Cámara y el Senado desde enero de 2023, de la más reciente a la más antigua. Abra una votación para ver cómo votó cada miembro.")}</p>
       <LearnLink topic="how-to-read-a-vote" />
@@ -143,28 +145,22 @@ export default function Votes() {
             : tr(`${total.toLocaleString()} roll call${total === 1 ? "" : "s"}${rows.length < total ? `; showing the newest ${rows.length.toLocaleString()}` : ""}.`, `${total.toLocaleString()} votaci${total === 1 ? "ón" : "ones"}${rows.length < total ? `; se muestran las ${rows.length.toLocaleString()} más recientes` : ""}.`)}</p>
           {rows.length > 0 && (
             <ul className="vote-list votes-list">
-              {rows.map((v) => {
-                const tally = voteTally(v);
-                const short = shortQuestion(v);
-                return (
-                  <li key={v.vote_id}>
-                    <Link to={votePath(v)} className="vote-row">
-                      <span className="vr-date">{date(v.voted_at)}</span>
-                      <span className="vr-chamber">{chamberName(v.chamber)}</span>
-                      <span className="vr-q" lang="en">{short}</span>
-                      <span className="vr-result"><strong lang="en">{resultWord(v)}</strong>{tally && <> <span className="vr-tally">{tally}</span></>}</span>
-                      <span className="vr-caret" aria-hidden="true" />
-                    </Link>
-                    <div className="vote-extra fine">
-                      {short !== String(v.question).trim() && <><span lang="en">{v.question}</span> · </>}
-                      {v.bill_type
-                        ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> <span lang="en">· {v.bill_title}</span></>}</>
-                        : v.description && <span lang="en">{v.description}</span>}
-                      {v.policy_area && <> · {areaName(v.policy_area)}</>}
-                    </div>
-                  </li>
-                );
-              })}
+              {rows.map((v) => (
+                <li key={v.vote_id}>
+                  <Link to={votePath(v)} className="vote-row">
+                    <span className="vr-topic"><Topic v={v} plain={plain} /><WhatVoted v={v} /></span>
+                    <Outcome v={v} />
+                    <span className="vr-caret" aria-hidden="true" />
+                  </Link>
+                  <div className="vote-extra fine">
+                    {date(v.voted_at)} · {chamberName(v.chamber)} · <span lang="en">{v.question}</span>
+                    {v.bill_type && <> · <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
+                    {!v.bill_type && v.description && <> · <span lang="en">{v.description}</span></>}
+                    {v.policy_area && <> · {areaName(v.policy_area)}</>}
+                    {" · "}<Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link>
+                  </div>
+                </li>
+              ))}
             </ul>
           )}
           {rows.length < total && (

@@ -9,6 +9,8 @@ import { MineRep } from "./Mine.jsx";
 import { memberPath } from "../lib/paths.js";
 import { partyGroups } from "../lib/voteGroups.js";
 import DownloadCsv from "./DownloadCsv.jsx";
+import { recordLabel } from "../lib/votePlain.js";
+import { getLang } from "../lib/lang.js";
 import { memberPositionColumns } from "../lib/voteSearch.js";
 
 // The Clerk's table order: Republican, Democratic, Independent, anything else; positions as recorded,
@@ -16,6 +18,8 @@ import { memberPositionColumns } from "../lib/voteSearch.js";
 const PARTY_ORDER = ["Republican", "Democrat", "Independent"];
 const POSITION_ORDER = ["Yea", "Aye", "Guilty", "Nay", "No", "Not Guilty", "Present", "Not Voting"];
 const rank = (list, x) => { const i = list.indexOf(x); return i < 0 ? list.length : i; };
+// Spanish pages: "Sí (Yea)"; English pages show the clerk's word as is.
+const word = (p) => (getLang() === "es" && recordLabel(p) !== p ? `${recordLabel(p)} (${p})` : p);
 const norm = (s) => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 // How each member voted on one roll call, like the Clerk's page: a tally by party, then everyone, with
@@ -56,7 +60,7 @@ export default function VoteBreakdown({ voteId, showMine = true, csv = null }) {
   return (
     <div className="breakdown">
       <table className="tally-table">
-        <thead><tr><th>{tr("Party", "Partido")}</th>{positions.map((p) => <th key={p} lang="en">{p}</th>)}</tr></thead>
+        <thead><tr><th>{tr("Party", "Partido")}</th>{positions.map((p) => <th key={p}>{word(p)}</th>)}</tr></thead>
         <tbody>
           {parties.map((party) => (
             <tr key={party}><th scope="row" className="row-head"><PartyName party={party} /></th>{positions.map((p) => <td key={p}>{count(party, p)}</td>)}</tr>
@@ -66,7 +70,7 @@ export default function VoteBreakdown({ voteId, showMine = true, csv = null }) {
       </table>
       {showMine && myRows.length > 0 && (
         <p><strong>{tr("Your representatives", "Sus representantes")}:</strong> {myRows.map((r, i) => (
-          <span key={r.bioguide_id}>{i ? "; " : ""}<Link to={memberPath(r.bioguide_id)}>{r.name}</Link> — <span lang="en">{r.position}</span></span>
+          <span key={r.bioguide_id}>{i ? "; " : ""}<Link to={memberPath(r.bioguide_id)}>{r.name}</Link> — {word(r.position)}</span>
         ))}</p>
       )}
       <div className="filters breakdown-filters">
@@ -86,14 +90,14 @@ export default function VoteBreakdown({ voteId, showMine = true, csv = null }) {
         <label>{tr("Vote", "Voto")}{" "}
           <select value={f.position} onChange={set("position")}>
             <option value="">{tr("All", "Todos")}</option>
-            {positions.map((p) => <option key={p} value={p}>{p}</option>)}
+            {positions.map((p) => <option key={p} value={p}>{word(p)}</option>)}
           </select>
         </label>
       </div>
       {byPosition.every(([, list]) => list.length === 0) && <p className="fine">{tr("No members match.", "Ningún miembro coincide.")}</p>}
       {byPosition.map(([pos, list]) => list.length > 0 && (
         <div key={pos}>
-          <h3 className="small" lang="en">{pos} ({list.length})</h3>
+          <h3 className="small">{word(pos)} ({list.length})</h3>
           {partyGroups(list).map(([party, members]) => (
             <div key={party} className="names-party">
               <h4 className="names-party-head"><PartyBadge party={party} /> {partyPlural(party)} ({members.length})</h4>

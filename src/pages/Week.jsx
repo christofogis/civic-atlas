@@ -217,12 +217,12 @@ export default function Week() {
               </div>
               {mine.size === 0 && <p className="fine"><Link to="/">{tr(...LINK.home)}</Link> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</p>}
               {shown.length === 0 ? <Empty>{tr("No final votes that week.", "No hay votos finales esa semana.")}</Empty> : (
-                <VoteList votes={shown} showMine={false} extra={(v) => (
+                <VoteList votes={shown} showMine={false} extra={(v) => (v.bill_type && !(mine.size > 0 && positions.some((p) => p.vote_id === v.vote_id)) ? null : (
                   <>
-                    {v.bill_type ? billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }) : <LinkedText text={v.description} congress={congressOn(new Date(v.voted_at))} />}
-                    {mine.size > 0 && positions.some((p) => p.vote_id === v.vote_id) && <> · {tr("Your representatives", "Sus representantes")}: {positions.filter((p) => p.vote_id === v.vote_id).map((p, i) => <span key={p.bioguide_id}>{i ? "; " : ""}<MemberLink p={p} />: <Position v={v} position={p.position} /></span>)}</>}
+                    {!v.bill_type && <LinkedText text={v.description} congress={congressOn(new Date(v.voted_at))} />}
+                    {mine.size > 0 && positions.some((p) => p.vote_id === v.vote_id) && <>{!v.bill_type ? " · " : ""}{tr("Your representatives", "Sus representantes")}: {positions.filter((p) => p.vote_id === v.vote_id).map((p, i) => <span key={p.bioguide_id}>{i ? "; " : ""}<MemberLink p={p} />: <Position v={v} position={p.position} /></span>)}</>}
                   </>
-                )} />
+                ))} />
               )}
             </Fold>
           </div>
