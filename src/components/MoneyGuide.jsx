@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 import { SRC } from "../lib/moneySources.js";
 
-// The /money explainer in English (Spanish: MoneyGuideEs.jsx; change both together). Every rule links
+// The /money explainer in English, in pieces that /money puts behind taps (Spanish: MoneyGuideEs.jsx; change both together). Every rule links
 // to the FEC page, IRS page or section of law that states it. Plain description only: what the rules
 // are and what the reports show, never whether the rules are good.
-export default function MoneyGuide() {
+export function WhoCanGive() {
   return (
     <div className="prose">
-      <h2 id="how">How campaign money works</h2>
       <p>
         Every candidate for Congress has a <strong>campaign committee</strong> that takes in money and
         spends it. It reports both to the Federal Election Commission (FEC) on a set schedule, and the
@@ -15,7 +14,6 @@ export default function MoneyGuide() {
         election cycle (for example, January 2025 through December 2026).
       </p>
 
-      <h3>Who can give, and how much</h3>
       <ul>
         <li>
           <strong>A person</strong> can give a candidate up to <strong>$3,500 per election</strong> in
@@ -31,8 +29,13 @@ export default function MoneyGuide() {
           <a href={SRC.whoCanGive}>FEC</a>, <a href={SRC.corporations}>52 U.S.C. § 30118</a>
         </li>
       </ul>
+    </div>
+  );
+}
 
-      <h3>Kinds of committees</h3>
+export function KindsOfCommittees() {
+  return (
+    <div className="prose">
       <dl className="defs">
         <dt>Corporate and union PACs</dt>
         <dd>
@@ -66,16 +69,26 @@ export default function MoneyGuide() {
           a candidate.{" "}<a href={SRC.pacTypes}>FEC: super PACs</a>, <a href={SRC.definitions}>52 U.S.C. § 30101(17)</a>
         </dd>
       </dl>
+    </div>
+  );
+}
 
-      <h3>What an employer line means</h3>
+export function EmployerLine() {
+  return (
+    <div className="prose">
       <p>
         When a person's gifts to a campaign add up to more than $200, the campaign reports the donor's
         name, address, occupation and employer. A list of "donors' employers" adds up gifts from
         <em> people</em> who wrote that employer on the form. It is not money from the company, which
         can't give to candidates.{" "}<a href={SRC.definitions}>52 U.S.C. § 30101(13)</a>, <a href={SRC.reports}>§ 30104(b)(3)</a>
       </p>
+    </div>
+  );
+}
 
-      <h2 id="not-disclosed">What the reports don't show</h2>
+export function NotShownDetails() {
+  return (
+    <div className="prose">
       <ul>
         <li>
           <strong>Small gifts.</strong> A donor who gives a campaign $200 or less in the cycle isn't named;

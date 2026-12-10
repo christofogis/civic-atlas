@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
 import { SRC } from "../lib/moneySources.js";
 
-// La guía de /money en español (inglés: MoneyGuide.jsx; cambie ambos a la vez).
-export default function MoneyGuideEs() {
+// La guía de /money en español, en partes que /money pone detrás de un toque (inglés: MoneyGuide.jsx; cambie ambos a la vez).
+export function WhoCanGiveEs() {
   return (
     <div className="prose">
-      <h2 id="how">Cómo funciona el dinero de campaña</h2>
       <p>
         Cada candidato al Congreso tiene un <strong>comité de campaña</strong> que recibe dinero y lo gasta.
         Informa ambas cosas a la Comisión Federal de Elecciones (FEC) según un calendario fijo, y la FEC
@@ -13,7 +12,6 @@ export default function MoneyGuideEs() {
         de dos años (por ejemplo, de enero de 2025 a diciembre de 2026).
       </p>
 
-      <h3>Quién puede donar y cuánto</h3>
       <ul>
         <li>
           <strong>Una persona</strong> puede dar a un candidato hasta <strong>$3,500 por elección</strong> en
@@ -29,8 +27,13 @@ export default function MoneyGuideEs() {
           <a href={SRC.whoCanGive}>FEC</a>, <a href={SRC.corporations}>52 U.S.C. § 30118</a>
         </li>
       </ul>
+    </div>
+  );
+}
 
-      <h3>Tipos de comités</h3>
+export function KindsOfCommitteesEs() {
+  return (
+    <div className="prose">
       <dl className="defs">
         <dt>PAC de empresas y sindicatos</dt>
         <dd>
@@ -65,16 +68,26 @@ export default function MoneyGuideEs() {
           candidato.{" "}<a href={SRC.pacTypes}>FEC: super PAC (en inglés)</a>, <a href={SRC.definitions}>52 U.S.C. § 30101(17)</a>
         </dd>
       </dl>
+    </div>
+  );
+}
 
-      <h3>Qué significa la línea del empleador</h3>
+export function EmployerLineEs() {
+  return (
+    <div className="prose">
       <p>
         Cuando las donaciones de una persona a una campaña suman más de $200, la campaña informa el nombre,
         la dirección, la ocupación y el empleador del donante. Una lista de "empleadores de los donantes"
         suma las donaciones de <em>personas</em> que escribieron ese empleador en el formulario. No es dinero
         de la empresa, que no puede dar a candidatos.{" "}<a href={SRC.definitions}>52 U.S.C. § 30101(13)</a>, <a href={SRC.reports}>§ 30104(b)(3)</a>
       </p>
+    </div>
+  );
+}
 
-      <h2 id="not-disclosed">Lo que los informes no muestran</h2>
+export function NotShownDetailsEs() {
+  return (
+    <div className="prose">
       <ul>
         <li>
           <strong>Las donaciones pequeñas.</strong> No se nombra a quien da a una campaña $200 o menos en el

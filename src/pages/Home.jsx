@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import LookupResults from "../components/LookupResults.jsx";
 import { saveDistricts, savedDistricts, forgetDistricts } from "../lib/savedDistricts.js";
 import Turnstile from "../components/Turnstile.jsx";
@@ -30,7 +30,10 @@ const ERR_ES = {
 };
 
 export default function Home() {
-  const [address, setAddress] = useState("");
+  // /money can hand over an address or ZIP in the navigation state (never in the URL, so it isn't
+  // logged or kept in a link); it is looked up at once.
+  const handed = useLocation().state?.address;
+  const [address, setAddress] = useState(() => (typeof handed === "string" ? handed.slice(0, 200) : ""));
   const [status, setStatus] = useState("idle"); // idle | loading | done | error
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -48,6 +51,7 @@ export default function Home() {
   // hasn't yet, the lookup waits for it and then goes ahead on its own.
   const [waiting, setWaiting] = useState(false);
   const resultsRef = useRef(null);
+  useEffect(() => { if (address.trim()) start(null); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (waiting && token) { setWaiting(false); runLookup(point); } }, [waiting, token]);
   useEffect(() => {
     if (status === "done") resultsRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
