@@ -18,6 +18,30 @@ const chamberName = (c) => (c === "senate" ? tr("Senate", "Senado") : tr("House"
 // Every House and Senate roll call, newest first, searchable by chamber, Congress, dates, result,
 // policy area and words in the clerk's question and description or the bill's title. One database
 // function (search_votes) does the search, 50 at a time. Each row opens that vote's own page.
+// Until the search_votes() function exists in the database (migration 20261209000400), search the
+// votes table directly: chamber, Congress, dates and words in the clerk's wording. The result and
+// policy-area filters need the function, so the page says they are off.
+async function searchDirect(f, page) {
+  const esc = (w) => w.replace(/[%_\\,()*]/g, " ").trim();
+  let q = db.from("votes").select("vote_id,chamber,congress,session,roll_number,voted_at,question,description,document_name,result,required,amendment_ref,yea_total,nay_total,present_total,not_voting_total,source_url,bill_congress,bill_type,bill_number", { count: "exact" });
+  if (f.chamber) q = q.eq("chamber", f.chamber);
+  if (f.congress) q = q.eq("congress", Number(f.congress));
+  const day = (d, add) => new Date(new Date(`${d}T12:00:00Z`).getTime() + add * 864e5).toISOString().slice(0, 10);
+  // Washington midnight is 04:00 or 05:00 UTC; the day before/after at noon UTC keeps the bounds on the right side.
+  if (f.from) q = q.gte("voted_at", `${day(f.from, 0)}T05:00:00Z`);
+  if (f.to) q = q.lt("voted_at", `${day(f.to, 1)}T04:00:00Z`);
+  for (const w of f.q.split(" ").map(esc).filter(Boolean)) q = q.or(`question.ilike.*${w}*,description.ilike.*${w}*,document_name.ilike.*${w}*`);
+  const { data, error, count } = await q.order("voted_at", { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
+  if (error) throw error;
+  return data.map((r, i) => ({ ...r, total_count: count, bill_title: null, policy_area: null, _i: i }));
+}
+async function runSearch(f, page) {
+  const { data, error } = await db.rpc("search_votes", searchArgs(f, page));
+  if (!error) return { rows: data, direct: false };
+  if (error.code === "PGRST202" || error.code === "42883") return { rows: await searchDirect(f, page), direct: true };
+  throw error;
+}
+
 export default function Votes() {
   const [params, setParams] = useSearchParams();
   const f = useMemo(() => readFilters(params), [params]);
@@ -44,21 +68,19 @@ export default function Votes() {
   useEffect(() => {
     let live = true;
     setState({ status: "loading", rows: [], total: 0 });
-    db.rpc("search_votes", searchArgs(f, 0)).then(({ data, error }) => {
-      if (!live) return;
-      if (error) setState({ status: "error", rows: [], total: 0 });
-      else setState({ status: "done", rows: data, total: Number(data[0]?.total_count ?? 0) });
-    });
+    runSearch(f, 0).then(({ rows, direct }) => live && setState({ status: "done", rows, direct, total: Number(rows[0]?.total_count ?? 0) }))
+      .catch(() => live && setState({ status: "error", rows: [], total: 0 }));
     return () => { live = false; };
   }, [key]);
 
   const [more, setMore] = useState({ busy: false, error: false });
   async function showMore() {
     setMore({ busy: true, error: false });
-    const { data, error } = await db.rpc("search_votes", searchArgs(f, Math.floor(state.rows.length / PAGE)));
-    if (error) { setMore({ busy: false, error: true }); return; }
-    setState((s) => ({ ...s, rows: [...s.rows, ...data] }));
-    setMore({ busy: false, error: false });
+    try {
+      const { rows } = await runSearch(f, Math.floor(state.rows.length / PAGE));
+      setState((s) => ({ ...s, rows: [...s.rows, ...rows] }));
+      setMore({ busy: false, error: false });
+    } catch { setMore({ busy: false, error: true }); }
   }
 
   const narrowed = Object.keys(filterParams(f)).length > 0;
@@ -110,6 +132,9 @@ export default function Votes() {
       <p className="fine">{tr("Dates are the day of the vote in Washington. Policy area is the Library of Congress's term for the bill a vote was on, so votes on nominations and other items with no bill have none. Result groups the clerk's words (Passed, Agreed to, Confirmed; Failed, Rejected).", "Las fechas son el día de la votación en Washington. El área de política es el término de la Biblioteca del Congreso para el proyecto votado, así que las votaciones sobre nominaciones y otros asuntos sin proyecto no tienen área. El resultado agrupa las palabras del secretario (Passed, Agreed to, Confirmed; Failed, Rejected).")}{" "}
         <Link to="/methods#votes-search">{tr("How this search works", "Cómo funciona esta búsqueda")}</Link></p>
 
+      {state.status === "done" && state.direct && (f.outcome || f.area) && (
+        <p className="notice">{tr("The result and policy-area filters aren't available right now, so they are not applied to the list below.", "Los filtros de resultado y área de política no están disponibles en este momento, así que no se aplican a la lista de abajo.")}</p>
+      )}
       {state.status === "loading" && <p>{tr("Searching…", "Buscando…")}</p>}
       {state.status === "error" && <p className="notice">{tr("Couldn't search votes right now. Try again shortly.", "No se pudieron buscar las votaciones. Inténtelo de nuevo en un momento.")}</p>}
       {state.status === "done" && (
