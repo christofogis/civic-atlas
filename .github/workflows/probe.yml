@@ -27,7 +27,6 @@ jobs:
       - name: Run
         env:
           SCRIPT: ${{ inputs.script }}
-          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
         run: |
           case "$SCRIPT" in
             *.sh) bash "scripts/probe/$SCRIPT" ;;
