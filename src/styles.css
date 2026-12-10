@@ -2004,3 +2004,24 @@ ul.bill-rows { list-style: none; padding: 0; margin: 0; }
   .top-panel.cols .menu-section { min-width: 13rem; }
   .top-panel.right { left: auto; right: -14px; }
 }
+
+/* Cite this page, vote pages, the votes search and the member-on-one-bill page */
+.cite-this { margin: 0.6rem 0; }
+.cite-line { display: block; width: 100%; max-width: 46rem; margin-top: 0.3rem; font: inherit; font-size: 0.85rem; padding: 6px 10px; border: 1px solid var(--field-edge); border-radius: 6px; background: var(--bg); color: inherit; }
+.vote-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; margin: 0.8rem 0; }
+.vote-facts dt { color: var(--muted); font-size: 0.85rem; }
+.vote-facts dd { margin: 0; overflow-wrap: anywhere; }
+.vote-links { margin: 0.6rem 0; }
+.votes-list .vr-result { white-space: nowrap; }
+.ledger { list-style: none; margin: 0.8rem 0; padding: 0 0 0 1rem; border-left: 2px solid var(--border); }
+.ledger > li { position: relative; padding: 0.5rem 0 0.7rem 0.8rem; }
+.ledger > li::before { content: ""; position: absolute; left: -1.38rem; top: 0.95rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--border-strong); }
+.ledger > li.scope-member::before { background: var(--accent); border-color: var(--accent); }
+.ledger > li:target { background: var(--accent-soft); }
+.ledger .led-date { font-weight: 600; margin-right: 0.5rem; }
+.ledger .led-scope { display: inline-block; font-size: 0.72rem; padding: 1px 7px; margin-right: 6px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--muted); white-space: nowrap; }
+.ledger .led-anchor { margin-left: 0.4rem; font-size: 0.8rem; }
+.ledger-end { margin-top: 1rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
+@media (max-width: 640px) { .vote-facts { grid-template-columns: 1fr; } .vote-facts dd { margin-bottom: 0.4rem; } }
+.votes-list a.vote-row { text-decoration: none; }
+.votes-list a.vote-row:hover .vr-q { text-decoration: underline; }

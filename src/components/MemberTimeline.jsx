@@ -8,6 +8,8 @@ import { VoteMeaning } from "./Explain.jsx";
 import { decodeEntities } from "../../lib/ptr.js";
 import VoteResult from "./VoteResult.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
+import { Link } from "react-router-dom";
+import { votePath } from "../lib/votePaths.js";
 import { Empty } from "./SectionCard.jsx";
 import { billName } from "../../lib/billTitles.js";
 
@@ -61,7 +63,7 @@ function Entry({ e }) {
           <VoteMeaning v={v} showFallback />
           <strong lang="en">{v.position}</strong>{" "}{tr("on", "en")} {k.label.toLowerCase()}{what && <>: <span lang="en" className="clamp2-inline">{what}</span></>}
           {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
-          <span className="fine"> · <VoteResult v={v} /> · <a href={voteUrl(v.source_url)} rel="noopener">{tr("Roll call", "Votación")}</a></span>
+          <span className="fine"> · <VoteResult v={v} /> · <Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link> · <a href={voteUrl(v.source_url)} rel="noopener">{tr("Roll call", "Votación")}</a></span>
         </span>
       </>
     );

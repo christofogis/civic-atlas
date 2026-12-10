@@ -23,6 +23,9 @@ import { stateOfficeLabel } from "../lib/stateOffices.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import { SITE_PAGES } from "../components/Layout.jsx";
 import { billName } from "../../lib/billTitles.js";
+import { parseMemberBillQuery, billQueryText, memberBillPairs } from "../lib/memberBill.js";
+import { memberBillPath } from "../lib/votePaths.js";
+import { billLabel } from "../lib/format.js";
 
 const BILL_COLUMNS = "congress,bill_type,number,title,short_title,name,latest_action_date,policy_area,sponsor_name";
 
@@ -73,11 +76,15 @@ export default function Search() {
     setState({ status: "loading" });
     // The same kinds of results the header box suggests; the extras (state officials, committees,
     // topics, pages) are searched by words only, and a failure in one leaves the rest showing.
-    const words = !parseBillQuery(q);
-    Promise.all([searchMembers(q), searchBills(q),
+    // "Schiff S.J.Res. 221": a member and a bill together offers that member's page on that bill,
+    // beside the usual member and bill results for each part.
+    const mb = parseMemberBillQuery(q);
+    const words = !parseBillQuery(q) && !mb;
+    Promise.all([searchMembers(mb ? mb.name : q), searchBills(mb ? billQueryText(mb.ref) : q),
       words ? fetchStatePeople(q).catch(() => []) : [],
       words ? loadCommittees().then((c) => matchByWords(c, q, (x) => x.name, 8)).catch(() => []) : []])
       .then(([members, bills, statePeople, committees]) => setState({ status: "done", members, ...bills, statePeople, committees,
+        memberBills: mb ? memberBillPairs(members, bills.bills) : [],
         topics: words ? matchByWords(POLICY_AREAS, q, areaName, 6) : [],
         pages: words ? matchByWords(SITE_PAGES, q, (p) => tr(...p.title), 6) : [] }))
       .catch(() => setState({ status: "error" }));
@@ -98,6 +105,18 @@ export default function Search() {
       {state.status === "error" && <p className="notice">{tr("Search isn't working right now. Try again shortly.", "La búsqueda no funciona en este momento. Inténtelo de nuevo en un momento.")}</p>}
       {state.status === "done" && (
         <>
+          {state.memberBills?.length > 0 && (
+            <SectionCard title={tr("A member's record on one bill", "El registro de un miembro sobre un proyecto")}>
+              <ul className="plain">
+                {state.memberBills.map(({ m, b }) => (
+                  <li key={`${m.bioguide_id}-${b.congress}-${b.bill_type}-${b.number}`}>
+                    <Link to={memberBillPath(m.bioguide_id, b)}>{tr(`Everything ${m.name} did on ${billLabel(b)}`, `Todo lo que hizo ${m.name} sobre ${billLabel(b)}`)}</Link>{" "}
+                    <span className="fine">({ordinal(b.congress)} {tr("Congress", "Congreso")})</span>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+          )}
           <SectionCard title={tr("Members", "Miembros")}>
             {state.members.length === 0 ? <Empty>{tr("No members match.", "Ningún miembro coincide.")}</Empty> : (
               <ul className="plain">

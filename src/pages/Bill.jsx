@@ -29,6 +29,9 @@ import BillRelated from "../components/BillRelated.jsx";
 import { LINK } from "../lib/linkText.js";
 import { useHearingIds } from "../lib/useHearingIds.js";
 import { billsPath, committeePath, hearingPath } from "../lib/paths.js";
+import { memberBillPath } from "../lib/votePaths.js";
+import CiteThis from "../components/CiteThis.jsx";
+import { latestIngest } from "../lib/cite.js";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -196,13 +199,14 @@ export default function Bill() {
       <div className="split">
       <aside className="split-aside">
         <dl className="facts">
-          {sponsor && <><dt>{tr("Sponsor", "Patrocinador")}</dt><dd>{person(sponsor)}</dd></>}
+          {sponsor && <><dt>{tr("Sponsor", "Patrocinador")}</dt><dd>{person(sponsor)} <Link to={memberBillPath(sponsor.bioguide_id, b)} className="fine">{tr("their record on this bill", "su registro sobre este proyecto")}</Link></dd></>}
           <dt>{tr("Introduced", "Presentado")}</dt><dd>{date(b.introduced_date)}</dd>
           {b.policy_area && <><dt>{tr("Policy area", "Área de política")}</dt><dd><Link to={`/topic/${topicSlug(b.policy_area)}?congress=${b.congress}`}>{areaName(b.policy_area)}</Link></dd></>}
           {b.latest_action_text && <><dt>{tr("Latest action", "Última acción")}</dt><dd>{date(b.latest_action_date)}<div className="fine-plain"><LinkedText text={b.latest_action_text} congress={b.congress} /></div></dd></>}
         </dl>
         <p className="fine"><a href={b.source_url}>{tr("Full text, actions and history at Congress.gov", "Texto completo, acciones e historial en Congress.gov (en inglés)")}</a></p>
         <Follow feed={`/api/feed/bill/${b.congress}/${b.bill_type}/${b.number}`} />
+        <CiteThis title={`${billLabel(b)}, ${ordinal(b.congress)} Congress: ${heading}`} path={`/bill/${b.congress}/${b.bill_type}/${b.number}`} asOf={latestIngest(freshness, /^(bills|votes-\d+)$/)} />
         <SaveToggle bill={{ congress: b.congress, type: b.bill_type, number: b.number }} />
       {scheduled.length > 0 && (
         <div className="notice">
@@ -260,7 +264,7 @@ export default function Bill() {
             <p>{tr(`${current.length} cosponsor${current.length === 1 ? "" : "s"}`, `${current.length} copatrocinador${current.length === 1 ? "" : "es"}`)}: {byParty.map(([p, k]) => `${k} ${partyName(p)}`).join(", ")}.</p>
             <ul className="plain columns">
               {current.map((x) => (
-                <li key={x.bioguide_id}>{person(x)} <span className="fine">· {date(x.sponsored_date)}{x.is_original ? tr(" · original", " · original") : ""}</span></li>
+                <li key={x.bioguide_id}>{person(x)} <span className="fine">· {date(x.sponsored_date)}{x.is_original ? tr(" · original", " · original") : ""} · <Link to={memberBillPath(x.bioguide_id, b)} aria-label={tr(`${x.name}'s record on this bill`, `Registro de ${x.name} sobre este proyecto`)}>{tr("record", "registro")}</Link></span></li>
               ))}
             </ul>
           </>
@@ -284,7 +288,7 @@ export default function Bill() {
         summary={votes.length ? tr(`${votes.length} recorded roll-call vote${votes.length === 1 ? "" : "s"}`, `${votes.length} votaci${votes.length === 1 ? "ón nominal registrada" : "ones nominales registradas"}`) : tr("No recorded roll-call votes", "No hay votaciones nominales registradas")}>
       <Section title={tr("Roll-call votes", "Votaciones nominales")} source={<>{tr("House Clerk and Senate.gov roll-call records.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov.")} <Link to="/methods#vote-types">{tr("About vote types", "Sobre los tipos de votación")}</Link>.</>}>
         {votes.length === 0 ? <p>{tr("No recorded roll-call votes on this bill. Many bills pass by voice vote or never reach the floor.", "No hay votaciones nominales registradas sobre este proyecto. Muchos proyectos se aprueban a viva voz o nunca llegan al pleno.")}</p> : (
-          <BillVotes votes={votes} />
+          <BillVotes votes={votes} bill={b} />
         )}
         <LearnLink topic="how-to-read-a-vote" />
       </Section>

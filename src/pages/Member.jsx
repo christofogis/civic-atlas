@@ -18,8 +18,10 @@ import { CompareRows, CompareRow, CompareGroup } from "../components/CompareRows
 import TermFigure from "../components/TermFigure.jsx";
 import { Stat, Stats } from "../components/SectionCard.jsx";
 import Follow from "../components/Follow.jsx";
+import CiteThis from "../components/CiteThis.jsx";
+import { latestIngest } from "../lib/cite.js";
 import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
-import { date, money, ordinal, stateName, partyName } from "../lib/format.js";
+import { date, money, ordinal, stateName, partyName, seatLabel } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { PartyName } from "../components/PartyTag.jsx";
@@ -723,6 +725,7 @@ export default function Member() {
       <MemberRelated bioguide={m.bioguide_id} state={latest?.state} committeeIds={committees.map((c) => c.committee.committee_id)} />
       </div>
       </div>
+      <CiteThis title={`${name}, ${seatLabel(latest)}`} path={`/member/${m.bioguide_id}`} asOf={latestIngest(freshness, /^(members|bills|votes-\d+)$/)} />
       <NotesList />
     </main>
     </NotesProvider>

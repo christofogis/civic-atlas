@@ -5,6 +5,7 @@ import { billTrack, trackSentence, stepLabelEs } from "../../lib/billTrack.js";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { votePath } from "../lib/votePaths.js";
 import LearnLink from "./LearnLink.jsx";
 
 // "Became law (Public Law 119-21)" keeps the law number as published.
@@ -43,6 +44,7 @@ export default function StatusBar({ bill, referrals, votes, scheduled }) {
               <span className="step-label">{text === shown ? label(shown) : tr(text, `${stepLabelEs(s.label)} (${s.law_number})`)}</span>
               <span className="step-date">
                 {stepNote(s)}
+                {s.vote?.vote_id && <> · <Link to={votePath(s.vote)}>{tr("vote page", "página de la votación")}</Link></>}
                 {s.vote?.source_url && <> · <a href={voteUrl(s.vote.source_url)}>{tr("roll call", "votación")}</a></>}
                 {s.vote?.vote_id && <> · <button type="button" className="link" aria-expanded={openVote === s.vote.vote_id} onClick={() => setOpenVote(openVote === s.vote.vote_id ? null : s.vote.vote_id)}>{openVote === s.vote.vote_id ? tr("hide how members voted", "ocultar cómo votaron") : tr("how members voted", "cómo votaron los miembros")}</button></>}
               </span>
