@@ -2156,7 +2156,7 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
 .filters-fold[open] > summary { margin-bottom: 4px; }
 
 /* At a glance: four tiles, the figure and its chamber median on one line at one size. */
-.stats-head { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px; }
+.glance .stats.stats-head { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 10px; }
 .stat-head-tile { gap: 6px; padding: 12px 14px; }
 .stat-head-tile .stat-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
 .stat-head-tile .stat-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 1.3rem; line-height: 1.25; }
@@ -2167,7 +2167,7 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
 .more-numbers { margin: 10px 0 4px; }
 .more-numbers > summary { cursor: pointer; color: var(--accent); padding: 6px 0; font-size: 0.95rem; }
 .more-numbers .stats { margin-top: 6px; }
-@media (max-width: 640px) { .stats-head { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .glance .stats.stats-head { grid-template-columns: 1fr; } }
 
 /* Your say: right under the header, compact; the rest one tap deeper. */
 .your-say .ys-next { margin: 8px 0 0; font-size: 0.95rem; }
