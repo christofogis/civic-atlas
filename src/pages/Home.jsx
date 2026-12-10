@@ -10,6 +10,9 @@ import { rememberRepresentatives, myRepresentatives, representativesOutdated, fo
 import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import MoreWays from "../components/HomeDashboard.jsx";
+import RecordPictures from "../components/home/RecordPictures.jsx";
+import FacesMosaic from "../components/home/FacesMosaic.jsx";
+import GuessCard from "../components/home/GuessCard.jsx";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
 // first download stays the same size. The placeholder keeps its space so nothing below jumps.
@@ -30,7 +33,12 @@ const ERR_ES = {
 export default function Home() {
   // /money can hand over an address or ZIP in the navigation state (never in the URL, so it isn't
   // logged or kept in a link); it is looked up at once.
-  const handed = useLocation().state?.address;
+  const loc = useLocation();
+  const handed = loc.state?.address;
+  // ?v=a|b|c shows a design variant of the home page for comparison; without it, the page is unchanged.
+  const qs = new URLSearchParams(loc.search);
+  const variant = ["a", "b", "c"].includes(qs.get("v")) ? qs.get("v") : null;
+  const guessIndex = qs.get("q") != null ? Number(qs.get("q")) : undefined; // ?v=b&q=3 previews another question
   const [address, setAddress] = useState(() => (typeof handed === "string" ? handed.slice(0, 200) : ""));
   const [status, setStatus] = useState("idle"); // idle | loading | done | error
   const [result, setResult] = useState(null);
@@ -138,10 +146,21 @@ export default function Home() {
     </>
   );
 
-  const hook = <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>;
+  const weekly = <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>;
+  const hook = variant === "b" ? <><GuessCard index={guessIndex} />{weekly}</> : variant === "a" ? <>{weekly}<RecordPictures /></> : weekly;
+  const promise = (
+    <p className="home-promise">
+      {t("See everyone elected to represent you, with their records from official sources.", "Vea a todos los elegidos para representarle, con su historial según fuentes oficiales.")}
+    </p>
+  );
+  const firstVoter = (
+    <p className="first-voter-link">
+      <Link to="/first-time-voter" className="button-secondary big">{t("First time voting? Three steps to get ready", "¿Va a votar por primera vez? Tres pasos para prepararse")}</Link>
+    </p>
+  );
 
   return (
-    <main className="page full home">
+    <main className={`page full home${variant === "a" || variant === "c" ? " home-wide" : ""}${variant ? ` home-v-${variant}` : ""}`}>
       {returning ? (
         <>
           {/* Their own officials first, then the same hook as everyone, then the rest. */}
@@ -153,18 +172,36 @@ export default function Home() {
         </>
       ) : (
         <>
-          <section className="home-hero">
-            <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
-            <p className="home-promise">
-              {t("See everyone elected to represent you, with their records from official sources.", "Vea a todos los elegidos para representarle, con su historial según fuentes oficiales.")}
-            </p>
-            {lookupForm}
-            <p className="first-voter-link">
-              <Link to="/first-time-voter" className="button-secondary big">{t("First time voting? Three steps to get ready", "¿Va a votar por primera vez? Tres pasos para prepararse")}</Link>
-            </p>
-          </section>
+          {variant === "a" ? (
+            <section className="home-hero rp-hero">
+              <div className="rp-lead">
+                <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
+                {promise}
+                {lookupForm}
+                {firstVoter}
+              </div>
+              <RecordPictures />
+            </section>
+          ) : variant === "c" ? (
+            <section className="home-hero faces-hero">
+              <FacesMosaic />
+              <div className="faces-panel">
+                <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
+                {promise}
+                {lookupForm}
+                {firstVoter}
+              </div>
+            </section>
+          ) : (
+            <section className="home-hero">
+              <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
+              {promise}
+              {lookupForm}
+              {firstVoter}
+            </section>
+          )}
           {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
-          {hook}
+          {variant === "a" ? weekly : hook}
           {status !== "done" && <MoreWays />}
         </>
       )}
