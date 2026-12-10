@@ -109,6 +109,7 @@ function Offices({ id }) {
 // is in the figure at the top of the page.
 export default function YourSay({ seat, term }) {
   const file = usePrimaries();
+  const [more, setMore] = useState(false);
   if (!seat || seat.seat_status !== "serving") return null;
   const t = term ?? seat;
   const e = seatElections(seat, today());
@@ -126,6 +127,10 @@ export default function YourSay({ seat, term }) {
         )}
         {t.address && <p className="fine">{tr("Washington office", "Oficina en Washington")}: {t.address}</p>}
       </div>
+      {e && <p className="ys-next">{tr("Next election for this seat", "Próxima elección para este escaño")}: <Link to={`/on-the-ballot?year=${e.next.year}`}>{date(e.next.date)}</Link>{p && <> · <PrimaryText p={p} year={e.next.year} state={seat.state} /></>}</p>}
+      <details className="ys-more" onToggle={(ev) => setMore(ev.currentTarget.open)}>
+        <summary>{tr("More: local offices, who has filed, how party leaders are chosen", "Más: oficinas locales, quién se inscribió, cómo se eligen los líderes")}</summary>
+        {more && <>
       <Offices id={seat.bioguide_id} />
       {e && (
         <div className="ys-block">
@@ -151,6 +156,8 @@ export default function YourSay({ seat, term }) {
           <a href={LEADER_SOURCES.speaker}>CRS</a>). <Link to="/leadership">{tr("Who leads now, and past Speaker votes", "Quién lidera ahora y votos anteriores para Speaker")}</Link>
         </p>
       </div>
+        </>}
+      </details>
       <p className="fine">{tr("Contact details and offices: unitedstates/congress-legislators.", "Datos de contacto y oficinas: unitedstates/congress-legislators.")}</p>
     </SectionCard>
   );

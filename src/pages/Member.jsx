@@ -20,7 +20,7 @@ import { Stat, Stats } from "../components/SectionCard.jsx";
 import Follow from "../components/Follow.jsx";
 import CiteThis from "../components/CiteThis.jsx";
 import { latestIngest } from "../lib/cite.js";
-import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
+import { Explain, KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
 import { date, money, ordinal, stateName, partyName, seatLabel } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
@@ -96,7 +96,7 @@ const SECTION_DATA = {
   votes: async (id) => ({
     // member_votes starts from the member's positions (indexed), so this stays fast.
     votes: await one(db.from("member_votes")
-      .select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_congress,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
+      .select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_title,bill_congress,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
       .eq("bioguide_id", id).order("voted_at", { ascending: false }).limit(120))
       .then((rows) => rows.map((v) => ({ ...v, vote_positions: [{ position: v.position }] }))),
   }),
@@ -355,7 +355,7 @@ function Section({ title, source, children }) {
 export default function Member() {
   const { bioguide } = useParams();
   const [state, setState] = useState({ status: "loading" });
-  const [finalOnly, setFinalOnly] = useState(false);
+  const [finalOnly, setFinalOnly] = useState(true);
   const [pickedCycle, setPickedCycle] = useState(null);
   const { hash, key } = useLocation();
   const navigate = useNavigate();
@@ -487,7 +487,7 @@ export default function Member() {
       <div className="member-layout">
       <div className="member-main">
       <AtAGlance terms={terms} chamber={latest?.chamber} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
-        finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} bioguide={m.bioguide_id} />
+        finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} bioguide={m.bioguide_id} committees={fullCommittees.length} />
 
       <LatestFinalVotes bioguide={m.bioguide_id} />
 
@@ -541,13 +541,12 @@ export default function Member() {
         {votes.length === 0 ? <Empty>{tr("No roll-call votes on record since 2023.", "No hay votaciones nominales registradas desde 2023.")}</Empty> : (
           <>
           <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
-            <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinalOnly(false)}>{tr("All votes", "Todos los votos")}</button>
-            <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setFinalOnly(true)}>{tr("Final votes only", "Solo votos finales")}</button>
+            <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setFinalOnly(true)}>{tr(`Final votes (${votes.filter(isFinal).length})`, `Votos finales (${votes.filter(isFinal).length})`)}</button>
+            <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setFinalOnly(false)}>{tr(`All roll calls (${votes.length})`, `Todas las votaciones (${votes.length})`)}</button>
           </div>
+          <p className="fine">{tr(`The ${votes.length} most recent roll calls. `, `Las ${votes.length} votaciones nominales más recientes. `)}<Explain id="roll-call">{tr("What is a roll call?", "¿Qué es una votación nominal?")}</Explain></p>
           <VoteList votes={votes.filter((v) => !finalOnly || isFinal(v)).slice(0, 15)}
-            position={(v) => <Position v={v} position={v.vote_positions[0]?.position} />}
-            extra={(v) => (v.document_name || v.description) && <LinkedText text={[v.document_name, v.description].filter(Boolean).join(" · ")} congress={congressOn(new Date(v.voted_at))} />}
-            detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
+            positionOf={(v) => v.vote_positions[0]?.position} />
           {finalOnly && votes.filter(isFinal).length === 0 && <Empty>{tr("No final votes among the most recent 120 roll calls.", "No hay votos finales entre las 120 votaciones más recientes.")}</Empty>}
           <p><Link to={memberVotesPath(m.bioguide_id)}>{tr(...LINK.memberVotes)} →</Link></p>
           </>

@@ -100,7 +100,7 @@ export default function Topic() {
 
           <SectionCard title={tr("Recent roll-call votes", "Votaciones nominales recientes")}>
             {state.votes.length === 0 ? <Empty>{tr("No roll-call votes on record on this topic.", "No hay votaciones nominales registradas sobre este tema.")}</Empty> : (
-              <VoteList votes={state.votes} extra={(v) => <>{link({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</>} />
+              <VoteList votes={state.votes} />
             )}
           </SectionCard>
 

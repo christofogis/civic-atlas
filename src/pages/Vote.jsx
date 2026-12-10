@@ -4,6 +4,10 @@ import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
 import { date, ordinal, billLabel } from "../lib/format.js";
 import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
+import { outcomeLine } from "../lib/votePlain.js";
+import { useLang } from "../lib/i18n.jsx";
+import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
+import { PlainLead } from "../components/PlainSummary.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
 import { areaName } from "../lib/policyAreas.js";
 import { areaPath, billPath } from "../lib/paths.js";
@@ -67,6 +71,8 @@ export default function Vote() {
   }, [voteId]);
 
   const v = state.v;
+  const { lang } = useLang();
+  const plain = usePlainSummaries(v ? [voteBill(v)].filter(Boolean) : []);
   useEffect(() => {
     if (v) document.title = `${chamberName(v.chamber)} ${tr("roll call", "votación")} ${v.roll_number} · ${date(v.voted_at)} · Civic Atlas`;
   }, [v]);
@@ -85,10 +91,11 @@ export default function Vote() {
   const when = `${date(v.voted_at)}${time ? `, ${time}` : ""}`;
   const dem = sides && (sides.d_yes > sides.d_no ? "yes" : "no");
   return (
-    <main className="page wide">
+    <main className="page wide vote-page">
       <p className="fine"><Link to="/votes">{tr("All roll call votes", "Todas las votaciones nominales")}</Link> · {ordinal(v.congress)} {tr("Congress", "Congreso")}, {tr(`session ${v.session}`, `sesión ${v.session}`)}</p>
-      <h1>{title}</h1>
-      <p className="lede">{when}</p>
+      <h1>{(bill && billName(bill)) || shortQuestion(v) || title}</h1>
+      <p className="lede"><strong>{outcomeLine(v, lang).text}</strong> · {title} · {when}</p>
+      <PlainLead map={plain} bill={voteBill(v)} />
       <VoteMeaning v={v} showFallback />
       <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
 

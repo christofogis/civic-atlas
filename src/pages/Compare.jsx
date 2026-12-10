@@ -112,8 +112,7 @@ export default function Compare() {
                 {result.differed.length === 0 ? <Empty>{tr("No votes where they differed.", "No hay votaciones en que votaran distinto.")}</Empty> : (
                   <>
                     <VoteList votes={result.differed.slice(0, shown)} position={(v) => <>{short(ma)} {v.a_position} · {short(mb)} {v.b_position}</>} positionLabel={tr("Votes", "Votos")}
-                      extra={(v) => (v.bill_type ? <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /> : v.description)}
-                      detail={(v) => <PlainLead map={plain} bill={voteBill(v)} />} />
+                      extra={(v) => (v.bill_type ? null : v.description)} />
                     <DownloadCsv rows={result.differed} filename={`votes-differed-${a}-${b}`} columns={[
                       ["Date", (v) => easternDay(v.voted_at)], ["Chamber", (v) => v.chamber], ["Question", (v) => v.question],
                       ["Bill", (v) => (v.bill_type ? `${v.bill_type.toUpperCase()} ${v.bill_number}` : "")], ["Result", (v) => v.result],

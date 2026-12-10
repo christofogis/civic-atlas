@@ -1,3 +1,4 @@
+import { PositionChip } from "./VoteLine.jsx";
 import { useEffect, useRef, useState } from "react";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
@@ -131,8 +132,8 @@ export default function BillVotes({ votes, bill }) {
       </p>
       <MemberPicker mine={mine} member={member} setMember={setMember} />
       {member && bill && <p className="fine"><Link to={memberBillPath(member.bioguide_id, bill)}>{tr(`Everything ${member.name} did on this bill`, `Todo lo que hizo ${member.name} sobre este proyecto`)}</Link></p>}
-      <VoteList votes={c.rows} positionLabel={member?.name}
-        position={member ? (v) => positionText(pos.ready, byId.get(v.vote_id)?.position) : undefined} />
+      <VoteList votes={c.rows} topicFrom="question" positionLabel={member?.name}
+        position={member ? (v) => (pos.ready ? (byId.get(v.vote_id)?.position ? <PositionChip position={byId.get(v.vote_id).position} /> : <span title={tr("No recorded position", "Sin voto registrado")}>—</span>) : "…") : undefined} />
       {c.can && (
         <p><button type="button" className="link" aria-expanded={all} onClick={() => setAll(!all)}>
           {all ? tr(`Show only the ${c.passage} votes to pass it`, `Mostrar solo las ${c.passage} votaciones para aprobarlo`)

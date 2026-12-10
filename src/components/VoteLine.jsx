@@ -1,0 +1,46 @@
+import { PlainLead } from "./PlainSummary.jsx";
+import { useLang, tr } from "../lib/i18n.jsx";
+import { plainKey, voteBill } from "../lib/plainSummaries.js";
+import { shortQuestion } from "../lib/voteMeaning.js";
+import { isFinal } from "../lib/voteKind.js";
+import { positionPlain, positionKind, outcomeLine, clerkWordNote } from "../lib/votePlain.js";
+
+// The pieces of a vote row's first line: the member's position in plain words, a plain topic, the outcome
+// with its tally. Same pieces for every vote, member, party and chamber. The Clerk's own words stay on the
+// second line (VoteList) and on the vote page.
+
+// "Voted No" (bold). The Clerk's word is in the tooltip and on the second line.
+export function PositionChip({ position }) {
+  const { lang } = useLang();
+  const text = positionPlain(position, lang);
+  if (!text) return null;
+  const k = positionKind(position);
+  return <strong className={`vr-pos-word${k === "absent" ? " absent" : ""}`} title={clerkWordNote(position, lang)}>{text}</strong>;
+}
+
+// The topic: the bill's AI plain-language lead when one is published (with the AI marker), else the bill's
+// name as published, else the plain wording of the question ("Confirm Jane Doe"). topicFrom="question"
+// leads with the question instead (lists that are all about one bill).
+export function Topic({ v, plain, topicFrom }) {
+  const bill = voteBill(v);
+  const hasPlain = !topicFrom && bill && plain?.get(plainKey(bill.congress, bill.bill_type, bill.number));
+  if (hasPlain) return <PlainLead map={plain} bill={bill} />;
+  if (!topicFrom && v.bill_title) return <span lang="en">{v.bill_title}</span>;
+  const q = shortQuestion(v);
+  return <span lang="en">{q || v.question}</span>;
+}
+
+// What the question was, for votes that are not final passage: "End debate on whether to take up H.R. 2913".
+export function WhatVoted({ v }) {
+  if (isFinal(v)) return null;
+  const q = shortQuestion(v);
+  if (!q) return null;
+  return <span className="vr-what" lang="en">{tr("Question", "Pregunta")}: {q}</span>;
+}
+
+// "Passed 51–43" / "Failed 45–50"; Spanish "Aprobado 51–43".
+export function Outcome({ v }) {
+  const { lang } = useLang();
+  const o = outcomeLine(v, lang);
+  return <span className="vr-result"><strong lang={o.translated ? undefined : "en"}>{o.word}</strong>{o.tally && <> <span className="vr-tally">{o.tally}</span></>}</span>;
+}
