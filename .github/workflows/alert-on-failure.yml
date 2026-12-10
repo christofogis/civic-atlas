@@ -5,15 +5,33 @@ name: Alert on failure
 on:
   workflow_run:
     workflows:
-      - Ingest members and committees
+      - Ingest members, committees, state officials and executive branch
+      - Ingest committee meetings
       - Ingest votes
       - Ingest bills
       - Ingest stock trades
       - Ingest lobbying reports
       - Ingest FEC totals
+      - Ingest FEC employers and PAC gifts
       - Ingest FEC detail
       - Ingest schedule
+      - Floor debates
+      - Supreme Court opinions
+      - Bill plain summaries (AI)
+      - Bill simple summaries (AI)
+      - Bill section summaries (AI)
+      - Constitution summaries (AI)
       - Build weekly bill
+      - Build campaign money table
+      - Build member-page medians
+      - Build Orange County agendas
+      - Build California 2026 results
+      - Build California BOE district map
+      - Build election results
+      - Build ballot measures
+      - Build presidential results
+      - Build federal budget data
+      - Build map files
       - Site check
       - Accuracy check
     types: [completed]
