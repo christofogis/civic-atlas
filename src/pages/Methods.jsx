@@ -87,7 +87,7 @@ export default function Methods() {
       <ul>
         <li><strong>Roll calls voted on and party-split votes:</strong> members of the chamber in that Congress with at least 50 roll calls, as described above.</li>
         <li><strong>Bills introduced and bills that became law:</strong> members who held a seat in that chamber for at least 180 days of that Congress (counted to today while it is in session). The chamber is the bill's chamber.</li>
-        <li><strong>Time in Congress and stock transactions:</strong> members serving today, by their current chamber. Time counts every term in either chamber up to today. Transactions are those reported since 2025.</li>
+        <li><strong>Time in Congress and stock transactions:</strong> members serving today, by their current chamber. Time counts every term in either chamber up to today. Transactions are those reported since 2023.</li>
         <li><strong>Money raised and gifts of $200 or less:</strong> the same cycle and medians as the <Link to="/money">campaign money table</Link>. The small-gift share is of all money raised.</li>
       </ul>
       <p>The bill, time and stock medians are rebuilt every morning from the site's database (<code>public/data/member-medians.json</code>).</p>
@@ -1125,7 +1125,7 @@ export default function Methods() {
         first report that listed it. Trades that first appear in an amended report are never counted
         as reported after 45 days, since an amendment's date can reflect a correction rather than when
         the trade was first disclosed. Reports filed on paper are linked but not
-        itemized. Coverage starts January 2025.
+        itemized. Coverage starts January 2023 (the 118th Congress), like the votes and bills. Reports whose filer can't be matched to a member who served at the time or within a year before the report (candidates, for example) are not shown on member pages; they are recorded and counted in the update log.
       </p>
       <p>
         By law (5 U.S.C. § 13107), these reports may not be used for any commercial purpose other than by

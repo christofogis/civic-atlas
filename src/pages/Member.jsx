@@ -443,8 +443,8 @@ export default function Member() {
       ? tr(`Raised ${money(Number(raised.receipts))} in the ${raised.cycle - 1}–${raised.cycle} election cycle`, `Recaudó ${money(Number(raised.receipts))} en el ciclo electoral ${raised.cycle - 1}–${raised.cycle}`)
       : tr("No FEC filings on record", "No hay declaraciones ante la FEC registradas"),
     trades: ts
-      ? tr(`${ts.trades.toLocaleString()} transaction${ts.trades === 1 ? "" : "s"} reported since 2025`, `${ts.trades.toLocaleString()} transacci${ts.trades === 1 ? "ón informada" : "ones informadas"} desde 2025`)
-      : tr("No reports on file since 2025", "No hay informes desde 2025"),
+      ? tr(`${ts.trades.toLocaleString()} transaction${ts.trades === 1 ? "" : "s"} reported since 2023`, `${ts.trades.toLocaleString()} transacci${ts.trades === 1 ? "ón informada" : "ones informadas"} desde 2023`)
+      : tr("No reports on file since 2023", "No hay informes desde 2023"),
     service: [firstYear && tr(`In Congress since ${firstYear}`, `En el Congreso desde ${firstYear}`), upIn && tr(`seat next up for election in ${upIn}`, `escaño en elección en ${upIn}`)].filter(Boolean).join(tr("; ", "; ")),
   };
 
@@ -609,9 +609,9 @@ export default function Member() {
       </Fold>
       <Fold id="trades" title={tr("Stock trades", "Compraventa de acciones")} open={open.has("trades")} onToggle={toggle} status={sectionStatus("trades")} summary={sum.trades}>
 
-      <Section title={tr("Stock trades", "Compraventa de acciones")} source={<>{tr("Periodic Transaction Reports filed under the STOCK Act with the House Clerk and Senate, 2025 on.", "Informes periódicos de transacciones presentados según la Ley STOCK ante el Secretario de la Cámara y el Senado, desde 2025.")}{updated("trades")} <Link to="/methods#trades">{tr(...LINK.aboutData)}</Link>.</>}>
+      <Section title={tr("Stock trades", "Compraventa de acciones")} source={<>{tr("Periodic Transaction Reports filed under the STOCK Act with the House Clerk and Senate, 2023 on.", "Informes periódicos de transacciones presentados según la Ley STOCK ante el Secretario de la Cámara y el Senado, desde 2023.")}{updated("trades")} <Link to="/methods#trades">{tr(...LINK.aboutData)}</Link>.</>}>
         <p className="fine"><Link to="/trades">{tr("Totals for all members", "Totales de todos los miembros")}</Link></p>
-        {!ts ? <Empty>{tr("No periodic transaction reports on record since 2025.", "No hay informes periódicos de transacciones registrados desde 2025.")}</Empty> : (
+        {!ts ? <Empty>{tr("No periodic transaction reports on record since 2023.", "No hay informes periódicos de transacciones registrados desde 2023.")}</Empty> : (
           <>
             <Stats>
               <Stat n={ts.filings.toLocaleString()} label={tr(`report${ts.filings === 1 ? "" : "s"} filed`, `informe${ts.filings === 1 ? "" : "s"} presentado${ts.filings === 1 ? "" : "s"}`)} />

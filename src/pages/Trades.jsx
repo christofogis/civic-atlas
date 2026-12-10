@@ -170,7 +170,7 @@ export default function Trades() {
         {PERIODS.map((p) => <button key={p.id} type="button" aria-pressed={p.id === period} className={p.id === period ? "on" : ""} onClick={() => set("period", p.id === "119" ? "" : p.id)}>{tr(p.en, p.es)}</button>)}
       </div>
       <p className="fine">{bounds.from ? tr(`Transactions dated ${date(bounds.from)} to ${date(bounds.to)}, as filed.`, `Transacciones con fecha del ${date(bounds.from)} al ${date(bounds.to)}, tal como se presentaron.`)
-        : tr("Every transaction in the filings on record: reports filed since January 2025, with the transaction dates as filed (some earlier, one later than today).", "Todas las transacciones de los informes registrados: informes presentados desde enero de 2025, con las fechas de transacción tal como se presentaron (algunas anteriores, una posterior a hoy).")}</p>
+        : tr("Every transaction in the filings on record: reports filed since January 2023, with the transaction dates as filed (some earlier, one later than today).", "Todas las transacciones de los informes registrados: informes presentados desde enero de 2023, con las fechas de transacción tal como se presentaron (algunas anteriores, una posterior a hoy).")}</p>
 
       {error && <p className="notice">{tr("Couldn't load the trades summary right now.", "No se pudo cargar el resumen de operaciones en este momento.")}</p>}
       {!data && !error && <p>{tr("Loading…", "Cargando…")}</p>}

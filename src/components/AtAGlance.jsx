@@ -92,7 +92,7 @@ export default function AtAGlance({ terms, chamber, voteStats, medians, billStat
   }
 
   tiles.push(<Stat key="trades" n={(tradeSummary?.trades ?? 0).toLocaleString()}
-    label={<>{tr("stock transactions ", "transacciones de acciones ")}<Explain id="ptr">{tr("reported", "informadas")}</Explain>{tr(" since 2025", " desde 2025")}{tradeSummary && tr(`, in ${tradeSummary.filings} report${tradeSummary.filings === 1 ? "" : "s"}`, `, en ${tradeSummary.filings} informe${tradeSummary.filings === 1 ? "" : "s"}`)}</>}
+    label={<>{tr("stock transactions ", "transacciones de acciones ")}<Explain id="ptr">{tr("reported", "informadas")}</Explain>{tr(" since 2023", " desde 2023")}{tradeSummary && tr(`, in ${tradeSummary.filings} report${tradeSummary.filings === 1 ? "" : "s"}`, `, en ${tradeSummary.filings} informe${tradeSummary.filings === 1 ? "" : "s"}`)}</>}
     note={vs(mm?.serving?.[chamber] ? count(mm.serving[chamber].trades_since_2025) : null)} />);
 
   return (

@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       full:
-        description: "Search the Senate from 2025, not just the last week"
+        description: "No longer changes anything: the Senate search always starts at 2023 and skips filings already stored"
         type: boolean
         default: false
 

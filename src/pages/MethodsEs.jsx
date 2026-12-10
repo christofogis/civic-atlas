@@ -78,7 +78,7 @@ export default function MethodsEs() {
       <ul>
         <li><strong>Votaciones nominales con voto y votaciones divididas por partido:</strong> miembros de la cámara en ese Congreso con al menos 50 votaciones nominales, como se describe arriba.</li>
         <li><strong>Proyectos presentados y proyectos que se convirtieron en ley:</strong> miembros que ocuparon un escaño en esa cámara durante al menos 180 días de ese Congreso (contados hasta hoy mientras está en sesión). La cámara es la del proyecto.</li>
-        <li><strong>Tiempo en el Congreso y transacciones de acciones:</strong> miembros en el cargo hoy, según su cámara actual. El tiempo cuenta cada período en cualquiera de las cámaras hasta hoy. Las transacciones son las informadas desde 2025.</li>
+        <li><strong>Tiempo en el Congreso y transacciones de acciones:</strong> miembros en el cargo hoy, según su cámara actual. El tiempo cuenta cada período en cualquiera de las cámaras hasta hoy. Las transacciones son las informadas desde 2023.</li>
         <li><strong>Dinero recaudado y donaciones de $200 o menos:</strong> el mismo ciclo y las mismas medianas que la <Link to="/money">tabla de dinero de campaña</Link>. La proporción de donaciones pequeñas es sobre todo lo recaudado.</li>
       </ul>
       <p>Las medianas de proyectos, tiempo y acciones se recalculan cada mañana a partir de la base de datos del sitio (<code>public/data/member-medians.json</code>).</p>
@@ -1181,7 +1181,7 @@ export default function MethodsEs() {
         desde el primer informe que la incluyó. Las transacciones que aparecen por primera vez en un informe enmendado nunca
         se cuentan como informadas después de 45 días, porque la fecha de una enmienda puede reflejar una corrección y no
         cuándo se divulgó la transacción. Los informes presentados en papel se enlazan pero no se detallan. La cobertura
-        empieza en enero de 2025.
+        empieza en enero de 2023 (Congreso 118), igual que las votaciones y los proyectos. Los informes cuyo declarante no puede asociarse a un miembro que ejercía en ese momento o durante el año anterior (candidatos, por ejemplo) no aparecen en las páginas de miembros; se registran y se cuentan en el registro de actualizaciones.
       </p>
       <p>
         Por ley (5 U.S.C. § 13107), estos informes no pueden usarse con fines comerciales, salvo por medios de comunicación
