@@ -6,7 +6,7 @@ import { date, partyName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import { Capitol, WhiteHouse, SupremeCourt } from "../components/BranchDrawing.jsx";
-import { casePath, justicePath, splitLabel } from "../lib/court.js";
+import { casePath, justicePath, splitLabel, uniqueDecisions } from "../lib/court.js";
 
 const rosterKey = (j) => j.name.replace(/,?\s+Jr\.?$/, "").trim().split(/\s+/).pop().toLowerCase().replace(/[’']/g, "");
 import LearnLink from "../components/LearnLink.jsx";
@@ -45,7 +45,7 @@ export default function Government() {
       .then(({ data }) => setOrders(data ?? []));
     fetch("/data/justices.json").then((r) => r.json()).then(setCourt).catch(() => {});
     db.from("court_cases").select("term,docket,case_name,decided,vote_majority,vote_dissent,vote_partial").order("decided", { ascending: false }).order("list_number", { ascending: false }).limit(5)
-      .then(({ data }) => setRulings(data ?? []));
+      .then(({ data }) => setRulings(uniqueDecisions(data ?? [])));
   }, []);
 
   const president = exec.find((e) => e.type === "prez");

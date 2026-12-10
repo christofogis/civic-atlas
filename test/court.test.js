@@ -276,3 +276,18 @@ test("site helpers: split label, counts, labels", () => {
   assert.equal(constitutionRefLabel("art1-s8"), "Article I, Section 8");
   assert.equal(positionLabel("concurring_in_judgment"), "Concurred in the judgment only");
 });
+
+import { uniqueDecisions, termOfDecision } from "../src/lib/court.js";
+test("a decision stored under two terms is listed once, under the term its date falls in", () => {
+  assert.equal(termOfDecision("2026-03-04"), 2025);
+  assert.equal(termOfDecision("2025-10-06"), 2025);
+  assert.equal(termOfDecision("2025-09-30"), 2024);
+  const rows = [
+    { term: 2026, docket: "25-1", decided: "2026-03-04", case_name: "FCC v. Brown" },
+    { term: 2025, docket: "25-1", decided: "2026-03-04", case_name: "FCC v. Brown" },
+    { term: 2026, docket: "26-9", decided: "2026-11-09", case_name: "Later case" },
+  ];
+  const out = uniqueDecisions(rows);
+  assert.equal(out.length, 2);
+  assert.deepEqual(out.map((r) => [r.docket, r.term, r.listTerm]), [["25-1", 2025, 2025], ["26-9", 2026, 2026]]);
+});
