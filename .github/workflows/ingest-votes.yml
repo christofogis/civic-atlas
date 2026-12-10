@@ -18,6 +18,10 @@ on:
         description: "Re-read Senate amendment votes that have no bill"
         type: boolean
         default: false
+      amendments:
+        description: "Re-read stored amendment votes and write only the amendment detail columns (one-time backfill after the amendment details migration; logged as job vote-amendments)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,9 +49,11 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           CONGRESS: ${{ inputs.congress }}
           RELINK: ${{ inputs.relink }}
+          AMENDMENTS: ${{ inputs.amendments }}
         run: |
           ARGS=()
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run --limit 3); fi
           if [[ "$CONGRESS" =~ ^[0-9]+$ ]]; then ARGS+=(--congress "$CONGRESS"); fi
           if [ "$RELINK" = "true" ]; then ARGS+=(--relink); fi
+          if [ "$AMENDMENTS" = "true" ]; then ARGS+=(--amendments); fi
           node scripts/ingest/votes.mjs "${ARGS[@]}"

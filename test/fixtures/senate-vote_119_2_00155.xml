@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><roll_call_vote>
+  <congress>119</congress>
+  <session>2</session>
+  <congress_year>2026</congress_year>
+  <vote_number>155</vote_number>
+  <vote_date>June 5, 2026,  01:42 AM</vote_date>
+  <modify_date>June 23, 2026,  05:13 PM</modify_date>
+  <vote_question_text>On the Amendment S.Amdt. 5763 to S.Amdt. 5453 to S. 2 (No short title on file)</vote_question_text>
+  <vote_document_text>To rescind unobligated balances under the One Big Beautiful Bill Act.</vote_document_text>
+  <vote_result_text>Amendment Rejected (46-53)</vote_result_text>
+  <question>On the Amendment</question>
+  <vote_title>Peters Amdt. No. 5763</vote_title>
+  <majority_requirement>1/2</majority_requirement>
+  <vote_result>Amendment Rejected</vote_result>
+  <document>
+    <document_congress>119</document_congress>
+    <document_type>S.Amdt.</document_type>
+    <document_number/>
+    <document_name/>
+    <document_title/>
+    <document_short_title/>
+  </document>
+  <amendment>
+    <amendment_number>S.Amdt. 5763</amendment_number>
+    <amendment_to_amendment_number>S.Amdt. 5453</amendment_to_amendment_number>
+    <amendment_to_amendment_to_amendment_number/>
+    <amendment_to_document_number>S. 2</amendment_to_document_number>
+    <amendment_to_document_short_title>No short title on file</amendment_to_document_short_title>
+    <amendment_purpose>To rescind unobligated balances under the One Big Beautiful Bill Act.</amendment_purpose>
+  </amendment>
+  <count>
+    <yeas>46</yeas>
+    <nays>53</nays>
+    <present/>
+    <absent>1</absent>
+  </count>
+  <tie_breaker>
+    <by_whom/>
+    <tie_breaker_vote/>
+  </tie_breaker>
+  <members><!-- cut --></members>
+</roll_call_vote>

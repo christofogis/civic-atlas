@@ -7,6 +7,7 @@
 //   node scripts/ingest/votes.mjs                    # current Congress, new votes only
 //   node scripts/ingest/votes.mjs --congress 118     # backfill another Congress
 //   node scripts/ingest/votes.mjs --dry-run --limit 3  # fetch + parse a few, write nothing
+//   node scripts/ingest/votes.mjs --amendments         # re-read stored amendment votes, writing only the amendment detail columns
 //
 // Incremental: picks up after the highest roll number already stored, and re-reads the
 // last few in case the clerk corrected them. Positions keep the clerk's wording verbatim.
@@ -102,6 +103,10 @@ export function parseHouse(xml, url) {
     bill_type: ref.bill_type,
     bill_number: ref.bill_number,
     amendment_ref: text(meta["amendment-num"]),
+    // The House prints the author with the amendment's designation as one string; no statement of purpose.
+    amendment_author: text(meta["amendment-author"]),
+    amendment_purpose: null,
+    amendment_to: null,
     yea_total: int(totals["yea-total"]),
     nay_total: int(totals["nay-total"]),
     present_total: int(totals["present-total"]),
@@ -149,6 +154,11 @@ export function parseSenate(xml, url) {
     bill_type: ref.bill_type,
     bill_number: ref.bill_number,
     amendment_ref: text(v.amendment?.amendment_number),
+    // The Senate prints a statement of purpose and the amendment(s) it is offered to; no author.
+    amendment_author: null,
+    amendment_purpose: text(v.amendment?.amendment_purpose),
+    amendment_to: [text(v.amendment?.amendment_to_amendment_number), text(v.amendment?.amendment_to_amendment_to_amendment_number)]
+      .filter(Boolean).join(" to ") || null,
     yea_total: int(count.yeas),
     nay_total: int(count.nays),
     present_total: int(count.present),
@@ -204,12 +214,52 @@ export function votesPlan(today, congresses, explicit = null) {
   return plan;
 }
 
+// --amendments: read again every stored amendment vote that has no amendment detail yet, from its stored
+// source_url, and write only the three detail columns (the positions and totals are not touched). Safe to
+// repeat. Logged as its own job, "vote-amendments", so it doesn't count as a votes run.
+const AMENDMENT_PAUSE_MS = 200; // on top of the 150 ms every read already waits
+async function amendmentBackfill(db, limit, dryRun) {
+  const todo = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("votes").select("vote_id,chamber,source_url,vote_key")
+      .not("amendment_ref", "is", null).is("amendment_author", null).is("amendment_purpose", null).is("amendment_to", null)
+      .order("vote_key").range(from, from + 999);
+    if (error) throw new Error(`read amendment votes: ${error.message}`);
+    todo.push(...data);
+    if (data.length < 1000) break;
+  }
+  const work = todo.slice(0, limit);
+  console.log(`${todo.length} amendment votes have no detail stored yet; reading ${work.length}`);
+  let written = 0, empty = 0, skipped = 0;
+  for (const v of work) {
+    await sleep(AMENDMENT_PAUSE_MS);
+    const xml = await get(v.source_url);
+    const parsed = xml && (v.chamber === "house" ? parseHouse(xml, v.source_url) : parseSenate(xml, v.source_url));
+    if (!parsed) { skipped++; continue; }
+    const d = { amendment_author: parsed.vote.amendment_author, amendment_purpose: parsed.vote.amendment_purpose, amendment_to: parsed.vote.amendment_to };
+    if (!d.amendment_author && !d.amendment_purpose && !d.amendment_to) { empty++; continue; }
+    if (dryRun) { if (written < 5) console.log(v.vote_id, JSON.stringify(d)); written++; continue; }
+    const { error } = await db.from("votes").update(d).eq("vote_id", v.vote_id);
+    if (error) throw new Error(`update votes: ${String(error.message).slice(0, 200)}`);
+    written++;
+  }
+  console.log(`amendment details written: ${written}; nothing printed on ${empty}; not a roll-call document ${skipped}`);
+  return { rows_inserted: 0, rows_updated: written, note: empty || skipped ? `${empty} votes print no amendment detail; ${skipped} unreadable` : null };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
   const dryRun = args.includes("--dry-run");
   const limit = arg("--limit") ? parseInt(arg("--limit"), 10) : Infinity;
 
+  if (args.includes("--amendments")) {
+    const adb = getClient({ readOnly: dryRun });
+    const lim = Number.isFinite(limit) ? limit : Infinity;
+    if (dryRun) await amendmentBackfill(adb, lim, true);
+    else await withRun(adb, "vote-amendments", () => amendmentBackfill(adb, lim, false));
+    return;
+  }
   const db = dryRun ? null : getClient();
   const today = new Date().toISOString().slice(0, 10);
   let congresses = null;
