@@ -2152,3 +2152,8 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
   .money-table button.sort { font-size: 0.875rem; }
 }
 @media (max-width: 640px) { .money-table th:first-child, .money-table tbody th { min-width: 4.8rem; max-width: 5rem; } .money-table th, .money-table td { padding: 8px 2px 8px 4px; } .money-table td.num.muted { min-width: 4rem; } }
+
+/* /money first screen: member cards side by side on wide screens (full width), stacked on phones. */
+.mm-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); max-width: none; }
+.money-page .mm-first, .money-page .mm-first .mm-cards { max-width: none; }
+.money-page .mm-first > p { max-width: var(--measure); }
