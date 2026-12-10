@@ -30,7 +30,9 @@ Two goals; every feature should serve at least one. More data sources are not a 
 - Money (Chris, Dec 1, 2026): donors shown by employer as filed plus the FEC's own PAC categories; no industry
   classification of our own or a third party's. Cross-member money tables are sortable but default to alphabetical
   order. Money is never placed next to a specific vote, and no wording links a donation to a vote. Comparison tool (Chris, Dec 9, 2026): the site never pairs money with a vote or hearing on its own, but a reader may build that comparison (pick a hearing or committee and an employer or PAC); it always shows every member, including zeros, with each member's total and the chamber median for context, and no wording draws a conclusion. Members' personal
-  finances (annual disclosures) come later.
+  finances (annual disclosures), stage 1 (Chris, Dec 9, 2026): "Annual report filed <date>" with a link to the official
+  filing, for every member of both chambers; no itemizing, no totals or net-worth figures until scanned-filing coverage is
+  measured by chamber and party.
 - Approval polls (Chris, Dec 1, 2026): shown side by side, each with pollster, dates, sample, margin and link; never
   averaged or combined by us. Only pollsters meeting a fixed rule written in Methods (e.g. AAPOR Transparency
   Initiative members), the latest result per pollster within 12 months. Every official's page has the same polling
