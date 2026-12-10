@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { date } from "../lib/format.js";
+import { votePath } from "../lib/votePaths.js";
 import { tr } from "../lib/lang.js";
 import { shortQuestion, resultWord, voteTally } from "../lib/voteMeaning.js";
 import { VoteMeaning, KindLabel } from "./Explain.jsx";
@@ -13,7 +15,8 @@ import { amendmentParts, useAmendmentDetails } from "../lib/amendments.js";
 // sentence on what a Yes vote was for, the Clerk's (or Senate's) own wording with the link to the
 // official record, anything the page adds (`detail`), and how every member voted (loaded only then).
 // Same layout for every vote, party and chamber. `position(v)` adds a member's own recorded position
-// to the line (member pages); `extra(v)` adds a second line under the question (a bill link).
+// to the line (member pages); `extra(v)` adds a second line under the question (a bill link). Every
+// line ends with a link to that vote's own page (pages/Vote.jsx).
 export default function VoteList({ votes, position, positionLabel, extra, detail, showMine = true }) {
   const [open, setOpen] = useState(null);
   const amendment = useAmendmentDetails(votes);
@@ -36,7 +39,7 @@ export default function VoteList({ votes, position, positionLabel, extra, detail
             {amendmentParts(amendment(v.vote_id)) && (
               <div className="vote-extra fine">{tr("Amendment details as printed by the clerk: ", "Detalles de la enmienda tal como los imprime el secretario: ")}<span lang="en">{amendmentParts(amendment(v.vote_id)).join(" · ")}</span></div>
             )}
-            {extra && <div className="vote-extra fine">{extra(v)}</div>}
+            <div className="vote-extra fine">{extra && <>{extra(v)} · </>}<Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link></div>
             {isOpen && (
               <div className="vote-detail" id={`vd-${v.vote_id}`}>
                 <VoteMeaning v={v} />

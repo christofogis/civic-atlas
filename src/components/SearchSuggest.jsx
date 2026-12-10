@@ -10,6 +10,8 @@ import { loadDirectory, loadCommittees, fetchBills, fetchStatePeople } from "../
 import { statePersonPath } from "./StateOfficialCard.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
 import { billName } from "../../lib/billTitles.js";
+import { parseMemberBillQuery, billQueryText, memberBillPairs } from "../lib/memberBill.js";
+import { memberBillPath } from "../lib/votePaths.js";
 
 // The header search box with suggestions underneath, like Wikipedia's: members, bills, committees,
 // topics and site pages that match what's typed, from our own data. Enter with no row chosen still
@@ -42,6 +44,8 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
   const [bills, setBills] = useState({ q: "", byNumber: false, bills: [] });
   const q = value.trim();
   const showing = open && q.length >= 2;
+  // "Schiff S.J.Res. 221": a member and a bill; the bill part is what the bill lookup reads.
+  const mb = useMemo(() => parseMemberBillQuery(q), [q]);
 
   // Small lists load once per visit, the first time the box gets focus.
   function prefetch() {
@@ -54,15 +58,15 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
     if (!showing) return undefined;
     const ctl = new AbortController();
     const timer = setTimeout(() => {
-      fetchBills(q, ctl.signal).then((r) => setBills({ q, ...r }), () => { if (!ctl.signal.aborted) setBills({ q, byNumber: false, bills: [] }); });
+      fetchBills(mb ? billQueryText(mb.ref) : q, ctl.signal).then((r) => setBills({ q, ...r }), () => { if (!ctl.signal.aborted) setBills({ q, byNumber: false, bills: [] }); });
     }, DEBOUNCE_MS);
     return () => { clearTimeout(timer); ctl.abort(); };
-  }, [q, showing]);
+  }, [q, showing, mb]);
 
   // State officials: same pacing, words only.
   const [statePeople, setStatePeople] = useState({ q: "", people: [] });
   useEffect(() => {
-    if (!showing || parseBillQuery(q)) return undefined;
+    if (!showing || parseBillQuery(q) || mb) return undefined;
     const ctl = new AbortController();
     const timer = setTimeout(() => {
       fetchStatePeople(q, ctl.signal).then((people) => setStatePeople({ q, people }), () => { if (!ctl.signal.aborted) setStatePeople({ q, people: [] }); });
@@ -72,17 +76,20 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
 
   const groups = useMemo(() => {
     if (!showing) return [];
-    const isNumber = !!parseBillQuery(q);
+    const isNumber = !!parseBillQuery(q) || !!mb;
     // Until the new bills arrive, the last ones stay, unless they answer a different kind of query.
-    const fresh = bills.q === q || !!parseBillQuery(bills.q) === isNumber;
+    const fresh = bills.q === q || (!!parseBillQuery(bills.q) || !!parseMemberBillQuery(bills.q)) === isNumber;
     const billRows = (fresh ? bills.bills : []).map((b) => ({ key: `b-${b.congress}-${b.bill_type}-${b.number}`, href: `/bill/${b.congress}/${b.bill_type}/${b.number}`, kind: "bill", b }));
     const memberRows = isNumber ? [] : matchMembers(dir, q, MAX_ROWS).map((m) => ({ key: `m-${m.bioguide_id}`, href: `/member/${m.bioguide_id}`, kind: "member", m }));
+    const pairRows = !mb || bills.q !== q ? [] : memberBillPairs(matchMembers(dir, mb.name, 3), bills.bills, { max: 3 })
+      .map(({ m, b }) => ({ key: `mb-${m.bioguide_id}-${b.congress}-${b.bill_type}-${b.number}`, href: memberBillPath(m.bioguide_id, b), kind: "memberbill", m, b }));
     const stateRows = isNumber || statePeople.q !== q ? [] : statePeople.people.map((p) => ({ key: `s-${p.id}`, href: statePersonPath(p.id), kind: "state", p }));
     const committeeRows = isNumber ? [] : matchByWords(comms, q, (c) => c.name, 3).map((c) => ({ key: `c-${c.committee_id}`, href: `/committee/${c.committee_id}`, kind: "committee", c }));
     const topicRows = isNumber ? [] : matchByWords(POLICY_AREAS, q, areaName, 2).map((a) => ({ key: `t-${a}`, href: `/topic/${topicSlug(a)}`, kind: "topic", label: areaName(a) }));
     const pageRows = isNumber ? [] : matchByWords(pages, q, (p) => t(...p.title), 2).map((p) => ({ key: `p-${p.to}`, href: p.to, kind: "page", label: t(...p.title) }));
     const billGroup = { key: "bills", title: t("Bills", "Proyectos de ley"), items: billRows };
     return pickRows([
+      { key: "memberbill", title: t("A member's record on one bill", "El registro de un miembro sobre un proyecto"), items: pairRows },
       ...(isNumber ? [billGroup] : []),
       { key: "members", title: t("Members of Congress", "Miembros del Congreso"), items: memberRows },
       ...(isNumber ? [] : [billGroup]),
@@ -91,7 +98,7 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
       { key: "topics", title: t("Topics", "Temas"), items: topicRows },
       { key: "pages", title: t("Pages", "Páginas"), items: pageRows },
     ], MAX_ROWS);
-  }, [showing, q, dir, comms, bills, statePeople, pages, lang]);
+  }, [showing, q, mb, dir, comms, bills, statePeople, pages, lang]);
 
   const options = useMemo(() => [
     ...groups.flatMap((g) => g.items),
@@ -149,6 +156,10 @@ export default function SearchSuggest({ id, value, onValueChange, pages, ariaLab
         {opt.kind === "member" && <>
           <span className="suggest-main"><Marked text={opt.m.name} q={q} /></span> <PartyTag p={opt.m} />{" "}
           <span className="suggest-meta">{opt.m.chamber === "senate" ? t("Senate", "Senado") : t("House", "Cámara")}{opt.m.serving ? "" : t(", former", ", exmiembro")}</span>
+        </>}
+        {opt.kind === "memberbill" && <>
+          <span className="suggest-main">{opt.m.name}</span> <PartyTag p={opt.m} />{" "}
+          <span className="suggest-meta">{t("on", "sobre")} {billLabel(opt.b)} ({ordinal(opt.b.congress)})</span>
         </>}
         {opt.kind === "bill" && <>
           <span className="suggest-num"><BillNumber bill={opt.b} typed={bills.ref} /></span>

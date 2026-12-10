@@ -1,0 +1,135 @@
+import { useEffect, useState } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { db } from "../lib/db.js";
+import { tr } from "../lib/lang.js";
+import { date, ordinal, billLabel } from "../lib/format.js";
+import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
+import { voteUrl } from "../lib/voteUrl.js";
+import { areaName } from "../lib/policyAreas.js";
+import { areaPath, billPath } from "../lib/paths.js";
+import { parseVoteId, parseVoteParams, voteIdOf, votePath } from "../lib/votePaths.js";
+import { latestIngest } from "../lib/cite.js";
+import { billName } from "../../lib/billTitles.js";
+import { KindLabel, VoteMeaning } from "../components/Explain.jsx";
+import { VoteQuestion } from "../components/Terms.jsx";
+import VoteResult from "../components/VoteResult.jsx";
+import VoteBreakdown from "../components/VoteBreakdown.jsx";
+import BillLink from "../components/BillLink.jsx";
+import CiteThis from "../components/CiteThis.jsx";
+import LearnLink from "../components/LearnLink.jsx";
+import SectionCard from "../components/SectionCard.jsx";
+
+const COLUMNS = "vote_id,vote_key,chamber,congress,session,roll_number,voted_at,question,description,document_name,vote_type,result,required,amendment_ref,yea_total,nay_total,present_total,not_voting_total,bill_congress,bill_type,bill_number,source_url,updated_at";
+
+// The time of day in Washington, where the vote was taken. The House XML gives no time on some
+// votes and the ingest stores noon for those, so a vote at exactly 12:00 shows its date only.
+function timeET(ts) {
+  const d = new Date(ts);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: false }).formatToParts(d).map((p) => [p.type, p.value]));
+  if (parts.hour === "12" && parts.minute === "00") return null;
+  return new Intl.DateTimeFormat(tr("en-US", "es-US"), { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d);
+}
+
+const chamberName = (c) => (c === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));
+
+// An old-style id in the address ("/vote/house-119-1-17") goes to the four-part address.
+export function VoteRedirect() {
+  const { id } = useParams();
+  const p = parseVoteId(id);
+  return <Navigate to={p ? votePath({ vote_id: id }) : "/votes"} replace />;
+}
+
+// One roll call on its own page: the clerk's wording as printed, the result, the tally overall and
+// by party, and every member's recorded position, with a link to the House Clerk's or senate.gov's
+// own record. The same page for every vote, party and chamber (/methods#vote-pages).
+export default function Vote() {
+  const p = parseVoteParams(useParams());
+  const [state, setState] = useState({ status: "loading" });
+  const voteId = p ? voteIdOf(p) : null;
+
+  useEffect(() => {
+    if (!voteId) { setState({ status: "missing" }); return; }
+    let live = true;
+    setState({ status: "loading" });
+    (async () => {
+      const one = await db.from("votes").select(COLUMNS).eq("vote_id", voteId).maybeSingle();
+      if (one.error) throw one.error;
+      if (!one.data) return { status: "missing" };
+      const v = one.data;
+      const [bill, sides, fresh] = await Promise.all([
+        v.bill_type ? db.from("bills").select("congress,bill_type,number,title,short_title,name,policy_area").eq("congress", v.bill_congress).eq("bill_type", v.bill_type).eq("number", v.bill_number).maybeSingle() : null,
+        db.from("vote_party_sides").select("d_yes,d_no,r_yes,r_no").eq("vote_key", v.vote_key).maybeSingle(),
+        db.from("data_freshness").select("job,last_success_at"),
+      ]);
+      return { status: "done", v, bill: bill?.data ?? null, sides: sides.data ?? null, fresh: fresh.data ?? [] };
+    })().then((s) => live && setState(s)).catch(() => live && setState({ status: "error" }));
+    return () => { live = false; };
+  }, [voteId]);
+
+  const v = state.v;
+  useEffect(() => {
+    if (v) document.title = `${chamberName(v.chamber)} ${tr("roll call", "votación")} ${v.roll_number} · ${date(v.voted_at)} · Civic Atlas`;
+  }, [v]);
+
+  if (state.status === "loading") return <main className="page"><p>{tr("Loading…", "Cargando…")}</p></main>;
+  if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this vote right now. Try again shortly.", "No se pudo cargar esta votación. Inténtelo de nuevo en un momento.")}</p></main>;
+  if (state.status === "missing") return (
+    <main className="page"><h1>{tr("Vote not found", "Votación no encontrada")}</h1>
+      <p>{tr("Roll calls from the 118th Congress (2023) on are covered.", "Se incluyen las votaciones nominales desde el 118.º Congreso (2023).")} <Link to="/votes">{tr("All roll call votes", "Todas las votaciones nominales")}</Link></p></main>
+  );
+
+  const { bill, sides } = state;
+  const time = timeET(v.voted_at);
+  const tally = voteTally(v);
+  const title = `${chamberName(v.chamber)} ${tr("roll call vote", "votación nominal")} ${v.roll_number}`;
+  const when = `${date(v.voted_at)}${time ? `, ${time}` : ""}`;
+  const dem = sides && (sides.d_yes > sides.d_no ? "yes" : "no");
+  return (
+    <main className="page wide">
+      <p className="fine"><Link to="/votes">{tr("All roll call votes", "Todas las votaciones nominales")}</Link> · {ordinal(v.congress)} {tr("Congress", "Congreso")}, {tr(`session ${v.session}`, `sesión ${v.session}`)}</p>
+      <h1>{title}</h1>
+      <p className="lede">{when}</p>
+      <VoteMeaning v={v} showFallback />
+      <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
+
+      <SectionCard title={tr("As the clerk recorded it", "Tal como lo registró el secretario")}>
+        <dl className="vote-facts">
+          <dt>{tr("Question", "Pregunta")}</dt><dd><KindLabel v={v} /> <VoteQuestion v={v} /></dd>
+          {v.description && <><dt>{tr("Description", "Descripción")}</dt><dd lang="en">{v.description}</dd></>}
+          <dt>{tr("Result", "Resultado")}</dt><dd><VoteResult v={v} />{tally && <> <span className="fine">({tally})</span></>}</dd>
+          <dt>{tr("Required to pass", "Mayoría requerida")}</dt><dd>{v.required ? <span lang="en">{v.required}</span> : <span className="fine">{tr("Not stated in the record", "No indicada en el registro")}</span>}</dd>
+          {v.vote_type && <><dt>{tr("Type of vote", "Tipo de votación")}</dt><dd lang="en">{v.vote_type}</dd></>}
+          <dt>{tr("Totals as printed", "Totales tal como se publicaron")}</dt>
+          <dd>{[["Yea/Aye", v.yea_total], ["Nay/No", v.nay_total], ["Present", v.present_total], ["Not Voting", v.not_voting_total]].map(([k, n]) => `${k} ${n ?? "—"}`).join(" · ")}</dd>
+          {v.document_name && <><dt>{tr("Measure", "Medida")}</dt><dd lang="en">{v.document_name}{v.amendment_ref && v.amendment_ref !== v.document_name ? ` · ${v.amendment_ref}` : ""}</dd></>}
+          {!v.document_name && v.amendment_ref && <><dt>{tr("Amendment", "Enmienda")}</dt><dd lang="en">{v.amendment_ref}</dd></>}
+          {v.bill_type && (
+            <><dt>{tr("Bill", "Proyecto")}</dt>
+              <dd><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{bill && <> <span lang="en">{billName(bill)}</span></>}
+                {bill?.policy_area && <> · <Link to={areaPath(bill.policy_area, v.bill_congress)}>{areaName(bill.policy_area)}</Link></>}</dd></>
+          )}
+        </dl>
+        <p className="vote-links">
+          <a href={voteUrl(v.source_url)}>{v.chamber === "house" ? tr("This vote at the House Clerk", "Esta votación en el Secretario de la Cámara") : tr("This vote at senate.gov", "Esta votación en senate.gov")}</a>
+          {" · "}<a href={v.source_url}>{tr("Source data file (XML) as published", "Archivo de datos de origen (XML) tal como se publicó")}</a>
+          {v.bill_type && <> · <Link to={billPath({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })}>{tr(`All roll calls on ${billLabel({ bill_type: v.bill_type, number: v.bill_number })}`, `Todas las votaciones sobre ${billLabel({ bill_type: v.bill_type, number: v.bill_number })}`)}</Link></>}
+        </p>
+      </SectionCard>
+
+      <SectionCard title={tr("How members voted", "Cómo votaron los miembros")}
+        sub={tr("Every recorded position, by party at the time of the vote. Names are listed alphabetically under each position.", "Cada voto registrado, por partido al momento de la votación. Los nombres van en orden alfabético bajo cada voto.")}>
+        {sides && (
+          <p className="fine">{tr(`On this vote most voting Democrats and most voting Republicans took opposite sides (Democrats ${sides.d_yes} yes, ${sides.d_no} no; Republicans ${sides.r_yes} yes, ${sides.r_no} no).`,
+            `En esta votación la mayoría de los demócratas que votaron y la mayoría de los republicanos que votaron estuvieron en lados opuestos (demócratas ${sides.d_yes} sí, ${sides.d_no} no; republicanos ${sides.r_yes} sí, ${sides.r_no} no).`)}{" "}
+            <Link to="/methods#party-line">{tr("What counts as party-split", "Qué cuenta como dividida por partido")}</Link></p>
+        )}
+        <VoteBreakdown voteId={v.vote_id} csv={{ vote: v, filename: `vote-${v.vote_id}` }} />
+        <LearnLink topic="how-to-read-a-vote" />
+      </SectionCard>
+
+      <p className="fine">{tr("Source: House Clerk and Senate.gov roll-call records, as published. Voice votes and votes in committee are not roll calls and have no page.", "Fuente: registros de votaciones nominales del Secretario de la Cámara y de Senate.gov, tal como se publicaron. Las votaciones a viva voz y en comité no son votaciones nominales y no tienen página.")}{" "}
+        <Link to="/methods#vote-pages">{tr("What this page covers", "Qué cubre esta página")}</Link></p>
+      <CiteThis title={`${title}, ${ordinal(v.congress)} Congress, ${date(v.voted_at)}: ${shortQuestion(v, "en")}`} path={votePath(v)} asOf={latestIngest(state.fresh, `votes-${v.congress}`)} />
+    </main>
+  );
+}

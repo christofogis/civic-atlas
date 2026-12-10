@@ -116,6 +116,22 @@ export default function MethodsEs() {
         <li><strong>De procedimiento:</strong> cómo procede la cámara, por ejemplo considerar un proyecto, dejarlo de lado (aplazarlo), devolverlo al comité, dejar sin efecto una regla presupuestaria o adoptar una "regla" de la Cámara que fija las condiciones del debate de otro proyecto.</li>
       </ul>
       <p>"Solo votos finales" en la página de un miembro muestra aprobaciones finales, anulaciones de veto y confirmaciones.</p>
+
+      <h2 id="final-votes">Últimos votos finales</h2>
+      <p>
+        La tarjeta "Últimos votos finales" al inicio de la página de cada miembro enumera los cinco votos más recientes del
+        miembro sobre la aprobación final o la adopción en el Congreso actual, del más reciente al más antiguo, cada uno con
+        su fecha, la frase que describe para qué era un voto Sí (véase más abajo), el voto registrado del miembro, el resultado
+        y el conteo tal como los registró la secretaría, y un enlace a la votación nominal oficial. Una votación cuenta cuando
+        la redacción de la pregunta de la propia secretaría la ubica en "Aprobación final" (arriba): aprobar un proyecto o una
+        resolución, aceptar la versión de la otra cámara, adoptar una resolución, aprobar un proyecto con suspensión de las
+        reglas o anular un veto. Las confirmaciones, el cierre del debate (cloture), las enmiendas, las reglas de la Cámara
+        para el debate, las mociones y las elecciones del Presidente de la Cámara no cuentan, así que la tarjeta difiere del
+        filtro "Solo votos finales", que también incluye confirmaciones. La regla es la misma para todos los miembros, partidos
+        y cámaras. Cuando el miembro no votó, se muestra como se registró ("Not Voting"). Un miembro sin ningún voto así en el
+        Congreso actual recibe la misma línea de "no hay votos de aprobación final registrados". La tarjeta no contiene nada
+        más: ni dinero de campaña, ni encuestas, ni otras cifras.
+      </p>
       <p>
         Junto a cada voto registrado, una frase breve dice qué significó ese voto en ese tipo de votación, por
         ejemplo "Nay · en contra de terminar el debate" o "Yea · devolverlo al comité". Describe solo el
@@ -137,6 +153,75 @@ export default function MethodsEs() {
         el tipo de medida lo determina, como un proyecto de la Cámara que pasa al Senado después de que la
         Cámara lo aprueba. Si una pregunta no es de un tipo reconocido, la frase solo da la pregunta y el
         resultado oficiales. La redacción del propio secretario siempre aparece debajo, con enlace a la votación.
+      </p>
+
+      <h2 id="vote-pages">Páginas de votaciones</h2>
+      <p>
+        Cada votación nominal tiene su propia página, con una dirección formada por los cuatro números de la votación:
+        la cámara, el Congreso, la sesión y el número de la votación (por ejemplo <code>/vote/senate/119/2/270</code>).
+        La página muestra la pregunta, la descripción, el resultado y la mayoría requerida exactamente como los
+        publicaron el Secretario de la Cámara o el Senado, la fecha (y la hora, cuando el registro la da), el proyecto
+        sobre el que se votó con un enlace, los totales publicados, el conteo por partido y el voto registrado de cada
+        miembro, agrupado por voto y luego por partido, con los nombres en orden alfabético. La frase de "lo que decidió
+        una votación" es la misma plantilla fija descrita arriba. Los miembros se pueden filtrar por nombre, partido,
+        estado y voto, y los miembros mostrados se pueden descargar como hoja de cálculo. El partido y el estado junto
+        a cada nombre son los del secretario, a la fecha de la votación. Los enlaces llevan a la página del Secretario
+        de la Cámara o de senate.gov para esa votación y al archivo de datos (XML) que lee este sitio.
+      </p>
+      <p>
+        Cuando la mayoría de los demócratas y la mayoría de los republicanos que votaron estuvieron en lados opuestos
+        (la regla de votación dividida por partido de arriba), la página lo dice en una línea con los conteos de ambos
+        partidos. Nunca nombra a los miembros que votaron distinto de su partido. Nada se resalta.
+      </p>
+      <p>
+        <strong>No se cubre:</strong> las votaciones a viva voz, por consentimiento unánime o en comité no son
+        votaciones nominales y no tienen página; ni el Secretario de la Cámara ni el Senado las publican miembro por
+        miembro. No se incluyen las votaciones anteriores al 118.º Congreso (2023). Si falta la hora en el registro,
+        la página muestra solo la fecha. Los datos se actualizan dos veces al día; una votación puede aparecer unas
+        horas después de realizarse, y el secretario puede corregir un registro más tarde.
+      </p>
+      <p>
+        <strong>Citar esta página.</strong> Las páginas de miembros, proyectos y votaciones tienen un botón "Citar esta
+        página" que copia una línea: el título de la página, "Civic Atlas", su dirección y "datos al" momento en que se
+        actualizaron por última vez los datos de la página (hora de Washington). No enlaza a ningún servicio de archivo.
+      </p>
+
+      <h2 id="votes-search">Todas las votaciones nominales (búsqueda)</h2>
+      <p>
+        La página de votaciones enumera todas las votaciones nominales de la Cámara y el Senado desde enero de 2023, de
+        la más reciente a la más antigua, de 50 en 50. Se puede acotar por cámara, Congreso, un rango de fechas (el día
+        de la votación en Washington, con ambos extremos incluidos), resultado, área de política y palabras. Todas las
+        palabras deben aparecer en la pregunta o la descripción del secretario, en el nombre de la medida tal como lo
+        publicó el secretario, o en el título del proyecto sobre el que se votó. El filtro de resultado agrupa las
+        palabras del propio secretario con la misma regla que la frase de una línea: "Passed", "Agreed to", "Confirmed"
+        y similares de un lado, "Failed", "Rejected" y similares del otro; los resultados que no son ninguno de los dos
+        (por ejemplo un veredicto de "Guilty") aparecen solo cuando no se elige resultado. El área de política es el
+        término de la Biblioteca del Congreso para el proyecto; las votaciones sin proyecto (nominaciones, procedimiento,
+        elecciones del Presidente de la Cámara) no tienen área y desaparecen al elegir una. Cada fila enlaza a la página
+        de su votación. La hoja de cálculo contiene las filas cargadas en pantalla.
+      </p>
+
+      <h2 id="member-on-bill">Todo lo que hizo un miembro sobre un proyecto</h2>
+      <p>
+        La página de un miembro sobre un proyecto (a la que se llega desde una votación en su página de votos, desde las
+        listas de patrocinador y copatrocinadores y la lista de votaciones de la página del proyecto, o buscando juntos
+        un nombre y un número de proyecto, como "Schiff S.J.Res. 221") es una sola lista en orden de fechas, de la más
+        antigua a la más reciente. Se arma la misma plantilla para todos los miembros con los mismos registros: la
+        presentación del proyecto, sus fechas de remisión e informe de comité (primera fecha en el registro de la
+        Biblioteca del Congreso); si el miembro lo patrocinó, cuándo se sumó como copatrocinador y, en su caso, cuándo se
+        retiró; sus intervenciones en el pleno sobre el proyecto, con enlace al Registro del Congreso (las mismas de "Sus
+        palabras y sus votos": desde el 119.º Congreso, en el debate previo a una votación para aprobar el proyecto, de 100
+        palabras o más); y cada votación nominal sobre el proyecto, incluidas enmiendas y mociones de procedimiento, con
+        el voto registrado del miembro y un enlace a la página de esa votación. Las filas sobre el proyecto mismo llevan
+        la etiqueta "El proyecto"; las filas del propio miembro, "Este miembro". Las filas del mismo día van en un orden
+        fijo. Nada se resume y ninguna fila dice si un registro concuerda con otro.
+      </p>
+      <p>
+        <strong>No figura en este registro:</strong> las votaciones a viva voz y las votaciones en comité no se registran
+        por nombre, así que no pueden aparecer; la página lo dice en la lista de todos los miembros. Una votación sobre el
+        proyecto en la que el miembro no tiene voto registrado (fue en la otra cámara o fuera de su tiempo en el cargo) se
+        cuenta en una nota pero no se enumera. Un miembro sin filas propias no tiene nada en estos registros sobre ese
+        proyecto; eso no dice nada de lo que hizo en otros lugares.
       </p>
 
       <h2 id="vote-issues">Votos por tema</h2>
@@ -1245,6 +1330,50 @@ export default function MethodsEs() {
         para informar al público, ni para determinar la calificación crediticia de alguien, ni para pedir dinero.
       </p>
 
+      <h2 id="disclosures">Declaraciones financieras anuales</h2>
+      <p>
+        Los miembros del Congreso presentan cada año un informe anual de declaración financiera sobre el año calendario
+        anterior, con vencimiento el 15 de mayo; pueden concederse prórrogas de hasta 90 días, y quien deja el cargo presenta un
+        informe de terminación. La página de cada miembro muestra qué informes hay registrados, el año calendario que cubre cada
+        uno, la fecha en que se presentó y un enlace al documento oficial, para todos los miembros de ambas cámaras. No muestra
+        ni suma ningún activo, ingreso, deuda ni patrimonio neto, y no detalla nada de lo que contienen los informes. Las
+        enmiendas aparecen como entradas propias con su propia fecha. Los tipos de presentación se muestran como los nombran las
+        fuentes oficiales: anual, enmienda, nuevo declarante y terminación.
+      </p>
+      <p>
+        <strong>Fuentes.</strong> Cámara: el índice anual de declaraciones financieras del Secretario de la Cámara
+        (<code>{"{año}FD.xml"}</code>, leído de <code>{"{año}FD.zip"}</code>), que codifica cada presentación; los códigos usados son
+        O (informe anual), A (enmienda), H (nuevo declarante) y T (terminación), cada uno comprobado con una presentación de
+        ese tipo en el sitio del Secretario. El enlace lleva al PDF de la presentación en la carpeta pública del Secretario.
+        Senado: la búsqueda de Declaraciones Financieras Electrónicas, tipo de informe "anual", que también enumera enmiendas
+        y terminaciones; se enlaza la página de cada informe, y una presentación en papel enlaza a su copia escaneada. Las demás
+        entradas del índice de la Cámara (informes de candidatos, informes periódicos de transacciones, solicitudes de prórroga,
+        retiros, duplicados) no son informes anuales y no se muestran aquí; el proceso de operaciones bursátiles lee los informes
+        periódicos. La cobertura empieza con las presentaciones de 2023, igual que el resto del sitio, y el proceso se ejecuta cada semana.
+      </p>
+      <p>
+        <strong>Asociación con miembros.</strong> Una presentación se asocia a un miembro por el nombre del declarante (y, en la
+        Cámara, el estado y el distrito) con la misma regla y la misma ventana que los informes de operaciones bursátiles: el
+        miembro ocupaba un escaño en la fecha de presentación o lo dejó en el año anterior. Para la Cámara, la asociación también
+        exige el prefijo "Hon." del Secretario o un nombre de pila que empiece como uno de los nombres del miembro, porque el
+        índice también incluye a personal. Las presentaciones que no coinciden con nadie se registran y se cuentan en el
+        registro de actualizaciones; no se muestran en las páginas de miembros.
+      </p>
+      <p>
+        <strong>Qué significa "ninguno registrado".</strong> Para un miembro que ocupó un escaño en algún momento del último año calendario
+        cuyo informe ya venció, la página dice "No hay informe anual registrado de ese año al" día de la última ejecución
+        exitosa del proceso. Es una afirmación sobre la copia que este sitio tiene de los índices oficiales: el informe puede no
+        haberse presentado, puede haber una prórroga vigente o el nombre puede no haber coincidido, por eso la página enlaza a la
+        búsqueda oficial. La regla es la misma para todos los miembros. Hasta la primera ejecución del proceso, la página dice
+        que los informes todavía no están cargados.
+      </p>
+      <p>
+        Por ley (5 U.S.C. § 13107), estos informes no pueden usarse con fines comerciales, salvo por medios de comunicación
+        para informar al público, ni para determinar la calificación crediticia de alguien, ni para pedir dinero. Civic Atlas
+        los muestra de forma gratuita y sin fines comerciales. No se muestran cifras detalladas de los informes, y no se
+        mostrarán hasta que se mida la proporción de presentaciones escaneadas por cámara y partido.
+      </p>
+
       <h2 id="local-agendas">Agendas del Condado de Orange y "Su semana"</h2>
       <p>
         La agenda de la Junta de Supervisores se lee dos veces al día del sistema de agendas de la Secretaría de la Junta.
@@ -1320,6 +1449,7 @@ export default function MethodsEs() {
         <li><strong>Votaciones nominales:</strong> el Secretario de la Cámara y Senate.gov, registradas tal como se publicaron.</li>
         <li><strong>Proyectos, copatrocinadores, resúmenes:</strong> registros GovInfo Bill Status de la Biblioteca del Congreso. Los resúmenes los escribe el Servicio de Investigación del Congreso, que es apartidista, y se publican en inglés.</li>
         <li><strong>Compraventa de acciones:</strong> Informes Periódicos de Transacciones del Secretario de la Cámara y del sistema electrónico de divulgación financiera del Senado.</li>
+        <li><strong>Declaraciones financieras anuales:</strong> el índice y los informes del Secretario de la Cámara y del sistema electrónico de divulgación financiera del Senado; solo enlaces (<a href="#disclosures">detalles</a>).</li>
         <li><strong>Encuestas de aprobación:</strong> la publicación de cada encuestadora que cumple la regla, copiada a mano y verificada con ella (<a href="#polls">detalles</a>).</li>
         <li><strong>Finanzas de campaña:</strong> la Comisión Federal de Elecciones, totales por ciclo de dos años.</li>
         <li><strong>Votos electorales:</strong> los Archivos Nacionales; poblaciones de las tablas de prorrateo de 2020 de la Oficina del Censo (<a href="#electoral">detalles</a>).</li>

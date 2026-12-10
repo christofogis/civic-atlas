@@ -8,6 +8,8 @@ import { PartyTag, PartyName, PartyBadge } from "./PartyTag.jsx";
 import { MineRep } from "./Mine.jsx";
 import { memberPath } from "../lib/paths.js";
 import { partyGroups } from "../lib/voteGroups.js";
+import DownloadCsv from "./DownloadCsv.jsx";
+import { memberPositionColumns } from "../lib/voteSearch.js";
 
 // The Clerk's table order: Republican, Democratic, Independent, anything else; positions as recorded,
 // the Yes-type word first, then the No-type word, Present, Not Voting, then any other word.
@@ -19,8 +21,9 @@ const norm = (s) => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLo
 // How each member voted on one roll call, like the Clerk's page: a tally by party, then everyone, with
 // filters by name, party, state and position. Loaded only when this is shown. Members the visitor looked
 // up on the home page (kept only in this browser tab) are marked. showMine=false leaves out the
-// "Your representatives" line, for a page that lists them itself.
-export default function VoteBreakdown({ voteId, showMine = true }) {
+// "Your representatives" line, for a page that lists them itself. csv = { vote, filename } adds a
+// spreadsheet download of the members shown (the vote page).
+export default function VoteBreakdown({ voteId, showMine = true, csv = null }) {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(false);
   const [f, setF] = useState({ q: "", party: "", state: "", position: "" });
@@ -32,7 +35,7 @@ export default function VoteBreakdown({ voteId, showMine = true }) {
       .then(({ data, error: e }) => (e ? setError(true) : setRows(data)));
   }, [voteId]);
 
-  const { positions, parties, count, byPosition, states } = useMemo(() => {
+  const { positions, parties, count, byPosition, states, shown } = useMemo(() => {
     const list = rows ?? [];
     const positions = [...new Set(list.map((r) => r.position))].sort((x, y) => rank(POSITION_ORDER, x) - rank(POSITION_ORDER, y) || x.localeCompare(y));
     const parties = [...new Set(list.map((r) => r.party_at_vote))].sort((x, y) => rank(PARTY_ORDER, x) - rank(PARTY_ORDER, y) || String(x).localeCompare(String(y)));
@@ -42,7 +45,7 @@ export default function VoteBreakdown({ voteId, showMine = true }) {
       && (!f.position || r.position === f.position) && (!q || norm(r.name).includes(q)));
     const byPosition = positions.map((pos) => [pos, shown.filter((r) => r.position === pos)]);
     const states = [...new Set(list.map((r) => r.state_at_vote))].sort();
-    return { positions, parties, count, byPosition, states };
+    return { positions, parties, count, byPosition, states, shown };
   }, [rows, f]);
 
   if (error) return <p className="fine">{tr("Couldn't load how members voted.", "No se pudo cargar cómo votaron los miembros.")}</p>;
@@ -105,6 +108,7 @@ export default function VoteBreakdown({ voteId, showMine = true }) {
           ))}
         </div>
       ))}
+      {csv && <DownloadCsv rows={shown} filename={csv.filename} columns={memberPositionColumns(csv.vote)} />}
       <p className="fine">{tr("Party and state as recorded by the clerk at the time of the vote. Positions are the clerk's words.", "Partido y estado tal como los registró el secretario al momento de la votación. Los votos son las palabras del secretario: Yea/Aye = sí; Nay/No = no.")}</p>
     </div>
   );

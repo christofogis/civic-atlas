@@ -11,6 +11,7 @@ import { tr } from "../lib/lang.js";
 import { congressOn } from "../../lib/congress.js";
 import { congressStart, currentRoles, isChamberPost, leadershipPending, speakerElections, todayEastern } from "../../lib/leadership.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { votePath } from "../lib/votePaths.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 import { PollLine } from "../components/Polls.jsx";
@@ -176,7 +177,7 @@ function Ballot({ b, of }) {
   const { candidates, others, cast, needed, majority } = b.tally;
   return (
     <li className="section">
-      <h4>{tr(`Ballot ${b.ballot} of ${of}`, `Votación ${b.ballot} de ${of}`)} · {date(b.voted_at)} · <a href={voteUrl(b.source_url)}>{tr(`Roll call ${b.roll_number}`, `Votación nominal ${b.roll_number}`)}</a></h4>
+      <h4>{tr(`Ballot ${b.ballot} of ${of}`, `Votación ${b.ballot} de ${of}`)} · {date(b.voted_at)} · <Link to={votePath(b)}>{tr(`Roll call ${b.roll_number}`, `Votación nominal ${b.roll_number}`)}</Link> · <a href={voteUrl(b.source_url)} className="fine">{tr("Clerk record", "Registro del Secretario")}</a></h4>
       <table>
         <thead><tr><th>{tr("Name as recorded", "Nombre registrado")}</th><th>{tr("Votes", "Votos")}</th></tr></thead>
         <tbody>

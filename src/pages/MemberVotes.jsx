@@ -19,6 +19,7 @@ import BillLink from "../components/BillLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { areaPath, comparePath, memberPath } from "../lib/paths.js";
+import { memberBillPath } from "../lib/votePaths.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const PAGE = 50;
@@ -84,6 +85,9 @@ export default function MemberVotes() {
   const finalOnly = params.get("final") === "1";
   const split = params.get("filter") === "split";
   const q = params.get("q") ?? "";
+  // A date range (days in Washington, both ends included); a reversed range is read the right way round.
+  const dayParam = (k) => (/^\d{4}-\d{2}-\d{2}$/.test(params.get(k) ?? "") ? params.get(k) : "");
+  const [from, to] = [dayParam("from"), dayParam("to")].sort((a, z) => (!a || !z ? 0 : a.localeCompare(z)));
   const setParam = (k, v) => {
     const next = new URLSearchParams(params);
     if (v) next.set(k, v); else next.delete(k);
@@ -124,9 +128,10 @@ export default function MemberVotes() {
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return rows.filter((v) => (!issue || issueOf(v) === issue) && (!finalOnly || isFinal(v)) &&
+      (!from || easternDay(v.voted_at) >= from) && (!to || easternDay(v.voted_at) <= to) &&
       (!needle || [v.question, v.description, v.bill_title, v.document_name, v.bill_type && billLabel({ bill_type: v.bill_type, number: v.bill_number })]
         .some((t) => String(t ?? "").toLowerCase().includes(needle))));
-  }, [rows, issue, finalOnly, q]);
+  }, [rows, issue, finalOnly, q, from, to]);
   const tally = useMemo(() => {
     const t = new Map();
     for (const v of filtered) t.set(v.position, (t.get(v.position) ?? 0) + 1);
@@ -177,6 +182,12 @@ export default function MemberVotes() {
         <label>{tr("Search", "Buscar")}{" "}
           <input type="search" value={q} placeholder={tr("Bill, nominee or keyword", "Proyecto, persona nominada o palabra clave")} onChange={(e) => setParam("q", e.target.value)} />
         </label>
+        <label>{tr("From", "Desde")}{" "}
+          <input type="date" value={from} max={to || undefined} onChange={(e) => setParam("from", e.target.value)} />
+        </label>
+        <label>{tr("To", "Hasta")}{" "}
+          <input type="date" value={to} min={from || undefined} onChange={(e) => setParam("to", e.target.value)} />
+        </label>
         <div className="toggle" role="group" aria-label={tr("Which votes to show", "Qué votos mostrar")}>
           <button type="button" aria-pressed={!finalOnly} className={finalOnly ? "" : "on"} onClick={() => setParam("final", "")}>{tr("All votes", "Todos los votos")}</button>
           <button type="button" aria-pressed={finalOnly} className={finalOnly ? "on" : ""} onClick={() => setParam("final", "1")}>{tr("Final votes only", "Solo votos finales")}</button>
@@ -202,7 +213,8 @@ export default function MemberVotes() {
               extra={(v) => (
                 <>
                   {v.bill_type
-                    ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}</>
+                    ? <><BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} />{v.bill_title && <> · {v.bill_title}</>}{v.policy_area && <> · <Link to={areaPath(v.policy_area, v.bill_congress)}>{areaName(v.policy_area)}</Link></>}
+                      {" · "}<Link to={memberBillPath(bioguide, { congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })}>{tr(`Everything ${name || "this member"} did on this bill`, `Todo lo que hizo ${name || "este miembro"} sobre este proyecto`)}</Link></>
                     : <LinkedText text={v.description} congress={v.congress} />}
                   {split && <> · <span>{tr(partyCounts(v, "en"), partyCounts(v, "es"))}</span> · <a href={voteUrl(v.source_url)}>{tr("Official record", "Registro oficial")}</a></>}
                 </>)}

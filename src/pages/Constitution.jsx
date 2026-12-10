@@ -8,7 +8,7 @@ import { Terms } from "../components/Terms.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 import { db } from "../lib/db.js";
-import { casePath } from "../lib/court.js";
+import { casePath, uniqueDecisions } from "../lib/court.js";
 
 // The Constitution of the United States, part by part: the verbatim text from the National Archives
 // transcriptions (data/constitution/us.json, built to /data/constitution/us.json), an AI summary of
@@ -223,7 +223,7 @@ export default function Constitution() {
   const [courtCases, setCourtCases] = useState([]);
   useEffect(() => {
     db.from("court_cases").select("term,docket,case_name,decided,constitution_refs").neq("constitution_refs", "{}").order("decided", { ascending: false }).limit(2000)
-      .then(({ data: rows }) => setCourtCases(rows ?? []));
+      .then(({ data: rows }) => setCourtCases(uniqueDecisions(rows ?? [])));
   }, []);
   const courtByPart = useMemo(() => {
     const m = new Map();

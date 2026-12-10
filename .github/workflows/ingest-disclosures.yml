@@ -1,0 +1,44 @@
+name: Ingest annual financial disclosures
+
+# Which annual financial disclosure reports each member has on file (links and dates only), from the House Clerk's
+# yearly index and Senate eFD. Weekly: reports are filed a few at a time and mostly around the May 15 deadline.
+# Senate eFD's public-use agreement (5 U.S.C. § 13107) is accepted automatically, as authorized by the project
+# owner for Civic Atlas's free, non-commercial public use.
+on:
+  schedule:
+    - cron: "17 14 * * 4"   # weekly, Thursday 7:17am Pacific (away from the FEC and trades runs)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List a few matches and the Senate report titles seen; write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-disclosures
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get install -y -qq unzip >/dev/null
+      - run: npm ci
+      - name: Disclosures
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/ingest/disclosures.mjs --dry-run --limit 8
+          else node scripts/ingest/disclosures.mjs; fi

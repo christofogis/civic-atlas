@@ -4,7 +4,7 @@ import { db } from "../lib/db.js";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, Ref } from "../components/Notes.jsx";
-import { casePath, justicePath, listUrl, rosterMap, splitLabel, surname, termLabel, termSpan } from "../lib/court.js";
+import { casePath, justicePath, listUrl, rosterMap, splitLabel, surname, termLabel, termSpan, uniqueDecisions } from "../lib/court.js";
 
 // Supreme Court rulings, by term, newest first: every opinion on the Court's opinion lists from
 // October Term 2023 on. Filter by vote split. Each row links to its case page and the Court's PDF.
@@ -21,7 +21,7 @@ export default function Court() {
     document.title = tr("Supreme Court rulings · Civic Atlas", "Fallos de la Corte Suprema · Civic Atlas");
     db.from("court_cases").select("term,docket,case_name,decided,argued,per_curiam,citation,pdf_url,vote_majority,vote_dissent,vote_partial,parse_status,list_summary")
       .order("decided", { ascending: false }).order("list_number", { ascending: false }).limit(2000)
-      .then(({ data, error }) => setRows(error ? false : data ?? []));
+      .then(({ data, error }) => setRows(error ? false : uniqueDecisions(data ?? [])));
     fetch("/data/justices.json").then((r) => r.json()).then((f) => setRoster(rosterMap(f))).catch(() => {});
   }, []);
 
@@ -31,12 +31,12 @@ export default function Court() {
       .then(({ data }) => setAuthors(new Map((data ?? []).map((o) => [`${o.term}|${o.docket}`, o.authors]))));
   }, []);
 
-  const terms = useMemo(() => [...new Set((rows || []).map((r) => r.term))].sort((a, b) => b - a), [rows]);
+  const terms = useMemo(() => [...new Set((rows || []).map((r) => r.listTerm))].sort((a, b) => b - a), [rows]);
   const splits = useMemo(() => {
     const s = new Set((rows || []).map(splitLabel).filter(Boolean));
     return [...s].sort((a, b) => Number(b.split("–")[0]) - Number(a.split("–")[0]) || a.localeCompare(b));
   }, [rows]);
-  const shown = useMemo(() => (rows || []).filter((r) => (!split || splitLabel(r) === split) && (!termParam || String(r.term) === termParam)), [rows, split, termParam]);
+  const shown = useMemo(() => (rows || []).filter((r) => (!split || splitLabel(r) === split) && (!termParam || String(r.listTerm) === termParam)), [rows, split, termParam]);
 
   return (
     <main className="page wide court">
@@ -70,7 +70,7 @@ export default function Court() {
           <>
             <p role="status">{tr(`${shown.length} decision${shown.length === 1 ? "" : "s"}.`, `${shown.length} decisi${shown.length === 1 ? "ón" : "ones"}.`)}</p>
             {terms.filter((t) => !termParam || String(t) === termParam).map((t) => {
-              const list = shown.filter((r) => r.term === t);
+              const list = shown.filter((r) => r.listTerm === t);
               if (!list.length) return null;
               return (
                 <section key={t} aria-labelledby={`term-${t}`}>

@@ -24,6 +24,7 @@ export default function BillExtras({ congress, cbo, reports, related, ready }) {
   const rel = all ? related : related.slice(0, SHOWN);
   return (
     <div className="bill-extras">
+      <p className="fine">{tr("CBO is the Congressional Budget Office, which publishes cost estimates for Congress.", "La CBO es la Oficina de Presupuesto del Congreso, que publica estimaciones de costo para el Congreso.")}</p>
       {cbo.length === 0
         ? <p>{tr("No CBO cost estimate on file.", "No hay una estimación de costo de la CBO registrada.")} <span className="fine">{more}</span></p>
         : (

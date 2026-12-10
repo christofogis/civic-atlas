@@ -9,6 +9,28 @@ export const termSpan = (term) => `${term}–${String(term + 1).slice(2)}`;
 // The October Term in progress on a date (a term begins the first Monday in October).
 export const currentTerm = (d = new Date()) => (d.getUTCMonth() >= 9 ? d.getUTCFullYear() : d.getUTCFullYear() - 1);
 
+// The October Term a decision date falls in (a term begins in October; the same rule as currentTerm).
+export const termOfDecision = (decided) => {
+  const m = /^(\d{4})-(\d{2})/.exec(String(decided ?? ""));
+  return m ? (Number(m[2]) >= 10 ? Number(m[1]) : Number(m[1]) - 1) : null;
+};
+
+// One row per decision. The stored data can hold the same decision under two terms (a term's list
+// page was once served another term's rows), so rows are matched on docket and decision date and
+// the copy whose stored term is the term the decision date falls in is kept. Each row gets `listTerm`,
+// the term to group it under: the term its date falls in, or the stored term when there is no date.
+// `term` is left as stored, because case page addresses use it.
+export function uniqueDecisions(rows) {
+  const best = new Map();
+  for (const r of rows ?? []) {
+    const listTerm = termOfDecision(r.decided) ?? r.term;
+    const key = `${r.docket}|${r.decided ?? ""}`;
+    const seen = best.get(key);
+    if (!seen || (r.term === listTerm && seen.term !== listTerm)) best.set(key, { ...r, listTerm });
+  }
+  return [...best.values()]; // a Map keeps each decision at the place it first appeared, so the list order holds
+}
+
 export const casePath = (c) => `/court/${c.term}/${encodeURIComponent(c.docket)}`;
 export const justicePath = (key) => `/court/justice/${key}`;
 export const docketUrl = (docket) => `https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/${encodeURIComponent(docket)}.html`;

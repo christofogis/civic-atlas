@@ -18,8 +18,10 @@ import { CompareRows, CompareRow, CompareGroup } from "../components/CompareRows
 import TermFigure from "../components/TermFigure.jsx";
 import { Stat, Stats } from "../components/SectionCard.jsx";
 import Follow from "../components/Follow.jsx";
+import CiteThis from "../components/CiteThis.jsx";
+import { latestIngest } from "../lib/cite.js";
 import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
-import { date, money, ordinal, stateName, partyName } from "../lib/format.js";
+import { date, money, ordinal, stateName, partyName, seatLabel } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { PartyName } from "../components/PartyTag.jsx";
@@ -39,6 +41,8 @@ import { MemberPolls } from "../components/Polls.jsx";
 import { campaignFigures, pickCampaign } from "../../lib/moneyCompare.js";
 import { SRC } from "../lib/moneySources.js";
 import MemberRelated from "../components/MemberRelated.jsx";
+import LatestFinalVotes from "../components/LatestFinalVotes.jsx";
+import AnnualDisclosure from "../components/AnnualDisclosure.jsx";
 import SeatLink from "../components/SeatLink.jsx";
 import BillLink from "../components/BillLink.jsx";
 import VoteList from "../components/VoteList.jsx";
@@ -118,12 +122,15 @@ const SECTION_DATA = {
     return { byState, employers, pacs, outside, moneyMedians };
   },
   trades: async (id) => {
-    const [trades, filings] = await Promise.all([
+    const [trades, filings, disclosures] = await Promise.all([
       one(db.from("stock_trades_dedup").select("filing_id,row_num,owner,asset_name,ticker,transaction_type,transaction_date,amount_text,filed_date,days_to_file,is_amendment,source_url")
         .eq("bioguide_id", id).order("transaction_date", { ascending: false }).limit(25)),
       one(db.from("ptr_filings").select("filing_id,filed_date,format,source_url").eq("bioguide_id", id).eq("format", "scanned").order("filed_date", { ascending: false })),
+      // Annual financial disclosure links. A failed read (table not there yet) is null, never "none on file".
+      db.from("annual_disclosures").select("filing_id,report_year,filing_kind,filed_date,source_url").eq("bioguide_id", id)
+        .then(({ data, error }) => (error ? null : data)),
     ]);
-    return { trades, filings };
+    return { trades, filings, disclosures };
   },
 };
 
@@ -350,12 +357,13 @@ export default function Member() {
   const [state, setState] = useState({ status: "loading" });
   const [finalOnly, setFinalOnly] = useState(false);
   const [pickedCycle, setPickedCycle] = useState(null);
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(() => new Set());
+  // "Record by date" starts open: it is the quickest way to see what the member did.
+  const [open, setOpen] = useState(() => new Set(["record"]));
   // Records for sections that have been opened: { votes: {...} | "loading" | "error", ... }
   const [more, setMore] = useState({});
-  useEffect(() => { setMore({}); setOpen(new Set()); }, [bioguide]);
+  useEffect(() => { setMore({}); setOpen(new Set(["record"])); }, [bioguide]);
   useEffect(() => {
     if (state.status !== "done") return;
     for (const id of open) {
@@ -374,11 +382,13 @@ export default function Member() {
   });
   // A link to #votes (etc.) opens that section and brings it into view once the page has loaded.
   const target = FOLDS.includes(hash.slice(1)) ? hash.slice(1) : null;
+  // Sections that aren't folds (the jump links point at them) are only scrolled to.
+  const plainTarget = ["your-say", "latest-votes"].includes(hash.slice(1)) ? hash.slice(1) : null;
   useEffect(() => {
-    if (!target || state.status !== "done") return;
-    toggle(target, true);
-    requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ block: "start" }));
-  }, [target, state.status]);
+    if (state.status !== "done" || !(target || plainTarget)) return;
+    if (target) toggle(target, true);
+    requestAnimationFrame(() => document.getElementById(target ?? plainTarget)?.scrollIntoView({ block: "start" }));
+  }, [target, plainTarget, key, state.status]);
 
   useEffect(() => {
     if (!BIOGUIDE.test(bioguide ?? "")) { setState({ status: "missing" }); return; }
@@ -399,7 +409,7 @@ export default function Member() {
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
 
   const loaded = Object.assign({}, ...Object.values(more).filter((v) => typeof v === "object"));
-  const { member: m, terms, seat, memberships, votes = [], bills = [], sponsoredCount = 0, cosponsoredCount = 0, finance, freshness, voteStats: allVoteStats, medians, billStats, billMedians = [], trades = [], filings: scannedFilings = [], tradeSummary: ts, bySize, byState = [], employers = [], pacs = [], outside = [], moneyMedians = null, laws, candidacies } = { ...state.data, ...loaded };
+  const { member: m, terms, seat, memberships, votes = [], bills = [], sponsoredCount = 0, cosponsoredCount = 0, finance, freshness, voteStats: allVoteStats, medians, billStats, billMedians = [], trades = [], filings: scannedFilings = [], disclosures = null, tradeSummary: ts, bySize, byState = [], employers = [], pacs = [], outside = [], moneyMedians = null, laws, candidacies } = { ...state.data, ...loaded };
   // Only Congresses the member served in (see servedInCongress).
   const voteStats = allVoteStats.filter((s) => servedInCongress(terms, s.chamber, s.congress));
   const sectionStatus = (id) => (typeof more[id] === "string" ? more[id] : more[id] ? undefined : "loading");
@@ -478,6 +488,19 @@ export default function Member() {
       <div className="member-main">
       <AtAGlance terms={terms} chamber={latest?.chamber} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
         finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} bioguide={m.bioguide_id} />
+
+      <LatestFinalVotes bioguide={m.bioguide_id} />
+
+      <nav className="member-jump" aria-label={tr("Jump to a section", "Ir a una sección")}>
+        <span className="fine">{tr("Jump to", "Ir a")}:</span>
+        <Link to="#record">{tr("Record by date", "Historial por fecha")}</Link>
+        <Link to="#votes">{tr("Votes", "Votos")}</Link>
+        <Link to="#bills">{tr("Bills", "Proyectos de ley")}</Link>
+        <Link to="#money">{tr("Campaign money", "Dinero de campaña")}</Link>
+        <Link to="#trades">{tr("Stock trades", "Acciones")}</Link>
+        <Link to="#committees">{tr("Committees", "Comités")}</Link>
+        {seat?.seat_status === "serving" && <Link to="#your-say">{tr("Your say", "Su voz")}</Link>}
+      </nav>
 
       <p className="fold-hint">{tr("Tap a topic to see the details and records.", "Toque un tema para ver los detalles y registros.")}</p>
       <div className="folds">
@@ -650,6 +673,10 @@ export default function Member() {
         )}
       </Section>
 
+      <Section title={tr("Annual financial disclosure", "Declaración financiera anual")} source={<>{tr("House Clerk and Senate Electronic Financial Disclosure, 2023 on.", "Secretario de la Cámara y Declaraciones Financieras Electrónicas del Senado, desde 2023.")}{updated("disclosures")}</>}>
+        <AnnualDisclosure rows={disclosures} asOf={fresh.disclosures} terms={terms} chamber={latest?.chamber} />
+      </Section>
+
       </Fold>
       <Fold id="service" title={tr("Time in office", "Tiempo en el cargo")} open={open.has("service")} onToggle={toggle} summary={sum.service}>
       <Section title={tr("Service in Congress", "Servicio en el Congreso")} source={<>unitedstates/congress-legislators.{updated("members")} {tr("Biography", "Biografía")}: <a href={m.source_url}>Biographical Directory of the U.S. Congress</a>.</>}>
@@ -681,6 +708,8 @@ export default function Member() {
 
 
       </Fold>
+      {/* After the record sections, not before them: the block is on every member's page in the same words
+          (a rule about its presence, not its position), and it measures opinion, not what the member did. */}
       <MemberPolls bioguide={m.bioguide_id} />
       <Fold id="follow" title={tr("Follow and share", "Seguir y compartir")} open={open.has("follow")} onToggle={toggle}
         summary={tr("News feed, calendar of their committees' hearings, and a box for your own site", "Noticias, calendario de audiencias de sus comités y un recuadro para su sitio")}>
@@ -723,6 +752,7 @@ export default function Member() {
       <MemberRelated bioguide={m.bioguide_id} state={latest?.state} committeeIds={committees.map((c) => c.committee.committee_id)} />
       </div>
       </div>
+      <CiteThis title={`${name}, ${seatLabel(latest)}`} path={`/member/${m.bioguide_id}`} asOf={latestIngest(freshness, /^(members|bills|votes-\d+)$/)} />
       <NotesList />
     </main>
     </NotesProvider>

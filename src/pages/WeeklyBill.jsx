@@ -23,6 +23,7 @@ import { areaName } from "../lib/policyAreas.js";
 import { areaPath, committeePath } from "../lib/paths.js";
 import FloorDebate from "../components/FloorDebate.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
+import { votePath } from "../lib/votePaths.js";
 import { LINK } from "../lib/linkText.js";
 import { billName } from "../../lib/billTitles.js";
 
@@ -126,7 +127,7 @@ function YourMembers({ votes, mainVote }) {
             <li key={m.bioguide_id}>
               <MemberLink p={m} withTag />:{" "}
               {!v ? <span className="fine">{tr(`no ${chamberName(m.chamber)} roll call on its passage`, `sin votación nominal de ${chamberName(m.chamber).toLowerCase()} sobre su aprobación`)}</span>
-                : p ? <><strong>{p.position}</strong> <span className="fine">· {chamberName(m.chamber)}, {date(v.voted_at)} · <a href={voteUrl(v.source_url)}>{tr("record", "registro")}</a></span></>
+                : p ? <><strong>{p.position}</strong> <span className="fine">· {chamberName(m.chamber)}, {date(v.voted_at)} · <Link to={votePath(v)}>{tr("vote page", "página de la votación")}</Link> · <a href={voteUrl(v.source_url)}>{tr("record", "registro")}</a></span></>
                 : <span className="fine">{tr(`not on the ${chamberName(m.chamber)} roll call of ${date(v.voted_at)}`, `no figura en la votación de ${chamberName(m.chamber).toLowerCase()} del ${date(v.voted_at)}`)}</span>}
             </li>
           );

@@ -124,6 +124,21 @@ export default function Methods() {
         <li><strong>Procedural:</strong> how the chamber proceeds, such as taking up a bill, setting it aside (tabling), sending it back to committee, waiving a budget rule, or adopting a House "rule" that sets the terms of debate for another bill.</li>
       </ul>
       <p>"Final votes only" on a member page shows final passage, veto overrides and confirmations.</p>
+
+      <h2 id="final-votes">Latest final votes</h2>
+      <p>
+        The "Latest final votes" card at the top of each member page lists the member's five most recent votes on
+        final passage or adoption in the current Congress, newest first, each with its date, the one-sentence
+        description of what a Yes vote was for (see below), the member's recorded position, the result and tally as
+        the clerk recorded them, and a link to the clerk's own roll call. A roll call counts when the clerk's own
+        wording of the question puts it under "Final passage" above: passing a bill or resolution, agreeing to the
+        other chamber's version, adopting a resolution, passing a bill under suspension of the rules, or
+        overriding a veto. Confirmations, cloture, amendments, House rules for debate, motions and Speaker
+        elections do not count, so the card differs from the "Final votes only" filter, which also includes
+        confirmations. The rule is the same for every member, party and chamber. Votes where the member did not
+        vote are shown as recorded ("Not Voting"). A member with no such vote in the current Congress gets the same
+        "no final-passage votes on record" line. The card holds nothing else: no campaign money, polls or other figures.
+      </p>
       <p>
         Next to each recorded position, a short phrase says what that position meant on that kind of vote,
         such as "Nay · against ending debate" or "Yea · to send it back to committee". It describes the
@@ -145,6 +160,70 @@ export default function Methods() {
         settles it, such as a House bill going to the Senate after the House passes it. If a question isn't
         one of the recognized kinds, the sentence just gives the official question and result. The clerk's own
         wording always appears beneath it, linked to the roll call.
+      </p>
+
+      <h2 id="vote-pages">Vote pages</h2>
+      <p>
+        Every roll call has its own page, at an address built from the vote's own four numbers: the chamber, the
+        Congress, the session and the roll call number (for example <code>/vote/senate/119/2/270</code>). The page shows
+        the question, description, result and required majority exactly as the House Clerk or the Senate printed
+        them, the date (and the time of day, when the record gives one), the bill the vote was on with a link to it,
+        the totals as printed, the tally by party, and every member's recorded position, grouped by position and then
+        party with names in alphabetical order. The one-sentence "what a vote decided" line is the same fixed template
+        described above. Members can be filtered by name, party, state and position, and the members shown can be
+        downloaded as a spreadsheet. The party and state next to a name are the clerk's, as of the vote. Links lead
+        to the Clerk's or senate.gov's own page for the vote and to the data file (XML) this site reads.
+      </p>
+      <p>
+        When most Democrats and most Republicans who voted took opposite sides (the party-split rule above), the page
+        says so in one line with both parties' counts. It never names members who voted differently from their party.
+        Nothing is highlighted.
+      </p>
+      <p>
+        <strong>Not covered:</strong> votes taken by voice, by unanimous consent or in committee are not roll calls
+        and have no page; neither the House Clerk nor the Senate publishes them member by member. Roll calls before
+        the 118th Congress (2023) are not included. If the clerk's time of day is missing the page shows only the date.
+        Data is refreshed twice a day; a vote can appear a few hours after it is taken, and the clerk can correct a
+        record afterwards.
+      </p>
+      <p>
+        <strong>Cite this page.</strong> Member, bill and vote pages have a "Cite this page" button that copies one line:
+        the page's title, "Civic Atlas", its address and "data as of" the time the data behind it was last refreshed
+        (Washington time). It does not link to any archive service.
+      </p>
+
+      <h2 id="votes-search">All roll call votes (search)</h2>
+      <p>
+        The votes page lists every House and Senate roll call since January 2023, newest first, 50 at a time. It
+        can be narrowed by chamber, Congress, a range of dates (the day of the vote in Washington, both ends
+        included), result, policy area, and words. Words must all appear in the clerk's question or description, the
+        measure's name as the clerk printed it, or the title of the bill the vote was on. The result filter groups the
+        clerk's own words by the same rule as the one-sentence line: "Passed", "Agreed to", "Confirmed" and similar on
+        one side, "Failed", "Rejected" and similar on the other; results that are neither (for example a verdict of
+        "Guilty") appear only when no result is chosen. The policy area is the Library of Congress's term for the
+        bill; votes with no bill (nominations, procedure, Speaker elections) have none and drop out when an area is
+        chosen. Each row links to its vote page. The spreadsheet contains the rows loaded on screen.
+      </p>
+
+      <h2 id="member-on-bill">Everything one member did on one bill</h2>
+      <p>
+        A member's page for one bill (reached from a vote on their votes page, from the sponsor and cosponsor lists and
+        the votes list on a bill's page, or by searching a name and a bill number together, such as "Schiff S.J.Res.
+        221") is one list in date order, oldest first. The same template is built for every member from the same
+        records: the bill's introduction, its committee referral and report dates (first date in the Library of Congress's
+        record); whether the member sponsored it, when they became a cosponsor and, if so, when they withdrew; their floor
+        remarks on it, with a link to the Congressional Record (the same remarks as "Their words and their votes": the
+        119th Congress on, in the debate before a vote to pass the bill, 100 words or more); and every roll call on the
+        bill, including amendments and procedural motions, with the member's recorded position and a link to that vote's
+        page. Rows about the bill itself are marked "The bill"; the member's own rows are marked "This member". Rows
+        on the same day are listed in a fixed order. Nothing is summarized, and no row says whether one record fits another.
+      </p>
+      <p>
+        <strong>Not in this record:</strong> voice votes and committee votes are not recorded by name, so they cannot
+        appear; the page says so on every member's list. A roll call on the bill in which the member has no recorded
+        position (it was in the other chamber or outside their time in office) is counted in a note but not listed. A
+        member with no rows of their own has nothing in these records on that bill; that is not a statement about
+        what they did elsewhere.
       </p>
 
       <h2 id="vote-issues">Votes by issue</h2>
@@ -1183,6 +1262,48 @@ export default function Methods() {
         soliciting money.
       </p>
 
+      <h2 id="disclosures">Annual financial disclosures</h2>
+      <p>
+        Members of Congress file an annual financial disclosure report each year for the previous calendar year,
+        due May 15; extensions of up to 90 days can be granted, and a member who leaves office files a termination
+        report. Each member page shows which reports are on file, the calendar year each covers, the date it was
+        filed and a link to the official filing, for every member of both chambers. It does not show or total
+        any asset, income, debt or net worth, and it does not itemize anything in the reports. Amendments are
+        listed as their own entries with their own dates. Filing types are shown as the official sources name
+        them: annual, amendment, new filer and termination.
+      </p>
+      <p>
+        <strong>Sources.</strong> House: the Clerk's yearly financial disclosure index
+        (<code>{"{year}FD.xml"}</code>, read from <code>{"{year}FD.zip"}</code>), which codes each filing; the codes used are
+        O (annual report), A (amendment), H (new filer) and T (termination), each checked against a filing of that
+        type on the Clerk's site. The link goes to the filing's PDF in the Clerk's public disclosure folder.
+        Senate: the Electronic Financial Disclosure search, report type "annual", which also lists amendments and
+        terminations; each report's own page is linked, and a paper filing links to its scanned copy. Other House
+        index entries (candidate reports, periodic transaction reports, extension requests, withdrawals,
+        duplicates) are not annual reports and are not shown here; the trades job reads the periodic reports.
+        Coverage starts with filings made in 2023, like the rest of the site, and the job runs weekly.
+      </p>
+      <p>
+        <strong>Matching to members.</strong> A filing is matched to a member by the filer's name (and, in the House,
+        state and district) using the same rule and the same window as stock trade reports: the member held a seat on the
+        filing date or left within the year before. For House filings the match also needs the Clerk's "Hon." prefix
+        or a first name that starts like one of the member's names, because the index also lists staff. Filings that
+        match nobody are recorded and counted in the update log, not shown on member pages.
+      </p>
+      <p>
+        <strong>What "none on file" means.</strong> For a member who held a seat at any time in the latest calendar year whose
+        report has come due, the page says "No annual report on file for that year as of" the date the job last ran
+        successfully. That is a statement about this site's copy of the official indexes: the report may not be filed, an
+        extension may be in effect, or the name may not have matched, so the page links to the official search. The rule
+        is the same for every member. Until the job's first run the page says the reports aren't loaded yet.
+      </p>
+      <p>
+        By law (5 U.S.C. § 13107), these reports may not be used for any commercial purpose other than by news media
+        for dissemination to the public, for determining anyone's credit rating, or for soliciting money. Civic Atlas
+        shows them free and non-commercially. Itemized figures from the reports are not shown, and won't be until the
+        share of scanned filings has been measured by chamber and party.
+      </p>
+
       <h2 id="local-agendas">Orange County agendas and "Your week"</h2>
       <p>
         The Board of Supervisors' agenda is read twice a day from the Clerk of the Board's agenda system.
@@ -1252,6 +1373,7 @@ export default function Methods() {
         <li><strong>Roll-call votes:</strong> the Clerk of the House and Senate.gov, recorded exactly as published.</li>
         <li><strong>Bills, cosponsors, summaries:</strong> GovInfo Bill Status records from the Library of Congress. Summaries are written by the nonpartisan Congressional Research Service.</li>
         <li><strong>Stock trades:</strong> Periodic Transaction Reports from the Clerk of the House and the Senate's electronic financial disclosure system.</li>
+        <li><strong>Annual financial disclosures:</strong> the filing index and reports of the Clerk of the House and the Senate's electronic financial disclosure system; links only (<a href="#disclosures">details</a>).</li>
         <li><strong>Campaign finance:</strong> the Federal Election Commission, totals by two-year cycle.</li>
         <li><strong>Approval polls:</strong> each qualifying pollster's own release, entered by hand and checked against it (<a href="#polls">details</a>).</li>
         <li><strong>Electoral votes:</strong> the National Archives; populations from the Census Bureau's 2020 apportionment tables (<a href="#electoral">details</a>).</li>
