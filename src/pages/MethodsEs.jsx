@@ -12,6 +12,73 @@ export default function MethodsEs() {
         cada miembro del Congreso y enlaza a su fuente. Esta página explica cómo.
       </p>
 
+      <h2 id="presenting">Cómo presentamos las cosas</h2>
+      <p>
+        Las reglas siguientes dicen cómo se organizan y se redactan las páginas. Valen para todas las páginas, de la
+        misma manera para todos los partidos y funcionarios, y las reglas editoriales (palabras neutrales, una fuente
+        en cada dato, texto de IA identificado) tienen prioridad si alguna vez chocan con ellas.
+      </p>
+      <ol>
+        <li><strong>La respuesta primero.</strong> Una página o sección empieza con lo que pasó, en palabras sencillas, antes de códigos, cifras o nombres de trámites.</li>
+        <li><strong>Un voto empieza con la posición del miembro</strong> y un tema en palabras sencillas. El número del proyecto y las palabras del secretario van en una segunda línea.</li>
+        <li><strong>Una acción principal por pantalla.</strong> Todo lo demás va bajo un encabezado corto de "Más".</li>
+        <li><strong>Unos cuatro elementos a la vez.</strong> El detalle está un toque más adentro, elegido con la misma regla para todos los miembros.</li>
+        <li><strong>Palabras sencillas.</strong> Las siglas y los términos legales se explican o se reemplazan la primera vez que aparecen, y las oraciones son cortas (menos de unas 25 palabras). Las páginas en español traducen también las etiquetas del registro (Sí y No, no Yea y Nay), con la versión oficial en inglés a un toque.</li>
+        <li><strong>Cada cifra muestra su unidad, una comparación y su denominador</strong>, por ejemplo "29 de 959", con la mediana de la cámara al lado.</li>
+        <li><strong>Preguntar antes de contar.</strong> "¿Cómo habría votado?" va antes del resultado, y el resultado es el voto registrado con su enlace. Su respuesta se queda en la página; no se envía ni se guarda.</li>
+        <li><strong>Empezar por sus propios funcionarios</strong> una vez que ha buscado su dirección en este dispositivo.</li>
+        <li><strong>Cada dato lleva su fuente en la misma línea</strong>, y cada texto de IA lleva una línea sencilla que dice qué es.</li>
+        <li><strong>Nunca</strong> urgencia, mensajes de pérdida, presión social ("la mayoría de sus vecinos…"), puntajes o insignias sobre el lector, ni un relato de quién gana o pierde.</li>
+        <li><strong>Diseño, extensión, orden y redacción idénticos para todos los partidos.</strong> Las listas van en orden alfabético o por fecha.</li>
+        <li><strong>Juzgar los cambios por si lectores reales pueden decir qué pasó</strong>, nunca por clics ni por tiempo en el sitio. Ningún texto mide menos de 14 píxeles y nada se sale de la pantalla; un programa revisa ambas cosas.</li>
+      </ol>
+
+      <h3 id="presenting-evidence">La evidencia detrás de las principales, y dónde es más débil</h3>
+      <p>
+        Solo citamos estudios cuyas páginas abrimos y revisamos. La mayoría son pequeños o se hicieron con otros grupos
+        (médicos, estudiantes universitarios), así que son razones para probar un enfoque, no una prueba de que funcione aquí.
+        Los estudios y sus páginas están en inglés.
+      </p>
+      <ul>
+        <li>
+          <strong>La respuesta primero (1, 2).</strong> Un análisis de 45 237 visitas a páginas encontró que la gente lee cerca del 20 % de las
+          palabras de una página web promedio, y como máximo el 28 % (<a href="https://www.nngroup.com/articles/how-little-do-users-read/">Nielsen Norman Group, "How Little Do Users Read?"</a>,
+          con datos de Weinreich y colegas, 2008). Eso muestra que los lectores hojean, y por eso la respuesta va arriba.
+          No muestra que las páginas con la respuesta primero se entiendan mejor.
+        </li>
+        <li>
+          <strong>Preguntar antes de contar (7).</strong> Una revisión de diez técnicas de estudio calificó la práctica de pruebas, es decir, intentar
+          recordar o responder, como de "alta utilidad", y releer, subrayar y resumir como de "baja" (<a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky y colegas, 2013, <em>Psychological Science in the Public Interest</em></a>).
+          Esos estudios probaron el recuerdo de material que la gente había estudiado; una pregunta de "¿Sí o No?" sobre un proyecto
+          se parece, pero no es lo mismo. Otro experimento encontró que la curiosidad por una pregunta predecía qué tan bien se recordaba
+          su respuesta una o dos semanas después (<a href="https://pubmed.ncbi.nlm.nih.gov/19619181/">Kang y colegas, 2009, <em>Psychological Science</em></a>).
+          Ese estudio fue pequeño, así que tratamos la evidencia sobre la curiosidad como de débil a moderada.
+        </li>
+        <li>
+          <strong>Cifras con denominador (6).</strong> En un estudio con 48 médicos sobre una pregunta de mamografías, el 8 % respondió bien cuando
+          el problema se daba en probabilidades y el 46 % cuando se daba en cantidades como "10 de 1000" (<a href="https://pure.mpg.de/pubman/item/item_2102742_6/component/file_2102741/GG_Overcoming_1999.pdf">Gigerenzer y Hoffrage, 1999</a>;
+          vea también <a href="https://pubmed.ncbi.nlm.nih.gov/11188724/">Hoffrage y colegas, 2000, <em>Science</em></a>). Los lectores eran médicos y el tema era médico, así que respalda las
+          cantidades en lugar de los porcentajes en principio; no lo hemos medido en este sitio.
+        </li>
+        <li>
+          <strong>Una fuente en la misma línea (9).</strong> Los verificadores de datos profesionales comprobaban una afirmación saliendo de la página y buscando
+          en otra parte, mientras que los historiadores y los estudiantes de Stanford solían quedarse en ella (10 verificadores, 10 historiadores, 25 estudiantes; <a href="https://purl.stanford.edu/yk133ht8603">Wineburg y McGrew, 2017</a>).
+          Un estudio en un curso de educación cívica que enseñó esta "lectura lateral" comparó a 136 estudiantes con 94 que no la recibieron, sin asignación al azar (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8012470">Brodsky y colegas, 2021</a>).
+          Estos estudios tratan de cómo los lectores comprueban las cosas. No muestran que un enlace junto a cada dato haga que la gente confíe o entienda más, solo que hace rápida la comprobación.
+        </li>
+      </ul>
+      <p>
+        <strong>Dónde no tenemos evidencia verificada.</strong> Para las palabras sencillas (5) existen guías gubernamentales de lenguaje claro, pero las que encontramos no citan
+        estudios, así que no afirmamos que la investigación las respalde. Escribimos con sencillez porque un registro que la gente no puede leer no sirve para pedir
+        cuentas a nadie. Las reglas de una acción principal (3), unos cuatro elementos (4), empezar por sus funcionarios (8) y juzgar con lectores reales (12) son decisiones de
+        diseño que no hemos probado aquí. Las reglas 10 y 11 no son hallazgos: vienen de la regla de neutralidad, que se aplica
+        sin importar qué funcione mejor.
+      </p>
+      <p>
+        <strong>Cómo se redactaron estos cambios.</strong> Los redactamos con ayuda de lectores simulados de 16 a 77 años, interpretados por una IA.
+        Son suposiciones, no evidencia. La regla 12 es la prueba: preguntar a lectores reales qué pasó en una página y conservar un cambio solo si más de ellos pueden decirlo.
+      </p>
+
       <h2 id="party-line">Tasa de voto con el partido</h2>
       <p>
         Una <strong>votación dividida por partido</strong> es una votación nominal en la que la mayoría de los

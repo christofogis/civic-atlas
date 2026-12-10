@@ -9,11 +9,9 @@ import { useLang } from "../lib/i18n.jsx";
 import { rememberRepresentatives, myRepresentatives, representativesOutdated, forgetRepresentatives } from "../lib/myReps.js";
 import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
-import HomeDashboard from "../components/HomeDashboard.jsx";
-import IssuesCard from "../components/IssuesCard.jsx";
-import { MapDrawing, BranchesDrawing, WeekDrawing } from "../components/FeatureDrawings.jsx";
+import MoreWays from "../components/HomeDashboard.jsx";
 
-// This week's bill brings the selection rule and the bill-stage code; loaded after the page so the
+// The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
 // first download stays the same size. The placeholder keeps its space so nothing below jumps.
 const HomeWeeklyBill = lazy(() => import("../components/HomeWeeklyBill.jsx"));
 
@@ -124,75 +122,52 @@ export default function Home() {
             {status === "loading" ? t("Looking up…", "Buscando…") : t("Find my officials", "Buscar mis funcionarios")}
           </button>
         </div>
+        <p className="trust-line">
+          {t("No ads. Your address is never stored. Every fact links to its source.", "Sin anuncios. Su dirección nunca se guarda. Cada dato enlaza a su fuente.")}{" "}
+          <Link to="/methods">{t("How this site works", "Cómo funciona este sitio")}</Link>
+        </p>
         {typeof navigator !== "undefined" && "geolocation" in navigator && (
           <p className="use-location">
             <button type="button" className="link" onClick={lookUpMyLocation} disabled={status === "loading"}>{t("Use my current location instead", "Usar mi ubicación actual")}</button>
           </p>
         )}
         {needsCheck && armed && <Turnstile siteKey={TURNSTILE_SITE_KEY} onToken={setToken} resetSignal={lookups} />}
-        <p className="fine">
-          {t("Your address or location is used only to find your districts. We don't store it.", "Su dirección o ubicación se usa solo para encontrar sus distritos. No la guardamos.")}
-          {GOOGLE_PLACES_KEY && t(" Suggestions as you type come from Google, which receives what you type in this box.", " Las sugerencias mientras escribe vienen de Google, que recibe lo que escribe en esta casilla.")}
-        </p>
+        {GOOGLE_PLACES_KEY && <p className="note">{t("Suggestions as you type come from Google, which receives what you type in this box.", "Las sugerencias mientras escribe vienen de Google, que recibe lo que escribe en esta casilla.")}</p>}
       </form>
       {status === "error" && <p className="notice">{error}</p>}
     </>
   );
 
-  // The quiz has its own line under this week's bill (it used to be the first of these cards).
-  const features = [
-    ["/map", MapDrawing, t("Explore the map", "Explore el mapa"), t("Districts down to your street", "Distritos hasta su calle")],
-    ["/government", BranchesDrawing, t("Three branches", "Los tres poderes"), t("Who does what, and who serves now", "Quién hace qué y quién sirve ahora")],
-    ["/week", WeekDrawing, t("This week in Congress", "Esta semana en el Congreso"), t("What's scheduled and what passed", "Lo programado y lo aprobado")],
-  ];
+  const hook = <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>;
 
   return (
     <main className="page full home">
-      {/* Dashboard: the lookup and four ways in at the top; below, short tiles of what's coming
-          up, then the visitor's own officials if a lookup is remembered on this device. */}
-      <section className="home-top">
-      <div className="home-hero">
-        {returning && <HomePersonal saved={saved} onForget={forget} />}
-        {returning ? (
+      {returning ? (
+        <>
+          {/* Their own officials first, then the same hook as everyone, then the rest. */}
+          <HomePersonal saved={saved} onForget={forget} hook={hook} />
           <details className="other-address" open={status !== "idle" || undefined}>
             <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
             {lookupForm}
           </details>
-        ) : <>
-        <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
-        <p className="home-promise">
-          {t("Enter your address to see everyone elected to represent it, in Congress, your state and (in Orange County, CA) your county and city, with their records from official sources.",
-            "Escriba su dirección para ver a todos los elegidos para representarla, en el Congreso, su estado y (en el Condado de Orange, CA) su condado y ciudad, con su historial según fuentes oficiales.")}
-        </p>
-
-        {lookupForm}
-        <p className="first-voter-link"><Link to="/first-time-voter">{t("First time voting? Three steps to get ready", "¿Va a votar por primera vez? Tres pasos para prepararse")}</Link></p>
-        <p className="first-voter-link"><Link to="/learn">{t("New to this? How government works, in short explainers", "¿Es nuevo en esto? Cómo funciona el gobierno, en explicaciones cortas")}</Link></p>
-        {status !== "done" && <IssuesCard />}
-        </>}
-
-      </div>
-
-      <div className="home-side">
-      <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>
-      <Link to="/quiz" className="quiz-strip">
-        <strong>{t("Do you vote like your representatives?", "¿Vota usted como sus representantes?")}</strong>
-        <span>{t("Answer 10 recent bills, then compare your answers with how members voted.", "Responda sobre 10 proyectos recientes y compare sus respuestas con cómo votaron los miembros.")}</span>
-      </Link>
-      <nav className="home-features" aria-label={t("Explore", "Explorar")}>
-        {features.map(([to, Drawing, title, line]) => (
-          <Link key={to} to={to} className="feature-card">
-            <Drawing />
-            <strong>{title}</strong>
-            <span>{line}</span>
-          </Link>
-        ))}
-      </nav>
-      </div>
-      </section>
-
-      {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
-      {status !== "done" && <HomeDashboard />}
+        </>
+      ) : (
+        <>
+          <section className="home-hero">
+            <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
+            <p className="home-promise">
+              {t("See everyone elected to represent you, with their records from official sources.", "Vea a todos los elegidos para representarle, con su historial según fuentes oficiales.")}
+            </p>
+            {lookupForm}
+            <p className="first-voter-link">
+              <Link to="/first-time-voter" className="button-secondary big">{t("First time voting? Three steps to get ready", "¿Va a votar por primera vez? Tres pasos para prepararse")}</Link>
+            </p>
+          </section>
+          {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
+          {hook}
+          {status !== "done" && <MoreWays />}
+        </>
+      )}
     </main>
   );
 }

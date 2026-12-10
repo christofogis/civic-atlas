@@ -2157,3 +2157,69 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
 .mm-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); max-width: none; }
 .money-page .mm-first, .money-page .mm-first .mm-cards { max-width: none; }
 .money-page .mm-first > p { max-width: var(--measure); }
+
+/* Presentation principles (Methods, "How we present things"): one main action per screen, the answer
+   first, plain sizes. On the home and bill pages nothing is under 14px and grey notes use --muted. */
+.home .fine, .bill-page .fine, .home .note, .bill-page .note, .bill-page .parts-ai-label, .bill-page .step-date,
+.bill-page .facts dt, .bill-page .notes-list, .bill-page .notes-list li, .bill-page .ref-pop, .bill-page .ref-pop-all,
+.bill-page .fold-summary, .bill-page .fold-count, .bill-page .kind, .bill-page .level-tag, .bill-page .tl-kind,
+.home .g-sub, .home .level-tag { font-size: 0.875rem; color: var(--muted); }
+.home .note, .bill-page .note { line-height: 1.5; margin: 6px 0 0; }
+.bill-page .step-date, .bill-page .facts dt { color: var(--muted); }
+.bill-page .ai-tag, .home .ai-tag { font-size: 0.875rem; }
+.bill-page .ref-mark { font-size: 0.875rem; }
+.bill-page main table, .bill-page table { font-size: 0.9rem; }
+.bill-page th { font-size: 0.875rem; color: var(--muted); }
+
+/* Home: one column, one main action, the hook, then the rest under a heading */
+main.page.full.home { max-width: 46rem; }
+.home-hero .lookup { margin-top: 14px; }
+.home .trust-line { font-size: 1rem; line-height: 1.5; color: var(--muted); margin: 10px 0 0; max-width: none; }
+.home .use-location { margin: 6px 0 0; }
+.home .use-location button.link { min-height: 44px; }
+.home .first-voter-link { margin: 18px 0 0; }
+.button-secondary.big, a.button-secondary.big { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; text-decoration: none; line-height: 1.3; }
+.home .weekly-card { margin-top: 28px; min-height: 0; }
+.home .weekly-card h2 { font-size: 1.3rem; }
+.home .hook-buttons { flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+.home .hook-buttons button:not(.link) { min-height: 44px; padding: 10px 26px; }
+.home .hook-result p { margin: 8px 0 0; }
+.home .hook-quiz { margin: 18px 0 0; }
+.home .my-members-vote { margin-top: 12px; }
+.home .my-members-vote h3.small { font-size: 1.05rem; margin: 8px 0 4px; }
+.home .my-members-vote li { margin: 6px 0; }
+.more-ways { margin-top: 36px; }
+.more-ways h2 { font-size: 1.15rem; margin: 0 0 6px; }
+.more-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.more-row { border-bottom: 1px solid var(--border); max-width: none; }
+.more-row a { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; padding: 10px 2px; min-height: 44px; box-sizing: border-box; text-decoration: none; color: var(--text); line-height: 1.4; }
+.more-row strong { font-weight: 600; }
+.more-row span { color: var(--muted); font-size: 0.95rem; }
+.more-row a:hover strong { color: var(--accent); text-decoration: underline; }
+.home .other-address { margin-top: 28px; }
+.home .home-personal { padding-top: 16px; }
+.home .rep-chips li { margin: 4px 0; }
+.home .rep-chips a, .home .home-personal p > a { display: inline-block; padding: 6px 0; }
+
+/* Dark mode tooltip, shown on hover and keyboard focus */
+.theme-tip { position: absolute; top: calc(100% + 6px); right: 0; z-index: 41; padding: 4px 8px; border-radius: 6px; background: var(--text); color: var(--bg);
+  font-size: 0.875rem; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.12s; }
+.theme-switch:hover .theme-tip, .theme-switch:focus-within .theme-tip { opacity: 1; }
+
+/* Bill page: the answer first, then where it stands, then who and how to follow */
+.bill-page .title-note { margin: 2px 0 0; }
+.bill-answer { max-width: var(--measure); margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: 10px; }
+.bill-answer h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.bill-answer .plain-summary { border: 0; padding: 0; margin: 0; }
+.bill-answer .plain-summary-lead { font-size: 1.15rem; line-height: 1.5; }
+.bill-answer .simple-toggle { min-height: 44px; margin-top: 12px; padding: 10px 18px; font-size: 1rem; display: inline-flex; align-items: center; }
+.bill-answer .parts-ai-label { margin-top: 10px; }
+.bill-answer-crs p { margin: 0; }
+.bill-main { margin-top: 8px; }
+.bill-summaries { margin-top: 16px; display: grid; gap: 8px; }
+.plain-points { margin: 0 0 8px; padding-left: 1.2rem; line-height: 1.5; }
+.bill-page .my-members-vote { margin-top: 20px; }
+.bill-page .my-members-vote h2.small { font-size: 1.3rem; margin: 0 0 6px; }
+.bill-page .my-members-vote li { margin: 8px 0; }
+.bill-meta { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); }
+.bill-meta h2.small { font-size: 1.05rem; }

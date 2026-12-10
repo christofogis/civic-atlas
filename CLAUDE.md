@@ -41,8 +41,8 @@ Two goals; every feature should serve at least one. More data sources are not a 
   release reports (adults, RV, LV) is shown.
 
 ## Presentation principles (Chris, Dec 10, 2026)
-Goal: make the average person want a basic understanding of politics. Evidence and sources: Methods → "How we present
-things". These apply to every page; the editorial rules above still win.
+Goal: make the average person want a basic understanding of politics. Evidence and sources: [Methods → "How we present
+things"](/methods#presenting). These apply to every page; the editorial rules above still win.
 1. Answer first: a page or section opens with what happened, in plain words, before codes, numbers or procedure names.
 2. A vote leads with the member's position and a plain topic; the bill number and the clerk's wording go on a second line.
 3. One main action per screen; everything else under a short "More" heading.

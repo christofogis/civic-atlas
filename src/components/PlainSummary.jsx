@@ -14,7 +14,9 @@ const pick = (row) => {
 
 // `simple`: the simpler version (bill_simple_summaries), when one passed its check. A button swaps
 // it in place of the summary and back; the label under it always says which one is shown.
-export function PlainSummary({ row, simple, bill, crsHref = "#crs-summary" }) {
+// `leadOnly`: just the one-line lead (the bullets go to PlainPoints, behind a tap), for the top of a bill page.
+// `onCrs`: opens the official summary in place when it sits in a closed section.
+export function PlainSummary({ row, simple, bill, crsHref = "#crs-summary", onCrs, leadOnly = false }) {
   const [easy, setEasy] = useState(false);
   const id = useId();
   if (!row) return null;
@@ -32,12 +34,12 @@ export function PlainSummary({ row, simple, bill, crsHref = "#crs-summary" }) {
           ? <p className="plain-summary-lead plain-summary-simple"><Terms parts={leadParts} /></p>
           : <>
             <p className="plain-summary-lead"><Terms parts={leadParts} /></p>
-            {points.length > 0 && <ul>{pointParts.map((p, i) => <li key={i}><Terms parts={p} /></li>)}</ul>}
+            {!leadOnly && points.length > 0 && <ul>{pointParts.map((p, i) => <li key={i}><Terms parts={p} /></li>)}</ul>}
           </>}
       </div>
       {simpleText && (
         // The same button stays in place (focus stays on it); its words say what a tap does next.
-        <button type="button" className="link simple-toggle" aria-controls={id} onClick={() => setEasy(!easy)}>
+        <button type="button" className="button-secondary simple-toggle" aria-controls={id} onClick={() => setEasy(!easy)}>
           {showSimple ? tr("Show the full summary", "Mostrar el resumen completo") : tr("Explain it simply", "Explícalo fácil")}
         </button>
       )}
@@ -45,12 +47,20 @@ export function PlainSummary({ row, simple, bill, crsHref = "#crs-summary" }) {
         {showSimple
           ? <>{tr("Simpler AI summary · checked against the ", "Resumen más sencillo hecho por IA · verificado contra el ")}</>
           : <>{tr("Plain-language summary by AI · checked against the ", "Resumen en lenguaje sencillo hecho por IA · verificado contra el ")}</>}
-        <a href={crsHref}>{tr("CRS summary", "resumen del CRS")}</a>
+        <a href={crsHref} onClick={onCrs}>{tr("CRS summary", "resumen del CRS")}</a>
         {text && <> · <a href={text}>{tr("Official text", "Texto oficial (en inglés)")}</a></>}
         {" · "}<Link to={showSimple ? "/methods#simple-summaries" : "/methods#bill-summaries"}>{tr("How it's made", "Cómo se hace")}</Link>
       </p>
     </div>
   );
+}
+
+// The summary's bullet points, for a section the reader opens.
+export function PlainPoints({ row }) {
+  const { lang, points } = pick(row);
+  const parts = markBlock(points, lang);
+  if (!points.length) return null;
+  return <ul lang={lang} className="plain-points">{parts.map((p, i) => <li key={i}><Terms parts={p} /></li>)}</ul>;
 }
 
 // The one-line version for lists: the lead under a bill's official title, marked as AI.

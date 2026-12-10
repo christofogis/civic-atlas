@@ -43,9 +43,11 @@ export default function ThemeSwitch() {
   return (
     <span className="theme-switch" ref={box}>
       <button type="button" className="theme-button" aria-haspopup="true" aria-expanded={open}
-        aria-label={tr(`Theme: ${current}`, `Tema: ${current}`)} title={tr("Light or dark", "Claro u oscuro")} onClick={() => setOpen((o) => !o)}>
+        aria-label={tr(`Dark mode. Now: ${current}`, `Modo oscuro. Ahora: ${current}`)} onClick={() => setOpen((o) => !o)}>
         <Icon theme={theme} />
       </button>
+      {/* Shown on hover and keyboard focus (a native title never shows on a phone or for keyboard users). */}
+      {!open && <span className="theme-tip" aria-hidden="true">{tr("Dark mode", "Modo oscuro")}</span>}
       {open && (
         <span className="theme-menu" role="group" aria-label={tr("Theme", "Tema")}>
           {options.map(([id, label]) => (
