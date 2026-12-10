@@ -318,7 +318,7 @@ async function main() {
   else await withRun(db, "trades", run);
 }
 
-export { memberMatcher, sameSurname };
+export { memberMatcher, sameSurname, get, senateSession, norm, HOUSE, SENATE };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch((err) => {

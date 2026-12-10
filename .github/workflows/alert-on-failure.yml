@@ -10,6 +10,7 @@ on:
       - Ingest votes
       - Ingest bills
       - Ingest stock trades
+      - Ingest annual financial disclosures
       - Ingest lobbying reports
       - Ingest FEC totals
       - Ingest FEC employers and PAC gifts
