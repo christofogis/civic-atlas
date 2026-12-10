@@ -550,6 +550,56 @@ export default function Methods() {
         official record are used.
       </p>
 
+      <h2 id="bill-extras">Cost estimates, committee reports and related bills</h2>
+      <p>
+        Three lines on a bill page come from the bill's GovInfo Bill Status file, the same file the rest of the bill record
+        is read from, and are the same for every bill. <strong>CBO cost estimate:</strong> every Congressional Budget Office
+        publication the file lists for the bill, with CBO's own title, the date CBO published it (the file gives a time in
+        UTC; we show the date in Washington) and a link to cbo.gov. A bill can have several (for example one for the
+        version a committee reported and another for the version a chamber passed); each is listed, and CBO's own
+        description of which version it covers is shown under it. We show no dollar figure: read it at the link.
+        "No CBO cost estimate on file" means the bill's file lists none. It does not mean the bill costs nothing: CBO
+        mostly estimates bills a committee has reported, so most bills have none, whatever they would cost.
+      </p>
+      <p>
+        <strong>Committee report:</strong> the report citation exactly as the file prints it (for example "H. Rept.
+        119-106,Book 1"; some bills have several). The file gives no date or link, so the link is built from the
+        chamber, the Congress and the report number in the citation, and goes to that report on Congress.gov. The date
+        is the report's issue date from the Congress.gov committee report records, shown when it has been looked up. A bill
+        with no committee report listed shows "No committee report on file", which says only that the file lists none.
+      </p>
+      <p>
+        <strong>Related bills:</strong> every bill the file lists as related, in the file's order, with the relationship
+        label exactly as printed ("Identical bill", "Related bill", "Procedurally related", "Public law contains the
+        text", and so on; the file prints some labels in more than one spelling and we keep each as printed). The labels
+        are assigned by the Congressional Research Service, the House or the Government Publishing Office, not by us.
+        Bills are not grouped or ranked, and a label says only how the record relates the two bills; it does not say that
+        they take the same position, that one replaced the other, or how any member voted. A related bill is listed on the
+        page of the bill whose file names it; the other bill's page lists it only if its own file does. Related bills from
+        another Congress link to Congress.gov.
+      </p>
+      <p>
+        Until the first full read of the bill files has finished, a bill page says these lines are not loaded yet rather than
+        "none on file". The record is read again whenever a bill's file changes.
+      </p>
+
+      <h2 id="amendments">Amendment details on roll-call votes</h2>
+      <p>
+        For a roll call on an amendment, the vote's detail line shows what the chamber's clerk printed about the amendment,
+        under one label, "Amendment details as printed by the clerk". The two clerks print different things. The House Clerk
+        prints the amendment's author together with its designation as one text (for example "Grothman of Wisconsin Part A
+        Amendment No. 316") and no statement of purpose. The Secretary of the Senate prints a statement of purpose (for
+        example "In the nature of a substitute.", or "No Statement of Purpose on File" when there is none) and the
+        amendment or amendments it is offered to, and no author. We show each chamber's text as printed, in the same place
+        and under the same label, and add nothing: no author for a Senate amendment, no purpose for a House one, and no
+        reading of what an amendment does or how a member voted on it.
+      </p>
+      <p>
+        Because only one chamber's clerk prints the author, the site has no list of amendments offered by each member. One
+        would cover the House fully and the Senate not at all, and members are treated alike or not shown. Roll calls on
+        amendments are only some amendments: many are agreed to by voice or are never voted on.
+      </p>
+
       <h2 id="bill-stage">Where a bill stands</h2>
       <p>
         The track at the top of a bill page is built from the bill's official action list in GovInfo Bill Status. Each
