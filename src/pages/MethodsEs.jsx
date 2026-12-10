@@ -139,6 +139,75 @@ export default function MethodsEs() {
         resultado oficiales. La redacción del propio secretario siempre aparece debajo, con enlace a la votación.
       </p>
 
+      <h2 id="vote-pages">Páginas de votaciones</h2>
+      <p>
+        Cada votación nominal tiene su propia página, con una dirección formada por los cuatro números de la votación:
+        la cámara, el Congreso, la sesión y el número de la votación (por ejemplo <code>/vote/senate/119/2/270</code>).
+        La página muestra la pregunta, la descripción, el resultado y la mayoría requerida exactamente como los
+        publicaron el Secretario de la Cámara o el Senado, la fecha (y la hora, cuando el registro la da), el proyecto
+        sobre el que se votó con un enlace, los totales publicados, el conteo por partido y el voto registrado de cada
+        miembro, agrupado por voto y luego por partido, con los nombres en orden alfabético. La frase de "lo que decidió
+        una votación" es la misma plantilla fija descrita arriba. Los miembros se pueden filtrar por nombre, partido,
+        estado y voto, y los miembros mostrados se pueden descargar como hoja de cálculo. El partido y el estado junto
+        a cada nombre son los del secretario, a la fecha de la votación. Los enlaces llevan a la página del Secretario
+        de la Cámara o de senate.gov para esa votación y al archivo de datos (XML) que lee este sitio.
+      </p>
+      <p>
+        Cuando la mayoría de los demócratas y la mayoría de los republicanos que votaron estuvieron en lados opuestos
+        (la regla de votación dividida por partido de arriba), la página lo dice en una línea con los conteos de ambos
+        partidos. Nunca nombra a los miembros que votaron distinto de su partido. Nada se resalta.
+      </p>
+      <p>
+        <strong>No se cubre:</strong> las votaciones a viva voz, por consentimiento unánime o en comité no son
+        votaciones nominales y no tienen página; ni el Secretario de la Cámara ni el Senado las publican miembro por
+        miembro. No se incluyen las votaciones anteriores al 118.º Congreso (2023). Si falta la hora en el registro,
+        la página muestra solo la fecha. Los datos se actualizan dos veces al día; una votación puede aparecer unas
+        horas después de realizarse, y el secretario puede corregir un registro más tarde.
+      </p>
+      <p>
+        <strong>Citar esta página.</strong> Las páginas de miembros, proyectos y votaciones tienen un botón "Citar esta
+        página" que copia una línea: el título de la página, "Civic Atlas", su dirección y "datos al" momento en que se
+        actualizaron por última vez los datos de la página (hora de Washington). No enlaza a ningún servicio de archivo.
+      </p>
+
+      <h2 id="votes-search">Todas las votaciones nominales (búsqueda)</h2>
+      <p>
+        La página de votaciones enumera todas las votaciones nominales de la Cámara y el Senado desde enero de 2023, de
+        la más reciente a la más antigua, de 50 en 50. Se puede acotar por cámara, Congreso, un rango de fechas (el día
+        de la votación en Washington, con ambos extremos incluidos), resultado, área de política y palabras. Todas las
+        palabras deben aparecer en la pregunta o la descripción del secretario, en el nombre de la medida tal como lo
+        publicó el secretario, o en el título del proyecto sobre el que se votó. El filtro de resultado agrupa las
+        palabras del propio secretario con la misma regla que la frase de una línea: "Passed", "Agreed to", "Confirmed"
+        y similares de un lado, "Failed", "Rejected" y similares del otro; los resultados que no son ninguno de los dos
+        (por ejemplo un veredicto de "Guilty") aparecen solo cuando no se elige resultado. El área de política es el
+        término de la Biblioteca del Congreso para el proyecto; las votaciones sin proyecto (nominaciones, procedimiento,
+        elecciones del Presidente de la Cámara) no tienen área y desaparecen al elegir una. Cada fila enlaza a la página
+        de su votación. La hoja de cálculo contiene las filas cargadas en pantalla.
+      </p>
+
+      <h2 id="member-on-bill">Todo lo que hizo un miembro sobre un proyecto</h2>
+      <p>
+        La página de un miembro sobre un proyecto (a la que se llega desde una votación en su página de votos, desde las
+        listas de patrocinador y copatrocinadores y la lista de votaciones de la página del proyecto, o buscando juntos
+        un nombre y un número de proyecto, como "Schiff S.J.Res. 221") es una sola lista en orden de fechas, de la más
+        antigua a la más reciente. Se arma la misma plantilla para todos los miembros con los mismos registros: la
+        presentación del proyecto, sus fechas de remisión e informe de comité (primera fecha en el registro de la
+        Biblioteca del Congreso); si el miembro lo patrocinó, cuándo se sumó como copatrocinador y, en su caso, cuándo se
+        retiró; sus intervenciones en el pleno sobre el proyecto, con enlace al Registro del Congreso (las mismas de "Sus
+        palabras y sus votos": desde el 119.º Congreso, en el debate previo a una votación para aprobar el proyecto, de 100
+        palabras o más); y cada votación nominal sobre el proyecto, incluidas enmiendas y mociones de procedimiento, con
+        el voto registrado del miembro y un enlace a la página de esa votación. Las filas sobre el proyecto mismo llevan
+        la etiqueta "El proyecto"; las filas del propio miembro, "Este miembro". Las filas del mismo día van en un orden
+        fijo. Nada se resume y ninguna fila dice si un registro concuerda con otro.
+      </p>
+      <p>
+        <strong>No figura en este registro:</strong> las votaciones a viva voz y las votaciones en comité no se registran
+        por nombre, así que no pueden aparecer; la página lo dice en la lista de todos los miembros. Una votación sobre el
+        proyecto en la que el miembro no tiene voto registrado (fue en la otra cámara o fuera de su tiempo en el cargo) se
+        cuenta en una nota pero no se enumera. Un miembro sin filas propias no tiene nada en estos registros sobre ese
+        proyecto; eso no dice nada de lo que hizo en otros lugares.
+      </p>
+
       <h2 id="vote-issues">Votos por tema</h2>
       <p>
         Cada proyecto recibe un área de política de la Biblioteca del Congreso (por ejemplo, "Salud" o "Inmigración"),

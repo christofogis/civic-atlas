@@ -5,6 +5,8 @@ import { myRepresentatives } from "../lib/myReps.js";
 import { searchMembers } from "../lib/members.js";
 import VoteList from "./VoteList.jsx";
 import { PartyTag } from "./PartyTag.jsx";
+import { Link } from "react-router-dom";
+import { memberBillPath } from "../lib/votePaths.js";
 import { stageRows, compactRows } from "../../lib/wordsVotes.js";
 
 // The bill page's roll-call votes with one chosen member's position on each line: the visitor's
@@ -112,7 +114,7 @@ export function PositionNote({ show, error }) {
 
 // The bill page's roll-call votes: one line per vote (VoteList), with a picker above for one
 // member whose recorded position is added to each line.
-export default function BillVotes({ votes }) {
+export default function BillVotes({ votes, bill }) {
   const { mine, member, setMember } = useChosenMember();
   const [all, setAll] = useState(false);
   const ids = (votes ?? []).map((v) => v.vote_id);
@@ -128,6 +130,7 @@ export default function BillVotes({ votes }) {
         {c.compact && tr(` Shown: the ${c.passage} votes to pass it, of ${c.total} roll calls.`, ` Se muestran las ${c.passage} votaciones para aprobarlo, de ${c.total} votaciones.`)}
       </p>
       <MemberPicker mine={mine} member={member} setMember={setMember} />
+      {member && bill && <p className="fine"><Link to={memberBillPath(member.bioguide_id, bill)}>{tr(`Everything ${member.name} did on this bill`, `Todo lo que hizo ${member.name} sobre este proyecto`)}</Link></p>}
       <VoteList votes={c.rows} positionLabel={member?.name}
         position={member ? (v) => positionText(pos.ready, byId.get(v.vote_id)?.position) : undefined} />
       {c.can && (

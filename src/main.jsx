@@ -34,6 +34,10 @@ const lazy = (load) => lazyReact(() => load().catch((err) => {
 const Member = lazy(() => import("./pages/Member.jsx"));
 const Bill = lazy(() => import("./pages/Bill.jsx"));
 const MemberVotes = lazy(() => import("./pages/MemberVotes.jsx"));
+const Vote = lazy(() => import("./pages/Vote.jsx"));
+const VoteRedirect = lazy(() => import("./pages/Vote.jsx").then((m) => ({ default: m.VoteRedirect })));
+const Votes = lazy(() => import("./pages/Votes.jsx"));
+const MemberBill = lazy(() => import("./pages/MemberBill.jsx"));
 const Methods = lazy(() => import("./pages/Methods.jsx"));
 const Status = lazy(() => import("./pages/Status.jsx"));
 const YourWeek = lazy(() => import("./pages/YourWeek.jsx"));
@@ -141,6 +145,10 @@ createRoot(document.getElementById("root")).render(
         <Route path="/committee/:id" element={<Committee />} />
         <Route path="/member/:bioguide" element={<Member />} />
         <Route path="/member/:bioguide/votes" element={<MemberVotes />} />
+        <Route path="/member/:bioguide/bill/:congress/:type/:number" element={<MemberBill />} />
+        <Route path="/vote/:chamber/:congress/:session/:roll" element={<Vote />} />
+        <Route path="/vote/:id" element={<VoteRedirect />} />
+        <Route path="/votes" element={<Votes />} />
         <Route path="/bill/:congress/:type/:number" element={<Bill />} />
         <Route path="/methods" element={<Methods />} />
         <Route path="/status" element={<Status />} />

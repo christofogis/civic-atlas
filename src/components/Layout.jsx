@@ -36,12 +36,12 @@ const TITLES = {
 // The menu: the three things most visitors come for, then everything else in a few groups that open
 // and close. The group holding the current page starts open.
 const MENU_GROUPS = [
-  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/committee/", "/hearing/", "/hearings", "/topic/", "/bill-of-the-week/"], sections: [
+  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/vote/", "/committee/", "/hearing/", "/hearings", "/topic/", "/bill-of-the-week/"], sections: [
     { title: ["People", "Personas"], links: [
       ["/members", "Members", "Miembros"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
       ["/compare", "Compare two members", "Comparar dos miembros"], ["/approval", "Approval polls", "Encuestas de aprobación"], ["/map", "District map", "Mapa de distritos"]] },
     { title: ["Bills and hearings", "Proyectos y audiencias"], links: [
-      ["/bills", "Bills", "Proyectos de ley"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
+      ["/bills", "Bills", "Proyectos de ley"], ["/votes", "All roll call votes", "Todas las votaciones nominales"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
       ["/hearings", "Hearings and meetings", "Audiencias y reuniones"], ["/nominations", "Nominations", "Nominaciones"]] }] },
   { id: "money", title: ["Money", "Dinero"], also: ["/money/"], sections: [
     { links: [
