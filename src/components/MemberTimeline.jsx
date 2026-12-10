@@ -4,7 +4,10 @@ import { db } from "../lib/db.js";
 import { date, easternDay } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { voteKind } from "../lib/voteKind.js";
-import { VoteMeaning } from "./Explain.jsx";
+import { PositionChip, Topic, WhatVoted, Outcome } from "./VoteLine.jsx";
+import { clerkWordNote } from "../lib/votePlain.js";
+import { useLang } from "../lib/i18n.jsx";
+import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { decodeEntities } from "../../lib/ptr.js";
 import VoteResult from "./VoteResult.jsx";
 import { voteUrl } from "../lib/voteUrl.js";
@@ -25,7 +28,7 @@ const MONTH = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(tr("en-US
 
 async function loadWindow(id, from, to) {
   const [votes, bills, laws, trades] = await Promise.all([
-    db.from("member_votes").select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_congress,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
+    db.from("member_votes").select("vote_id,chamber,question,result,voted_at,description,document_name,source_url,position,bill_title,bill_congress,bill_type,bill_number,yea_total,nay_total,required,amendment_ref")
       .eq("bioguide_id", id).gte("voted_at", from).lt("voted_at", back(to, -1)).order("voted_at", { ascending: false }).limit(1000),
     db.from("bills").select("congress,bill_type,number,title,short_title,name,introduced_date")
       .eq("sponsor_bioguide_id", id).gte("introduced_date", from).lte("introduced_date", to).order("introduced_date", { ascending: false }).limit(500),
@@ -47,23 +50,22 @@ async function loadWindow(id, from, to) {
   return out;
 }
 
-function Entry({ e }) {
+function Entry({ e, plain }) {
+  const { lang } = useLang();
   if (e.type === "vote") {
-    const { v, k } = e;
-    // Nominations are named by the clerk's description (the nominee and post), not the PN number;
-    // other votes by the measure's number and its description.
-    const desc = (v.description ?? "").replace(/^Confirmation:?\s*/i, "").trim();
-    const doc = (v.document_name ?? "").trim();
-    const what = k.kind === "nomination" ? (desc || doc)
-      : !desc ? doc : !doc || desc.toLowerCase().startsWith(doc.toLowerCase()) ? desc : `${doc}: ${desc}`;
+    const { v } = e;
+    // Line 1: the answer (position, plain topic, outcome). Line 2: the clerk's wording and the links.
     return (
       <>
         <span className="tl-kind">{tr("Vote", "Voto")}</span>
-        <span>
-          <VoteMeaning v={v} showFallback />
-          <strong lang="en">{v.position}</strong>{" "}{tr("on", "en")} {k.label.toLowerCase()}{what && <>: <span lang="en" className="clamp2-inline">{what}</span></>}
-          {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
-          <span className="fine"> · <VoteResult v={v} /> · <Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link> · <a href={voteUrl(v.source_url)} rel="noopener">{tr("Roll call", "Votación")}</a></span>
+        <span className="tl-vote">
+          <span className="tl-l1"><PositionChip position={v.position} /><Topic v={v} plain={plain} /><Outcome v={v} /><WhatVoted v={v} /></span>
+          <span className="fine">
+            <span lang="en">{v.question}</span>
+            {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
+            {" · "}{clerkWordNote(v.position, lang)}
+            {" · "}<Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link> · <a href={voteUrl(v.source_url)} rel="noopener">{tr("Roll call", "Votación")}</a>
+          </span>
         </span>
       </>
     );
@@ -74,10 +76,9 @@ function Entry({ e }) {
       <>
         <span className="tl-kind">{e.type === "law" ? tr("Law", "Ley") : tr("Bill", "Proyecto")}</span>
         <span>
-          {e.type === "law" ? tr("Their bill became law: ", "Su proyecto se convirtió en ley: ") : tr("Introduced ", "Presentó ")}
-          <BillLink b={b} />{" "}
+          {e.type === "law" ? tr("Became law: ", "Se convirtió en ley: ") : tr("Introduced: ", "Presentó: ")}
           <span lang="en" className="clamp2-inline">{billName(b)}</span>
-          {e.type === "law" && b.law_number && <span className="fine"> · {tr("Public Law", "Ley Pública")} {b.law_number}</span>}
+          <span className="fine"> · <BillLink b={b} />{e.type === "law" && b.law_number && <> · {tr("Public Law", "Ley Pública")} {b.law_number}</>}</span>
         </span>
       </>
     );
@@ -115,6 +116,7 @@ export default function MemberTimeline({ bioguide }) {
   const days = shown.reduce((m, e) => m.set(e.date, [...(m.get(e.date) ?? []), e]), new Map());
   const hiddenVotes = entries.filter((e) => e.type === "vote" && !e.main).length;
   let month = null;
+  const plain = usePlainSummaries(shown.filter((e) => e.type === "vote").map((e) => voteBill(e.v)).filter(Boolean));
 
   return (
     <div className="timeline">
@@ -139,7 +141,7 @@ export default function MemberTimeline({ bioguide }) {
             <li key={d} className="tl-day">
               <h4 className="tl-date">{date(d)}</h4>
               <ul className="bare">
-                {(many ? list.slice(0, 5) : list).map((e, i) => <li key={i} className="tl-entry"><Entry e={e} /></li>)}
+                {(many ? list.slice(0, 5) : list).map((e, i) => <li key={i} className="tl-entry"><Entry e={e} plain={plain} /></li>)}
               </ul>
               {many && <button type="button" className="link fine" onClick={() => setOpenDays((s) => new Set(s).add(d))}>{tr(`Show all ${list.length} entries for this day`, `Ver las ${list.length} entradas de este día`)}</button>}
             </li>

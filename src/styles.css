@@ -2159,10 +2159,10 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
 .glance .stats.stats-head { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 10px; }
 .stat-head-tile { gap: 6px; padding: 12px 14px; }
 .stat-head-tile .stat-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
-.stat-head-tile .stat-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 1.3rem; line-height: 1.25; }
+.stat-head-tile .stat-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 1.9rem; line-height: 1.2; }
 .stat-head-tile .stat-line strong { font-size: inherit; }
 .stat-head-tile .stat-line small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-.stat-head-tile .stat-med { font-size: inherit; font-weight: 500; color: var(--muted); }
+.glance .stat-head-tile .stat-med { display: block; font-size: 0.95rem; font-weight: 400; color: var(--text); line-height: 1.4; }
 .stat-head-tile .stat-what { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
 .more-numbers { margin: 10px 0 4px; }
 .more-numbers > summary { cursor: pointer; color: var(--accent); padding: 6px 0; font-size: 0.95rem; }
@@ -2269,3 +2269,9 @@ body:has(.member-page, .mv-page, .votes-page, .vote-page) :is(
 body:has(.member-page, .mv-page, .votes-page, .vote-page) :is(.fine, .vote-extra, .stat-note, .sec-sub, .fold-summary, .notes-list, th, .notes-list *) { color: var(--muted); }
 body:has(.member-page, .mv-page, .votes-page, .vote-page) .stat-head-tile .stat-line small { font-size: 0.875rem; }
 body:has(.member-page, .mv-page, .votes-page, .vote-page) .stat strong small { font-size: 0.875rem; }
+
+.tl-vote { display: block; }
+.tl-l1 { display: block; font-size: 1rem; line-height: 1.4; }
+.tl-l1 .vr-pos-word { margin-right: 0.5rem; }
+.tl-l1 .vr-result { margin-left: 0.5rem; white-space: nowrap; }
+.tl-vote .fine { display: block; margin-top: 2px; }

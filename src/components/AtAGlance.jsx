@@ -43,7 +43,7 @@ export default function AtAGlance({ terms, chamber, voteStats, medians, billStat
   const head = [];   // the four headline tiles
   const tiles = [];  // everything else, under "More numbers"
   const after = [];
-  const med = (text) => (compare && text != null ? `${median} ${text}` : null);
+  const med = (text) => (compare && text != null ? `${median}: ${text}` : null);
 
   // Time in Congress: every term, either chamber, to today.
   const first = terms.length ? terms.reduce((a, t) => (t.start_date < a ? t.start_date : a), terms[0].start_date) : null;
@@ -62,7 +62,7 @@ export default function AtAGlance({ terms, chamber, voteStats, medians, billStat
   if (s && s.roll_calls > 0) {
     const med_ = medians.find((x) => x.congress === s.congress && x.chamber === s.chamber);
     head.push(<Tile key="voted" q={<>{tr("Votes cast, ", "Votos emitidos, ")}{ordinal(s.congress)} {tr("Congress", "Congreso")}</>} n={<>{(s.roll_calls - s.missed).toLocaleString()} {tr("of", "de")} {s.roll_calls.toLocaleString()}</>}
-      vs={med(med_ ? tr(`${rate(1 - med_.median_missed_rate)} of roll calls`, `${rate(1 - med_.median_missed_rate)} de las votaciones`) : null)}
+      vs={med(med_ ? tr(`${Math.round((1 - med_.median_missed_rate) * s.roll_calls).toLocaleString()} of ${s.roll_calls.toLocaleString()}`, `${Math.round((1 - med_.median_missed_rate) * s.roll_calls).toLocaleString()} de ${s.roll_calls.toLocaleString()}`) : null)}
       what={<>{tr("The ", "Las ")}<Explain id="roll-call">{tr("roll calls", "votaciones nominales")}</Explain>{tr(" this member took part in, out of all that were held.", " en que participó este miembro, de todas las que hubo.")}</>} />);
     if (s.party_split_votes >= MIN_SPLIT_VOTES && ["Democrat", "Republican"].includes(s.scoring_party)) {
       const side = s.scoring_party === "Democrat" ? tr("Democratic", "demócrata") : tr("Republican", "republicano");
@@ -128,7 +128,7 @@ export default function AtAGlance({ terms, chamber, voteStats, medians, billStat
 // A headline tile: what it is, the figure with its chamber median on the same line at the same size,
 // and one plain line on what it measures.
 function Tile({ q, n, vs, what, href }) {
-  const body = <><span className="stat-q">{q}</span><p className="stat-line"><strong>{n}</strong>{vs && <span className="stat-med">{vs}</span>}</p><span className="stat-what">{what}</span></>;
+  const body = <><span className="stat-q">{q}</span><p className="stat-line"><strong>{n}</strong></p>{vs && <span className="stat-med">{vs}</span>}<span className="stat-what">{what}</span></>;
   return href ? <a className="stat stat-head-tile stat-link" href={href}>{body}</a> : <div className="stat stat-head-tile">{body}</div>;
 }
 
