@@ -722,6 +722,63 @@ export default function MethodsEs() {
         usan los títulos del registro oficial.
       </p>
 
+      <h2 id="bill-extras">Estimaciones de costo, informes de comités y proyectos relacionados</h2>
+      <p>
+        Tres líneas de la página de un proyecto provienen del archivo GovInfo Bill Status del proyecto, el mismo archivo del
+        que se lee el resto del registro, y son iguales para todos los proyectos. <strong>Estimación de costo de la
+        CBO:</strong> cada publicación de la Oficina de Presupuesto del Congreso (CBO) que el archivo lista para el
+        proyecto, con el título de la propia CBO, la fecha en que la CBO la publicó (el archivo da una hora en UTC; mostramos
+        la fecha en Washington) y un enlace a cbo.gov. Un proyecto puede tener varias (por ejemplo una para la versión que
+        informó un comité y otra para la versión que aprobó una cámara); se listan todas, y debajo se muestra la descripción
+        de la propia CBO sobre qué versión cubre. No mostramos ninguna cifra en dólares: léala en el enlace. "No hay una
+        estimación de costo de la CBO registrada" significa que el archivo del proyecto no lista ninguna. No significa que el
+        proyecto no cueste nada: la CBO estima sobre todo proyectos que un comité ha informado, así que la mayoría de los
+        proyectos no tienen una, cualquiera que sea su costo.
+      </p>
+      <p>
+        <strong>Informe de comité:</strong> la cita del informe exactamente como la imprime el archivo (por ejemplo "H.
+        Rept. 119-106,Book 1"; algunos proyectos tienen varios). El archivo no da fecha ni enlace, así que el enlace se
+        construye con la cámara, el Congreso y el número del informe de la cita, y lleva a ese informe en Congress.gov. La
+        fecha es la fecha de publicación del informe según los registros de informes de comités de Congress.gov, y se muestra
+        cuando ya se ha consultado. Un proyecto sin informe de comité listado muestra "No hay un informe de comité
+        registrado", que solo dice que el archivo no lista ninguno.
+      </p>
+      <p>
+        <strong>Proyectos relacionados:</strong> cada proyecto que el archivo lista como relacionado, en el orden del
+        archivo, con la etiqueta de la relación exactamente como se imprime ("Identical bill", "Related bill",
+        "Procedurally related", "Public law contains the text", etc.; el archivo imprime algunas etiquetas con más de una
+        ortografía y conservamos cada una como se imprime). Las etiquetas las asignan el Servicio de Investigación del
+        Congreso, la Cámara o la Imprenta del Gobierno, no nosotros. Los proyectos no se agrupan ni se ordenan por
+        importancia, y una etiqueta solo dice cómo el registro relaciona los dos proyectos; no dice que tengan la misma
+        posición, que uno sustituyera al otro ni cómo votó algún miembro. Un proyecto relacionado aparece en la página del
+        proyecto cuyo archivo lo nombra; la página del otro proyecto lo lista solo si su propio archivo lo hace. Los
+        proyectos relacionados de otro Congreso enlazan a Congress.gov.
+      </p>
+      <p>
+        Hasta que termine la primera lectura completa de los archivos de proyectos, la página de un proyecto dice que estas
+        líneas todavía no están cargadas en lugar de "ninguna registrada". El registro se lee de nuevo cada vez que cambia el
+        archivo de un proyecto.
+      </p>
+
+      <h2 id="amendments">Detalles de enmiendas en votaciones nominales</h2>
+      <p>
+        En una votación nominal sobre una enmienda, la línea de detalle de la votación muestra lo que el secretario de la
+        cámara imprimió sobre la enmienda, bajo una sola etiqueta, "Detalles de la enmienda tal como los imprime el
+        secretario". Los dos secretarios imprimen cosas distintas. El Secretario de la Cámara imprime el autor de la enmienda
+        junto con su designación como un solo texto (por ejemplo "Grothman of Wisconsin Part A Amendment No. 316") y ninguna
+        declaración de propósito. El Secretario del Senado imprime una declaración de propósito (por ejemplo "In the nature
+        of a substitute." o "No Statement of Purpose on File" cuando no hay) y la enmienda o enmiendas a las que se
+        presenta, y ningún autor. Mostramos el texto de cada cámara tal como se imprime, en el mismo lugar y bajo la misma
+        etiqueta, y no agregamos nada: ningún autor para una enmienda del Senado, ningún propósito para una de la Cámara, ni
+        interpretación de lo que hace una enmienda o de cómo votó un miembro.
+      </p>
+      <p>
+        Como solo el secretario de una cámara imprime el autor, el sitio no tiene una lista de enmiendas presentadas por
+        cada miembro. Cubriría por completo a la Cámara y nada al Senado, y los miembros se tratan igual o no se muestran.
+        Las votaciones nominales sobre enmiendas son solo una parte de las enmiendas: muchas se aprueban a viva voz o nunca
+        se votan.
+      </p>
+
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
       <p>
         Las etapas en la parte superior de la página de un proyecto se construyen a partir de la lista oficial de acciones

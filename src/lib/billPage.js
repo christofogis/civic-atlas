@@ -19,7 +19,7 @@ async function fetchBill(congress, type, number) {
   const one = (q) => q.then(({ data, error }) => { if (error) throw error; return data; });
   const key = (q) => q.eq("congress", congress).eq("bill_type", type).eq("number", number);
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-  const [bill, sponsor, cosponsors, votes, lobbying, lobbyCount, freshness, scheduled, meetings, former, referrals, plain, simple, titles] = await Promise.all([
+  const [bill, sponsor, cosponsors, votes, lobbying, lobbyCount, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related] = await Promise.all([
     one(key(db.from("bills").select("*")).maybeSingle()),
     one(key(db.from("bill_sponsor_details").select("*")).maybeSingle()),
     one(key(db.from("bill_cosponsor_details").select("*")).order("sponsored_date").order("last_name")),
@@ -43,6 +43,11 @@ async function fetchBill(congress, type, number) {
     one(key(db.from("bill_simple_summaries").select("text_en,text_es")).maybeSingle()).catch(() => null),
     // Every title as published, for "Also known as" (empty until the bill_titles table exists).
     one(key(db.from("bill_titles").select("title_type,title,acronyms")).order("seq")).catch(() => []),
+    // CBO estimates, committee reports and related bills as published in Bill Status. null (not []) when the
+    // tables can't be read, so the page never says "none on file" for a failed read.
+    one(key(db.from("bill_cbo_estimates").select("pub_date,title,url,description")).order("seq")).catch(() => null),
+    one(key(db.from("bill_committee_report_details").select("citation,url,issue_date")).order("seq")).catch(() => null),
+    one(key(db.from("bill_related_bills").select("related_congress,related_type,related_number,title,latest_action_date,relationships")).order("seq")).catch(() => null),
   ]);
-  return { plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals, titles };
+  return { plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals, titles, cbo, reports, related };
 }

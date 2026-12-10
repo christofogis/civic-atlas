@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Real roll-call file roll263.xml, read Dec 9, 2026; recorded votes / members cut. -->
+<rollcall-vote>
+  <vote-metadata>
+    <majority>R</majority>
+    <congress>119</congress>
+    <session>2nd</session>
+    <committee>U.S. House of Representatives</committee>
+    <rollcall-num>263</rollcall-num>
+    <legis-num>H R 8800</legis-num>
+    <vote-question>On Agreeing to the Amendment</vote-question>
+    <amendment-num>10</amendment-num>
+    <amendment-author>Crane of Arizona Part A Amendment No. 14</amendment-author>
+    <vote-type>RECORDED VOTE</vote-type>
+    <vote-result>Failed</vote-result>
+    <action-date>21-Jul-2026</action-date>
+    <action-time time-etz="21:34">9:34 PM</action-time>
+    <vote-desc></vote-desc>
+    <vote-totals>
+      <totals-by-party-header>
+        <party-header>Party</party-header>
+        <yea-header>Ayes</yea-header>
+        <nay-header>Noes</nay-header>
+        <present-header>Answered “Present”</present-header>
+        <not-voting-header>Not Voting</not-voting-header>
+      </totals-by-party-header>
+      <totals-by-party>
+        <party>Republican</party>
+        <yea-total>61</yea-total>
+        <nay-total>151</nay-total>
+        <present-total>0</present-total>
+        <not-voting-total>8</not-voting-total>
+      </totals-by-party>
+      <totals-by-party>
+        <party>Democratic</party>
+        <yea-total>0</yea-total>
+        <nay-total>213</nay-total>
+        <present-total>0</present-total>
+        <not-voting-total>2</not-voting-total>
+      </totals-by-party>
+      <totals-by-party>
+        <party>Independent</party>
+        <yea-total>0</yea-total>
+        <nay-total>1</nay-total>
+        <present-total>0</present-total>
+        <not-voting-total>0</not-voting-total>
+      </totals-by-party>
+      <totals-by-vote>
+        <total-stub>Totals</total-stub>
+        <yea-total>61</yea-total>
+        <nay-total>365</nay-total>
+        <present-total>0</present-total>
+        <not-voting-total>10</not-voting-total>
+      </totals-by-vote>
+    </vote-totals>
+  </vote-metadata>
+  <vote-data>
+    <!-- recorded votes cut --></vote-data>
+</rollcall-vote>

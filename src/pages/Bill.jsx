@@ -27,6 +27,7 @@ import { Empty } from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import BillRelated from "../components/BillRelated.jsx";
+import BillExtras from "../components/BillExtras.jsx";
 import { LINK } from "../lib/linkText.js";
 import { useHearingIds } from "../lib/useHearingIds.js";
 import { billsPath, committeePath, hearingPath } from "../lib/paths.js";
@@ -150,7 +151,7 @@ export default function Bill() {
   if (state.status === "missing") return <main className="page"><h1>{tr("Bill not found", "Proyecto no encontrado")}</h1><p>{tr("Bills from the 118th Congress (2023) on are covered.", "Se incluyen los proyectos desde el 118.º Congreso (2023).")} <Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
 
-  const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple, titles } = state.data;
+  const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related } = state.data;
   const heading = billName(b);
   const initials = headingInitials(heading, titles);
   const aka = otherNames(titles, heading);
@@ -235,6 +236,11 @@ export default function Bill() {
           </details>
         </div>
       )}
+
+      <Section title={tr("Cost estimate, committee report and related bills", "Estimación de costo, informe de comité y proyectos relacionados")}
+        source={tr(`GovInfo Bill Status (Library of Congress); cost estimates are CBO's own publications.${updated("bill-extras")}`, `GovInfo Bill Status (Biblioteca del Congreso); las estimaciones de costo son publicaciones de la CBO.${updated("bill-extras")}`)}>
+        <BillExtras congress={b.congress} cbo={cbo} reports={reports} related={related} ready={!!fresh["bill-extras"]} />
+      </Section>
 
       <FloorDebate congress={b.congress} type={b.bill_type} number={b.number} />
 

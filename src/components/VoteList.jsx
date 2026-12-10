@@ -8,6 +8,7 @@ import { VoteMeaning, KindLabel } from "./Explain.jsx";
 import { VoteQuestion } from "./Terms.jsx";
 import VoteResult from "./VoteResult.jsx";
 import VoteBreakdown from "./VoteBreakdown.jsx";
+import { amendmentParts, useAmendmentDetails } from "../lib/amendments.js";
 
 // A list of roll-call votes, one line each: date, chamber, the question in a few words, and the
 // result as recorded with its tally once ("Passed 354–66"). Tapping a line opens it in place: the plain
@@ -18,6 +19,7 @@ import VoteBreakdown from "./VoteBreakdown.jsx";
 // line ends with a link to that vote's own page (pages/Vote.jsx).
 export default function VoteList({ votes, position, positionLabel, extra, detail, showMine = true }) {
   const [open, setOpen] = useState(null);
+  const amendment = useAmendmentDetails(votes);
   const chamber = (v) => (v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado"));
   return (
     <ul className="vote-list">
@@ -34,6 +36,9 @@ export default function VoteList({ votes, position, positionLabel, extra, detail
               <span className="vr-result"><strong lang="en">{resultWord(v)}</strong>{tally && <> <span className="vr-tally">{tally}</span></>}</span>
               <span className="vr-caret" aria-hidden="true" />
             </button>
+            {amendmentParts(amendment(v.vote_id)) && (
+              <div className="vote-extra fine">{tr("Amendment details as printed by the clerk: ", "Detalles de la enmienda tal como los imprime el secretario: ")}<span lang="en">{amendmentParts(amendment(v.vote_id)).join(" · ")}</span></div>
+            )}
             <div className="vote-extra fine">{extra && <>{extra(v)} · </>}<Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link></div>
             {isOpen && (
               <div className="vote-detail" id={`vd-${v.vote_id}`}>

@@ -43,6 +43,8 @@ const JOBS = [
   ["fec-pac-gifts", ["Gifts from company-connected PACs", "Donaciones de PAC vinculados a empresas"], "weekly", 8.5 * 24],
   // Summary and court jobs: each logs a run even when there was nothing new, so a stale one means it stopped.
   ["bill-titles", ["Bill short titles (run by hand)", "Títulos cortos de proyectos (se ejecuta a mano)"], "manual", null],
+  ["bill-extras", ["Bill CBO estimates, committee reports and related bills (run by hand)", "Estimaciones de la CBO, informes de comités y proyectos relacionados (se ejecuta a mano)"], "manual", null],
+  ["vote-amendments", ["Roll-call amendment details (run by hand)", "Detalles de enmiendas en votaciones nominales (se ejecuta a mano)"], "manual", null],
   ["bill-summaries", ["Bill plain-language summaries (AI)", "Resúmenes sencillos de proyectos (IA)"], "daily", 54],
   ["bill-simple-summaries", ["Bill simple summaries (AI)", "Resúmenes simples de proyectos (IA)"], "daily", 54],
   ["section-summaries", ["Bill section summaries (AI)", "Resúmenes por sección de proyectos (IA)"], "daily", 54],
