@@ -55,7 +55,7 @@ export default function HomePersonal({ saved, onForget, hook }) {
       <MoreWays first={
         <Line to="/your-week" title={tr("Your week", "Su semana")}>
           {items === null ? tr("Loading…", "Cargando…")
-            : next ? tr(`Next: ${date(next.date)}, ${next.text}`, `Próximo: ${date(next.date)}, ${next.text}`)
+            : next ? tr(`Next: ${date(next.date)}: ${next.text}`, `Próximo: ${date(next.date)}: ${next.text}`)
             : tr("No events scheduled in the next few weeks.", "No hay eventos programados en las próximas semanas.")}
         </Line>
       } />

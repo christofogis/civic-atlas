@@ -52,10 +52,10 @@ function CongressLine() {
   let line = null;
   if (s && !s.error) {
     const floor = s.floorWeek
-      ? tr(`the House has ${n(s.floor, "item", "items")} on its floor schedule for the week of ${day(s.floorWeek)}`, `la Cámara tiene ${n(s.floor, "asunto", "asuntos")} en la agenda de su pleno para la semana del ${day(s.floorWeek)}`)
-      : tr("the House hasn't posted its next floor schedule yet", "la Cámara aún no ha publicado la agenda de su pleno");
-    const meetings = tr(`committees have ${n(s.meetings, "hearing or meeting", "hearings and meetings")} in the next two weeks`, `los comités tienen ${n(s.meetings, "audiencia o reunión", "audiencias y reuniones")} en las próximas dos semanas`);
-    line = `${floor}; ${meetings}.`;
+      ? tr(`The House has ${n(s.floor, "item", "items")} on its floor schedule for the week of ${day(s.floorWeek)}`, `La Cámara tiene ${n(s.floor, "asunto", "asuntos")} en la agenda de su pleno para la semana del ${day(s.floorWeek)}`)
+      : tr("The House hasn't posted its next floor schedule yet", "La Cámara aún no ha publicado la agenda de su pleno");
+    const meetings = tr(`Committees have ${n(s.meetings, "hearing or meeting", "hearings and meetings")} in the next two weeks`, `Los comités tienen ${n(s.meetings, "audiencia o reunión", "audiencias y reuniones")} en las próximas dos semanas`);
+    line = `${floor}. ${meetings}.`;
   }
   return (
     <Line to="/week" title={tr("This week in Congress", "Esta semana en el Congreso")}>
