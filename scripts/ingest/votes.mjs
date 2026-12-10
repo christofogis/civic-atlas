@@ -40,6 +40,19 @@ export function category(position) {
   return c ?? "other";
 }
 
+// Completeness check: do the positions we hold for a vote add up to the totals the clerk printed on it?
+// Returns null when they do (or when there is nothing to compare: no totals, or positions outside
+// yes/no/present/not_voting such as a Speaker election's candidate names), else a short description.
+export function totalsMismatch(vote, rows) {
+  const want = { yes: vote.yea_total, no: vote.nay_total, present: vote.present_total, not_voting: vote.not_voting_total };
+  if (Object.values(want).every((v) => v == null)) return null;
+  if (rows.some((r) => !(r.position_category in want))) return null;
+  const got = { yes: 0, no: 0, present: 0, not_voting: 0 };
+  for (const r of rows) got[r.position_category]++;
+  const diff = Object.keys(want).filter((k) => want[k] != null && want[k] !== got[k]);
+  return diff.length ? diff.map((k) => `${k} ${got[k]}/${want[k]}`).join(", ") : null;
+}
+
 const BILL_TYPES = new Set(["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"]);
 // 'H R 30' / 'H.R. 30' / 'S.J.Res. 12' -> { bill_type: 'hr', bill_number: 30 }; else nulls
 export function parseBillRef(ref) {
@@ -223,6 +236,7 @@ async function main() {
 
     let fetched = 0, voteCount = 0, positionCount = 0, unmatched = 0;
     const unmatchedRefs = new Set();
+    const mismatched = []; // 'vote id (kind stored/printed)': positions that don't add up to the vote's totals
     const save = async ({ vote, positions }) => {
       const rows = [];
       for (const p of positions) {
@@ -236,6 +250,8 @@ async function main() {
           state_at_vote: p.state_at_vote,
         });
       }
+      const off = totalsMismatch(vote, rows);
+      if (off) mismatched.push(`${vote.chamber}-${vote.congress}-${vote.session}-${vote.roll_number} (${off})`);
       if (dryRun) {
         if (voteCount < 2) console.log(JSON.stringify(vote), "\n  sample positions:", JSON.stringify(rows.slice(0, 2)));
       } else {
@@ -290,6 +306,7 @@ async function main() {
     }
     console.log(`Congress ${congress}: ${voteCount} votes, ${positionCount} positions, ${fetched} fetches`);
     if (otherPositions.size) console.log(`note: positions counted as 'other': ${[...otherPositions].slice(0, 20).join(", ")}`);
+    if (mismatched.length) console.log(`positions do not add up to the printed totals on ${mismatched.length} votes: ${mismatched.slice(0, 10).join('; ')}`);
     if (unmatched) console.log(`warning: ${unmatched} positions skipped, no matching member: ${[...unmatchedRefs].slice(0, 20).join(", ")}`);
     if (fetched >= MAX_FETCHES_PER_RUN) console.log("fetch cap reached; the next run continues where this one stopped");
     if (db) {
@@ -297,7 +314,11 @@ async function main() {
       if (statErr) throw new Error(`refresh vote stats: ${statErr.message}`);
       console.log(`vote stats refreshed: ${statRows} member rows`);
     }
-    return { rows_inserted: voteCount + positionCount, rows_updated: 0 };
+    // Logged to ingest_runs (public) so a gap shows up there and not only in a console nobody reads.
+    const notes = [];
+    if (mismatched.length) notes.push(`${mismatched.length} of ${voteCount} votes read this run have positions that don't add up to the printed totals; first: ${mismatched.slice(0, 5).join("; ")}`);
+    if (unmatched) notes.push(`${unmatched} positions skipped, member not in members: ${[...unmatchedRefs].slice(0, 10).join(", ")}${unmatchedRefs.size > 10 ? ` (+${unmatchedRefs.size - 10} more)` : ""}`);
+    return { rows_inserted: voteCount + positionCount, rows_updated: 0, note: notes.length ? notes.join(" | ").slice(0, 900) : null };
   };
 
   for (const { congress, fromStart } of plan) {

@@ -12,3 +12,13 @@ test("what a position meant, by the kind of vote", () => {
   assert.equal(positionMeaning({ question: "On Passage" }, "Not Voting"), "didn't vote");
   assert.equal(positionMeaning({ question: "Election of the Speaker" }, "Jeffries"), null);
 });
+
+import { totalsMismatch } from "../scripts/ingest/votes.mjs";
+test("totalsMismatch compares stored positions with the vote's printed totals", () => {
+  const rows = (y, n) => [...Array(y).fill({ position_category: "yes" }), ...Array(n).fill({ position_category: "no" })];
+  const vote = { yea_total: 2, nay_total: 1, present_total: 0, not_voting_total: 0 };
+  assert.equal(totalsMismatch(vote, rows(2, 1)), null);
+  assert.match(totalsMismatch(vote, rows(1, 1)), /yes 1\/2/);
+  assert.equal(totalsMismatch({}, rows(1, 1)), null);
+  assert.equal(totalsMismatch(vote, [{ position_category: "other" }]), null);
+});
