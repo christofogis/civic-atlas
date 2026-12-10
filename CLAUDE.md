@@ -40,6 +40,25 @@ Two goals; every feature should serve at least one. More data sources are not a 
   (Chris, Dec 6, 2026) Margin and sample shown as the pollster printed them, 'not stated' when absent; every group a
   release reports (adults, RV, LV) is shown.
 
+## Presentation principles (Chris, Dec 10, 2026)
+Goal: make the average person want a basic understanding of politics. Evidence and sources: Methods → "How we present
+things". These apply to every page; the editorial rules above still win.
+1. Answer first: a page or section opens with what happened, in plain words, before codes, numbers or procedure names.
+2. A vote leads with the member's position and a plain topic; the bill number and the clerk's wording go on a second line.
+3. One main action per screen; everything else under a short "More" heading.
+4. About four items in view at once; detail one tap deeper, chosen by the same rule for every member.
+5. Plain words: explain or replace every acronym and legal term at first use; sentences under ~25 words; Spanish
+   pages translate record labels too (Sí/No, not Yea/Nay), with the official English one tap away.
+6. Every number shows its unit, a comparison (chamber median) and its denominator ("29 of 959").
+7. Ask before telling: "how would you have voted?" comes before the result; the result is the recorded vote with its link.
+8. Start from the reader's own officials once they've looked up their address.
+9. Each fact carries its source on the same line; each AI text carries one plain line saying what it is.
+10. Never: urgency, loss framing, social pressure ("most of your neighbors…"), scores or badges about the reader, or
+    narrative about who wins or loses.
+11. Identical layout, length, order and wording for every party; order alphabetical or by date.
+12. Judge changes by comprehension with real readers (can they say what happened?), never by clicks or time on site.
+   No text under 14px; nothing runs off the screen (scripts/checks/overflow.mjs, screenshots workflow overflow_scan).
+
 ## Scope
 - **Milestone 1 is federal**: 535 members of Congress, keyed on `bioguide_id`.
 - **Decided Nov 24, 2026 (Chris): widen to state and local, eventually, however possible.** Start with
