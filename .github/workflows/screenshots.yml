@@ -15,6 +15,10 @@ on:
         description: "Instead of screenshots: full accessibility audit (every route, light and dark, 390 and 1280px)"
         type: boolean
         default: false
+      overflow_scan:
+        description: "Instead of screenshots: scan the main pages at 390-1440px for content running off the page or cut off by its card"
+        type: boolean
+        default: false
       base_url:
         description: "Site URL (e.g. a branch preview)"
         type: string
@@ -37,7 +41,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - if: ${{ inputs.a11y_audit }}
         run: node scripts/checks/a11y-audit.mjs "${{ inputs.base_url }}" --best-practice
-      - if: ${{ !inputs.a11y_audit }}
+      - if: ${{ inputs.overflow_scan }}
+        run: node scripts/checks/overflow.mjs "${{ inputs.base_url }}"
+      - if: ${{ !inputs.a11y_audit && !inputs.overflow_scan }}
         env:
           LOOKUP_CHECK_TOKEN: ${{ secrets.LOOKUP_CHECK_TOKEN }}
         run: node scripts/checks/screenshots.mjs "${{ inputs.base_url }}" "${{ inputs.paths }}" "${{ inputs.width }}"
