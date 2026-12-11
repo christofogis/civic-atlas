@@ -364,8 +364,9 @@ export default function Bills() {
 
       {mode === "stages" && (
         <>
-          <p className="fine bill-scope">{tr(`${total.toLocaleString()} bills and resolutions with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}, furthest along first.`,
-            `${total.toLocaleString()} proyectos y resoluciones con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}, primero los más avanzados.`)}</p>
+          <p className="fine bill-scope">{tr(`${total.toLocaleString()} bills and resolutions with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
+            `${total.toLocaleString()} proyectos y resoluciones con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
+            {f.reached && <> <button type="button" className="link" onClick={() => set({ reached: "" })}>{tr("Show all stages", "Ver todas las etapas")}</button></>}</p>
           {emptyCongress ? (
             <p>{tr(`No bills from the ${ordinal(CURRENT)} Congress are in the record yet. Bills appear here as they're introduced and published by GovInfo. `,
               `Todavía no hay proyectos del ${ordinal(CURRENT)} Congreso en el registro. Los proyectos aparecen aquí a medida que se presentan y GovInfo los publica. `)}

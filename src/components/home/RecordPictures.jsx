@@ -21,7 +21,7 @@ function Bars({ rows, label }) {
           <span className="rp-num">{r.shown}</span>
           {r.to && <span className="rp-go" aria-hidden="true">›</span>}
         </>);
-        return <li key={r.key}>{r.to ? <Link className="rp-row" to={r.to} aria-label={`${r.name}: ${r.shown}. ${r.hint ?? ""}`}>{inner}</Link> : <div className="rp-row">{inner}</div>}</li>;
+        return <li key={r.key}>{r.to ? <Link className="rp-bar" to={r.to} aria-label={`${r.name}: ${r.shown}. ${r.hint ?? ""}`}>{inner}</Link> : <div className="rp-bar">{inner}</div>}</li>;
       })}
     </ul>
   );
