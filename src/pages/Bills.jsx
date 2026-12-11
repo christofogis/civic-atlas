@@ -9,7 +9,7 @@ import { ordinal, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import Clamp from "../components/Clamp.jsx";
 import { billTrack, trackShort } from "../../lib/billTrack.js";
-import { STAGES, STAGE_KEYS, stageByKey, applyStage, rangeDates, RANGES, billStage } from "../../lib/billStages.js";
+import { STAGES, STAGE_KEYS, REACHED, stageByKey, applyStage, rangeDates, RANGES, billStage } from "../../lib/billStages.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, plainFilter, plainKey } from "../lib/plainSummaries.js";
 import { Empty } from "../components/SectionCard.jsx";
@@ -87,6 +87,7 @@ function readParams(params) {
     from: params.get("from") ?? "", to: params.get("to") ?? "",
     issue: params.get("issue") ?? "",
     stage: STAGE_KEYS.includes(params.get("stage")) ? params.get("stage") : "",
+    reached: REACHED[params.get("reached")] && !STAGE_KEYS.includes(params.get("stage")) ? params.get("reached") : "",
     q: (params.get("q") ?? "").trim(),
   };
 }
@@ -177,13 +178,14 @@ export default function Bills() {
   const [input, setInput] = useState(f.q);
   const gen = useRef(0);
   const mode = f.q ? "search" : f.sort ? "flat" : "stages";
-  const shownStages = f.stage ? [f.stage] : STAGE_KEYS;
+  const shownStages = f.stage ? [f.stage] : f.reached ? REACHED[f.reached] : STAGE_KEYS;
   const allRows = mode === "stages" ? shownStages.flatMap((k) => groups[k]?.rows ?? []) : flat.rows;
   const plain = usePlainSummaries(allRows);
 
   const set = (changes) => {
     const n = new URLSearchParams(params);
     for (const [k, v] of Object.entries(changes)) { if (v) n.set(k, v); else n.delete(k); }
+    if ("stage" in changes) n.delete("reached");
     n.delete("page");
     setParams(n);
   };
@@ -352,7 +354,7 @@ export default function Bills() {
       {mode === "flat" && (
         <section className="stage-group">
           <h2>{tr(SORTS[f.sort].label, SORTS[f.sort].es)}{flat.status === "done" && <span className="fold-count">{flat.count.toLocaleString()}</span>}</h2>
-          <p className="fine">{rangeText}{f.stage && <> · {tr(stageByKey(f.stage).en, stageByKey(f.stage).es)}</>}{f.issue && <> · {areaName(f.issue)}</>}</p>
+          <p className="fine">{rangeText}{f.stage && <> · {tr(stageByKey(f.stage).en, stageByKey(f.stage).es)}</>}{f.reached && <> · {({ chamber: tr("Passed at least one chamber", "Aprobados por al menos una cámara"), both: tr("Passed both chambers or further", "Aprobados por ambas cámaras o más"), law: tr("Became law", "Se convirtieron en ley") })[f.reached]}</>}{f.issue && <> · {areaName(f.issue)}</>}</p>
           {flat.status === "error" && <p className="notice">{tr("Couldn't load bills right now.", "No se pudieron cargar los proyectos en este momento.")}</p>}
           {flat.status === "done" && flat.rows.length === 0 && <Empty>{tr("No bills match.", "Ningún proyecto coincide.")}</Empty>}
           <ul className={`bill-rows${loading ? " dim" : ""}`}>{flat.rows.map((b) => <BillRow key={keyOf(b)} b={b} plain={plain} stageLine lobbying={f.sort === "lobbying"} />)}</ul>

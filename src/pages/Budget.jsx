@@ -506,11 +506,11 @@ export default function Budget() {
       </div>
 
       <div className="budget-two">
-      <SectionCard title={<>{tr("Where the money went", "En qué se gastó")}<Ref id="functions" /></>}>
+      <SectionCard id="spent" title={<>{tr("Where the money went", "En qué se gastó")}<Ref id="functions" /></>}>
         <Bars rows={outlayGroups(year)} perHundred total={year.outlays_total} color={OUT} last="Everything else" />
       </SectionCard>
 
-      <SectionCard title={<>{tr("Where the money came from", "De dónde vino el dinero")}<Ref id="payroll" /></>}>
+      <SectionCard id="took-in" title={<>{tr("Where the money came from", "De dónde vino el dinero")}<Ref id="payroll" /></>}>
         <Bars rows={year.receipts.map((r) => (r.parts ? { ...r, children: r.parts } : r))} perHundred total={year.receipts_total} color={IN} />
       </SectionCard>
 

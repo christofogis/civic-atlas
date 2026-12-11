@@ -2357,14 +2357,21 @@ main.page.full.home.home-wide { max-width: 72rem; }
 @media (min-width: 62rem) { .rp-row .rp { margin-bottom: 0; } }
 .rp h2 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 10px; font-weight: 600; max-width: none; }
 .rp-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.rp-bars li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 0.9rem; }
+.rp-bars li { font-size: 0.9rem; }
+.rp-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto 0.8rem; gap: 10px; align-items: center; color: inherit; text-decoration: none; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; min-height: 44px; }
+a.rp-row:hover, a.rp-row:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+a.rp-row:hover .rp-name { color: var(--text); text-decoration: underline; }
+.rp-go { color: var(--accent); font-weight: 700; }
+.rp-tap { font-size: 0.9rem; color: var(--muted); margin: 6px 0 0; }
+.rp-map-link { display: block; border-radius: 8px; }
+.rp-map-link:hover .rp-map, .rp-map-link:focus-visible .rp-map { opacity: 0.85; }
 .rp-name { color: var(--muted); }
 .rp-track { display: block; height: 14px; background: color-mix(in srgb, var(--chart-other) 30%, transparent); border-radius: 0 3px 3px 0; }
 .rp-fill { display: block; height: 100%; border-radius: 0 3px 3px 0; }
 .rp-num { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 4.2rem; text-align: right; }
-.rp-bars li { grid-template-columns: 1fr auto; }
-.rp-track { grid-column: 1 / -1; grid-row: 2; }
-.rp-name { grid-row: 1; } .rp-num { grid-row: 1; grid-column: 2; }
+.rp-row { grid-template-columns: 1fr auto 0.8rem; }
+.rp-track { grid-column: 1 / 3; grid-row: 2; }
+.rp-name { grid-row: 1; } .rp-num { grid-row: 1; grid-column: 2; } .rp-go { grid-row: 1 / span 2; grid-column: 3; }
 .rp-map { display: block; width: 100%; height: auto; max-height: 15rem; }
 .rp-map-empty { aspect-ratio: 32 / 18; background: color-mix(in srgb, var(--chart-other) 20%, transparent); border-radius: 6px; }
 .rp-cap { margin: 8px 0 0; font-size: 0.95rem; }

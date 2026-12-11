@@ -56,6 +56,8 @@ things"](/methods#presenting). These apply to every page; the editorial rules ab
 10. Never: urgency, loss framing, social pressure ("most of your neighbors…"), scores or badges about the reader, or
     narrative about who wins or loses.
 11. Identical layout, length, order and wording for every party; order alphabetical or by date.
+13. Everything is clickable (Chris, Dec 10, 2026): every chart bar, map, tile, count and name opens the records behind it
+    (e.g. a funnel stage opens the bill list at that stage); a number that can't be opened says where it comes from.
 12. Judge changes by comprehension with real readers (can they say what happened?), never by clicks or time on site.
    No text under 14px; nothing runs off the screen (scripts/checks/overflow.mjs, screenshots workflow overflow_scan).
 

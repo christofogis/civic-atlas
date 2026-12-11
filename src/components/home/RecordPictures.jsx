@@ -14,13 +14,15 @@ function Bars({ rows, label }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
     <ul className="rp-bars" role="img" aria-label={label}>
-      {rows.map((r) => (
-        <li key={r.key}>
+      {rows.map((r) => {
+        const inner = (<>
           <span className="rp-name">{r.name}</span>
           <span className="rp-track"><span className="rp-fill" style={{ width: `${Math.max((100 * r.value) / max, r.value > 0 ? 1.5 : 0)}%`, background: r.color }} /></span>
           <span className="rp-num">{r.shown}</span>
-        </li>
-      ))}
+          {r.to && <span className="rp-go" aria-hidden="true">›</span>}
+        </>);
+        return <li key={r.key}>{r.to ? <Link className="rp-row" to={r.to} aria-label={`${r.name}: ${r.shown}. ${r.hint ?? ""}`}>{inner}</Link> : <div className="rp-row">{inner}</div>}</li>;
+      })}
     </ul>
   );
 }
@@ -31,10 +33,10 @@ function Funnel() {
   useEffect(() => { loadBillFunnel().then(setF).catch(() => setBad(true)); }, []);
   if (bad) return <article className="rp"><h2>{tr("How many bills become law", "Cuántos proyectos se vuelven ley")}</h2><p className="note">{tr("Couldn't load the counts right now.", "No se pudieron cargar los conteos.")}</p></article>;
   const rows = f && [
-    { key: "i", name: tr("Introduced", "Presentados"), value: f.introduced, shown: N(f.introduced) },
-    { key: "1", name: tr("Passed a chamber", "Aprobados por una cámara"), value: f.oneChamber, shown: N(f.oneChamber) },
-    { key: "2", name: tr("Passed both", "Aprobados por ambas"), value: f.bothChambers, shown: N(f.bothChambers) },
-    { key: "l", name: tr("Became law", "Se hicieron ley"), value: f.law, shown: N(f.law) },
+    { key: "i", name: tr("Introduced", "Presentados"), value: f.introduced, shown: N(f.introduced), to: "/bills?range=congress" },
+    { key: "1", name: tr("Passed a chamber", "Aprobados por una cámara"), value: f.oneChamber, shown: N(f.oneChamber), to: "/bills?range=congress&reached=chamber" },
+    { key: "2", name: tr("Passed both", "Aprobados por ambas"), value: f.bothChambers, shown: N(f.bothChambers), to: "/bills?range=congress&reached=both" },
+    { key: "l", name: tr("Became law", "Se hicieron ley"), value: f.law, shown: N(f.law), to: "/bills?range=congress&stage=law" },
   ].map((r) => ({ ...r, color: "var(--chart-1)" }));
   return (
     <article className="rp" aria-busy={!f}>
@@ -44,6 +46,7 @@ function Funnel() {
           : tr("How many bills become law", "Cuántos proyectos se vuelven ley")}
       </h2>
       {rows ? <Bars rows={rows} label={tr(`Bars from ${N(f.introduced)} introduced to ${N(f.law)} became law`, `Barras de ${N(f.introduced)} presentados a ${N(f.law)} hechos ley`)} /> : <p className="note">{tr("Loading…", "Cargando…")}</p>}
+      <p className="rp-tap">{tr("Tap a bar to see those records.", "Toque una barra para ver esos registros.")}</p>
       <p className="rp-src">
         {tr("Source: ", "Fuente: ")}<a href="https://www.govinfo.gov/bulkdata/BILLSTATUS" rel="noopener">{tr("GovInfo bill status", "estado de proyectos, GovInfo")}</a>.{" "}
         {tr("Counts include resolutions, which only need one chamber.", "Los conteos incluyen resoluciones, que solo necesitan una cámara.")}
@@ -67,9 +70,10 @@ function Budget() {
           : tr("Federal budget", "Presupuesto federal")}
       </h2>
       {y ? <Bars label={tr("Spent and took in, drawn to the same scale", "Gastó y recaudó, a la misma escala")} rows={[
-        { key: "s", name: tr("Spent", "Gastó"), value: y.outlays_total, shown: trillions(y.outlays_total, tr), color: "var(--chart-out)" },
-        { key: "t", name: tr("Took in", "Recaudó"), value: y.receipts_total, shown: trillions(y.receipts_total, tr), color: "var(--chart-in)" },
+        { key: "s", name: tr("Spent", "Gastó"), value: y.outlays_total, shown: trillions(y.outlays_total, tr), color: "var(--chart-out)", to: "/budget#spent" },
+        { key: "t", name: tr("Took in", "Recaudó"), value: y.receipts_total, shown: trillions(y.receipts_total, tr), color: "var(--chart-in)", to: "/budget#took-in" },
       ]} /> : <p className="note">{tr("Loading…", "Cargando…")}</p>}
+      <p className="rp-tap">{tr("Tap a bar to see those records.", "Toque una barra para ver esos registros.")}</p>
       <p className="rp-src">{tr("Source: ", "Fuente: ")}<a href={b?.sources?.mts ?? "https://fiscaldata.treasury.gov/"} rel="noopener">{tr("Treasury Monthly Statement", "Estado mensual del Tesoro")}</a>.</p>
       <p className="rp-links"><Link to="/budget">{tr("Where the money went", "En qué se gastó")}</Link></p>
     </article>
@@ -105,11 +109,11 @@ function Tiles() {
     <article className="rp">
       <h2>{tr("Land doesn't vote. People do.", "La tierra no vota. Las personas sí.")}</h2>
       {d ? (
-        <svg className="rp-map" viewBox={`0 0 ${d.w} ${d.h}`} role="img"
+        <Link to="/electoral-college" className="rp-map-link" aria-label={tr("Open the Electoral College map", "Abrir el mapa del Colegio Electoral")}><svg className="rp-map" viewBox={`0 0 ${d.w} ${d.h}`} role="img"
           aria-label={tr(`The United States drawn with one hexagon for each of its ${d.total} electoral votes`, `Estados Unidos dibujado con un hexágono por cada uno de sus ${d.total} votos electorales`)}>
           <path d={d.hex} fill="var(--chart-other)" stroke="var(--surface)" strokeWidth="1" />
           <path d={d.edge} fill="none" stroke="var(--text)" strokeWidth="1.2" strokeLinecap="round" />
-        </svg>
+        </svg></Link>
       ) : <div className="rp-map rp-map-empty" />}
       <p className="rp-cap">{tr("Each hexagon is one electoral vote, so a state's size here follows its people, not its land.", "Cada hexágono es un voto electoral, así que el tamaño de un estado aquí sigue a su gente, no a su tierra.")}</p>
       <p className="rp-src">{tr("Source: ", "Fuente: ")}<a href="https://www.archives.gov/electoral-college/allocation" rel="noopener">{tr("National Archives, electoral votes by state", "Archivos Nacionales, votos electorales por estado")}</a>.</p>
