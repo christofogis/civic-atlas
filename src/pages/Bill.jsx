@@ -13,7 +13,8 @@ import { areaName } from "../lib/policyAreas.js";
 import MeetingList from "../components/MeetingList.jsx";
 import DownloadCsv from "../components/DownloadCsv.jsx";
 import { date, billLabel, ordinal, partyTag, partyName } from "../lib/format.js";
-import { tr } from "../lib/lang.js";
+import { tr, getLang } from "../lib/lang.js";
+import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import Follow from "../components/Follow.jsx";
@@ -108,7 +109,8 @@ function BillRecord({ b, referrals, source }) {
               <li key={r.committee_id}>
                 <Link to={committeePath(r.committee_id)}>{r.committees?.name ?? r.committee_id}</Link>
                 {r.first_activity_date && <span className="fine"> · {date(r.first_activity_date)}</span>}
-                {r.activities?.length > 0 && <span className="fine"> · {r.activities.join(", ")}</span>}
+                {committeeActionText(r.activities, getLang(), { short: true }) && <> · {committeeActionText(r.activities, getLang(), { short: true })}</>}
+                {r.activities?.length > 0 && <span className="fine"> · {tr("Record", "Registro (en inglés)")}: {r.activities.join(", ")}</span>}
               </li>
             ))}
           </ul>

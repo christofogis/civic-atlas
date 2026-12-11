@@ -779,6 +779,26 @@ export default function MethodsEs() {
         se votan.
       </p>
 
+      <h2 id="committee-action">Qué hizo un comité con un proyecto</h2>
+      <p>
+        GovInfo Bill Status lista, para cada comité al que se remitió un proyecto, los pasos que ese comité dio, con las
+        palabras del registro ("Referred To", "Hearings By", "Markup By", "Reported By", "Discharged From"). Las páginas de
+        comités y de proyectos muestran esas palabras y, antes, una línea sencilla elegida con un orden fijo, igual para
+        todo comité, cámara y patrocinador: el paso más avanzado de la lista. Primero, informado (incluido un proyecto que
+        el comité redactó e informó él mismo); luego, sacado del comité sin su informe; luego, audiencia o sesión de
+        enmiendas; luego, cartas intercambiadas con otro comité; y, por último, remitido sin otro paso en el registro.
+        Cuando la lista no tiene nada legible (solo "Unknown"), no se muestra línea sencilla. Los pasos de un subcomité
+        aparecen en la página del subcomité y no se suman a los del comité en pleno.
+      </p>
+      <p>
+        En la página de un comité, la lista de proyectos remitidos a él que aprobó la Cámara o el Senado empieza con un
+        conteo: cuántos de esos proyectos informó el comité, del total en ese Congreso. Un proyecto puede aprobarse sin el
+        informe de cada comité al que se remitió: otro comité puede informarlo, o la cámara puede considerarlo
+        directamente, por ejemplo con la suspensión de las reglas en la Cámara o por consentimiento unánime en el Senado.
+        El conteo describe el registro; no mide el trabajo de un comité ni de su presidencia, y los comités no se ordenan
+        por él.
+      </p>
+
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
       <p>
         Las etapas en la parte superior de la página de un proyecto se construyen a partir de la lista oficial de acciones

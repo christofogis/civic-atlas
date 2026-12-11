@@ -14,12 +14,15 @@ import { buildMoneyCompare, mediansFile, moneyCycle } from "../../lib/moneyCompa
 
 const OUT = new URL("../../public/data/money/", import.meta.url);
 
-async function readAll(db, table, columns, cycle) {
+// Pages of 1,000 rows need a unique, stable order, or rows that tie on the sort key can be skipped or
+// read twice across a page boundary. `order` lists the table's key columns (its primary key).
+async function readAll(db, table, columns, order, cycle) {
   const rows = [];
   for (let from = 0; ; from += 1000) {
     let q = db.from(table).select(columns);
     if (cycle) q = q.eq("cycle", cycle);
-    const { data, error } = await q.order(columns.split(",")[0]).range(from, from + 999);
+    for (const col of order) q = q.order(col);
+    const { data, error } = await q.range(from, from + 999);
     if (error) throw new Error(`read ${table}: ${error.message}`);
     rows.push(...data);
     if (data.length < 1000) return rows;
@@ -35,14 +38,14 @@ async function main() {
     inputs = JSON.parse(readFileSync(args[args.indexOf("--inputs") + 1], "utf8"));
   } else {
     const db = new PostgrestClient(`${SUPABASE_URL}/rest/v1`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
-    const seats = (await readAll(db, "seat_holders", "bioguide_id,chamber,state,district,party,seat_status"))
+    const seats = (await readAll(db, "seat_holders", "bioguide_id,chamber,state,district,party,seat_status", ["chamber", "state", "district", "bioguide_id"]))
       .filter((s) => s.seat_status === "serving");
-    const members = await readAll(db, "members", "bioguide_id,first_name,last_name,official_full_name");
+    const members = await readAll(db, "members", "bioguide_id,first_name,last_name,official_full_name", ["bioguide_id"]);
     // "*" so the loans columns are picked up once their migration is applied.
-    const finance = await readAll(db, "finance_summaries", "*", cycle);
-    const bySize = await readAll(db, "finance_by_size", "fec_candidate_id,cycle,size_bucket,total", cycle);
-    const byState = await readAll(db, "finance_by_state", "fec_candidate_id,cycle,state,total", cycle);
-    const outside = await readAll(db, "outside_spending", "fec_candidate_id,cycle,support_oppose,total", cycle);
+    const finance = await readAll(db, "finance_summaries", "*", ["fec_candidate_id"], cycle);
+    const bySize = await readAll(db, "finance_by_size", "fec_candidate_id,cycle,size_bucket,total", ["fec_candidate_id", "size_bucket"], cycle);
+    const byState = await readAll(db, "finance_by_state", "fec_candidate_id,cycle,state,total", ["fec_candidate_id", "state"], cycle);
+    const outside = await readAll(db, "outside_spending", "fec_candidate_id,cycle,support_oppose,total", ["fec_candidate_id", "committee_id", "support_oppose"], cycle);
     inputs = { seats, members, finance, bySize, byState, outside };
   }
   const full = buildMoneyCompare({ cycle, builtAt: new Date().toISOString(), ...inputs });
