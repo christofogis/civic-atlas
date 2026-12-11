@@ -8,7 +8,7 @@
    "date": "2026-12-15",
    "time": "09:30",
    "location": "County Administration North",
-   "agenda_url": "https://ocagendaext.oc.gov/ExtDocViewer/e85fa6d7-b26f-4652-b7a4-535e4cff0993",
+   "agenda_url": "https://ocagendaext.oc.gov/ExtDocViewer/af58ca2a-4059-442d-ac74-1327cab99098",
    "modifications_url": null,
    "register_url": "https://publicinput.com/S87824",
    "video_url": "https://ocagendaext.oc.gov/MeetingVideo/87",
@@ -245,9 +245,9 @@
      "number": "22",
      "section": "Discussion Items",
      "group": "Elected Departments",
-     "status": null,
+     "status": "REVISED TITLE TO READ",
      "department": "Sheriff-Coroner",
-     "text": "Sheriff-Coroner - Approve continuation of Local Emergency for 2026 Norte Fire; and set review to determine continuing need for emergency action for 2/9/27, 9:30 a.m. and every 60 days thereafter until terminated - All Districts (Continued from 10/27/26, Item S25H )",
+     "text": "Sheriff-Coroner - Approve termination of Local Emergency for 2026 Norte Fire, effective 12/15/26 - All Districts (Continued from 10/27/26, Item S25H )",
      "districts": "all",
      "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/fe992906-af85-45c3-97b9-41f91459f3ee"
     },
@@ -277,7 +277,7 @@
      "group": "County Departments",
      "status": null,
      "department": "County Executive Office",
-     "text": "County Executive Office - Approve grant applications/awards submitted in 12/15/26 grant report and other actions as recommended - All Districts",
+     "text": "County Executive Office - Approve grant applications/awards in 12/15/26 grants report by District Attorney, OC Public Works and Sheriff-Coroner and other actions as recommended; adopt resolution authorizing District Attorney or designee to submit and execute grant application and amendments with California Governor's Office of Emergency Services (Cal OES) for Human Trafficking Vertical Prosecution Program, 4/1/27 - 12/31/28 ($818,181); and making California Environmental Quality Act (CEQA) exemption findings under CEQA guidelines section 15061(b)(3); and adopt resolution authorizing District Attorney or designee to submit and execute grant application and amendments with California Labor Commissioner's Office for Worker's Rights Enforcement Grant Program, 7/1/26 - 6/30/27 ($750,000) - All Districts",
      "districts": "all",
      "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/18b9c24d-ccb3-4799-b6ca-2a9186508f25"
     },
@@ -295,9 +295,9 @@
      "number": "27",
      "section": "Discussion Items",
      "group": "County Departments",
-     "status": null,
-     "department": "County Executive Office",
-     "text": "County Executive Office - Receive and file the 2026 Strategic Financial Plan; and approve 2027 Orange County Investment Policy - All Districts",
+     "status": "CONTINUED TO 1/26/27, 9:30 A.M.",
+     "department": "; AT THE REQUEST OF VICE CHAIR FOLEY County Executive Office",
+     "text": "; AT THE REQUEST OF VICE CHAIR FOLEY County Executive Office - Receive and file the 2026 Strategic Financial Plan; and approve 2027 Orange County Investment Policy - All Districts",
      "districts": "all",
      "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/21fe0518-35e2-479f-bfd9-10555bb1b74c"
     },
@@ -440,7 +440,7 @@
      "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/d75739a8-57b2-45fc-9f1b-fa6ae138b99d"
     }
    ],
-   "agenda_updated": "2026-12-09"
+   "agenda_updated": "2026-12-11"
   }
  ],
  "previous": [
