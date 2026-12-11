@@ -1,12 +1,11 @@
 // Pages the site and accessibility checks open: [path, text that must appear].
 export const PAGES = [
-  ["/", ["Civic Atlas", "Who represents you?", "Find my officials", "At a glance", "Coming up in Congress", "Federal budget, FY", "Explore the map", "Three branches"]],
+  ["/", ["Civic Atlas", "Who represents you?", "Find my officials", "would you have voted", "More ways to explore", "became law", "Tap a bar to see those records", "Explore the map", "The three branches"]],
   ["/member/P000145", ["Alex Padilla", "At a glance", "Contact", "Washington office", "Votes", "Voted on", "Campaign money", "next up for election"]],
   ["/member/P000145#votes", ["Voting record", "Recent roll-call votes"]],
   ["/member/P000145#record", ["Record by date", "Main events", "Every roll call"]],
-  ["/member/P000145/votes", ["to pass it"]],
-  ["/member/P000145/votes", ["Roll-call votes", "Issue"]],
-  ["/bill/119/hr/1", ["Became law", "At a glance", "Where it stands", "Cosponsors", "Votes", "Lobbying", "Text versions", "reported lobbying on it"]],
+  ["/member/P000145/votes", ["Final votes", "Issue"]],
+  ["/bill/119/hr/1", ["Became law", "What it does", "Where it stands", "Cosponsors", "Votes", "Lobbying", "Text versions", "reported lobbying on it"]],
   ["/bill/119/hr/1#parts", ["Every part of the bill", "Find the parts that mention a word"]],
   ["/bill/119/hr/1#votes", ["Roll-call votes"]],
   ["/bill/119/hr/1#text", ["Engrossed in House"]],
