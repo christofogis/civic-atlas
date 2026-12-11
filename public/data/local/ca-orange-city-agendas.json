@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10",
+ "built_at": "2026-12-11",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -12,6 +12,16 @@
      "location": "City Hall - City Council Chambers, 10200 Slater Ave",
      "agenda_url": null,
      "meeting_url": "https://fountainvalleyca.portal.civicclerk.com/event/4080/files",
+     "agenda_status": null,
+     "items": []
+    },
+    {
+     "body": "City Council Meeting",
+     "date": "2027-01-19",
+     "time": "6:00 PM",
+     "location": "City Hall - City Council Chambers, 10200 Slater Ave",
+     "agenda_url": null,
+     "meeting_url": "https://fountainvalleyca.portal.civicclerk.com/event/4081/files",
      "agenda_status": null,
      "items": []
     }
@@ -52,7 +62,317 @@
   },
   "Lake Forest": {
    "source": "https://lakeforest.primegov.com/public/portal",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "City Council - Regular Meeting",
+     "date": "2026-12-15",
+     "time": "6:30 PM",
+     "location": "City Council Chambers, 100 Civic Center Drive, Lake Forest, California",
+     "agenda_url": "https://lakeforest.primegov.com/Public/CompiledDocument?meetingTemplateId=12229&compileOutputType=1",
+     "meeting_url": "https://lakeforest.primegov.com/Portal/Meeting?meetingTemplateId=12231",
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "1.",
+       "heading": "PRESENTATIONS (Item No. 1)",
+       "title": "CELEBRATION OF THE CITY'S 35TH ANNIVERSARY OF INCORPORATION",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=33e6bcbf-1ca2-44cc-afe6-9c11eafe593c"
+        }
+       ]
+      },
+      {
+       "number": "2.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "MOTION TO WAIVE READING OF RESOLUTIONS AND ORDINANCES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "MOTION TO WAIVE READING OF RESOLUTIONS AND ORDINANCES",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8d32bbb8-5abf-499d-9d38-e4d9724a667e"
+        }
+       ]
+      },
+      {
+       "number": "3.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "MINUTES OF THE REGULAR MEETING OF THE CITY COUNCIL HELD ON DECEMBER 1, 2026",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "12.01.26 Minutes",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2209fac7-e050-4fda-8eda-ac76add4097e"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "CERTIFICATION OF WARRANT REGISTER",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=372c67b0-2ad4-4b2b-ad5e-80ace1b5f8a9"
+        },
+        {
+         "name": "Attachment - Warrant Register",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3060d1ad-c74e-4cb1-b579-140f1633212b"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "FIRST AMENDMENT TO THE SOFTWARE LICENSE AND SERVICES AGREEMENT WITH DATA TRANSFER SOLUTIONS, LLC.",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f6faa365-f5f5-407b-ac22-8489ecf097a5"
+        },
+        {
+         "name": "Attachment 1 Agreement with Data Transfer Solutions and Services",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bfece57b-0097-4a7d-990b-241dc87a269c"
+        },
+        {
+         "name": "Attachment 2 First Amendment to the Agreement",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ba6c73b4-81d0-4d24-b9d5-1cfba938e5ed"
+        }
+       ]
+      },
+      {
+       "number": "6.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "FOURTH AMENDMENT TO THE AGREEMENT WITH BKF ENGINEERS FOR STREETS AND TRAFFIC DESIGN CONSULTING SERVICES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=90e77485-e2d5-4fde-8c84-d923e716b4fa"
+        },
+        {
+         "name": "Attachment 1 - Professional Consultant Services Agreement with BKF",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3d1b4878-ca77-4b0e-8e1e-d2a542526c1b"
+        },
+        {
+         "name": "Attachment 2 - First Amendment to the Agreement with BKF",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6c194676-6532-40a4-a566-3c52f144780e"
+        },
+        {
+         "name": "Attachment 3 - Second Amendment to the Agreement with BKF",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e68645aa-cb74-4f40-93d4-ad8f3e72ee0e"
+        },
+        {
+         "name": "Attachment 4 - Third Amendment to the Agreement with BKF",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=10160e9b-9f90-4868-bc07-2f77373977a2"
+        },
+        {
+         "name": "Attachment 5 - Fourth Amendment to the Agreement with BKF",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3d71772a-d4ca-476f-85b2-c3fbe9f8c1f0"
+        }
+       ]
+      },
+      {
+       "number": "7.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "FOURTH AMENDMENT TO THE AGREEMENT WITH GLENN A. RICK ENGINEERING AND DEVELOPMENT COMPANY FOR STREET AND TRAFFIC DESIGN SERVICES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a5bb5dfe-ed92-4a7d-a8db-db4ae1efd279"
+        },
+        {
+         "name": "Attachment 1 - Professional Consultant Services Agreement with Rick Engineering",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=31b892b2-f961-4007-aa15-dbe9b4ccf573"
+        },
+        {
+         "name": "Attachment 2 - First Amendment to the Agreement with Rick Engineering",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=99737afe-0480-4b9e-b386-c93dc9f16ecc"
+        },
+        {
+         "name": "Attachment 3 - Second Amendment to the Agreement with Rick Engineering",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=486d3bab-35f4-4fa3-aada-7af3747ea10a"
+        },
+        {
+         "name": "Attachment 4 - Third Amendment to the Agreement with Rick Engineering",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=04609413-57a0-4511-b7af-522bf2d580d3"
+        },
+        {
+         "name": "Attachment 5 - Fourth Amendment to the Agreement with Rick Engineering",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=770fda2d-d064-4a21-9d76-2ed71e99aec6"
+        }
+       ]
+      },
+      {
+       "number": "8.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "THIRD AMENDMENT TO THE AGREEMENT WITH TAIT & ASSOCIATES, INC. FOR STREET AND TRAFFIC DESIGN SERVICES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bf1dbaf8-d5a9-4f6c-90ef-8559e3661039"
+        },
+        {
+         "name": "Attachment 1 -  Original Agreement with Tait & Associates (2021-098)",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=474291a3-ba6a-44fc-9cd5-2d11f28e08c5"
+        },
+        {
+         "name": "Attachment 2 -  First Amendment with Tait & Associates (2021-098.1)",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4b6b56db-a834-480b-aa40-d458af00949c"
+        },
+        {
+         "name": "Attachment 3 -  Second Amendment with Tait & Associates (2021-098.2)",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7ab0fa1e-bce4-45ea-941a-18fd422f261b"
+        },
+        {
+         "name": "Attachment 4 -  Proposed Third Amendment with Tait & Associates (2021-098.3)",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b0d470ce-3fb1-4a78-84c3-4165fb173303"
+        }
+       ]
+      },
+      {
+       "number": "9.",
+       "heading": "CONSENT CALENDAR (Item Nos. 2 – 9)",
+       "title": "AMENDMENT OF THE PERSONNEL RULES AND REGULATIONS",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9eac1a3a-dd59-4f99-97eb-f5a95eb31d62"
+        },
+        {
+         "name": "Attachment 1 - Lake Forest Municipal Code Excerpts",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f1570ff7-943e-4c61-8bc3-7cfae38d9a13"
+        },
+        {
+         "name": "Attachment 2 - Personnel Rules and Regulations - Red line 12.15.26",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5ee7fe0b-ff2b-486f-af95-6e4bbe4cb64b"
+        },
+        {
+         "name": "Attachment 3 - Resolution Adopting a Revised Personnel Rules and Regulations",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=47010e29-c553-49c6-b640-e9ad40e6230e"
+        }
+       ]
+      },
+      {
+       "number": "10.",
+       "heading": "PUBLIC HEARING(S) (Item No. 10)",
+       "title": "ORDINANCE AMENDING ACCESSORY DWELLING UNIT REGULATIONS TO COMPLY WITH RECENT CHANGES TO STATE LAW (ZC 10-26-5903)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a4ecf039-c165-4439-882c-adb770c02d7e"
+        },
+        {
+         "name": "Attachment 1 - Draft Ordinance",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3493853c-e166-4c7c-a825-04cea4d036e5"
+        },
+        {
+         "name": "Attachment 2 - Redline",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=05422bab-1165-48cc-8102-e303244124bd"
+        },
+        {
+         "name": "Attachment 3 - Planning Commission Resolution 2026-14",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7d315562-c028-481c-bce0-36063edbbbe2"
+        }
+       ]
+      },
+      {
+       "number": "11.",
+       "heading": "DISCUSSION/ACTION ITEMS (Item Nos. 11 – 14)",
+       "title": "URGENCY ORDINANCE AMENDING ACCESSORY DWELLING UNIT REGULATIONS TO COMPLY WITH RECENT CHANGES TO STATE LAW",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f00411c8-537c-48ba-8af4-df5efe8fdb9c"
+        },
+        {
+         "name": "Attachment 1 - Urgency Ordinance",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ddb5aea9-1034-4b7a-a0dd-33e992ef9be7"
+        },
+        {
+         "name": "Attachment 2 - Redline",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=91444a15-236f-4b78-8ff5-55ba614e79d9"
+        }
+       ]
+      },
+      {
+       "number": "12.",
+       "heading": "DISCUSSION/ACTION ITEMS (Item Nos. 11 – 14)",
+       "title": "CONSIDERATION OF APPOINTMENTS TO REGIONAL COMMITTEES AND BOARDS, AND CITY AD HOC COMMITTEES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=824916e8-0cdc-425e-83fa-0b53d76ba636"
+        },
+        {
+         "name": "Attachment 1 - 2026 City Council Regional Appointments",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=eab7f23c-4761-4499-a41e-4385fb644f9e"
+        },
+        {
+         "name": "Attachment 2 - 12.19.23 Minute Excerpt Item 10",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0552030-75c8-4864-8b6c-539e50668121"
+        },
+        {
+         "name": "Attachment 3 - Resolution designating OCFA Board of Directors",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c82883b9-25e2-4b9a-99c8-8754dc552afd"
+        },
+        {
+         "name": "Attachment 4 - CC.07.02 Audit Committee",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7414187a-3cea-41c1-b19a-032510a12009"
+        }
+       ]
+      },
+      {
+       "number": "13.",
+       "heading": "DISCUSSION/ACTION ITEMS (Item Nos. 11 – 14)",
+       "title": "SELECTION OF MAYOR AND MAYOR PRO TEM FOR THE 2027 CALENDAR YEAR",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=aa80ba09-096e-49e0-b6cf-03dbbbe1eef4"
+        }
+       ]
+      },
+      {
+       "number": "14.",
+       "heading": "DISCUSSION/ACTION ITEMS (Item Nos. 11 – 14)",
+       "title": "RECOGNITION OF MAYOR PEQUEÑO FOR HIS SERVICE IN 2026 AND COMMENTS BY OUTGOING MAYOR",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=31a809a8-1459-473c-a948-50f4ddc5702b"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "Santa Ana": {
    "source": "https://santa-ana.primegov.com/public/portal",
