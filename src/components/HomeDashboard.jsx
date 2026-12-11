@@ -5,6 +5,7 @@ import { date, weekdayDate } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { loadLocal } from "../lib/local.js";
 import IssuesCard from "./IssuesCard.jsx";
+import RecordPictures from "./home/RecordPictures.jsx";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { listedDates, ruleDates } from "../../lib/localMeetings.js";
 import { byElection } from "../../lib/measures.js";
@@ -15,7 +16,6 @@ import { byElection } from "../../lib/measures.js";
 const todayLA = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const todayEastern = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const day = (d) => weekdayDate(d, "short");
-const T = (n) => `$${(n / 1e12).toFixed(2)} ${tr("trillion", "billones")}`;
 
 // Each fact is one line: a short title, then what it says in a sentence, linked to the full page.
 // Counts always come with what they count and the dates they cover. No rankings, no arrows.
@@ -100,18 +100,6 @@ function BallotLine() {
   );
 }
 
-function BudgetLine() {
-  const [b, setB] = useState(null);
-  useEffect(() => { fetch("/data/budget.json").then((r) => r.json()).then(setB).catch(() => {}); }, []);
-  if (!b) return null;
-  const y = b.years.at(-1);
-  return (
-    <Line to="/budget" title={tr(`Federal budget, fiscal year ${y.fiscal_year}`, `Presupuesto federal, año fiscal ${y.fiscal_year}`)}>
-      {tr(`The government spent ${T(y.outlays_total)} and took in ${T(y.receipts_total)}.`, `El gobierno gastó ${T(y.outlays_total)} y recaudó ${T(y.receipts_total)}.`)}
-    </Line>
-  );
-}
-
 // The lines with live data.
 function Live() {
   const saved = savedDistricts();
@@ -121,7 +109,6 @@ function Live() {
       <CongressLine />
       {params.get("co") && <LocalLine params={params} />}
       {params.get("st") === "CA" && <BallotLine />}
-      <BudgetLine />
     </>
   );
 }
@@ -132,6 +119,7 @@ export default function MoreWays({ first = null }) {
   return (
     <section className="more-ways" aria-labelledby="more-ways-h">
       <h2 id="more-ways-h">{tr("More ways to explore", "Más formas de explorar")}</h2>
+      <RecordPictures row />
       <ul className="more-list">
         {first}
         <Live />

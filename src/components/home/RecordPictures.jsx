@@ -118,9 +118,9 @@ function Tiles() {
   );
 }
 
-export default function RecordPictures() {
+export default function RecordPictures({ row = false }) {
   return (
-    <section className="rp-set" aria-label={tr("The record in pictures", "El registro en imágenes")}>
+    <section className={row ? "rp-set rp-row" : "rp-set"} aria-label={tr("The record in pictures", "El registro en imágenes")}>
       <Funnel />
       <Budget />
       <Tiles />

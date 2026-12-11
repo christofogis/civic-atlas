@@ -870,7 +870,9 @@ export default function MethodsEs() {
       <h2 id="photos">Fotos</h2>
       <p>
         Los miembros del Congreso aparecen con su retrato oficial, de la colección de dominio público que mantiene el
-        proyecto unitedstates. Los funcionarios estatales aparecen con la foto que enlaza Open States solo cuando está en el
+        proyecto unitedstates/images (las fotos oficiales del Congreso). El mosaico de rostros de la página de inicio se
+        arma con esa colección de la misma manera para todos los miembros en funciones, en orden alfabético por apellido y
+        sin colores de partido; si la colección no tiene foto de un miembro, se muestran sus iniciales, y el proceso registra quiénes son. Los funcionarios estatales aparecen con la foto que enlaza Open States solo cuando está en el
         sitio de la legislatura o del estado (una dirección .gov o .us, o el sitio oficial de la legislatura); se omiten
         las fotos de sitios de campaña, de bancadas, de noticias o de búsqueda de imágenes, para que las fotos de ningún
         partido vengan de sus propios sitios. Si en la Cámara o el Senado de un estado la proporción de demócratas con foto

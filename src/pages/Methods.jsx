@@ -832,7 +832,9 @@ export default function Methods() {
       <h2 id="photos">Photos</h2>
       <p>
         Members of Congress are shown with their official portraits, from the public-domain collection kept by the
-        unitedstates project. State officials are shown with the photo Open States links to only when it is on the
+        unitedstates/images project (the official congressional photos). The mosaic of faces on the home page is built
+        from that collection the same way for every serving member, in alphabetical order by last name, with no party
+        colors; a member the collection has no photo for is shown as their initials, and the build records who they are. State officials are shown with the photo Open States links to only when it is on the
         legislature's or state's own website (a .gov or .us address, or the legislature's official site); photos from
         campaign, caucus, news or image-search sites are left out, so no party's photos come from its own sites. If, in a state's House or Senate, the share of Democrats with a photo
         and the share of Republicans with one differ by more than 20 points (with at least five of each), no one in that
