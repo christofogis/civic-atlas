@@ -19,6 +19,8 @@ import { useHearingIds } from "../lib/useHearingIds.js";
 import { committeePath, hearingPath, hearingsPath, memberPath } from "../lib/paths.js";
 import { comparePath } from "../../lib/moneyGroup.js";
 import { billName } from "../../lib/billTitles.js";
+import { committeeActionText, reportedCount } from "../../lib/committeeAction.js";
+import { useLang } from "../lib/i18n.jsx";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -41,6 +43,7 @@ export default function Committee() {
   const { open, toggle } = useFolds(["upcoming", "meetings", "members", "bills", "subcommittees"], info.status === "done", id);
   const hearingIds = useHearingIds(info.events ?? []);
   const [floor, setFloor] = useState(null);
+  const { lang } = useLang();
   const set = (k, v) => { const n = new URLSearchParams(params); n.set(k, v); setParams(n, { replace: true }); setShown(PAGE); };
 
   useEffect(() => {
@@ -74,22 +77,28 @@ export default function Committee() {
   useEffect(() => {
     setBills((b) => ({ ...b, status: "loading" }));
     db.from("committee_bills")
-      .select("congress,bill_type,number,title,short_title,name,latest_action_date,latest_action_text,first_activity_date,sponsor_bioguide_id,sponsor_name,lobbying_clients", { count: "exact" })
+      .select("congress,bill_type,number,title,short_title,name,latest_action_date,latest_action_text,first_activity_date,activities,sponsor_bioguide_id,sponsor_name,lobbying_clients", { count: "exact" })
       .eq("committee_id", id).eq("congress", congress)
       .order(SORTS[sort].column, { ascending: false, nullsFirst: false }).order("number").limit(1000)
       .then(({ data, error, count }) => setBills(error ? { status: "error", rows: [] } : { status: "done", rows: data, count }));
   }, [id, congress, sort]);
 
-  // Bills referred here that passed a chamber (a floor action), most recent first; shown at the end of the page.
+  // Bills referred here that passed a chamber (a floor action), most recent first; the first 8 are shown at the
+  // end of the page. All of them are read (keys and this committee's activities only) so the count of how many
+  // the committee reported has its full denominator.
   useEffect(() => {
     if (!/^[A-Z]{4}\d{0,2}$/.test(id ?? "")) return;
     setFloor(null);
-    db.from("bills").select("congress,bill_type,number,title,short_title,name,passed_house_date,passed_senate_date,latest_action_date,bill_committees!inner(committee_id)")
+    db.from("bills").select("congress,bill_type,number,title,short_title,name,passed_house_date,passed_senate_date,latest_action_date,bill_committees!inner(committee_id,activities)")
       .eq("bill_committees.committee_id", id).eq("congress", congress)
       .or("passed_house_date.not.is.null,passed_senate_date.not.is.null")
-      .order("latest_action_date", { ascending: false, nullsFirst: false }).limit(8)
-      .then(({ data, error }) => setFloor(error ? [] : data ?? []), () => setFloor([]));
+      .order("latest_action_date", { ascending: false, nullsFirst: false }).order("number").limit(1000)
+      .then(({ data, error }) => setFloor(error ? [] : (data ?? []).map((b) => ({ ...b, activities: b.bill_committees?.[0]?.activities ?? [] }))), () => setFloor([]));
   }, [id, congress]);
+  const actionLine = (b) => {
+    const text = committeeActionText(b.activities, lang);
+    return text && <div className="fine"><strong>{text}</strong>{b.activities?.length > 0 && <> · {tr("Record", "Registro (en inglés)")}: {b.activities.join(", ")}</>}</div>;
+  };
 
   if (info.status === "missing") return <main className="page"><h1>{tr("Committee not found", "Comité no encontrado")}</h1><p><Link to="/committees">{tr("All committees", "Todos los comités")}</Link></p></main>;
   if (info.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this committee right now.", "No se pudo cargar este comité en este momento.")}</p></main>;
@@ -165,7 +174,7 @@ export default function Committee() {
       </Fold>
 
       <Fold id="bills" title={tr("Bills referred", "Proyectos remitidos")} open={open.has("bills")} onToggle={toggle}
-        summary={bills.status === "done" ? tr(`${(bills.count ?? bills.rows.length).toLocaleString()} in the ${ordinal(congress)} Congress`, `${(bills.count ?? bills.rows.length).toLocaleString()} en el ${ordinal(congress)} Congreso`) : tr("Loading…", "Cargando…")}>
+        summary={bills.status === "done" ? tr(`${(bills.count ?? bills.rows.length).toLocaleString()} in the ${ordinal(congress)} Congress`, `${(bills.count ?? bills.rows.length).toLocaleString()} en el ${ordinal(congress)} Congreso`) : bills.status === "error" ? tr("Couldn't load bills", "No se pudieron cargar los proyectos") : tr("Loading…", "Cargando…")}>
       <section className="section">
         <h3>{tr("Bills referred", "Proyectos remitidos")}<Ref id="src-bills" text={<>{tr("Source: GovInfo Bill Status (Library of Congress). Includes bills referred to this committee or later handled by it.", "Fuente: GovInfo Bill Status (Biblioteca del Congreso). Incluye proyectos remitidos a este comité o que este tramitó después.")}</>} /></h3>
         <div className="filters">
@@ -189,6 +198,7 @@ export default function Committee() {
               {bills.rows.slice(0, shown).map((b) => (
                 <tr key={`${b.bill_type}-${b.number}`}>
                   <td><BillLink b={b} /> <Clamp lines={2}>{billName(b)}</Clamp>
+                    {actionLine(b)}
                     {b.sponsor_name && <div className="fine">{tr("Sponsor", "Patrocinador")}: <MemberLink p={{ bioguide_id: b.sponsor_bioguide_id, name: b.sponsor_name }} /></div>}</td>
                   <td className="fine">{date(b.first_activity_date)}</td>
                   <td><span className="fine">{date(b.latest_action_date)}</span><div><LinkedText text={b.latest_action_text} congress={b.congress} /></div></td>
@@ -207,10 +217,13 @@ export default function Committee() {
       {floor?.length > 0 && (
         <SectionCard className="related" title={tr("Related", "Relacionado")}>
           <h3 className="small">{tr(`Referred here and passed a chamber, ${ordinal(congress)} Congress`, `Remitidos aquí y aprobados por una cámara, ${ordinal(congress)} Congreso`)}</h3>
+          <p>{tr(`This committee reported ${reportedCount(floor).toLocaleString()} of the ${floor.length.toLocaleString()} bills sent to it that passed a chamber. A bill can pass without a report: another committee may report it, or the chamber can take it up directly.`,
+            `Este comité informó ${reportedCount(floor).toLocaleString()} de los ${floor.length.toLocaleString()} proyectos remitidos a él que aprobó una cámara. Un proyecto puede aprobarse sin informe: otro comité puede informarlo, o la cámara puede considerarlo directamente.`)}
+            {" "}<Link className="fine" to="/methods#committee-action">{tr(...LINK.aboutData)}</Link></p>
           <ul className="plain">
-            {floor.map((b) => (
+            {floor.slice(0, 8).map((b) => (
               <li key={`${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp>
-                <span className="fine"> · {[b.passed_house_date && tr(`passed House ${date(b.passed_house_date)}`, `aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`passed Senate ${date(b.passed_senate_date)}`, `aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join("; ")}</span></li>
+                <span className="fine"> · {[b.passed_house_date && tr(`passed House ${date(b.passed_house_date)}`, `aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`passed Senate ${date(b.passed_senate_date)}`, `aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join("; ")}</span>{actionLine(b)}</li>
             ))}
           </ul>
           <p className="fine"><Link to="/week#committees">{tr(...LINK.committeeCalendar)}</Link></p>

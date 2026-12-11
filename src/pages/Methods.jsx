@@ -745,6 +745,25 @@ export default function Methods() {
         amendments are only some amendments: many are agreed to by voice or are never voted on.
       </p>
 
+      <h2 id="committee-action">What a committee did with a bill</h2>
+      <p>
+        GovInfo Bill Status lists, for each committee a bill was sent to, the steps that committee took, in the clerk's
+        words ("Referred To", "Hearings By", "Markup By", "Reported By", "Discharged From"). Committee and bill pages show
+        those words and, before them, one plain line chosen by a fixed order, the same for every committee, chamber and
+        sponsor: the furthest step in the list. Reported (including a bill the committee wrote and reported itself), then
+        discharged (the bill was taken from the committee without its report), then a hearing or markup held, then letters
+        exchanged with another committee, then sent there with no further step in the record. When the list holds nothing
+        readable (only "Unknown"), no plain line is shown. A subcommittee's steps are listed on the subcommittee's page,
+        not added to the full committee's.
+      </p>
+      <p>
+        On a committee's page, the list of bills sent to it that passed the House or Senate starts with a count: how many
+        of those bills the committee reported, out of all of them in that Congress. A bill can pass without a report from
+        every committee it was sent to: another committee may report it, or the chamber may take it up directly, for
+        example under suspension of the rules in the House or by unanimous consent in the Senate. The count describes the
+        record; it is not a measure of a committee's or its chair's work, and committees are not ranked by it.
+      </p>
+
       <h2 id="bill-stage">Where a bill stands</h2>
       <p>
         The track at the top of a bill page is built from the bill's official action list in GovInfo Bill Status. Each
