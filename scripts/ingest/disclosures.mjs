@@ -125,11 +125,18 @@ async function main() {
       }
     }
 
+    // The House index can list one filing twice (e.g. in two years' files); one row per filing_id, or the
+    // upsert fails with "cannot affect row a second time".
+    const once = (rows) => [...new Map(rows.map((r) => [r.filing_id, r])).values()];
+    const dupes = matched.length - once(matched).length;
+    matched.splice(0, matched.length, ...once(matched));
+    unmatched.splice(0, unmatched.length, ...once(unmatched));
     const todo = matched.slice(0, limit);
     const byChamber = (rows, c) => rows.filter((x) => x.chamber === c).length;
     const note = `new filings matched: house ${byChamber(matched, "house")}, senate ${byChamber(matched, "senate")}; unmatched (staff, candidates, past the one-year window): house ${byChamber(unmatched, "house")}, senate ${byChamber(unmatched, "senate")}`
       + (skippedHouseGuard ? `; ${skippedHouseGuard} House name matches rejected by the prefix/first-name check` : "")
-      + (skippedSenate ? `; ${skippedSenate} Senate rows with an unrecognized title not stored` : "");
+      + (skippedSenate ? `; ${skippedSenate} Senate rows with an unrecognized title not stored` : "")
+      + (dupes ? `; ${dupes} filings listed twice, stored once` : "");
     console.log(note);
     if (senateTitles.size) console.log(`senate report titles seen: ${[...senateTitles].map(([t, n]) => `${t} (${n})`).join("; ")}`);
     if (dryRun) {
