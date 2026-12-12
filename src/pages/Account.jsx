@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { statePersonPath } from "../lib/paths.js";
 import { Link } from "react-router-dom";
 import { useLang } from "../lib/i18n.jsx";
 import { db } from "../lib/db.js";
@@ -217,7 +218,7 @@ function SavedOfficials({ account }) {
         <ul className="plain account-list">
           {account.officials.map((o) => (
             <li key={officialKey(o)}>
-              <Link to={o.kind === "member" ? `/member/${o.official_id}` : `/state/person/${encodeURIComponent(o.official_id)}`}>{names[officialKey(o)] ?? o.official_id}</Link>
+              <Link to={o.kind === "member" ? `/member/${o.official_id}` : statePersonPath(o.official_id)}>{names[officialKey(o)] ?? o.official_id}</Link>
               {" "}<button type="button" className="link fine" onClick={() => removeOfficial(o).catch(() => {})}>{t("Remove", "Quitar")}</button>
             </li>
           ))}
