@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-25T19:51:48.119Z",
+ "built_at": "2026-12-13T07:39:39.033Z",
  "sources": {
   "mts": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/summary-of-receipts-and-outlays-of-the-u-s-government",
   "debt": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
@@ -1556,144 +1556,144 @@
  ],
  "current": {
   "fiscal_year": 2027,
-  "record_date": "2026-10-31",
+  "record_date": "2026-11-30",
   "receipts": [
    {
     "label": "Individual Income Taxes",
-    "amount": 186376346288.16
+    "amount": 365974521975.26
    },
    {
     "label": "Corporation Income Taxes",
-    "amount": 18042284142.96
+    "amount": 16653598327.12
    },
    {
     "label": "Social Insurance and Retirement Receipts",
-    "amount": 131474133449.48999,
+    "amount": 276178648501.22003,
     "parts": [
      {
       "label": "Employment and General Retirement",
-      "amount": 128626348038.47
+      "amount": 268146857933.54
      },
      {
       "label": "Unemployment Insurance",
-      "amount": 2150345587.93
+      "amount": 6667510150.15
      },
      {
       "label": "Other Retirement",
-      "amount": 697439823.09
+      "amount": 1364280417.53
      }
     ]
    },
    {
     "label": "Excise Taxes",
-    "amount": 5929495055.21
+    "amount": 14515138847.29
    },
    {
     "label": "Estate and Gift Taxes",
-    "amount": 3765792152.82
+    "amount": 6105260961.55
    },
    {
     "label": "Customs Duties",
-    "amount": 19217228460.18
+    "amount": 39120452732.52
    },
    {
     "label": "Miscellaneous Receipts",
-    "amount": 4134839053.95
+    "amount": 7491964503.72
    }
   ],
   "outlays": [
    {
     "label": "National Defense",
-    "amount": 128878982148.27
+    "amount": 205648949877.92
    },
    {
     "label": "International Affairs",
-    "amount": 4478544602.39
+    "amount": 7972998658.99
    },
    {
     "label": "General Science, Space, and Technology",
-    "amount": 3313779291.48
+    "amount": 6784157436.74
    },
    {
     "label": "Energy",
-    "amount": 1875689497.98
+    "amount": 4061635681.2
    },
    {
     "label": "Natural Resources and Environment",
-    "amount": 5451587841.93
+    "amount": 11316394251.69
    },
    {
     "label": "Agriculture",
-    "amount": 17597908130.98
+    "amount": 23066003359.68
    },
    {
     "label": "Commerce and Housing Credit",
-    "amount": 457491731.71
+    "amount": 2965841261.9
    },
    {
     "label": "Transportation",
-    "amount": 12984923519.61
+    "amount": 24532671091.44
    },
    {
     "label": "Community and Regional Development",
-    "amount": 3595707793.74
+    "amount": 6989480916.04
    },
    {
     "label": "Education, Training, Employment, and Social Services",
-    "amount": 13717884894.65
+    "amount": 22725762180.86
    },
    {
     "label": "Health",
-    "amount": 93528269732.7
+    "amount": 173025287225
    },
    {
     "label": "Medicare",
-    "amount": 170045487303.15
+    "amount": 201140678554.74
    },
    {
     "label": "Income Security",
-    "amount": 58482931628.59
+    "amount": 96670390272.99
    },
    {
     "label": "Social Security",
-    "amount": 142687221456.78
+    "amount": 284809386162.61
    },
    {
     "label": "Veterans Benefits and Services",
-    "amount": 54298485848.95
+    "amount": 70944940987.71
    },
    {
     "label": "Administration of Justice",
-    "amount": 8723223119.63
+    "amount": 17158798614.54
    },
    {
     "label": "General Government",
-    "amount": 5004583094.96
+    "amount": 7081581820.09
    },
    {
     "label": "Net Interest",
-    "amount": 103076056306.27
+    "amount": 210198965803.14
    },
    {
     "label": "Undistributed Offsetting Receipts",
-    "amount": -55195091463.41
+    "amount": -64413091954.09
    }
   ],
-  "receipts_total": 368940118602.77,
-  "outlays_total": 773003666480.36,
-  "deficit": 404063547877.58997,
+  "receipts_total": 726039585848.68,
+  "outlays_total": 1312680832203.19,
+  "deficit": 586641246354.5099,
   "prior_same_period": {
-   "receipts_total": 404371348973.7,
-   "outlays_total": 688721399756.5,
-   "deficit": 284350050782.8
+   "receipts_total": 740372544683.66,
+   "outlays_total": 1197999770543.38,
+   "deficit": 457627225859.71985
   }
  },
  "debt": {
   "latest": {
-   "record_date": "2026-11-23",
-   "total": 40727354329919.53,
-   "held_by_public": 32902453860814.01,
-   "intragovernmental": 7824900469105.52
+   "record_date": "2026-12-10",
+   "total": 40806765587446.26,
+   "held_by_public": 33040958290939.96,
+   "intragovernmental": 7765807296506.3
   },
   "fiscal_years": [
    {
