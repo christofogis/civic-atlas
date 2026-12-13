@@ -2419,3 +2419,8 @@ a.rp-bar:hover .rp-name { color: var(--text); text-decoration: underline; }
 @media (min-width: 40rem) { .faces-panel { margin: 110px auto 0; box-shadow: 0 0 0 8px var(--bg); } .faces-note { background: var(--bg); } }
 .faces-panel h1 { margin-top: 0; }
 .faces-panel .lookup, .faces-panel .first-voter-link { max-width: none; }
+
+/* County: votes where supervisors didn't all vote the same (BoardVotes.jsx). */
+.board-votes { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+.board-votes h3 { margin: 0 0 0.3rem; }
+.board-votes .board-vote-positions { margin: 0 0 0.2rem; font-size: 0.95rem; overflow-wrap: anywhere; }

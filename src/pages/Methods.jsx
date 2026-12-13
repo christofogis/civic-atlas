@@ -1404,10 +1404,13 @@ export default function Methods() {
         each item, each motion as printed, and the vote lines (Ayes, Noes, Abstained, Absent, Excused) exactly as
         recorded. The supervisors' vote counts add up those lines; a supervisor is counted only where the minutes
         name them, so a motion that lists only part of the Board counts only those named. Each supervisor's card
-        shows that supervisor's counts, the items behind every vote other than Aye, and how many motions list
-        only part of the Board without naming them. Some actions, often closed-session reports, describe a vote
-        in a sentence ("on a vote of 3 to 2, with ... voting yes") instead of vote lines. Those are shown as
-        printed and listed on every supervisor's card, but not counted, because counting them would mean
+        shows that supervisor's counts out of all recorded votes, and how many motions list only part of the
+        Board without naming them. "Votes where supervisors didn't all vote the same" lists, by date, every
+        recorded vote where any supervisor voted No, abstained or recused, with every named supervisor's
+        position; Absent and Excused record attendance, so on their own they don't put a vote on that list. The
+        items behind each supervisor's counts are in the table under "More". Some actions, often closed-session
+        reports, describe a vote in a sentence ("on a vote of 3 to 2, with ... voting yes") instead of vote
+        lines. Those are shown as printed below that table, but not counted, because counting them would mean
         reading names out of a sentence.
       </p>
       <p>

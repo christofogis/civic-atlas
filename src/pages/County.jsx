@@ -7,6 +7,7 @@ import { CouncilCard, OfficerCard, SupervisorCard } from "../components/LocalOff
 import LocalMeetings from "../components/LocalMeetings.jsx";
 import CountyAgenda from "../components/CountyAgenda.jsx";
 import CityAgendas from "../components/CityAgendas.jsx";
+import BoardVotes from "../components/BoardVotes.jsx";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import SectionCard from "../components/SectionCard.jsx";
@@ -47,6 +48,7 @@ export default function County() {
       <LearnLink topic="state-and-local" />
       <SectionCard title={tr("Board of Supervisors", "Junta de Supervisores")}>
       <ul className="cards">{data.supervisors.map((s) => <SupervisorCard key={s.district} s={s} county={data.county} minutes={minutes} localId={id} />)}</ul>
+      {id === "ca-orange" && <BoardVotes minutes={minutes} />}
       <p className="branch-links">
         <a href={data.meetings_url} rel="noopener">{tr("Meetings and agendas", "Reuniones y agendas")}</a>
         <a href={data.results_url} rel="noopener">{tr("Election results (Registrar of Voters)", "Resultados electorales (Registro de Votantes)")}</a>

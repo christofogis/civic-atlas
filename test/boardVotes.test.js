@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { boardRecords, partialLine, supervisorRecord, surname } from "../lib/boardVotes.js";
+import { boardRecords, differingVotes, partialLine, recordedVotes, supervisorRecord, surname } from "../lib/boardVotes.js";
 
 const all = ["Nguyen", "Sarmiento", "Wagner", "Chaffee", "Foley"];
 const minutes = {
@@ -57,4 +57,21 @@ test("board records agree with each supervisor's", () => {
   const b = boardRecords(minutes);
   assert.deepEqual(b.map((r) => r.name), ["Chaffee", "Foley", "Nguyen", "Sarmiento", "Wagner"]);
   assert.deepEqual(b.find((r) => r.name === "Wagner").counts, supervisorRecord(minutes, "Donald P. Wagner").counts);
+});
+
+test("recorded votes count only motions with vote lines", () => {
+  assert.equal(recordedVotes(minutes), 3);
+  assert.equal(recordedVotes({}), 0);
+});
+
+test("votes where supervisors didn't all vote the same", () => {
+  const d = differingVotes(minutes);
+  // Item 4 has Noes; item 2 has only an Excused supervisor, which is attendance, not a position.
+  assert.deepEqual(d.map((v) => v.number), ["4"]);
+  assert.deepEqual(d[0].positions, [["Ayes", ["Sarmiento"]], ["Noes", ["Nguyen", "Wagner"]]]);
+  assert.equal(d[0].partial, true);
+  assert.equal(d[0].url, "u1");
+  const ab = differingVotes({ meetings: [{ date: "2026-12-01", items: [{ number: "9", text: "T", actions: [{ votes: { Abstained: ["Wagner"], Ayes: ["Foley", "Chaffee", "Nguyen", "Sarmiento"] } }] }] }] });
+  assert.deepEqual(ab[0].positions, [["Ayes", ["Chaffee", "Foley", "Nguyen", "Sarmiento"]], ["Abstained", ["Wagner"]]]);
+  assert.equal(ab[0].partial, false);
 });

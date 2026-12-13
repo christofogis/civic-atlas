@@ -1476,11 +1476,14 @@ export default function MethodsEs() {
         recientes: cada asunto, cada moción tal como se imprimió y las líneas de votación (a favor, en contra, abstenciones,
         ausentes, excusados) tal como se registraron. Los conteos de votos de los supervisores suman esas líneas; un
         supervisor se cuenta solo donde el acta lo nombra, así que una moción que menciona solo a parte de la Junta cuenta
-        solo a los nombrados. La tarjeta de cada supervisor muestra sus conteos, los asuntos de cada voto distinto de a
-        favor y cuántas mociones mencionan solo a parte de la Junta sin nombrarlo. Algunas acciones, a menudo informes de
-        sesiones a puerta cerrada, describen una votación en una oración ("on a vote of 3 to 2, with ... voting yes") en
-        lugar de líneas de votación. Se muestran tal como se imprimieron y aparecen en la tarjeta de cada supervisor, pero
-        no se cuentan, porque contarlas significaría sacar nombres de una oración.
+        solo a los nombrados. La tarjeta de cada supervisor muestra sus conteos sobre el total de votos registrados y
+        cuántas mociones mencionan solo a parte de la Junta sin nombrarlo. "Votos en que los supervisores no votaron todos
+        igual" muestra, por fecha, cada voto registrado en que algún supervisor votó en contra, se abstuvo o se recusó, con
+        la posición de cada supervisor nombrado; ausente y excusado registran asistencia, así que por sí solos no incluyen
+        un voto en esa lista. Los asuntos detrás de los conteos de cada supervisor están en la tabla bajo "Más". Algunas
+        acciones, a menudo informes de sesiones a puerta cerrada, describen una votación en una oración ("on a vote of 3
+        to 2, with ... voting yes") en lugar de líneas de votación. Se muestran tal como se imprimieron debajo de esa
+        tabla, pero no se cuentan, porque contarlas significaría sacar nombres de una oración.
       </p>
       <p>
         "Su semana" muestra lo que viene para los funcionarios de la dirección que buscó, con los mismos tipos de asuntos
