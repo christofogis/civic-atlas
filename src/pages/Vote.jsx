@@ -22,7 +22,9 @@ import BillLink from "../components/BillLink.jsx";
 import CiteThis from "../components/CiteThis.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import { billTrack, trackSentence } from "../../lib/billTrack.js";
 
+const STAGE_COLS = "introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number";
 const COLUMNS = "vote_id,vote_key,chamber,congress,session,roll_number,voted_at,question,description,document_name,vote_type,result,required,amendment_ref,yea_total,nay_total,present_total,not_voting_total,bill_congress,bill_type,bill_number,source_url,updated_at";
 
 // The time of day in Washington, where the vote was taken. The House XML gives no time on some
@@ -32,6 +34,22 @@ function timeET(ts) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: false }).formatToParts(d).map((p) => [p.type, p.value]));
   if (parts.hour === "12" && parts.minute === "00") return null;
   return new Intl.DateTimeFormat(tr("en-US", "es-US"), { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d);
+}
+
+// Where the bill stands today, in the bill page's own sentence. It says "now" with the date, never
+// "after this vote": an old vote's bill may have moved several steps since, and several votes
+// usually come before the next step.
+function BillNow({ bill, track, asOf }) {
+  const sentence = trackSentence(billTrack(bill, { votes: track.votes, scheduled: track.scheduled }), date);
+  const name = billLabel(bill);
+  const when = asOf ? date(String(asOf).slice(0, 10)) : null;
+  return (
+    <p className="vote-bill-now">
+      <strong>{when ? tr(`Where ${name} stands now (as of ${when}):`, `En qué etapa está ${name} ahora (al ${when}):`) : tr(`Where ${name} stands now:`, `En qué etapa está ${name} ahora:`)}</strong>{" "}
+      {tr(sentence.en, sentence.es)}{" "}
+      <Link to={billPath(bill)}>{tr("Bill page", "Página del proyecto")}</Link>
+    </p>
+  );
 }
 
 const chamberName = (c) => (c === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));
@@ -60,12 +78,23 @@ export default function Vote() {
       if (one.error) throw one.error;
       if (!one.data) return { status: "missing" };
       const v = one.data;
-      const [bill, sides, fresh] = await Promise.all([
-        v.bill_type ? db.from("bills").select("congress,bill_type,number,title,short_title,name,policy_area").eq("congress", v.bill_congress).eq("bill_type", v.bill_type).eq("number", v.bill_number).maybeSingle() : null,
+      const ref = v.bill_type ? `${v.bill_congress}-${v.bill_type}-${v.bill_number}` : null;
+      const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+      // The bill's stage fields, its roll calls (for a veto override) and its scheduled floor or
+      // markup events feed "Where it stands now", the same inputs the bill page's track uses.
+      const [bill, sides, fresh, billVotes, scheduled] = await Promise.all([
+        v.bill_type ? db.from("bills").select(`congress,bill_type,number,title,short_title,name,policy_area,${STAGE_COLS}`).eq("congress", v.bill_congress).eq("bill_type", v.bill_type).eq("number", v.bill_number).maybeSingle() : null,
         db.from("vote_party_sides").select("d_yes,d_no,r_yes,r_no").eq("vote_key", v.vote_key).maybeSingle(),
         db.from("data_freshness").select("job,last_success_at"),
+        ref ? db.from("votes").select("vote_id,chamber,voted_at,question,result,source_url").eq("bill_congress", v.bill_congress).eq("bill_type", v.bill_type).eq("bill_number", v.bill_number) : null,
+        ref ? db.from("upcoming_events").select("event_id,chamber,kind,event_date").contains("bill_refs", [ref]).gte("event_date", weekAgo).order("event_date") : null,
       ]);
-      return { status: "done", v, bill: bill?.data ?? null, sides: sides.data ?? null, fresh: fresh.data ?? [] };
+      const today = new Date().toISOString().slice(0, 10);
+      // Without its roll calls and schedule the sentence could say "no vote scheduled" wrongly, so
+      // the line is left off when either read fails.
+      const trackOk = Boolean(ref && !billVotes?.error && !scheduled?.error);
+      return { status: "done", v, bill: bill?.data ?? null, sides: sides.data ?? null, fresh: fresh.data ?? [],
+        track: trackOk ? { votes: billVotes.data ?? [], scheduled: (scheduled.data ?? []).filter((e) => e.kind === "floor" || e.event_date >= today) } : null };
     })().then((s) => live && setState(s)).catch(() => live && setState({ status: "error" }));
     return () => { live = false; };
   }, [voteId]);
@@ -101,6 +130,7 @@ export default function Vote() {
       <PlainLead map={plain} bill={voteBill(v)} />
       <VoteMeaning v={v} showFallback />
       <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
+      {bill && state.track && <BillNow bill={bill} track={state.track} asOf={latestIngest(state.fresh, "bills")} />}
 
       <SectionCard title={tr("As the clerk recorded it", "Tal como lo registró el secretario")}>
         <dl className="vote-facts">
