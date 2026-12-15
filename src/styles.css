@@ -686,6 +686,9 @@ h4.small { font-size: 0.95rem; margin: 14px 0 4px; }
 .budget .fy-pick { display: inline-flex; gap: 0.5rem; align-items: center; margin: 0.5rem 0 1rem; }
 .budget-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
 .budget-figures > div { display: flex; flex-direction: column; gap: 0.2rem; border-top: 2px solid var(--text); padding-top: 0.5rem; }
+.funding-groups { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }
+.funding-groups > li { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.funding-areas { font-weight: 600; }
 .budget-figures .fig { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .budget section:not(.sec-card) { margin: 2rem 0; }
 .hbars { list-style: none; padding: 0; margin: 0.5rem 0; }

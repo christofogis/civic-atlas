@@ -1,0 +1,53 @@
+{
+  "fiscal_year": 2027,
+  "starts": "2026-10-01",
+  "ends": "2027-09-30",
+  "checked": "2026-12-14",
+  "rule": "Kept by hand, one entry per measure that provides FY2027 regular appropriations, added once the measure passes either chamber. Areas and end dates are copied from the measure's CRS summary, with its wording quoted. Whether a measure is law comes from GovInfo Bill Status, read live. See /methods#funding-status.",
+  "status_table": "https://www.congress.gov/crs-appropriations-status-table",
+  "areas": [
+    { "id": "agriculture", "en": "Agriculture and Food and Drug Administration", "es": "Agricultura y Administración de Alimentos y Medicamentos" },
+    { "id": "cjs", "en": "Commerce, Justice and Science", "es": "Comercio, Justicia y Ciencia" },
+    { "id": "defense", "en": "Defense", "es": "Defensa" },
+    { "id": "energy-water", "en": "Energy and Water", "es": "Energía y Agua" },
+    { "id": "fsgg", "en": "Financial Services and General Government", "es": "Servicios Financieros y Gobierno General" },
+    { "id": "homeland", "en": "Homeland Security", "es": "Seguridad Nacional (Homeland Security)" },
+    { "id": "interior", "en": "Interior and Environment", "es": "Interior y Medio Ambiente" },
+    { "id": "labor-hhs", "en": "Labor, Health and Human Services, and Education", "es": "Trabajo, Salud y Servicios Humanos, y Educación" },
+    { "id": "legislative", "en": "Legislative Branch", "es": "Poder Legislativo" },
+    { "id": "milcon-va", "en": "Military Construction and Veterans Affairs", "es": "Construcción Militar y Asuntos de Veteranos" },
+    { "id": "state", "en": "State Department and foreign programs", "es": "Departamento de Estado y programas en el extranjero" },
+    { "id": "thud", "en": "Transportation and Housing and Urban Development", "es": "Transporte y Vivienda y Desarrollo Urbano" }
+  ],
+  "measures": [
+    {
+      "bill": { "congress": 119, "bill_type": "hr", "number": 6500 },
+      "name": "Continuing Appropriations and Extensions Act, 2027",
+      "provides": [
+        {
+          "kind": "cr",
+          "areas": "all",
+          "through": "2026-12-11",
+          "quote": "through the earlier of December 11, 2026, or the enactment of the applicable appropriations act",
+          "quote_es": "hasta el 11 de diciembre de 2026 o hasta que se apruebe la ley de asignaciones correspondiente, lo que ocurra primero"
+        }
+      ],
+      "source": "CRS summary, Division A"
+    },
+    {
+      "bill": { "congress": 119, "bill_type": "hr", "number": 1520 },
+      "name": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+      "provides": [
+        { "kind": "full_year", "areas": ["legislative", "milcon-va"] },
+        {
+          "kind": "cr",
+          "areas": "rest",
+          "through": "2027-03-19",
+          "quote": "through the earlier of March 19, 2027, or the enactment of the applicable appropriations act",
+          "quote_es": "hasta el 19 de marzo de 2027 o hasta que se apruebe la ley de asignaciones correspondiente, lo que ocurra primero"
+        }
+      ],
+      "source": "CRS summary"
+    }
+  ]
+}

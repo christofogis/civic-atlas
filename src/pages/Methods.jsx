@@ -1270,6 +1270,20 @@ export default function Methods() {
         organized, with independents counted with the party they caucused with. Every party is drawn the
         same way. The rows are context for the dates, not a finding about who caused a deficit.
       </p>
+      <h2 id="funding-status">Is this year's spending law in place?</h2>
+      <p>
+        The top of the budget page says which of the 12 yearly spending areas (one per pair of House
+        and Senate Appropriations subcommittees) are funded for the current fiscal year, and until when.
+        The list is kept by hand in <code>public/data/appropriations-fy2027.json</code> under a fixed rule:
+        every measure that provides regular appropriations for the year is added once it passes either
+        chamber, whatever its sponsor or party. Which areas it funds, and any end date, are copied from the
+        measure's summary by the Congressional Research Service, and the end-date wording is quoted, including
+        "the earlier of" a date or a full-year law. Whether a measure is law is never entered by hand: it is
+        read from GovInfo Bill Status each time the page loads, so a measure counts only once the record shows
+        it enacted. A continuing resolution whose date has passed is described as having run through that
+        date; the page doesn't use words like "shutdown" for that state or count down to a date. CRS's own
+        Appropriations Status Table on Congress.gov is linked as the cross-check.
+      </p>
       <h2 id="lobbying">Lobbying on bills</h2>
       <p>
         Under the Lobbying Disclosure Act, lobbying firms and organizations that lobby for themselves file a

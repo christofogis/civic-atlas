@@ -1339,6 +1339,20 @@ export default function MethodsEs() {
         contando a los independientes con el partido con el que se agrupaban. Todos los partidos se dibujan igual. Las filas
         dan contexto sobre las fechas; no son una conclusión sobre quién causó un déficit.
       </p>
+      <h2 id="funding-status">¿Están vigentes las leyes de gasto de este año?</h2>
+      <p>
+        La parte de arriba de la página del presupuesto dice cuáles de las 12 áreas de gasto anual (una por cada par de
+        subcomités de Asignaciones de la Cámara y del Senado) tienen fondos para el año fiscal en curso, y hasta cuándo. La
+        lista se mantiene a mano en <code>public/data/appropriations-fy2027.json</code> con una regla fija: cada medida que
+        asigna fondos regulares para el año se agrega en cuanto la aprueba cualquiera de las dos cámaras, sin importar su
+        patrocinador ni su partido. Las áreas que financia y cualquier fecha de vencimiento se copian del resumen de la medida
+        del Servicio de Investigación del Congreso, y la redacción de la fecha se cita, incluida la condición de "lo que ocurra
+        primero" entre una fecha y una ley anual. Que una medida sea ley nunca se anota a mano: se lee de GovInfo Bill Status
+        cada vez que carga la página, así que una medida cuenta solo cuando el registro la muestra promulgada. Una resolución
+        de continuidad cuya fecha ya pasó se describe como vigente hasta esa fecha; la página no usa palabras como "cierre"
+        para ese estado ni hace cuentas regresivas. La Tabla de estado de asignaciones del propio CRS en Congress.gov se
+        enlaza para comparar.
+      </p>
       <h2 id="lobbying">Cabildeo sobre proyectos</h2>
       <p>
         Según la Ley de Divulgación de Cabildeo, las firmas de cabildeo y las organizaciones que hacen cabildeo para sí mismas
