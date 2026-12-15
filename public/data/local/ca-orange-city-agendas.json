@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-14",
+ "built_at": "2026-12-15",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -416,7 +416,7 @@
        "attachments": [
         {
          "name": "Minutes_2026-11-17 DRAFT",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=19189619-48cd-49d2-91f4-df4e8befc7da"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5cef3421-f4cf-4052-8f5e-540b8df7a740"
         }
        ]
       },
@@ -429,23 +429,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9f76cc98-32bc-4577-89b5-557945e62e93"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=90f34dd5-7a0d-4b4a-82f5-10d71e3623f1"
         },
         {
          "name": "Fact Sheet- 1615 Broadway",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=70154477-eefa-4dee-89c6-84a33b76fb3a"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=894fc327-4a5b-449d-9b3c-fcd028f44200"
         },
         {
          "name": "Fact Sheet- 938 E. Second Street",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=16b2cf97-096d-4d34-81f8-9e3d3f4a5308"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0659b4a-5f3b-4a75-bb3c-d99cd489b39f"
         },
         {
          "name": "Fact Sheet - 1035 E. 4th Street",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9de90c9e-933a-4c6d-9360-b552fd9eb349"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=66a2dff9-bb25-424d-ae5e-a7ce6a1e14dc"
         },
         {
          "name": "OCFA Summary",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ede12895-f308-48ba-aba7-ac07cd81176b"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c7bd4591-2b7e-4b01-bc9c-e72dc13e9131"
+        },
+        {
+         "name": "Correspondence - Item 5",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7dde8353-4472-4153-8f55-5dbd16c9aaf8"
         }
        ]
       },
@@ -458,7 +462,7 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f15ec8b8-9f30-49ce-a5de-92609b182c4d"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=95223e9d-c590-40c2-8189-ef9b41d14990"
         }
        ]
       },
@@ -471,15 +475,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3ab8da60-1b53-43ba-896c-f4aa836cf53b"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0bab628d-c073-423d-b9ac-6a721b4db0a6"
         },
         {
          "name": "Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1fb43927-88df-4a65-abb9-292a16512338"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a7e2886a-4cad-4b85-b08f-c93fc42f8f24"
         },
         {
          "name": "Exhibit 2",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a0a7c1cd-1e34-4401-8c0b-357604152682"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b94d3468-2427-4910-aebd-3c166164b415"
         }
        ]
       },
@@ -492,11 +496,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2e03445a-41df-4d76-bc73-b258a0b61949"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b3393cef-ae18-45ab-af7a-91c394adfb9c"
         },
         {
          "name": "Exhibit 1 - Development Review Processes Report Observations and Opportunities  for Emerging Technologies",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=096bd9c9-a92c-47e1-8f01-6923865f5457"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a0cbf795-02b6-4709-b8b2-325be82e01e5"
         }
        ]
       },
@@ -509,11 +513,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=209980a0-d903-4b4e-ad25-b554d27254c1"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c5fae4de-4110-402e-8359-78574c76f51f"
         },
         {
          "name": "Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7cfc5881-193f-461c-898c-d112c9ffb2a5"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=51490d6c-26c4-4c28-8426-b6e0714264de"
         }
        ]
       },
@@ -526,11 +530,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=22b4980e-9335-4e31-a045-e09a9f32e9ad"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fe58c771-85f2-4dc1-ae78-35b3dfa92ee1"
         },
         {
          "name": "Exhibit 1 City of Buckeye Contract No. 32600250 - Brodart FE - Copy",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8867ccd9-7330-454d-812c-2bfb16583d54"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5bc01deb-da81-4fdc-8231-74a8332b685d"
         }
        ]
       },
@@ -543,11 +547,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d2fc70ff-1df0-446e-8c7b-74c793954134"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f3c4a074-ecec-4027-a0fa-7ab916ba4a11"
         },
         {
          "name": "Master Agreement 2024056-01 CDWG",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9881a5d4-41d7-49d6-a89d-359813e20e8e"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=806ec402-8779-46b6-bf87-06869a38ee70"
         }
        ]
       },
@@ -560,11 +564,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4267923f-74d5-4316-952b-c7074378db53"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a82b1029-f2d0-4b02-bfc2-7f73c37f93d4"
         },
         {
          "name": "First Amendment to Agreement #A-2024-152",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f3c9a2b3-030f-4467-8e8a-57d50938eb24"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=de9b6810-11ba-449f-ae5d-fffbfc36bf35"
         }
        ]
       },
@@ -577,15 +581,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=75e8d54b-4236-414c-a8d3-07d303f39b3a"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=db428db9-ccc5-4622-a965-7aa55b479dec"
         },
         {
          "name": "First Amendment- LCW A 2023-207(2259391.1) (003) - signed",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b884a286-c3e7-4e90-b71b-bee70eecc599"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bccd04d9-d53f-4525-95a6-d42b0c17218a"
         },
         {
          "name": "City of Santa Ana Rate Schedule 2026-27",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=98904bfe-53a8-4805-b600-393542a9a0a9"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f5bd08bf-e29d-40a4-aea7-4c60de2203a3"
         }
        ]
       },
@@ -598,27 +602,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9c38a2bd-e00d-441d-bbad-d42dd98729d6"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=67925798-6934-4953-893c-354dfd96d8d9"
         },
         {
          "name": "Exhibit 1 - Mills Act Agreement - 1101 W Riviera Drive(2247758.1)",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ee13e1a2-172d-4e86-b16a-307fd16a8a4e"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4237a5d8-f7c6-41ef-9918-88a4c35cdbd5"
         },
         {
          "name": "Exhibit 2 - PC Staff Report - 1101 W. Riviera Drive",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e9ef350a-9ae6-4964-8943-0ec42b10c713"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f13693f2-2845-4538-81be-de1ca0b3605d"
         },
         {
          "name": "Exhibit 3 - Mills Act Agreement - 2214 N. Westwood Avenue",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=44e0c6c6-e813-47b0-9317-dd50f6100e65"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b0716159-4a6c-41be-b00b-6ca3cf0a2521"
         },
         {
          "name": "Exhibit 4 - HRC Staff Report - 2214 N Westwood Avenue",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2a35ae08-5ab1-401c-9988-09bd8ed9474f"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=87a46f17-328e-495d-bb5a-3ae24089ed3a"
         },
         {
          "name": "Exhibit 5 - May 5, 2026 CC Staff Report - 2214 N. Westwood Avenue",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=cd7bcd44-26a4-45a6-9c00-ad9a99c0216e"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f68285fa-bb45-46ab-99dd-e4e659c879d3"
         }
        ]
       },
@@ -631,11 +635,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=098402db-79fa-42bd-8176-bb41b0a2b977"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=898bdbfa-7810-4a34-95ae-d2ec546a522f"
         },
         {
          "name": "121526 - Garden Grove USD SRO Agreement - Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=45e30484-a27c-4cdb-b86d-e54880975519"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4e987edc-bbff-4f0a-a33c-9d9fefe8ca09"
         }
        ]
       },
@@ -648,11 +652,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1c400383-678c-4121-89eb-edba07491f7c"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e07dac08-f604-4b77-82ff-e11966db4dfb"
         },
         {
          "name": "121526 - HCI Agreement - Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8f7431c7-f3c9-473a-85b0-5e77667adaab"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=946f0e08-0f8f-4054-b9b5-2297eed6582b"
         }
        ]
       },
@@ -665,11 +669,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5f98d850-dec1-49f1-bdbf-0c04f3d2c524"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9db8d381-e5c5-44e2-91fb-842012f501b8"
         },
         {
          "name": "Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6356c38e-7456-4e22-ae12-d08b69254d73"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fded7e53-98f2-4a9c-804f-53bc5b9fcc76"
         }
        ]
       },
@@ -682,19 +686,19 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e5afb523-134c-4a78-8ae7-5450e052c19e"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ec7c623c-99ff-4e28-b932-0e11b9011e1c"
         },
         {
          "name": "Exhibit 1 - Resolution - Density Bonus Agreement",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2a374ae9-fd8e-4273-bb6e-35d1201e8752"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b1756bd6-d50d-459a-97ef-e2e66dc7a3fa"
         },
         {
          "name": "Exhibit 2 - Draft Density Bonus Agreement",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1161b20b-e9ea-4687-ae07-d2db911acc5d"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d120bfc0-ce54-450c-af7e-d3e775624f26"
         },
         {
          "name": "Exhibit 3 - Architectural Plans",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=90082f71-2427-4c5c-afc2-94bfd9beda87"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=aed608d2-aa12-48b3-9040-5fe23ddfe0c7"
         }
        ]
       },
@@ -707,11 +711,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=53a31c23-815b-475c-8c0b-3163965aea4c"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bca2b3b8-2acf-446e-8866-41b8cecf43ef"
         },
         {
          "name": "Exhibit 1 - Strategic Growth Council (SGC) Resolution",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9248000c-3801-4247-9bf0-c74760c17d4a"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6272caf5-22fd-48a3-8ad9-a08f13bca76e"
         }
        ]
       },
@@ -724,11 +728,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=260c54d4-30f1-4413-a168-1c2f86ed232f"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d1354731-0c61-4483-a190-83304ae19b08"
         },
         {
          "name": "Final- FY 26-27 - 2027 Min Wage Increase - Reso (2257398.1)",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8630d514-d2b4-464e-a1e8-0f012d43b02f"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=edb4502e-161b-45d2-85b1-51b53102a5dc"
         }
        ]
       },
@@ -741,15 +745,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=78b7d36d-6827-48d4-98d9-8829c6bc0069"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5b56107e-a6f1-4378-b728-60a98d4d9cf1"
         },
         {
          "name": "Exhibit 1. Final Resolution -  Delegating Authority re MDL Litigation(2260118.1)",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3f06f7c6-9506-4975-b544-fdab3456e8b9"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f784b3aa-212f-45c3-8c71-ddcdf2595526"
         },
         {
          "name": "Exhibit 2. Final Resolution -  Delegating Authority re Subrogation Claims(2260133.1)",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=aadf1eba-226c-4e82-ba1b-a458a09bfb20"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b6ad259b-b9d6-46fd-86f9-c1b2ff2bfefb"
         }
        ]
       },
@@ -762,27 +766,27 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a96694b6-41be-45db-9994-5cce7021156e"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=186fe62d-d5c2-4617-8fe9-716810d94276"
         },
         {
          "name": "Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1f08f4d2-1058-41d7-b451-e99bf4e45b16"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6f15c260-efe7-438b-bb52-09524821c739"
         },
         {
          "name": "Exhibit 2",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b438ea94-b8c0-4047-9275-5b3d7441a267"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=560d3edd-3f31-453d-8faf-22958b1d42d5"
         },
         {
          "name": "Exhibit 3",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8fb85160-1ce8-47d7-b9a2-60a0d5d22c35"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d82656d9-9c34-48f5-9828-9b099f83cebd"
         },
         {
          "name": "Exhibit 4",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=66c58e43-229d-4249-a118-c7ca41f30f83"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e55032a4-e6e1-4ee1-bd02-3cc6dfc3197f"
         },
         {
          "name": "Exhibit 5",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e0f7726b-6ccf-4481-80b1-9ba5030c7b21"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=080026f6-bbfa-46e4-9b3e-ba3ee8fb4494"
         }
        ]
       },
@@ -795,11 +799,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4a5da4d8-53ac-41f1-8d9a-71db4d4d245d"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=07702499-ded1-4058-8ff5-c19045612820"
         },
         {
          "name": "Exhibit 1",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=63bb9627-36b8-47f3-8808-54098ccfb5f0"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9729db9a-e719-42d7-86c9-c73269122fe2"
         }
        ]
       },
@@ -812,11 +816,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fc96ca11-625d-442a-a35e-c05349166219"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=45d5cad9-fde5-46be-8339-a9f856a8dd89"
         },
         {
          "name": "Exhibit 1 - Ordinance",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7407277e-5acb-4555-a637-14ff353adb44"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4c98bdef-f12d-4fa4-a073-30f37418dbde"
         }
        ]
       },
@@ -829,23 +833,23 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=80d270d0-dd63-4fca-acf2-643d8b1f212d"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0f508530-2c5c-443e-8754-c67161769bd0"
         },
         {
          "name": "1. Regional Board Descriptions",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0e49d6f3-f047-4c42-b75f-20ace3b6943e"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7c9ffde6-91eb-4bd9-8248-5472a6176b4c"
         },
         {
          "name": "2. Current List of Regional Board Appointments",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=37f5dcff-9707-4468-890a-3d27d9cee281"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dbaf2854-6c67-4042-8246-81ddbbaf74b7"
         },
         {
          "name": "3. Resolution_OCFA",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8c577317-ae5a-414b-b67a-694884f24e4f"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c1635a19-143c-4d7b-bb22-fb3d0e2b1df5"
         },
         {
          "name": "4. Santa Ana Continuity Letter from OC SAN",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f76b4559-b645-434f-bb97-4556df950158"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=63d57c02-3a53-4c7f-a257-8c1505fe7a76"
         }
        ]
       },
@@ -858,11 +862,11 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=39612939-8397-4565-a10b-73ca900176f2"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6c54cb55-3b07-415d-b4aa-6935ebde3d88"
         },
         {
          "name": "1. Resolution with Proposed 2027 City Council Meeting Calendar",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6c04e285-9034-4c50-ad4c-1ee71e452a7c"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5e1685e4-335f-4745-9c63-f4f21fbb84ad"
         }
        ]
       },
@@ -875,15 +879,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0435839e-ba35-4546-a5ec-794474c23a40"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=57130bd3-fbfa-497a-bdd0-77fd6a1472f9"
         },
         {
          "name": "Resolution Restricting City-Owned or City-Controlled property(ies) (ICE and Federal Immigration Actions) (CAO signed)(2260238.1)",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=768617b6-84db-4160-8f55-49ffc367f9dc"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7777fae3-ac35-4e6e-9b81-9112ec2f2784"
         },
         {
          "name": "Correspondence - Item 27",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8d9ac7fa-9c27-4302-8b79-97975277c40b"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=da4f9264-544e-41a7-86cf-2a75ac00c726"
         }
        ]
       },
@@ -896,11 +900,15 @@
        "attachments": [
         {
          "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=92180049-1a11-4cad-9139-35250d0295fa"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=110f6b3f-8871-42c7-a085-9244f7771e43"
         },
         {
          "name": "APPLICATION FOR APPOINTMENT - WARD 3",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=40b03dd0-3bf1-424f-9732-b4f3d0e063a4"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4e4e8003-1637-44c4-9a39-88be3ac465d9"
+        },
+        {
+         "name": "Correspondence - Item 28",
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9742f42f-55d6-4d0f-9486-797f40be6357"
         }
        ]
       },
@@ -913,7 +921,7 @@
        "attachments": [
         {
          "name": "Councilmember-Requested Item_Vazquez",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=af9f6591-6dc8-4ffa-a1dd-0c4725fb56e9"
+         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=05a2d41f-2222-4ff4-8f14-3cc6a57ea68d"
         }
        ]
       }
@@ -923,214 +931,7 @@
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
-   "meetings": [
-    {
-     "body": "Council Closed Session",
-     "date": "2026-12-14",
-     "time": "5:30 PM",
-     "location": null,
-     "agenda_url": "https://sealbeach.primegov.com/Public/CompiledDocument?meetingTemplateId=8681&compileOutputType=1",
-     "meeting_url": "https://sealbeach.primegov.com/public/portal",
-     "agenda_status": "Published",
-     "items": []
-    },
-    {
-     "body": "City Council Meeting",
-     "date": "2026-12-14",
-     "time": "7:00 PM",
-     "location": null,
-     "agenda_url": "https://sealbeach.primegov.com/Public/CompiledDocument?meetingTemplateId=8541&compileOutputType=1",
-     "meeting_url": "https://sealbeach.primegov.com/Portal/Meeting?meetingTemplateId=8543",
-     "agenda_status": "Published",
-     "items": [
-      {
-       "number": "A.",
-       "heading": "COUNCIL ITEMS",
-       "title": "Consideration of Ordinance to Adjust City Council Member Salaries in Accordance with the Default Salary for Cities with Populations Under 35,000 (Government Code Section 36516) - That the City Council consider the Mayor’s request to raise the City Council’s salary from $600 to $950 per month. If the City Council desires to move forward, staff recommends that the City Council introduce Ordinance 1732 to approve the City Council’s salary adjustment and to approve Budget Amendment BA #27-06-03 in the amount of $7,387.64.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1f1b56aa-f5a4-4fa5-87ba-d3eba002f527"
-        },
-        {
-         "name": "A. Ordinance 1732",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=cb453ba4-75ca-4c91-a4ef-3c0b762fbe03"
-        },
-        {
-         "name": "B. Ordinance 1561",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=be4c2c42-8ae9-4a4e-9634-351b77fd7c92"
-        }
-       ]
-      },
-      {
-       "number": "B.",
-       "heading": "CONSENT CALENDAR",
-       "title": "Approval of the City Council Minutes - That the City Council approve the minutes of the Closed and Regular Session City Council Meetings held on November 9, 2026.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=552df161-457c-459c-a4af-c85f6223ebaa"
-        },
-        {
-         "name": "A. Minutes - Closed Session",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2d25ae1e-5ad1-494f-943e-849b90244bf4"
-        },
-        {
-         "name": "B. Minutes - Regular Meeting",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=72267f74-cfa2-4a32-ab46-419bfb6a6e45"
-        }
-       ]
-      },
-      {
-       "number": "C.",
-       "heading": "CONSENT CALENDAR",
-       "title": "Demand on City Treasury (Fiscal Year 2027) - Ratification.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Warrants",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=64fde2a1-0f32-415b-8670-9c17591c8b28"
-        }
-       ]
-      },
-      {
-       "number": "D.",
-       "heading": "CONSENT CALENDAR",
-       "title": "Monthly Investment Report (December 14, 2026) - Receive and file.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Monthly Investment Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7886e44c-e19d-4ac5-bfcf-f5b0edf353ca"
-        }
-       ]
-      },
-      {
-       "number": "E.",
-       "heading": "CONSENT CALENDAR",
-       "title": "2027 Calendar of Meeting Dates - That the City Council receive and file the 2027 Calendar of Meeting Dates, which includes the cancellation of the first meeting in July (12th) and the second meetings in August (23rd), November (22nd), and December (27th).",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=eb32a99a-3896-412a-9f4e-40ef78be3a69"
-        },
-        {
-         "name": "A. 2027 Calendar of Meeting Dates",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b70adf45-d2fa-4cf2-83a3-8cb9456c7fc7"
-        }
-       ]
-      },
-      {
-       "number": "F.",
-       "heading": "CONSENT CALENDAR",
-       "title": "Submittal of Yearly Expenditure Report to Orange County Transportation Authority for Measure M2 Eligibility - That the City Council adopt Resolution 7835: 1. Finding the yearly expenditure report to Orange County Transportation Authority (OCTA) for Measure M2 Eligibility for FY 2025-2026 was prepared in conformance with the M2 Expenditure Report Template provided in the Renewed Measure M Eligibility Guidelines and accounts for Net Revenues including interest earned, expenditures during the fiscal year and balances at the end of fiscal year; and, 2. Adopting M2 Expenditure Report for FY 2025-2026; and, 3. Directing the Director of Finance/City Treasurer to sign and submit the M2 Expenditure Report to OCTA no later than December 31, 2026.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=a9fb6108-e81b-4538-9829-bf6edeb4f066"
-        },
-        {
-         "name": "A. Resolution 7835",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b1654a97-5b85-459a-bbe4-a9ef8b093b99"
-        },
-        {
-         "name": "B. M2 Expenditure Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=09dcd6ab-f5aa-4f6c-b45f-655c31c857d8"
-        }
-       ]
-      },
-      {
-       "number": "G.",
-       "heading": "CONSENT CALENDAR",
-       "title": "Ratification of Emergency Coastal Response and Beach Protection Expenditures and Approval of Amendment 1 to Contract with Elka Construction, Inc., CIP EM2701 and EM2704 - That the City Council adopt Resolution 7836: 1. Ratifying and accepting the emergency work and associated expenditures previously authorized and incurred under the City’s existing local emergency declarations for emergency coastal response and beach protection work performed by Elka Construction, Inc., in the total amount of $316,366.55, consisting of $245,237.21 for Hurricane Marie Emergency Beach Repairs (CIP EM2701) and $71,129.34 for El Niño Emergency Beach Repairs (CIP EM2704); and, 2. Authorizing the City Manager, or designee, to approve additional work requests of up to $483,633.45 during FY 2026-27, as needed in response to continuing emergency coastal response and beach protection work; and, 3. Approving and authorizing the City Manager to execute Amendment 1 to the existing Annual Berm Construction and Removal Contract with Elka Construction, Inc. to provide emergency beach grading and related coastal protection services for an additional $800,000, for a cumulative not-to-exceed amount of $1,120,000; and, 4. Approving Budget Amendment BA #27-06-01 in the amount of $800,000.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=927107f2-d1cc-4e5e-9b7b-b3b1673df601"
-        },
-        {
-         "name": "A. Resolution 7836",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4cf23fed-0efe-4a62-a5e5-a0fc17138cb1"
-        },
-        {
-         "name": "B. Elka Amendment 1",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b25a5f62-1e62-4c04-b87d-6481f9fd53ae"
-        },
-        {
-         "name": "C. Elka Construction, Inc. Professional Services Agreement",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=00019ee1-4808-4cb7-98bf-25019e931247"
-        },
-        {
-         "name": "D. Elka Construction, Inc. Invoices",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f0625afc-33a2-4108-ad69-80f193206671"
-        }
-       ]
-      },
-      {
-       "number": "H.",
-       "heading": "UNFINISHED / CONTINUED BUSINESS",
-       "title": "Approving and Awarding a Professional Maintenance Services Agreement to SCA of CA, LLC for Citywide Street Sweeping Services - That the City Council adopt Resolution 7837: 1. Approving and awarding a Professional Maintenance Services Agreement to SCA of CA, LLC (SCA) for Citywide Street Sweeping Services for an annual cost of $356,745.88 for a total not-to-exceed amount of $1,070,237.64 for the original three (3)-year term, pursuant to the Cooperative Purchase Contract with Sourcewell, master contract #111125-SWEP, in accordance with the cooperative purchasing procedures set forth in Seal Beach Municipal Code Section 3.20.025(D); and, 2. Authorizing and directing the City Manager to execute a Professional Maintenance Services Agreement with SCA on behalf of the City; and, 3. Authorizing the City Manager, or his designee, the option to extend the Agreement up to two (2) additional one-year terms after its original term for a not-to-exceed amount of $356,745.88 per additional term.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=97dcd298-4ef0-4387-bfd5-d91aa98839d8"
-        },
-        {
-         "name": "A. Resolution 7837",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d2d7f4fc-d096-4e3d-b554-b6ab71e4dbb4"
-        },
-        {
-         "name": "B. Agreement with SCA of CA, LLC (SCA)",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f06e3375-9b92-4db0-929d-f767a5aa3d2b"
-        },
-        {
-         "name": "C. Sourcewell Contract #111125-SWEP",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8d5307bc-805f-47e1-b5d9-fa189a693cde"
-        },
-        {
-         "name": "D. Signed Recommendation Letter to Maintain Current Street Sweeping Frequency from SCA",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b175de61-58e8-4f80-ba80-6acad4c05d89"
-        },
-        {
-         "name": "E. Current City Street Sweeping Maps, Schedules and Frequencies",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=676dd237-4cbc-46cc-8af7-9757e17d37dd"
-        }
-       ]
-      },
-      {
-       "number": "I.",
-       "heading": "NEW BUSINESS",
-       "title": "City Council Reorganization - That the City Council approve reorganization of the City Council and selection of Mayor and Mayor Pro Tempore for 2027.",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0df50cf1-abc7-466d-9259-1acd32990baf"
-        },
-        {
-         "name": "A. Section 404 - City Council Presiding Officer Mayor",
-         "url": "https://sealbeach.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1ab3b83b-9fa4-4221-817f-cc0d320cd2a0"
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "meetings": []
   }
  }
 }
