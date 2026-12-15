@@ -87,6 +87,9 @@ export default function Vote() {
   const { bill, sides } = state;
   const time = timeET(v.voted_at);
   const tally = voteTally(v);
+  // Senate results already carry the count as printed ("Motion Agreed to (82-14)"); the clerk's
+  // wording stays verbatim, so ours is left off instead of showing the count twice.
+  const resultHasTally = /\(\s*\d+\s*-\s*\d+/.test(String(v.result ?? ""));
   const title = `${chamberName(v.chamber)} ${tr("roll call vote", "votación nominal")} ${v.roll_number}`;
   const when = `${date(v.voted_at)}${time ? `, ${time}` : ""}`;
   const dem = sides && (sides.d_yes > sides.d_no ? "yes" : "no");
@@ -103,7 +106,7 @@ export default function Vote() {
         <dl className="vote-facts">
           <dt>{tr("Question", "Pregunta")}</dt><dd><KindLabel v={v} /> <VoteQuestion v={v} /></dd>
           {v.description && <><dt>{tr("Description", "Descripción")}</dt><dd lang="en">{v.description}</dd></>}
-          <dt>{tr("Result", "Resultado")}</dt><dd><VoteResult v={v} />{tally && <> <span className="fine">({tally})</span></>}</dd>
+          <dt>{tr("Result", "Resultado")}</dt><dd><VoteResult v={v} />{tally && !resultHasTally && <> <span className="fine">({tally})</span></>}</dd>
           <dt>{tr("Required to pass", "Mayoría requerida")}</dt><dd>{v.required ? <span lang="en">{v.required}</span> : <span className="fine">{tr("Not stated in the record", "No indicada en el registro")}</span>}</dd>
           {v.vote_type && <><dt>{tr("Type of vote", "Tipo de votación")}</dt><dd lang="en">{v.vote_type}</dd></>}
           <dt>{tr("Totals as printed", "Totales tal como se publicaron")}</dt>
