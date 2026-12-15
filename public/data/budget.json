@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-14T08:06:18.227Z",
+ "built_at": "2026-12-15T14:15:34.215Z",
  "sources": {
   "mts": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/summary-of-receipts-and-outlays-of-the-u-s-government",
   "debt": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
@@ -1690,10 +1690,10 @@
  },
  "debt": {
   "latest": {
-   "record_date": "2026-12-10",
-   "total": 40806765587446.26,
-   "held_by_public": 33040958290939.96,
-   "intragovernmental": 7765807296506.3
+   "record_date": "2026-12-11",
+   "total": 40808018192972.59,
+   "held_by_public": 33041154390218.56,
+   "intragovernmental": 7766863802754.03
   },
   "fiscal_years": [
    {
