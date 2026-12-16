@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-15",
+ "built_at": "2026-12-16",
  "source": "Orange County Clerk of the Board, summary action minutes",
  "source_url": "https://board.oc.gov/meetings-agendas",
  "meetings": [
@@ -2860,27 +2860,6 @@
       }
      ],
      "text": "County Counsel - CONFERENCE WITH LEGAL COUNSEL - EXISTING LITIGATION - Pursuant to Government Code Section 54956.9(d)(1): Name of Case: Estate of Ignacio Lemus et al v. Orange County Sheriff's Department et al., United States District Court Case No. 8:25-cv-00410-DOC-DFM"
-    }
-   ]
-  },
-  {
-   "title": "Board Of Supervisors Special Meeting",
-   "date": "2026-10-23",
-   "time": "14:00",
-   "minutes_url": "https://ocagendaext.oc.gov/ExtDocViewer/062830e2-f53a-427c-93db-cb465d266057",
-   "video_url": "https://ocagendaext.oc.gov/MeetingVideo/94",
-   "special": true,
-   "items": [
-    {
-     "number": "CS1",
-     "section": "Closed Session",
-     "actions": [
-      {
-       "votes": {},
-       "motion": "BOARD ORDER, HELD, NO REPORTABLE ACTION"
-      }
-     ],
-     "text": "County Executive Office - CONFERENCE WITH LABOR NEGOTIATOR - Pursuant to Government Code Section 54957.6: Agency Negotiator: Jamie Newton, Chief Human Resources Officer Employee Organizations: Association of Orange County Deputy Sheriffs (AOCDS), Association of County Law Enforcement Managers (ACLEM), American Federation of State, County and Municipal Employees (AFSCME), Teamsters, and other non-represented employees. RE: Terms and Conditions of Employment"
     }
    ]
   }
