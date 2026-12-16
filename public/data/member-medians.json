@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-15T11:41:19.406Z",
+ "builtAt": "2026-12-16T07:10:07.796Z",
  "asOf": "2026-12-15",
  "minDaysInCongress": 180,
  "bills": [
@@ -39,8 +39,8 @@
    "trades_since_2025": 0
   },
   "senate": {
-   "members": 99,
-   "service_days": 5094,
+   "members": 100,
+   "service_days": 5096,
    "trades_since_2025": 0
   }
  }
