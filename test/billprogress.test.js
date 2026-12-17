@@ -33,7 +33,8 @@ import { fastProgress, keepNewer } from "../lib/billprogress.js";
 test("fastProgress reads the clerk's veto entry before the LoC code exists", () => {
   const p = fastProgress([
     { actionDate: "2026-12-04", actionCode: "28000", sourceSystem: { code: 9 }, text: "Presented to President." },
-    { actionDate: "2026-12-16", actionCode: "H38310", sourceSystem: { code: 2, name: "House floor actions" }, text: "Veto message received. Message read and, together with the accompanying papers, referred..." },
+    { actionDate: "2026-12-16", actionCode: "H8D000", sourceSystem: { code: 2, name: "House floor actions" }, text: "DEBATE - The Chair announced that the objections of the President to H.R. 185 would be spread at large upon the Journal" },
+    { actionDate: "2026-12-16", actionCode: "H8D000", sourceSystem: { code: 2 }, text: "POSTPONED CONSIDERATION OF VETO MESSAGE - The Chair announced..." },
   ]);
   assert.equal(p.presented_date, "2026-12-04");
   assert.equal(p.vetoed_date, "2026-12-16");
