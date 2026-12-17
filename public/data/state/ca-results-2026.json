@@ -7,7 +7,7 @@
  "updated_text": "December 3, 2026, 5:07 p.m.",
  "certified_on": null,
  "certification_scheduled": "2026-12-11",
- "retrieved": "2026-12-04T04:46:41+00:00",
+ "retrieved": "2026-12-17T16:48:03+00:00",
  "source": {
   "name": "California Secretary of State",
   "url": "https://api.sos.ca.gov/returns/",
@@ -1474,6 +1474,2186 @@
      "party": "Rep",
      "votes": 62400,
      "percent": 28.1
+    }
+   ]
+  }
+ ],
+ "state_senate": [
+  {
+   "district": 2,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/2",
+   "race_title": "State Senate District 2 - Districtwide Results",
+   "reporting": "100% (912 of 912) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Damon Connolly",
+     "party": "Dem",
+     "votes": 315324,
+     "percent": 74.8
+    },
+    {
+     "name": "Tief Gibbs",
+     "party": "Rep",
+     "votes": 106493,
+     "percent": 25.2
+    }
+   ]
+  },
+  {
+   "district": 4,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/4",
+   "race_title": "State Senate District 4 - Districtwide Results",
+   "reporting": "100% (739 of 739) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Jaron Brandon",
+     "party": "Dem",
+     "votes": 183354,
+     "percent": 48.2
+    },
+    {
+     "name": "Alexandra Duarte",
+     "party": "Rep",
+     "votes": 196908,
+     "percent": 51.8
+    }
+   ]
+  },
+  {
+   "district": 6,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/6",
+   "race_title": "State Senate District 6 - Districtwide Results",
+   "reporting": "100% (546 of 546) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Sean Frame",
+     "party": "Dem",
+     "votes": 200355,
+     "percent": 49.4
+    },
+    {
+     "name": "Roger Niello",
+     "party": "Rep",
+     "votes": 204876,
+     "percent": 50.6
+    }
+   ]
+  },
+  {
+   "district": 8,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/8",
+   "race_title": "State Senate District 8 - Districtwide Results",
+   "reporting": "100% (388 of 388) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Angelique Ashby",
+     "party": "Dem",
+     "votes": 227508,
+     "percent": 74.7
+    },
+    {
+     "name": "Susan A Mason",
+     "party": "Rep",
+     "votes": 77011,
+     "percent": 25.3
+    }
+   ]
+  },
+  {
+   "district": 10,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/10",
+   "race_title": "State Senate District 10 - Districtwide Results",
+   "reporting": "100% (376 of 376) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Scott Sakakihara",
+     "party": "Dem",
+     "votes": 208521,
+     "percent": 74.6
+    },
+    {
+     "name": "Linda R. Price",
+     "party": "Rep",
+     "votes": 71032,
+     "percent": 25.4
+    }
+   ]
+  },
+  {
+   "district": 12,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/12",
+   "race_title": "State Senate District 12 - Districtwide Results",
+   "reporting": "100% (787 of 787) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Nathan Magsig",
+     "party": "Rep",
+     "votes": 194340,
+     "percent": 61.3
+    },
+    {
+     "name": "William Brown Jr.",
+     "party": "Lib",
+     "votes": 122759,
+     "percent": 38.7
+    }
+   ]
+  },
+  {
+   "district": 14,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/14",
+   "race_title": "State Senate District 14 - Districtwide Results",
+   "reporting": "100% (1,017 of 1,017) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Esmeralda Soria",
+     "party": "Dem",
+     "votes": 148500,
+     "percent": 66.3
+    },
+    {
+     "name": "Darin S. DuPont",
+     "party": "Rep",
+     "votes": 75325,
+     "percent": 33.7
+    }
+   ]
+  },
+  {
+   "district": 16,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/16",
+   "race_title": "State Senate District 16 - Districtwide Results",
+   "reporting": "100% (680 of 680) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Melissa Hurtado",
+     "party": "Dem",
+     "votes": 122457,
+     "percent": 62.8
+    },
+    {
+     "name": "Guillermo Asuncion Gonzalez",
+     "party": "Rep",
+     "votes": 72636,
+     "percent": 37.2
+    }
+   ]
+  },
+  {
+   "district": 18,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/18",
+   "race_title": "State Senate District 18 - Districtwide Results",
+   "reporting": "100% (834 of 834) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Steve Padilla",
+     "party": "Dem",
+     "votes": 188116,
+     "percent": 69.7
+    },
+    {
+     "name": "Art Hodges",
+     "party": "Rep",
+     "votes": 81761,
+     "percent": 30.3
+    }
+   ]
+  },
+  {
+   "district": 20,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/20",
+   "race_title": "State Senate District 20 - Districtwide Results",
+   "reporting": "100% (162 of 162) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Caroline Menjivar",
+     "party": "Dem",
+     "votes": 183969,
+     "percent": 76.5
+    },
+    {
+     "name": "Tony Rodriguez",
+     "party": "Rep",
+     "votes": 56540,
+     "percent": 23.5
+    }
+   ]
+  },
+  {
+   "district": 22,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/22",
+   "race_title": "State Senate District 22 - Districtwide Results",
+   "reporting": "100% (444 of 444) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Susan Rubio",
+     "party": "Dem",
+     "votes": 194672,
+     "percent": 69.6
+    },
+    {
+     "name": "Mike Netter",
+     "party": "Rep",
+     "votes": 84999,
+     "percent": 30.4
+    }
+   ]
+  },
+  {
+   "district": 24,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/24",
+   "race_title": "State Senate District 24 - Districtwide Results",
+   "reporting": "100% (228 of 228) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "John M. Erickson",
+     "party": "Dem",
+     "votes": 159421,
+     "percent": 44.6
+    },
+    {
+     "name": "Brian Goldsmith",
+     "party": "Dem",
+     "votes": 198077,
+     "percent": 55.4
+    }
+   ]
+  },
+  {
+   "district": 26,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/26",
+   "race_title": "State Senate District 26 - Districtwide Results",
+   "reporting": "100% (155 of 155) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Sara Hernandez",
+     "party": "Dem",
+     "votes": 129816,
+     "percent": 53.2
+    },
+    {
+     "name": "Sarah Rascón",
+     "party": "Dem",
+     "votes": 114075,
+     "percent": 46.8
+    }
+   ]
+  },
+  {
+   "district": 28,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/28",
+   "race_title": "State Senate District 28 - Districtwide Results",
+   "reporting": "100% (187 of 187) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Lola Smallwood-Cuevas",
+     "party": "Dem",
+     "votes": 234800,
+     "percent": 85.3
+    },
+    {
+     "name": "Joe Lisuzzo",
+     "party": "Rep",
+     "votes": 40619,
+     "percent": 14.7
+    }
+   ]
+  },
+  {
+   "district": 30,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/30",
+   "race_title": "State Senate District 30 - Districtwide Results",
+   "reporting": "100% (427 of 427) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Bob J. Archuleta",
+     "party": "Dem",
+     "votes": 211256,
+     "percent": 69.4
+    },
+    {
+     "name": "Araceli Martinez",
+     "party": "Rep",
+     "votes": 92982,
+     "percent": 30.6
+    }
+   ]
+  },
+  {
+   "district": 32,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/32",
+   "race_title": "State Senate District 32 - Districtwide Results",
+   "reporting": "100% (583 of 583) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Tiffanie Tate",
+     "party": "Dem",
+     "votes": 175083,
+     "percent": 48.3
+    },
+    {
+     "name": "Kelly Seyarto",
+     "party": "Rep",
+     "votes": 187333,
+     "percent": 51.7
+    }
+   ]
+  },
+  {
+   "district": 34,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/34",
+   "race_title": "State Senate District 34 - Districtwide Results",
+   "reporting": "100% (456 of 456) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Avelino Valencia",
+     "party": "Dem",
+     "votes": 169494,
+     "percent": 70.7
+    },
+    {
+     "name": "Rhonda Shader",
+     "party": "Rep",
+     "votes": 70389,
+     "percent": 29.3
+    }
+   ]
+  },
+  {
+   "district": 36,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/36",
+   "race_title": "State Senate District 36 - Districtwide Results",
+   "reporting": "100% (730 of 730) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Chris Duncan",
+     "party": "Dem",
+     "votes": 201350,
+     "percent": 51.6
+    },
+    {
+     "name": "Tony Strickland",
+     "party": "Rep",
+     "votes": 188714,
+     "percent": 48.4
+    }
+   ]
+  },
+  {
+   "district": 38,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/38",
+   "race_title": "State Senate District 38 - Districtwide Results",
+   "reporting": "100% (813 of 813) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Catherine S. Blakespear",
+     "party": "Dem",
+     "votes": 237932,
+     "percent": 57.9
+    },
+    {
+     "name": "Laura Bassett",
+     "party": "Rep",
+     "votes": 172746,
+     "percent": 42.1
+    }
+   ]
+  },
+  {
+   "district": 40,
+   "source_url": "https://api.sos.ca.gov/returns/state-senate/district/40",
+   "race_title": "State Senate District 40 - Districtwide Results",
+   "reporting": "100% (1,095 of 1,095) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Mara Elliott",
+     "party": "Dem",
+     "votes": 210975,
+     "percent": 55.0
+    },
+    {
+     "name": "Kristie Bruce-Lane",
+     "party": "Rep",
+     "votes": 172903,
+     "percent": 45.0
+    }
+   ]
+  }
+ ],
+ "assembly": [
+  {
+   "district": 1,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/1",
+   "race_title": "State Assembly District 1 - Districtwide Results",
+   "reporting": "100% (516 of 516) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Dianna Margaret James",
+     "party": "Dem",
+     "votes": 88500,
+     "percent": 41.6
+    },
+    {
+     "name": "Heather Hadwick",
+     "party": "Rep",
+     "votes": 124397,
+     "percent": 58.4
+    }
+   ]
+  },
+  {
+   "district": 2,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/2",
+   "race_title": "State Assembly District 2 - Districtwide Results",
+   "reporting": "100% (622 of 622) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Chris Rogers",
+     "party": "Dem",
+     "votes": 147988,
+     "percent": 71.3
+    },
+    {
+     "name": "Michael Greer",
+     "party": "Rep",
+     "votes": 59581,
+     "percent": 28.7
+    }
+   ]
+  },
+  {
+   "district": 3,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/3",
+   "race_title": "State Assembly District 3 - Districtwide Results",
+   "reporting": "100% (377 of 377) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Dom Belza",
+     "party": "Rep",
+     "votes": 81439,
+     "percent": 56.2
+    },
+    {
+     "name": "James \"Jamie\" Johansson",
+     "party": "Rep",
+     "votes": 63487,
+     "percent": 43.8
+    }
+   ]
+  },
+  {
+   "district": 4,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/4",
+   "race_title": "State Assembly District 4 - Districtwide Results",
+   "reporting": "100% (289 of 289) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Cecilia M. Aguiar-Curry",
+     "party": "Dem",
+     "votes": 136006,
+     "percent": 100.0
+    }
+   ]
+  },
+  {
+   "district": 5,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/5",
+   "race_title": "State Assembly District 5 - Districtwide Results",
+   "reporting": "100% (348 of 348) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Neva Parker",
+     "party": "Dem",
+     "votes": 105553,
+     "percent": 43.1
+    },
+    {
+     "name": "Joe Patterson",
+     "party": "Rep",
+     "votes": 139502,
+     "percent": 56.9
+    }
+   ]
+  },
+  {
+   "district": 6,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/6",
+   "race_title": "State Assembly District 6 - Districtwide Results",
+   "reporting": "100% (229 of 229) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Maggy Krell",
+     "party": "Dem",
+     "votes": 127322,
+     "percent": 83.4
+    },
+    {
+     "name": "Jagtar Singh",
+     "party": "Dem",
+     "votes": 25305,
+     "percent": 16.6
+    }
+   ]
+  },
+  {
+   "district": 7,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/7",
+   "race_title": "State Assembly District 7 - Districtwide Results",
+   "reporting": "100% (223 of 223) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Amy L. Slavensky",
+     "party": "Dem",
+     "votes": 100281,
+     "percent": 53.5
+    },
+    {
+     "name": "Josh Hoover",
+     "party": "Rep",
+     "votes": 87051,
+     "percent": 46.5
+    }
+   ]
+  },
+  {
+   "district": 8,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/8",
+   "race_title": "State Assembly District 8 - Districtwide Results",
+   "reporting": "100% (232 of 232) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "David Jariustokaeutulelei Tangipa",
+     "party": "Rep",
+     "votes": 138595,
+     "percent": 100.0
+    }
+   ]
+  },
+  {
+   "district": 9,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/9",
+   "race_title": "State Assembly District 9 - Districtwide Results",
+   "reporting": "100% (303 of 303) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Matthew Adams",
+     "party": "Dem",
+     "votes": 72694,
+     "percent": 43.8
+    },
+    {
+     "name": "Heath Flora",
+     "party": "Rep",
+     "votes": 93411,
+     "percent": 56.2
+    }
+   ]
+  },
+  {
+   "district": 10,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/10",
+   "race_title": "State Assembly District 10 - Districtwide Results",
+   "reporting": "100% (202 of 202) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Stephanie Nguyen",
+     "party": "Dem",
+     "votes": 118933,
+     "percent": 74.1
+    },
+    {
+     "name": "Vinaya Singh",
+     "party": "Rep",
+     "votes": 41564,
+     "percent": 25.9
+    }
+   ]
+  },
+  {
+   "district": 11,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/11",
+   "race_title": "State Assembly District 11 - Districtwide Results",
+   "reporting": "100% (323 of 323) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Lori D Wilson",
+     "party": "Dem",
+     "votes": 111683,
+     "percent": 65.0
+    },
+    {
+     "name": "Jenny Leilani Callison",
+     "party": "NPP",
+     "votes": 60251,
+     "percent": 35.0
+    }
+   ]
+  },
+  {
+   "district": 12,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/12",
+   "race_title": "State Assembly District 12 - Districtwide Results",
+   "reporting": "100% (301 of 301) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Jackie Elward",
+     "party": "Dem",
+     "votes": 112880,
+     "percent": 56.5
+    },
+    {
+     "name": "Eric Lucan",
+     "party": "Dem",
+     "votes": 86768,
+     "percent": 43.5
+    }
+   ]
+  },
+  {
+   "district": 13,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/13",
+   "race_title": "State Assembly District 13 - Districtwide Results",
+   "reporting": "100% (171 of 171) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Rhodesia Ransom",
+     "party": "Dem",
+     "votes": 79575,
+     "percent": 67.0
+    },
+    {
+     "name": "Tom Patti",
+     "party": "Rep",
+     "votes": 39108,
+     "percent": 33.0
+    }
+   ]
+  },
+  {
+   "district": 14,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/14",
+   "race_title": "State Assembly District 14 - Districtwide Results",
+   "reporting": "100% (216 of 216) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Buffy Wicks",
+     "party": "Dem",
+     "votes": 138419,
+     "percent": 78.3
+    },
+    {
+     "name": "Mark Rendon",
+     "party": "Grn",
+     "votes": 38369,
+     "percent": 21.7
+    }
+   ]
+  },
+  {
+   "district": 15,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/15",
+   "race_title": "State Assembly District 15 - Districtwide Results",
+   "reporting": "100% (410 of 410) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Anamarie Avila Farias",
+     "party": "Dem",
+     "votes": 120580,
+     "percent": 70.1
+    },
+    {
+     "name": "Arthur Webb",
+     "party": "NPP",
+     "votes": 51410,
+     "percent": 29.9
+    }
+   ]
+  },
+  {
+   "district": 16,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/16",
+   "race_title": "State Assembly District 16 - Districtwide Results",
+   "reporting": "100% (343 of 343) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Rebecca Bauer-Kahan",
+     "party": "Dem",
+     "votes": 150293,
+     "percent": 69.1
+    },
+    {
+     "name": "Joseph A. Rubay",
+     "party": "Rep",
+     "votes": 67359,
+     "percent": 30.9
+    }
+   ]
+  },
+  {
+   "district": 17,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/17",
+   "race_title": "State Assembly District 17 - Districtwide Results",
+   "reporting": "100% (298 of 298) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Matt Haney",
+     "party": "Dem",
+     "votes": 160235,
+     "percent": 90.2
+    },
+    {
+     "name": "Manuel Noris-Barrera",
+     "party": "Rep",
+     "votes": 17503,
+     "percent": 9.8
+    }
+   ]
+  },
+  {
+   "district": 18,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/18",
+   "race_title": "State Assembly District 18 - Districtwide Results",
+   "reporting": "100% (113 of 113) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Mia Bonta",
+     "party": "Dem",
+     "votes": 117991,
+     "percent": 78.9
+    },
+    {
+     "name": "Andre Sandford",
+     "party": "Dem",
+     "votes": 31646,
+     "percent": 21.1
+    }
+   ]
+  },
+  {
+   "district": 19,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/19",
+   "race_title": "State Assembly District 19 - Districtwide Results",
+   "reporting": "100% (261 of 261) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Catherine Stefani",
+     "party": "Dem",
+     "votes": 154363,
+     "percent": 83.6
+    },
+    {
+     "name": "Philip Louis Wing",
+     "party": "Rep",
+     "votes": 30288,
+     "percent": 16.4
+    }
+   ]
+  },
+  {
+   "district": 20,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/20",
+   "race_title": "State Assembly District 20 - Districtwide Results",
+   "reporting": "100% (294 of 294) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Liz Ortega",
+     "party": "Dem",
+     "votes": 115729,
+     "percent": 77.4
+    },
+    {
+     "name": "Patricia Muga",
+     "party": "Rep",
+     "votes": 33730,
+     "percent": 22.6
+    }
+   ]
+  },
+  {
+   "district": 21,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/21",
+   "race_title": "State Assembly District 21 - Districtwide Results",
+   "reporting": "100% (183 of 183) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Diane Papan",
+     "party": "Dem",
+     "votes": 137288,
+     "percent": 79.8
+    },
+    {
+     "name": "Jabra J Muhawieh",
+     "party": "Rep",
+     "votes": 34704,
+     "percent": 20.2
+    }
+   ]
+  },
+  {
+   "district": 22,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/22",
+   "race_title": "State Assembly District 22 - Districtwide Results",
+   "reporting": "100% (256 of 256) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Juan Alanis",
+     "party": "Rep",
+     "votes": 81768,
+     "percent": 100.0
+    }
+   ]
+  },
+  {
+   "district": 23,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/23",
+   "race_title": "State Assembly District 23 - Districtwide Results",
+   "reporting": "100% (231 of 231) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Marc Berman",
+     "party": "Dem",
+     "votes": 142950,
+     "percent": 76.8
+    },
+    {
+     "name": "David G. Johnson",
+     "party": "Rep",
+     "votes": 43255,
+     "percent": 23.2
+    }
+   ]
+  },
+  {
+   "district": 24,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/24",
+   "race_title": "State Assembly District 24 - Districtwide Results",
+   "reporting": "100% (148 of 148) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Alex Lee",
+     "party": "Dem",
+     "votes": 94566,
+     "percent": 72.0
+    },
+    {
+     "name": "Max Hsia",
+     "party": "Rep",
+     "votes": 36866,
+     "percent": 28.0
+    }
+   ]
+  },
+  {
+   "district": 25,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/25",
+   "race_title": "State Assembly District 25 - Districtwide Results",
+   "reporting": "100% (169 of 169) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Ash Kalra",
+     "party": "Dem",
+     "votes": 100689,
+     "percent": 75.2
+    },
+    {
+     "name": "Himat Singh Bainiwal",
+     "party": "Rep",
+     "votes": 33262,
+     "percent": 24.8
+    }
+   ]
+  },
+  {
+   "district": 26,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/26",
+   "race_title": "State Assembly District 26 - Districtwide Results",
+   "reporting": "100% (151 of 151) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Patrick Ahrens",
+     "party": "Dem",
+     "votes": 98146,
+     "percent": 76.9
+    },
+    {
+     "name": "Tim Gorsulowsky",
+     "party": "Rep",
+     "votes": 29528,
+     "percent": 23.1
+    }
+   ]
+  },
+  {
+   "district": 27,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/27",
+   "race_title": "State Assembly District 27 - Districtwide Results",
+   "reporting": "100% (810 of 810) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Brian Pacheco",
+     "party": "Dem",
+     "votes": 81534,
+     "percent": 64.9
+    },
+    {
+     "name": "Mike Murphy",
+     "party": "Rep",
+     "votes": 44151,
+     "percent": 35.1
+    }
+   ]
+  },
+  {
+   "district": 28,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/28",
+   "race_title": "State Assembly District 28 - Districtwide Results",
+   "reporting": "100% (269 of 269) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Gail Pellerin",
+     "party": "Dem",
+     "votes": 142556,
+     "percent": 72.4
+    },
+    {
+     "name": "Carol Pefley",
+     "party": "Rep",
+     "votes": 54289,
+     "percent": 27.6
+    }
+   ]
+  },
+  {
+   "district": 29,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/29",
+   "race_title": "State Assembly District 29 - Districtwide Results",
+   "reporting": "100% (266 of 266) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Robert Rivas",
+     "party": "Dem",
+     "votes": 94913,
+     "percent": 72.0
+    },
+    {
+     "name": "Dennis P. Sanchez",
+     "party": "Rep",
+     "votes": 36840,
+     "percent": 28.0
+    }
+   ]
+  },
+  {
+   "district": 30,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/30",
+   "race_title": "State Assembly District 30 - Districtwide Results",
+   "reporting": "100% (270 of 270) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Dawn Addis",
+     "party": "Dem",
+     "votes": 138583,
+     "percent": 65.5
+    },
+    {
+     "name": "Shannon Kessler",
+     "party": "Rep",
+     "votes": 72995,
+     "percent": 34.5
+    }
+   ]
+  },
+  {
+   "district": 31,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/31",
+   "race_title": "State Assembly District 31 - Districtwide Results",
+   "reporting": "100% (198 of 198) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Annalisa Perea",
+     "party": "Dem",
+     "votes": 71398,
+     "percent": 70.3
+    },
+    {
+     "name": "Jim Polsgrove",
+     "party": "Rep",
+     "votes": 30236,
+     "percent": 29.7
+    }
+   ]
+  },
+  {
+   "district": 32,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/32",
+   "race_title": "State Assembly District 32 - Districtwide Results",
+   "reporting": "100% (586 of 586) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "David Couch",
+     "party": "Rep",
+     "votes": 129916,
+     "percent": 100.0
+    }
+   ]
+  },
+  {
+   "district": 33,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/33",
+   "race_title": "State Assembly District 33 - Districtwide Results",
+   "reporting": "100% (349 of 349) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Hipolito Angel Cerros",
+     "party": "Dem",
+     "votes": 56885,
+     "percent": 50.9
+    },
+    {
+     "name": "Alexandra (Ali) Macedo",
+     "party": "Rep",
+     "votes": 54851,
+     "percent": 49.1
+    }
+   ]
+  },
+  {
+   "district": 34,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/34",
+   "race_title": "State Assembly District 34 - Districtwide Results",
+   "reporting": "100% (989 of 989) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Randall Putz",
+     "party": "Dem",
+     "votes": 72931,
+     "percent": 47.8
+    },
+    {
+     "name": "Charles Frederick Hughes",
+     "party": "Rep",
+     "votes": 79761,
+     "percent": 52.2
+    }
+   ]
+  },
+  {
+   "district": 35,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/35",
+   "race_title": "State Assembly District 35 - Districtwide Results",
+   "reporting": "100% (396 of 396) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Andrae Gonzales",
+     "party": "Dem",
+     "votes": 67270,
+     "percent": 69.8
+    },
+    {
+     "name": "Saul Ayon",
+     "party": "Rep",
+     "votes": 29065,
+     "percent": 30.2
+    }
+   ]
+  },
+  {
+   "district": 36,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/36",
+   "race_title": "State Assembly District 36 - Districtwide Results",
+   "reporting": "100% (479 of 479) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Ida S. Obeso-Martinez",
+     "party": "Dem",
+     "votes": 77584,
+     "percent": 60.0
+    },
+    {
+     "name": "Jeff Gonzalez",
+     "party": "Rep",
+     "votes": 51822,
+     "percent": 40.0
+    }
+   ]
+  },
+  {
+   "district": 37,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/37",
+   "race_title": "State Assembly District 37 - Districtwide Results",
+   "reporting": "100% (248 of 248) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Gregg Hart",
+     "party": "Dem",
+     "votes": 112863,
+     "percent": 67.2
+    },
+    {
+     "name": "Sari Domingues",
+     "party": "Rep",
+     "votes": 55156,
+     "percent": 32.8
+    }
+   ]
+  },
+  {
+   "district": 38,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/38",
+   "race_title": "State Assembly District 38 - Districtwide Results",
+   "reporting": "100% (897 of 897) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Steve Bennett",
+     "party": "Dem",
+     "votes": 97775,
+     "percent": 69.8
+    },
+    {
+     "name": "Michael MacDonald",
+     "party": "Dem",
+     "votes": 42269,
+     "percent": 30.2
+    }
+   ]
+  },
+  {
+   "district": 39,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/39",
+   "race_title": "State Assembly District 39 - Districtwide Results",
+   "reporting": "100% (267 of 267) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Juan Carrillo",
+     "party": "Dem",
+     "votes": 74736,
+     "percent": 71.2
+    },
+    {
+     "name": "Paul Andre Marsh",
+     "party": "Rep",
+     "votes": 30245,
+     "percent": 28.8
+    }
+   ]
+  },
+  {
+   "district": 40,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/40",
+   "race_title": "State Assembly District 40 - Districtwide Results",
+   "reporting": "100% (218 of 218) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Pilar Schiavo",
+     "party": "Dem",
+     "votes": 115234,
+     "percent": 61.0
+    },
+    {
+     "name": "Rickey Tracy Hayes II",
+     "party": "Rep",
+     "votes": 73622,
+     "percent": 39.0
+    }
+   ]
+  },
+  {
+   "district": 41,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/41",
+   "race_title": "State Assembly District 41 - Districtwide Results",
+   "reporting": "100% (316 of 316) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "John Harabedian",
+     "party": "Dem",
+     "votes": 130151,
+     "percent": 65.6
+    },
+    {
+     "name": "Adam Christopher Vena",
+     "party": "Rep",
+     "votes": 68103,
+     "percent": 34.4
+    }
+   ]
+  },
+  {
+   "district": 42,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/42",
+   "race_title": "State Assembly District 42 - Districtwide Results",
+   "reporting": "100% (584 of 584) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Deborah Klein Lopez",
+     "party": "Dem",
+     "votes": 126566,
+     "percent": 56.5
+    },
+    {
+     "name": "Ted Nordblum",
+     "party": "Rep",
+     "votes": 97308,
+     "percent": 43.5
+    }
+   ]
+  },
+  {
+   "district": 43,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/43",
+   "race_title": "State Assembly District 43 - Districtwide Results",
+   "reporting": "100% (76 of 76) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Celeste Rodriguez",
+     "party": "Dem",
+     "votes": 96865,
+     "percent": 80.8
+    },
+    {
+     "name": "Ricardo Benitez",
+     "party": "Rep",
+     "votes": 23042,
+     "percent": 19.2
+    }
+   ]
+  },
+  {
+   "district": 44,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/44",
+   "race_title": "State Assembly District 44 - Districtwide Results",
+   "reporting": "100% (100 of 100) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Nicholas \"Nick\" Schultz",
+     "party": "Dem",
+     "votes": 134845,
+     "percent": 73.4
+    },
+    {
+     "name": "Carolyn Daniels",
+     "party": "Rep",
+     "votes": 48826,
+     "percent": 26.6
+    }
+   ]
+  },
+  {
+   "district": 45,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/45",
+   "race_title": "State Assembly District 45 - Districtwide Results",
+   "reporting": "100% (348 of 348) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "James C. Ramos",
+     "party": "Dem",
+     "votes": 86698,
+     "percent": 72.6
+    },
+    {
+     "name": "Greg Abdouch",
+     "party": "Rep",
+     "votes": 32781,
+     "percent": 27.4
+    }
+   ]
+  },
+  {
+   "district": 46,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/46",
+   "race_title": "State Assembly District 46 - Districtwide Results",
+   "reporting": "100% (93 of 93) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Jesse Gabriel",
+     "party": "Dem",
+     "votes": 105280,
+     "percent": 70.9
+    },
+    {
+     "name": "Tracey Schroeder",
+     "party": "Rep",
+     "votes": 43275,
+     "percent": 29.1
+    }
+   ]
+  },
+  {
+   "district": 47,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/47",
+   "race_title": "State Assembly District 47 - Districtwide Results",
+   "reporting": "100% (574 of 574) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Leila Namvar",
+     "party": "Dem",
+     "votes": 112605,
+     "percent": 56.1
+    },
+    {
+     "name": "Greg Wallis",
+     "party": "Rep",
+     "votes": 88129,
+     "percent": 43.9
+    }
+   ]
+  },
+  {
+   "district": 48,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/48",
+   "race_title": "State Assembly District 48 - Districtwide Results",
+   "reporting": "100% (239 of 239) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Blanca Rubio",
+     "party": "Dem",
+     "votes": 100666,
+     "percent": 70.0
+    },
+    {
+     "name": "Dan T. Tran",
+     "party": "Rep",
+     "votes": 43193,
+     "percent": 30.0
+    }
+   ]
+  },
+  {
+   "district": 49,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/49",
+   "race_title": "State Assembly District 49 - Districtwide Results",
+   "reporting": "100% (119 of 119) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Mike Fong",
+     "party": "Dem",
+     "votes": 90008,
+     "percent": 70.2
+    },
+    {
+     "name": "Long David Liu",
+     "party": "Rep",
+     "votes": 38252,
+     "percent": 29.8
+    }
+   ]
+  },
+  {
+   "district": 50,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/50",
+   "race_title": "State Assembly District 50 - Districtwide Results",
+   "reporting": "100% (269 of 269) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Robert Garcia",
+     "party": "Dem",
+     "votes": 91059,
+     "percent": 67.6
+    },
+    {
+     "name": "Victoria Viveros Mageno",
+     "party": "Rep",
+     "votes": 43741,
+     "percent": 32.4
+    }
+   ]
+  },
+  {
+   "district": 51,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/51",
+   "race_title": "State Assembly District 51 - Districtwide Results",
+   "reporting": "100% (107 of 107) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Colin D. Hernandez",
+     "party": "Dem",
+     "votes": 63630,
+     "percent": 40.4
+    },
+    {
+     "name": "Rick Chavez Zbur",
+     "party": "Dem",
+     "votes": 93747,
+     "percent": 59.6
+    }
+   ]
+  },
+  {
+   "district": 52,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/52",
+   "race_title": "State Assembly District 52 - Districtwide Results",
+   "reporting": "100% (87 of 87) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Jessica Caloza",
+     "party": "Dem",
+     "votes": 140517,
+     "percent": 87.5
+    },
+    {
+     "name": "Andrea Lee Anderson",
+     "party": "Rep",
+     "votes": 20031,
+     "percent": 12.5
+    }
+   ]
+  },
+  {
+   "district": 53,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/53",
+   "race_title": "State Assembly District 53 - Districtwide Results",
+   "reporting": "100% (178 of 178) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Michelle Rodriguez",
+     "party": "Dem",
+     "votes": 87438,
+     "percent": 68.9
+    },
+    {
+     "name": "Rafaela Romero",
+     "party": "Rep",
+     "votes": 39514,
+     "percent": 31.1
+    }
+   ]
+  },
+  {
+   "district": 54,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/54",
+   "race_title": "State Assembly District 54 - Districtwide Results",
+   "reporting": "100% (90 of 90) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Mark Gonzalez",
+     "party": "Dem",
+     "votes": 85563,
+     "percent": 83.5
+    },
+    {
+     "name": "Alexandra Briseno",
+     "party": "Rep",
+     "votes": 16867,
+     "percent": 16.5
+    }
+   ]
+  },
+  {
+   "district": 55,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/55",
+   "race_title": "State Assembly District 55 - Districtwide Results",
+   "reporting": "100% (101 of 101) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Ashley M. Brown",
+     "party": "Dem",
+     "votes": 52078,
+     "percent": 33.7
+    },
+    {
+     "name": "Isaac G. Bryan",
+     "party": "Dem",
+     "votes": 102371,
+     "percent": 66.3
+    }
+   ]
+  },
+  {
+   "district": 56,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/56",
+   "race_title": "State Assembly District 56 - Districtwide Results",
+   "reporting": "100% (251 of 251) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Lisa Calderon",
+     "party": "Dem",
+     "votes": 101523,
+     "percent": 68.4
+    },
+    {
+     "name": "Jessica Martinez",
+     "party": "Rep",
+     "votes": 46865,
+     "percent": 31.6
+    }
+   ]
+  },
+  {
+   "district": 57,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/57",
+   "race_title": "State Assembly District 57 - Districtwide Results",
+   "reporting": "100% (82 of 82) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Sade Elhawary",
+     "party": "Dem",
+     "votes": 77009,
+     "percent": 89.8
+    },
+    {
+     "name": "Constance Jewel Menzies",
+     "party": "Rep",
+     "votes": 8756,
+     "percent": 10.2
+    }
+   ]
+  },
+  {
+   "district": 58,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/58",
+   "race_title": "State Assembly District 58 - Districtwide Results",
+   "reporting": "100% (141 of 141) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Clarissa Cervantes",
+     "party": "Dem",
+     "votes": 86637,
+     "percent": 64.3
+    },
+    {
+     "name": "Leticia Castillo",
+     "party": "Rep",
+     "votes": 48003,
+     "percent": 35.7
+    }
+   ]
+  },
+  {
+   "district": 59,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/59",
+   "race_title": "State Assembly District 59 - Districtwide Results",
+   "reporting": "100% (517 of 517) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Phillip Chen",
+     "party": "Rep",
+     "votes": 109820,
+     "percent": 59.5
+    },
+    {
+     "name": "Victor Hernandez",
+     "party": "Grn",
+     "votes": 74701,
+     "percent": 40.5
+    }
+   ]
+  },
+  {
+   "district": 60,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/60",
+   "race_title": "State Assembly District 60 - Districtwide Results",
+   "reporting": "100% (187 of 187) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Corey A Jackson",
+     "party": "Dem",
+     "votes": 79482,
+     "percent": 69.5
+    },
+    {
+     "name": "Ed Delgado",
+     "party": "Rep",
+     "votes": 34904,
+     "percent": 30.5
+    }
+   ]
+  },
+  {
+   "district": 61,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/61",
+   "race_title": "State Assembly District 61 - Districtwide Results",
+   "reporting": "100% (129 of 129) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Tina Simone McKinnor",
+     "party": "Dem",
+     "votes": 120454,
+     "percent": 84.5
+    },
+    {
+     "name": "Brian Lockwood",
+     "party": "Rep",
+     "votes": 22083,
+     "percent": 15.5
+    }
+   ]
+  },
+  {
+   "district": 62,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/62",
+   "race_title": "State Assembly District 62 - Districtwide Results",
+   "reporting": "100% (100 of 100) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "José Luis Solache",
+     "party": "Dem",
+     "votes": 92274,
+     "percent": 78.1
+    },
+    {
+     "name": "Paul Irving Jones",
+     "party": "Rep",
+     "votes": 25934,
+     "percent": 21.9
+    }
+   ]
+  },
+  {
+   "district": 63,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/63",
+   "race_title": "State Assembly District 63 - Districtwide Results",
+   "reporting": "100% (187 of 187) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Natasha Johnson",
+     "party": "Rep",
+     "votes": 92683,
+     "percent": 55.8
+    },
+    {
+     "name": "Kevin Akin",
+     "party": "P&F",
+     "votes": 73477,
+     "percent": 44.2
+    }
+   ]
+  },
+  {
+   "district": 64,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/64",
+   "race_title": "State Assembly District 64 - Districtwide Results",
+   "reporting": "100% (148 of 148) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Blanca Pacheco",
+     "party": "Dem",
+     "votes": 105977,
+     "percent": 72.2
+    },
+    {
+     "name": "Raul Ortiz Jr.",
+     "party": "Rep",
+     "votes": 40706,
+     "percent": 27.8
+    }
+   ]
+  },
+  {
+   "district": 65,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/65",
+   "race_title": "State Assembly District 65 - Districtwide Results",
+   "reporting": "100% (141 of 141) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Ayanna Davis",
+     "party": "Dem",
+     "votes": 96570,
+     "percent": 82.3
+    },
+    {
+     "name": "Lydia A. Gutiérrez",
+     "party": "Rep",
+     "votes": 20814,
+     "percent": 17.7
+    }
+   ]
+  },
+  {
+   "district": 66,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/66",
+   "race_title": "State Assembly District 66 - Districtwide Results",
+   "reporting": "100% (99 of 99) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Sara Deen",
+     "party": "Dem",
+     "votes": 65920,
+     "percent": 40.1
+    },
+    {
+     "name": "Paul Seo",
+     "party": "Dem",
+     "votes": 98617,
+     "percent": 59.9
+    }
+   ]
+  },
+  {
+   "district": 67,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/67",
+   "race_title": "State Assembly District 67 - Districtwide Results",
+   "reporting": "100% (269 of 269) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Mark Pulido",
+     "party": "Dem",
+     "votes": 91408,
+     "percent": 64.5
+    },
+    {
+     "name": "Paulo Morales",
+     "party": "Rep",
+     "votes": 50307,
+     "percent": 35.5
+    }
+   ]
+  },
+  {
+   "district": 68,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/68",
+   "race_title": "State Assembly District 68 - Districtwide Results",
+   "reporting": "100% (222 of 222) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Jessie Lopez",
+     "party": "Dem",
+     "votes": 58547,
+     "percent": 52.4
+    },
+    {
+     "name": "David Penaloza",
+     "party": "Dem",
+     "votes": 53244,
+     "percent": 47.6
+    }
+   ]
+  },
+  {
+   "district": 69,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/69",
+   "race_title": "State Assembly District 69 - Districtwide Results",
+   "reporting": "100% (99 of 99) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Carolyn J. Essex",
+     "party": "Dem",
+     "votes": 47027,
+     "percent": 34.3
+    },
+    {
+     "name": "Josh Lowenthal",
+     "party": "Dem",
+     "votes": 90141,
+     "percent": 65.7
+    }
+   ]
+  },
+  {
+   "district": 70,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/70",
+   "race_title": "State Assembly District 70 - Districtwide Results",
+   "reporting": "100% (302 of 302) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Paula Swift",
+     "party": "Dem",
+     "votes": 78945,
+     "percent": 52.1
+    },
+    {
+     "name": "Tri Ta",
+     "party": "Rep",
+     "votes": 72522,
+     "percent": 47.9
+    }
+   ]
+  },
+  {
+   "district": 71,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/71",
+   "race_title": "State Assembly District 71 - Districtwide Results",
+   "reporting": "100% (356 of 356) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "JJ Galvez",
+     "party": "Dem",
+     "votes": 92702,
+     "percent": 46.6
+    },
+    {
+     "name": "Kate Sanchez",
+     "party": "Rep",
+     "votes": 106113,
+     "percent": 53.4
+    }
+   ]
+  },
+  {
+   "district": 72,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/72",
+   "race_title": "State Assembly District 72 - Districtwide Results",
+   "reporting": "100% (413 of 413) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Chris Kluwe",
+     "party": "Dem",
+     "votes": 110558,
+     "percent": 50.2
+    },
+    {
+     "name": "Gracey Van Der Mark",
+     "party": "Rep",
+     "votes": 109625,
+     "percent": 49.8
+    }
+   ]
+  },
+  {
+   "district": 73,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/73",
+   "race_title": "State Assembly District 73 - Districtwide Results",
+   "reporting": "100% (339 of 339) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Cottie Petrie-Norris",
+     "party": "Dem",
+     "votes": 98498,
+     "percent": 64.2
+    },
+    {
+     "name": "Urson Russell",
+     "party": "Rep",
+     "votes": 54978,
+     "percent": 35.8
+    }
+   ]
+  },
+  {
+   "district": 74,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/74",
+   "race_title": "State Assembly District 74 - Districtwide Results",
+   "reporting": "100% (381 of 381) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Sergio Farias",
+     "party": "Dem",
+     "votes": 102554,
+     "percent": 52.0
+    },
+    {
+     "name": "Laurie Davies",
+     "party": "Rep",
+     "votes": 94826,
+     "percent": 48.0
+    }
+   ]
+  },
+  {
+   "district": 75,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/75",
+   "race_title": "State Assembly District 75 - Districtwide Results",
+   "reporting": "100% (698 of 698) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Gerald C. Boursiquot",
+     "party": "Dem",
+     "votes": 91947,
+     "percent": 45.6
+    },
+    {
+     "name": "Carl DeMaio",
+     "party": "Rep",
+     "votes": 109643,
+     "percent": 54.4
+    }
+   ]
+  },
+  {
+   "district": 76,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/76",
+   "race_title": "State Assembly District 76 - Districtwide Results",
+   "reporting": "100% (557 of 557) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Darshana Patel",
+     "party": "Dem",
+     "votes": 114877,
+     "percent": 61.1
+    },
+    {
+     "name": "Carrie S. Espinoza Villanueva",
+     "party": "Rep",
+     "votes": 73016,
+     "percent": 38.9
+    }
+   ]
+  },
+  {
+   "district": 77,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/77",
+   "race_title": "State Assembly District 77 - Districtwide Results",
+   "reporting": "100% (401 of 401) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Tasha Boerner",
+     "party": "Dem",
+     "votes": 143706,
+     "percent": 65.4
+    },
+    {
+     "name": "Trinity Hannaway",
+     "party": "Rep",
+     "votes": 76013,
+     "percent": 34.6
+    }
+   ]
+  },
+  {
+   "district": 78,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/78",
+   "race_title": "State Assembly District 78 - Districtwide Results",
+   "reporting": "100% (387 of 387) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "Chris Ward",
+     "party": "Dem",
+     "votes": 150991,
+     "percent": 73.6
+    },
+    {
+     "name": "Payton Galvez",
+     "party": "Rep",
+     "votes": 54023,
+     "percent": 26.4
+    }
+   ]
+  },
+  {
+   "district": 79,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/79",
+   "race_title": "State Assembly District 79 - Districtwide Results",
+   "reporting": "100% (365 of 365) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "LaShae Sharp-Collins",
+     "party": "Dem",
+     "votes": 101976,
+     "percent": 70.3
+    },
+    {
+     "name": "Andrew Lawson",
+     "party": "Rep",
+     "votes": 43011,
+     "percent": 29.7
+    }
+   ]
+  },
+  {
+   "district": 80,
+   "source_url": "https://api.sos.ca.gov/returns/state-assembly/district/80",
+   "race_title": "State Assembly District 80 - Districtwide Results",
+   "reporting": "100% (357 of 357) precincts reporting",
+   "updated_text": "December 3, 2026, 5:07 p.m.",
+   "updated": "2026-12-03T17:07:00-08:00",
+   "candidates": [
+    {
+     "name": "David A. Alvarez",
+     "party": "Dem",
+     "votes": 111025,
+     "percent": 71.0
+    },
+    {
+     "name": "Alejandro Galicia",
+     "party": "Rep",
+     "votes": 45449,
+     "percent": 29.0
     }
    ]
   }
