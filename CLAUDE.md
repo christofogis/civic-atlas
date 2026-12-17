@@ -66,7 +66,8 @@ things"](/methods#presenting). These apply to every page; the editorial rules ab
 13. Everything is clickable (Chris, Dec 10, 2026): every chart bar, map, tile, count and name opens the records behind it
     (e.g. a funnel stage opens the bill list at that stage); a number that can't be opened says where it comes from.
 12. Judge changes by comprehension with real readers (can they say what happened?), never by clicks or time on site.
-   No text under 14px; nothing runs off the screen (scripts/checks/overflow.mjs, screenshots workflow overflow_scan).
+   Type scale (Chris, Dec 17, 2026): lead 1.125rem, body 1rem, labels 0.875rem, footnotes and sources 0.8125rem (13px,
+   the only text under 14px); nothing runs off the screen (scripts/checks/overflow.mjs, screenshots workflow overflow_scan).
 
 ## Scope
 - **Milestone 1 is federal**: 535 members of Congress, keyed on `bioguide_id`.

@@ -174,7 +174,7 @@ export default function Bill() {
   const person = (p) => <MemberLink p={p} withTag />;
 
   const hasPlain = Boolean(plain && b.crs_summary);
-  const crsSource = <>{tr("Source: Congressional Research Service, via GovInfo Bill Status. Summaries are published in English only.", "Fuente: Servicio de Investigación del Congreso, vía GovInfo Bill Status. Los resúmenes se publican solo en inglés.")} <Explain id="crs-summary">{tr("About these summaries", "Sobre estos resúmenes")}</Explain></>;
+  const crsSource = <>{tr("Congressional Research Service, via GovInfo · English only", "Servicio de Investigación del Congreso, vía GovInfo · solo en inglés")} · <Explain id="crs-summary">{tr("About", "Acerca de")}</Explain></>;
   const crsBody = b.crs_summary
     ? <p lang="en"><LinkedText text={b.crs_summary} congress={b.congress} terms /></p>
     : <p>{tr("The Congressional Research Service hasn't published a summary of this bill yet. The bill text is at Congress.gov.", "El Servicio de Investigación del Congreso todavía no ha publicado un resumen de este proyecto. El texto está en Congress.gov.")}</p>;
@@ -197,7 +197,7 @@ export default function Bill() {
           {hasPlain
             ? <PlainSummary row={plain} simple={simple} bill={b} leadOnly onCrs={openCrs} />
             : <><div className="bill-answer-crs">{b.crs_summary ? <p lang="en"><Clamp lines={4}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p> : crsBody}</div>
-              <p className="note">{tr("Official summary by the Congressional Research Service.", "Resumen oficial del Servicio de Investigación del Congreso.")} {crsSource}</p></>}
+              <p className="note">{tr("Official summary", "Resumen oficial")} · {crsSource}</p></>}
         </section>
       </header>
 

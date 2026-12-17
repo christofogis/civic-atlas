@@ -2492,3 +2492,12 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .tl-event { font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
 .tl-detail { font-size: 0.9rem; color: var(--muted); }
 .tl-source { margin: 0; }
+
+/* Type scale (Chris, Dec 17, 2026): four steps so footnotes don't read as part of the text.
+   Lead (the answer) 1.125rem · body 1rem · labels and dates 0.875rem · footnotes and sources 0.8125rem.
+   Placed last, with :root, so it wins over the older per-page 14px rules. */
+:root body :is(.fine, .note, .tl-source, .cite-line, .source-line, .src-line) { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+:root body :is(.fine, .note) a { color: inherit; }
+:root body :is(.wn-lead, .what-next .wn-lead, .tl-event) { font-size: 1.125rem; }
+.wn-text, .wn-vote { font-size: 0.95rem; }
+.wn-state { font-size: 0.8125rem; }
