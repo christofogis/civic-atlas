@@ -55,7 +55,7 @@ export function RecentVotes() {
           {rows.map((v) => (
             <li key={v.vote_id}>
               <Link to={votePath(v)} className="today-row">
-                <span className="today-meta">{CH[v.chamber]()} · {weekdayDate(new Date(v.voted_at).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), "short")}{v.bill_number ? ` · ${billLabel({ bill_type: v.bill_type, number: v.bill_number })}` : ""}</span>
+                <span className="today-meta">{CH[v.chamber]()} · {weekdayDate(new Date(v.voted_at).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), "short")}{v.bill_number ? ` · ${billLabel({ bill_type: v.bill_type, number: v.bill_number })}` : ""}{/objections of the president|overriding the veto/i.test(v.question ?? "") ? ` · ${tr("Vote to override a veto", "Votación para anular un veto")}` : ""}</span>
                 <span className="today-topic"><Topic v={v} plain={plain} /></span>
                 <Outcome v={v} />
               </Link>
