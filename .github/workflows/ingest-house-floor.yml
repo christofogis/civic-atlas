@@ -1,0 +1,48 @@
+name: Ingest House floor (every 15 minutes)
+
+# The House Clerk's floor proceedings, as they happen: "On the House floor" and same-day milestones
+# (veto message received, House passage, Senate passage reported to the House). See
+# scripts/ingest/house-floor.mjs. No key needed.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and print; write nothing"
+        type: boolean
+        default: false
+      days:
+        description: "Calendar days back to read"
+        type: string
+        default: "3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-house-floor
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: House floor
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          DAYS: ${{ inputs.days || '3' }}
+        run: |
+          args="--days $DAYS"
+          [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
+          node scripts/ingest/house-floor.mjs $args

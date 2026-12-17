@@ -10,6 +10,7 @@ on:
       - Ingest votes
       - Ingest bills
       - Ingest bill actions (hourly)
+      - Ingest House floor (every 15 minutes)
       - Ingest stock trades
       - Ingest annual financial disclosures
       - Ingest lobbying reports
