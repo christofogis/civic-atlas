@@ -26,7 +26,7 @@ export default function StatePerson() {
   const { id } = useParams();
   const [p, setP] = useState(undefined);
   const [roles, setRoles] = useState([]);
-  // Chambers on a term calendar (California) that Open States has updated since the new term began.
+  // Chambers on a term calendar (lib/stateleg.js) that Open States has updated since the new term began.
   const [refreshed, setRefreshed] = useState(null);
   useEffect(() => {
     const pid = `ocd-person/${id}`;
@@ -42,7 +42,7 @@ export default function StatePerson() {
     const checks = calendarChecks(p.state, roles.filter(current), today);
     if (!checks.length) { setRefreshed(new Set()); return; }
     Promise.all(checks.map((c) => db.from("state_roles").select("person_id").eq("state", p.state).eq("type", c.type)
-      .gte("start_date", c.termStart).lte("start_date", today).limit(1)
+      .gte("start_date", c.since).lte("start_date", today).limit(1)
       .then(({ data }) => (data?.length ? `${c.type}|${c.termStart}` : null))))
       .then((hits) => setRefreshed(new Set(hits.filter(Boolean))));
   }, [p, roles]);
