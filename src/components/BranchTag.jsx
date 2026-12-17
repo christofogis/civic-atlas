@@ -1,0 +1,25 @@
+import { tr } from "../lib/lang.js";
+
+// Where in government an event happened, as a label on the left of a card: the body that acted, and
+// its branch underneath. Colors mark the branch only (never party). Used by PresidentDesk.
+const BODIES = {
+  house: { name: ["House", "Cámara"], branch: "legislative" },
+  senate: { name: ["Senate", "Senado"], branch: "legislative" },
+  congress: { name: ["Congress", "Congreso"], branch: "legislative" },
+  president: { name: ["President", "Presidente"], branch: "executive" },
+  court: { name: ["Supreme Court", "Corte Suprema"], branch: "judicial" },
+};
+const BRANCH = { legislative: ["Congress", "Congreso"], executive: ["Executive", "Ejecutivo"], judicial: ["Courts", "Tribunales"] };
+
+export default function BranchTag({ body }) {
+  const b = BODIES[body];
+  if (!b) return null;
+  // "Congress" under "House" says which branch; under "Congress" itself it would repeat, so it's left out.
+  const under = body === "congress" ? null : BRANCH[b.branch];
+  return (
+    <span className={`branch-tag ${b.branch}`}>
+      <span className="branch-body">{tr(...b.name)}</span>
+      {under && <span className="branch-of">{tr(...under)}</span>}
+    </span>
+  );
+}

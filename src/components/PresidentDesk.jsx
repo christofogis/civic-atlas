@@ -6,6 +6,7 @@ import { tr } from "../lib/lang.js";
 import { billName } from "../../lib/billTitles.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../lib/whatNext.js";
 import { billPath } from "../lib/paths.js";
+import BranchTag from "./BranchTag.jsx";
 
 const DAY = 86_400_000;
 const ymd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
@@ -64,12 +65,22 @@ export default function PresidentDesk({ title, limit = 4 }) {
       default: return tr(`Became law ${date(b.became_law_date)}${b.law_number ? ` (${b.law_number})` : ""}.`, `Se convirtió en ley el ${date(b.became_law_date)}${b.law_number ? ` (${b.law_number})` : ""}.`);
     }
   };
+  // Who acted last: the President (signed, vetoed, or has it), a chamber that voted on overriding the
+  // veto, or Congress when both chambers overrode it.
+  const body = ({ b, kind }) => {
+    if (kind === "overridden") return "congress";
+    const last = (b.override ?? []).at(-1);
+    return kind === "vetoed" && last ? last.chamber : "president";
+  };
   const item = (x) => (
     <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind}`}>
       <Link to={x.kind === "law" ? billPath(x.b) : `${billPath(x.b)}#what-next`} className="desk-link">
-        <span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span>
-        <span className="desk-line">{line(x)}</span>
-        <span className="desk-go">{x.kind === "law" || x.kind === "overridden" ? tr("See the bill", "Ver el proyecto") : tr("What happens next", "Qué pasa ahora")} ›</span>
+        <BranchTag body={body(x)} />
+        <span className="desk-body">
+          <span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span>
+          <span className="desk-line">{line(x)}</span>
+          <span className="desk-go">{x.kind === "law" || x.kind === "overridden" ? tr("See the bill", "Ver el proyecto") : tr("What happens next", "Qué pasa ahora")} ›</span>
+        </span>
       </Link>
     </li>
   );
