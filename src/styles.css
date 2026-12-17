@@ -448,6 +448,10 @@ h2.week-head { font-size: 1.4rem; margin-top: 44px; }
 .cal-event.mine { background: var(--cal-mine-bg); border-left-color: var(--cal-mine-edge); }
 .cal-event.off { opacity: 0.55; text-decoration: line-through; }
 .cal-event:hover { box-shadow: 0 2px 10px rgba(27, 36, 32, 0.14); z-index: 2; }
+button.cal-event.cal-more { font: inherit; font-size: 0.8rem; font-weight: 600; justify-content: center; align-items: center; cursor: pointer; border-top: 0; border-right: 0; border-bottom: 0; }
+.cal-day-more { margin-top: 12px; }
+/* WCAG 2.2 target size: links standing alone on a line (and table-cell links) get at least 24px of height. */
+p.fine > a:only-child, .committee-leaders td > a, .card-phone > a, .ol-city > a { display: inline-block; min-height: 24px; padding-block: 2px; }
 .cal-event-time { color: var(--muted); white-space: nowrap; }
 .cal-event-committee { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-event-title { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
