@@ -78,7 +78,8 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
   // On the sized map the tile count already shows the electoral votes, so results labels are "TX" and "R+14".
   const lines = (st) => { const { sub, ev: evThen } = look(st); const ev = evThen ?? byState[st].electoral_votes; return sub ? [isGeo ? `${st} ${ev}` : st, sub] : [st, String(ev)]; };
   // The words drawn on the state, as they appear: its accessible name starts with them (WCAG 2.5.3,
-  // label in name), so a voice user can say what they see; the full description follows.
+  // label in name), so a voice user can say what they see; the full description follows. The two
+  // drawn lines are separate tspans, so a space between them keeps "TX 40" from reading as "TX40".
   const shown = (st) => {
     if (isGeo && geo.states[st].callout) { const { ev, sub } = look(st); return `${st} ${ev ?? byState[st].electoral_votes}${sub ? ` ${sub}` : ""}`; }
     return lines(st).join(" ");
@@ -110,7 +111,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
                 </>
               ) : (
                 <text className="ec-label" x={s.label[0]} y={s.label[1]}>
-                  <tspan className="ec-st" x={s.label[0]} dy="-0.15em">{lines(st)[0]}</tspan>
+                  <tspan className="ec-st" x={s.label[0]} dy="-0.15em">{lines(st)[0]}</tspan>{" "}
                   <tspan className="ec-n" x={s.label[0]} dy="1.05em">{lines(st)[1]}</tspan>
                 </text>
               )}
@@ -140,7 +141,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
             {own.map((t, i) => <path key={i} className={`ec-shape ec-hex${district.has(t) ? ` ec-district ${district.get(t).cls}` : ""}`} d={t.d} />)}
             {[...district].map(([t, d]) => <text key={`d${d.cd}`} aria-hidden="true" className={`ec-district-letter ${d.cls}`} x={t.x} y={t.y + 3}>{d.party}</text>)}
             <text className={`ec-label${small ? " ec-small" : ""}`} x={x} y={y}>
-              <tspan className="ec-st" x={x} dy="-0.15em">{lines(st)[0]}</tspan>
+              <tspan className="ec-st" x={x} dy="-0.15em">{lines(st)[0]}</tspan>{" "}
               <tspan className="ec-n" x={x} dy="1.05em">{lines(st)[1]}</tspan>
             </text>
           </g>
