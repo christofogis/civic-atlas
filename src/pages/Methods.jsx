@@ -764,6 +764,21 @@ export default function Methods() {
         record; it is not a measure of a committee's or its chair's work, and committees are not ranked by it.
       </p>
 
+      <h2 id="what-next">What happens next (President and veto)</h2>
+      <p>
+        When a bill has been sent to the President or vetoed, its page shows the possible paths from there. They come
+        from Article I, Section 7 of the Constitution, not from predictions. The President has ten days, not counting
+        Sundays, to sign or veto. Counting starts the day after the bill is presented. A bill the President neither signs nor returns becomes law without a signature,
+        unless Congress has adjourned and can't receive it (a pocket veto). A vetoed bill goes back to the chamber where
+        it started, which votes first. Two-thirds of the members present and voting must agree, then two-thirds of the
+        other chamber. Two-thirds is worked out from the yes and no votes on the roll call; "present" votes don't count.
+        A bill not enacted when a Congress ends (Jan 3 of an odd year) dies.
+      </p>
+      <p>
+        Milestones (sent to the President, vetoed, became law) are checked every hour on the Congress.gov API, so a veto
+        shows the same day. Until the Library of Congress adds its own "Vetoed by President" entry, the date of the veto
+        is the date of the House or Senate floor entries on the veto message.
+      </p>
       <h2 id="bill-stage">Where a bill stands</h2>
       <p>
         The track at the top of a bill page is built from the bill's official action list in GovInfo Bill Status. Each

@@ -799,6 +799,22 @@ export default function MethodsEs() {
         por él.
       </p>
 
+      <h2 id="what-next">Qué pasa ahora (Presidente y veto)</h2>
+      <p>
+        Cuando un proyecto se envió al Presidente o fue vetado, su página muestra los caminos posibles desde ahí. Vienen
+        del Artículo I, Sección 7 de la Constitución, no de predicciones. El Presidente tiene diez días, sin contar los
+        domingos, para firmarlo o vetarlo. El conteo empieza el día siguiente a su presentación. Un proyecto que el Presidente no firma ni devuelve se convierte en ley sin firma, salvo que el Congreso
+        haya levantado sus sesiones y no pueda recibirlo (un veto de bolsillo). Un proyecto vetado vuelve a la cámara donde
+        empezó, que vota primero. Deben estar de acuerdo dos tercios de los miembros presentes que votan, y luego dos
+        tercios de la otra cámara. Los dos tercios se calculan con los votos sí y no de la votación nominal; los votos
+        "presente" no cuentan. Un proyecto que no se ha promulgado cuando termina un Congreso (el 3 de enero de un año
+        impar) muere.
+      </p>
+      <p>
+        Los hitos (enviado al Presidente, vetado, convertido en ley) se revisan cada hora en la API de Congress.gov, así
+        que un veto aparece el mismo día. Hasta que la Biblioteca del Congreso agrega su propia entrada "Vetoed by
+        President", la fecha del veto es la de las entradas del pleno de la Cámara o el Senado sobre el mensaje de veto.
+      </p>
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>
       <p>
         Las etapas en la parte superior de la página de un proyecto se construyen a partir de la lista oficial de acciones

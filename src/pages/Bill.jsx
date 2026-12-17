@@ -17,6 +17,7 @@ import { tr, getLang } from "../lib/lang.js";
 import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
+import WhatNext from "../components/WhatNext.jsx";
 import Follow from "../components/Follow.jsx";
 import { Explain } from "../components/Explain.jsx";
 import { PlainSummary, PlainPoints } from "../components/PlainSummary.jsx";
@@ -201,6 +202,7 @@ export default function Bill() {
       </header>
 
       <div className="bill-main">
+      <WhatNext bill={b} votes={votes} />
       <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
       {scheduled.length > 0 && (
         <div className="notice">
