@@ -79,7 +79,7 @@ async function main() {
         next.latest_action_date = latest.actionDate;
         next.latest_action_text = latest.text;
       }
-      if (only || dryRun) console.log(`${type.toUpperCase()} ${number}:`, JSON.stringify(actions.slice(0, 6).map((a) => [a.actionDate, a.actionCode, a.sourceSystem?.code, String(a.text).slice(0, 90)])), "→", JSON.stringify(next));
+      if (only || dryRun) console.log(`${type.toUpperCase()} ${number}:`, JSON.stringify(actions.filter((a) => !row.presented_date || String(a.actionDate) >= row.presented_date).map((a) => [a.actionDate, a.actionCode, a.sourceSystem?.code, String(a.text).slice(0, 140)])), "→", JSON.stringify(next));
       if (!Object.keys(next).length) { same++; continue; }
       if (next.vetoed_date || next.became_law_date || next.presented_date) notes.push(`${type.toUpperCase()} ${number}: ${Object.keys(next).filter((k) => k.endsWith("_date") && k !== "latest_action_date").join(", ")}`);
       if (!dryRun) {
