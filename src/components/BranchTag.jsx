@@ -11,13 +11,13 @@ const BODIES = {
 };
 const BRANCH = { legislative: ["Congress", "Congreso"], executive: ["Executive", "Ejecutivo"], judicial: ["Courts", "Tribunales"] };
 
-export default function BranchTag({ body }) {
+export default function BranchTag({ body, compact = false }) {
   const b = BODIES[body];
   if (!b) return null;
   // "Congress" under "House" says which branch; under "Congress" itself it would repeat, so it's left out.
   const under = body === "congress" ? null : BRANCH[b.branch];
   return (
-    <span className={`branch-tag ${b.branch}`}>
+    <span className={`branch-tag ${b.branch}${compact ? " compact" : ""}`}>
       <span className="branch-body">{tr(...b.name)}</span>
       {under && <span className="branch-of">{tr(...under)}</span>}
     </span>

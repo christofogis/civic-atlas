@@ -12,12 +12,12 @@ import { billName } from "../../../lib/billTitles.js";
 import { casePath, uniqueDecisions } from "../../lib/court.js";
 import { congressEnds } from "../../../lib/whatNext.js";
 import { congressOn } from "../../../lib/congress.js";
+import BranchTag from "../BranchTag.jsx";
 
 // The home page's current-events cards: recent final votes, what's scheduled, the latest Supreme Court
 // decisions and key dates. Each opens the records behind it; newest first; same treatment for every party.
 const DAY = 86_400_000;
 const etToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
-const CH = { house: () => tr("House", "Cámara"), senate: () => tr("Senate", "Senado") };
 
 function Card({ id, title, to, more, children }) {
   return (
@@ -55,7 +55,8 @@ export function RecentVotes() {
           {rows.map((v) => (
             <li key={v.vote_id}>
               <Link to={votePath(v)} className="today-row">
-                <span className="today-meta">{CH[v.chamber]()} · {weekdayDate(new Date(v.voted_at).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), "short")}{v.bill_number ? ` · ${billLabel({ bill_type: v.bill_type, number: v.bill_number })}` : ""}{/objections of the president|overriding the veto/i.test(v.question ?? "") ? ` · ${tr("Vote to override a veto", "Votación para anular un veto")}` : ""}</span>
+                <BranchTag body={v.chamber} compact />
+                <span className="today-meta">{weekdayDate(new Date(v.voted_at).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), "short")}{v.bill_number ? ` · ${billLabel({ bill_type: v.bill_type, number: v.bill_number })}` : ""}{/objections of the president|overriding the veto/i.test(v.question ?? "") ? ` · ${tr("Vote to override a veto", "Votación para anular un veto")}` : ""}</span>
                 <span className="today-topic"><Topic v={v} plain={plain} /></span>
                 <Outcome v={v} />
               </Link>
@@ -91,12 +92,12 @@ export function ComingUpCard() {
     <Card id="today-next" title={tr("Coming up", "Próximamente")} to="/week" more={tr("The full week", "La semana completa")}>
       {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : (
         <ul className="today-list">
-          {s.convene && <li><Link to="/week#coming-up" className="today-row"><span className="today-meta">{tr("Senate", "Senado")}</span><span className="today-topic">{tr(`Next meets ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time.replace(/\s*ET$/, "")} ET` : ""}`, `Próxima sesión: ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time.replace(/\s*ET$/, "")} ET` : ""}`)}</span></Link></li>}
-          {s.floor.length > 0 && <li><Link to="/week#coming-up" className="today-row"><span className="today-meta">{tr("House", "Cámara")}</span><span className="today-topic">{tr(`${s.floor.length} bills on the floor schedule for the week of ${date(s.floorWeek)}`, `${s.floor.length} proyectos en la agenda del pleno de la semana del ${date(s.floorWeek)}`)}</span></Link></li>}
+          {s.convene && <li><Link to="/week#coming-up" className="today-row"><BranchTag body="senate" compact /><span className="today-meta">{tr("Senate floor", "Pleno del Senado")}</span><span className="today-topic">{tr(`Next meets ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time.replace(/\s*ET$/, "")} ET` : ""}`, `Próxima sesión: ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time.replace(/\s*ET$/, "")} ET` : ""}`)}</span></Link></li>}
+          {s.floor.length > 0 && <li><Link to="/week#coming-up" className="today-row"><BranchTag body="house" compact /><span className="today-meta">{tr("House floor", "Pleno de la Cámara")}</span><span className="today-topic">{tr(`${s.floor.length} bills on the floor schedule for the week of ${date(s.floorWeek)}`, `${s.floor.length} proyectos en la agenda del pleno de la semana del ${date(s.floorWeek)}`)}</span></Link></li>}
           {s.floor.filter((e) => e.bill_refs?.[0]).slice(0, 2).map((e) => (
             <li key={e.event_id}><Link to={billTo(e.bill_refs[0])} className="today-row sub"><span className="today-topic" lang="en">{e.title}</span></Link></li>
           ))}
-          <li><Link to="/hearings" className="today-row"><span className="today-meta">{tr("Committees", "Comités")}</span><span className="today-topic">{tr(`${s.hearings.length} hearings and meetings in the next two weeks`, `${s.hearings.length} audiencias y reuniones en las próximas dos semanas`)}</span></Link></li>
+          <li><Link to="/hearings" className="today-row"><BranchTag body="congress" compact /><span className="today-meta">{tr("Committees", "Comités")}</span><span className="today-topic">{tr(`${s.hearings.length} hearings and meetings in the next two weeks`, `${s.hearings.length} audiencias y reuniones en las próximas dos semanas`)}</span></Link></li>
         </ul>
       )}
     </Card>
@@ -118,6 +119,7 @@ export function CourtCard() {
           {rows.map((c) => (
             <li key={`${c.term}-${c.docket}`}>
               <Link to={casePath(c)} className="today-row">
+                <BranchTag body="court" compact />
                 <span className="today-meta">{tr("Decided", "Decidido")} {date(c.decided)}</span>
                 <span className="today-topic" lang="en">{String(c.case_name).replace(/\s*Revisions?\s*:.*$/i, "")}</span>
                 {c.vote_majority != null && <span className="vr-result"><strong>{c.vote_majority}–{c.vote_dissent ?? 0}</strong></span>}
@@ -139,10 +141,12 @@ export function KeyDates() {
     <Card id="today-dates" title={tr("Key dates", "Fechas clave")} to="/learn/congress-day-to-day" more={tr("How a Congress works", "Cómo funciona un Congreso")}>
       <ul className="today-list">
         <li className="today-row static">
+          <BranchTag body="congress" compact />
           <span className="today-meta">{date(ends)} · {tr(`in ${days} days`, `en ${days} días`)}</span>
           <span className="today-topic">{tr(`The ${c}th Congress ends. Bills not yet law by then die and would have to be introduced again.`, `Termina el ${c}.º Congreso. Los proyectos que para entonces no sean ley mueren y tendrían que presentarse de nuevo.`)}</span>
         </li>
         <li className="today-row static">
+          <BranchTag body="congress" compact />
           <span className="today-meta">{date(ends)}</span>
           <span className="today-topic">{tr(`The ${c + 1}th Congress begins: members elected in November take office.`, `Comienza el ${c + 1}.º Congreso: asumen los miembros elegidos en noviembre.`)}</span>
         </li>
@@ -185,6 +189,7 @@ export function HouseFloorCard() {
             {s.acts.map((a) => (
               <li key={a.unique_id}>
                 <Link to={a.bill_type ? `/bill/${a.bill_congress}/${a.bill_type}/${a.bill_number}` : "/week"} className="today-row">
+                  <BranchTag body="house" compact />
                   <span className="today-meta">{time(a.action_at)} ET · {a.item}</span>
                   <span className="today-topic floor-text" lang="en">{a.description}</span>
                 </Link>
