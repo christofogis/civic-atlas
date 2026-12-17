@@ -115,3 +115,14 @@ test("vetoed, first chamber overrode: the sentence says the other chamber votes 
   assert.match(s.en, /House voted 415–5 to override the veto\. It becomes law if two-thirds of the Senate vote to override too\./);
   assert.match(s.es, /del Senado/);
 });
+
+test("vetoed, both chambers overrode: becomes law", async () => {
+  const { billTrack, trackSentence } = await import("../lib/billTrack.js");
+  const b = { congress: 119, bill_type: "hr", number: 185, introduced_date: "2025-01-03", passed_house_date: "2026-12-01", passed_senate_date: "2026-12-02", presented_date: "2026-12-04", vetoed_date: "2026-12-16" };
+  const votes = [
+    { chamber: "house", voted_at: "2026-12-17T15:46:00Z", question: "Passage, Objections of the President To The Contrary Notwithstanding", result: "Passed", yea_total: 415, nay_total: 5 },
+    { chamber: "senate", voted_at: "2026-12-17T20:30:00Z", question: "On Overriding the Veto", result: "Passed", yea_total: 98, nay_total: 1 },
+  ];
+  const s = trackSentence(billTrack(b, { votes, today: "2026-12-17" }));
+  assert.match(s.en, /Both chambers voted to override the veto \(House 415–5, Senate 98–1\), so it becomes law/);
+});

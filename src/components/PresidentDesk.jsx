@@ -51,6 +51,11 @@ export default function PresidentDesk({ title, limit = 4 }) {
         const done = b.override ?? [], failed = done.find((v) => !v.passed), CH = { house: ["House", "la Cámara"], senate: ["Senate", "el Senado"] };
         if (failed) return tr(`Vetoed ${date(b.vetoed_date)}. The ${CH[failed.chamber][0]}'s override vote fell short of two-thirds (${failed.yea}–${failed.nay}); the veto stands.`,
           `Vetado el ${date(b.vetoed_date)}. La votación de ${CH[failed.chamber][1]} para anular el veto no alcanzó los dos tercios (${failed.yea}–${failed.nay}); el veto se mantiene.`);
+        if (done.length >= 2 && done.every((v) => v.passed)) {
+          const h = done.find((v) => v.chamber === "house"), sn = done.find((v) => v.chamber === "senate");
+          return tr(`Vetoed ${date(b.vetoed_date)}. Both chambers overrode the veto (House ${h.yea}–${h.nay} on ${date(h.date)}, Senate ${sn.yea}–${sn.nay} on ${date(sn.date)}), so it becomes law without the President's signature.`,
+            `Vetado el ${date(b.vetoed_date)}. Ambas cámaras anularon el veto (Cámara ${h.yea}–${h.nay} el ${date(h.date)}, Senado ${sn.yea}–${sn.nay} el ${date(sn.date)}), así que se convierte en ley sin la firma del Presidente.`);
+        }
         if (done.length === 1) { const d = done[0], other = d.chamber === "house" ? "senate" : "house";
           return tr(`Vetoed ${date(b.vetoed_date)}. The ${CH[d.chamber][0]} voted ${d.yea}–${d.nay} to override on ${date(d.date)}; the ${CH[other][0]} votes next.`,
             `Vetado el ${date(b.vetoed_date)}. ${CH[d.chamber][1][0].toUpperCase()}${CH[d.chamber][1].slice(1)} votó ${d.yea}–${d.nay} para anular el veto el ${date(d.date)}; ahora vota ${CH[other][1]}.`); }
@@ -68,7 +73,7 @@ export default function PresidentDesk({ title, limit = 4 }) {
   // Who acted last: the President (signed, vetoed, or has it), a chamber that voted on overriding the
   // veto, or Congress when both chambers overrode it.
   const body = ({ b, kind }) => {
-    if (kind === "overridden") return "congress";
+    if (kind === "overridden" || ((b.override ?? []).length >= 2 && b.override.every((v) => v.passed))) return "congress";
     const last = (b.override ?? []).at(-1);
     return kind === "vetoed" && last ? last.chamber : "president";
   };

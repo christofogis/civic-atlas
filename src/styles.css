@@ -2468,5 +2468,5 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .branch-tag.judicial { --branch: #7a5cc0; }
 .branch-mark { width: 14px; height: 4px; border-radius: 2px; background: var(--branch); flex: none; }
 .branch-of { font-weight: 500; color: var(--muted); }
-.today-row > .branch-tag, .vote-row > .branch-tag { grid-column: 1 / -1; justify-self: start; }
+.today-row > .branch-tag, .vote-row > .branch-tag { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
 .desk-link > .branch-tag, .desk-body > .branch-tag { margin-bottom: 2px; }
