@@ -66,8 +66,16 @@ def get(url, tries=3):
 # ---------- semi-official: the returns API ----------
 
 def num(s):
-    """'8,740,676' or '7912244' -> 8740676."""
-    return int(str(s).replace(",", "").strip() or 0)
+    """'8,740,676', '7912244' or a spreadsheet number cell ('2.280413e6', '300.0') -> an int.
+    A value that isn't a whole number raises, so a misread column never turns into a count."""
+    t = str(s).replace(",", "").strip() or "0"
+    try:
+        return int(t)
+    except ValueError:
+        f = float(t)
+        if not f.is_integer():
+            raise ValueError(f"not a whole number of votes: {s!r}")
+        return int(f)
 
 
 def pct(s):

@@ -110,6 +110,13 @@ class Feed(unittest.TestCase):
 
 
 class Members(unittest.TestCase):
+    def test_num(self):
+        self.assertEqual(cr.num("8,740,676"), 8740676)
+        self.assertEqual(cr.num("2.280413e6"), 2280413)   # how the 2026 Statement of Vote stores counts
+        self.assertEqual(cr.num("300.0"), 300)
+        with self.assertRaises(ValueError):
+            cr.num("12.5")
+
     def test_norm(self):
         self.assertEqual(cr.norm("Donald P. (Don) Wagner"), "donald p don wagner")
         self.assertEqual(cr.norm("  Chuong V. Vo "), "chuong v vo")
