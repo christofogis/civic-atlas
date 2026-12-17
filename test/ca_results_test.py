@@ -57,7 +57,9 @@ def sov_files(skip_house=None):
     """Synthetic Statement of Vote spreadsheets: two counties, every race, two candidates each."""
     rows = [CAND_HEAD]
     contests = [t for t in TITLES.values()] + [f"Member, State Board of Equalization District {n}" for n in range(1, 5)] + \
-               [f"United States Representative District {n}" for n in range(1, 53) if n != skip_house]
+               [f"United States Representative District {n}" for n in range(1, 53) if n != skip_house] + \
+               [f"State Senator District {n}" for n in range(2, 41, 2)] + \
+               [f"Member of the State Assembly District {n}" for n in range(1, 81)]
     for county in ["Alameda", "Alpine"]:
         for ci, c in enumerate(contests):
             name_a = "Derek Tran" if c.endswith("District 45") and "Representative" in c else f"Candidate A{ci}"
@@ -103,6 +105,8 @@ class Feed(unittest.TestCase):
         self.assertEqual([r["district"] for r in a["boe"]], [1, 2, 3, 4])
         self.assertEqual([r["district"] for r in a["house"]], list(range(1, 53)))
         self.assertEqual(a["house"][0]["source_url"], "https://api.sos.ca.gov/returns/us-rep/district/1")
+        self.assertEqual([r["district"] for r in a["state_senate"]], list(range(2, 41, 2)))
+        self.assertEqual(a["assembly"][79]["source_url"], "https://api.sos.ca.gov/returns/state-assembly/district/80")
 
 
 class Members(unittest.TestCase):
@@ -147,8 +151,10 @@ class Certified(unittest.TestCase):
         self.assertEqual(cr.contest_key("United States Representative District 7"), ("house", 7))
         self.assertEqual(cr.contest_key("U.S. Representative District 52"), ("house", 52))
         self.assertEqual(cr.contest_key("Member, State Board of Equalization District 3"), ("boe", 3))
-        self.assertIsNone(cr.contest_key("State Senate District 36"))
-        self.assertIsNone(cr.contest_key("Member of the State Assembly District 72"))
+        self.assertEqual(cr.contest_key("State Senate District 36"), ("state_senate", 36))
+        self.assertEqual(cr.contest_key("State Senator District 2"), ("state_senate", 2))
+        self.assertEqual(cr.contest_key("Member of the State Assembly District 72"), ("assembly", 72))
+        self.assertIsNone(cr.contest_key("United States Senator"))
 
     def test_totals_and_percent(self):
         c, m = sov_files()
@@ -185,6 +191,31 @@ class Certified(unittest.TestCase):
         self.assertTrue(m.endswith("csv-ballotmeasures.xlsx"))
         self.assertEqual(on, "2026-12-11")
         self.assertIsNone(cr.parse_sov_page("P", "<p>Coming soon</p>"))
+
+    def test_sov_page_links_2026_names(self):
+        # The Nov 3, 2026 page names the candidate file csv-voter-nominated.xlsx and gives no date.
+        html = ('<a href="https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/csv-voter-nominated.xlsx">CSV Files - Voter Nominated (XLSX)</a>'
+                '<a href="https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/csv-ballot-measures.xlsx">CSV Files - Ballot Measures (XLSX)</a>')
+        page, c, m, on = cr.parse_sov_page("P", html)
+        self.assertTrue(c.endswith("csv-voter-nominated.xlsx"))
+        self.assertTrue(m.endswith("csv-ballot-measures.xlsx"))
+        self.assertIsNone(on)
+
+    def test_legislative_races(self):
+        c, m = sov_files()
+        out = cr.build(self.api, None, cr.from_sov(c, m, "C", "M"), ("PAGE", "C", "M", None), now="2026-12-12T00:00:00+00:00")
+        self.assertEqual(out["status"], "certified")
+        self.assertEqual([r["district"] for r in out["state_senate"]], list(range(2, 41, 2)))
+        self.assertEqual(len(out["assembly"]), 80)
+        self.assertEqual(out["assembly"][71]["district"], 72)
+        self.assertEqual(out["assembly"][71]["candidates"][0]["votes"], 600)
+
+    def test_missing_legislative_race_stays_semi_official(self):
+        c, m = sov_files()
+        s = cr.from_sov(c, m, "C", "M")
+        s["assembly"][5] = None
+        self.assertEqual(cr.missing_races(self.api, s), ["assembly 6"])
+        self.assertIsNone(cr.merge_certified(self.api, s))
 
 
 if __name__ == "__main__":

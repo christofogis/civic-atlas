@@ -12,7 +12,8 @@ Two sources, both the Secretary of State's own:
   marked certified; later runs then change nothing.
 
 Races: the eight statewide offices, the four Board of Equalization districts, all 52 U.S. House
-districts, and the statewide ballot measures. No U.S. Senate seat from California was on the 2026
+districts, the 20 State Senate districts on the 2026 ballot (even-numbered; California Constitution,
+Article IV, section 2(a)), all 80 Assembly districts, and the statewide ballot measures. No U.S. Senate seat from California was on the 2026
 ballot (the API answers 500 for it). Candidates, party and measure titles are kept as published.
 Nobody is marked as winning: the SOS doesn't mark winners in either source.
 
@@ -40,6 +41,12 @@ STATEWIDE = ["governor", "lieutenant-governor", "secretary-of-state", "controlle
              "attorney-general", "insurance-commissioner", "superintendent-of-public-instruction"]
 BOE_DISTRICTS = range(1, 5)
 HOUSE_DISTRICTS = range(1, 53)
+SENATE_DISTRICTS = range(2, 41, 2)      # even-numbered districts in gubernatorial years
+ASSEMBLY_DISTRICTS = range(1, 81)
+# Races keyed by district, in the order the file lists them: (key in the output, API path, districts).
+DISTRICT_RACES = [("boe", "board-of-equalization", BOE_DISTRICTS), ("house", "us-rep", HOUSE_DISTRICTS),
+                  ("state_senate", "state-senate", SENATE_DISTRICTS), ("assembly", "state-assembly", ASSEMBLY_DISTRICTS)]
+RACE_KINDS = ["statewide"] + [k for k, _, _ in DISTRICT_RACES]
 
 
 def get(url, tries=3):
@@ -104,14 +111,15 @@ def parse_measures(d):
 def from_api(fetch):
     """Every race from the returns API. fetch(path) returns parsed JSON."""
     statewide = [{"office": k, "source_url": API + k, **parse_race(fetch(k))} for k in STATEWIDE]
-    boe = [{"district": n, "source_url": f"{API}board-of-equalization/district/{n}",
-            **parse_race(fetch(f"board-of-equalization/district/{n}"))} for n in BOE_DISTRICTS]
-    house = [{"district": n, "source_url": f"{API}us-rep/district/{n}",
-              **parse_race(fetch(f"us-rep/district/{n}"))} for n in HOUSE_DISTRICTS]
+    out = {"statewide": statewide}
+    for key, path, districts in DISTRICT_RACES:
+        out[key] = [{"district": n, "source_url": f"{API}{path}/district/{n}",
+                     **parse_race(fetch(f"{path}/district/{n}"))} for n in districts]
     m = parse_measures(fetch("ballot-measures"))
     for x in m["measures"]:
         x["source_url"] = API + "ballot-measures"
-    return {"statewide": statewide, "boe": boe, "house": house, "measures": m["measures"]}
+    out["measures"] = m["measures"]
+    return out
 
 
 # ---------- certified: the Statement of Vote spreadsheets ----------
@@ -150,15 +158,23 @@ def xlsx_rows(data):
             yield [cells.get(i, "") for i in range(max(cells) + 1)]
 
 
+# Header names the Statement of Vote files have used, to the ones read here.
+HEADER_ALIASES = {"contest": "contest name", "contest title": "contest name", "candidate": "candidate name",
+                  "party": "party name", "votes": "vote total", "total votes": "vote total", "candidate votes": "vote total",
+                  "county": "county name", "measure name": "ballot measure name", "measure title": "ballot measure title"}
+
+
 def records(data):
     it = xlsx_rows(data)
-    head = [h.lower() for h in next(it)]
+    head = [" ".join(h.lower().replace("_", " ").split()) for h in next(it)]
+    head = [HEADER_ALIASES.get(h, h) for h in head]
     for r in it:
         yield {h: (r[i] if i < len(r) else "") for i, h in enumerate(head)}
 
 
 def contest_key(name):
-    """Which race a Statement of Vote contest name is: ('statewide', key) / ('boe', n) / ('house', n) / None."""
+    """Which race a Statement of Vote contest name is: ('statewide', key) / ('boe', n) / ('house', n) /
+    ('state_senate', n) / ('assembly', n) / None."""
     n = " ".join(re.sub(r"[^a-z0-9 ]", " ", name.lower()).split())
     for k in STATEWIDE:
         if n == k.replace("-", " "):
@@ -169,6 +185,12 @@ def contest_key(name):
     m = re.search(r"(?:representative|congress|us rep)\D*(\d+)", n)
     if m and "senat" not in n and "assembly" not in n:
         return ("house", int(m.group(1)))
+    m = re.search(r"(?:state senat\w*|senator)\D*(\d+)", n)
+    if m and "united states" not in n and "us senat" not in n:
+        return ("state_senate", int(m.group(1)))
+    m = re.search(r"assembly\D*(\d+)", n)
+    if m:
+        return ("assembly", int(m.group(1)))
     return None
 
 
@@ -192,20 +214,22 @@ def is_total_row(r):
 
 def from_sov(cand_xlsx, measure_xlsx, cand_url, measure_url):
     """Races from the Statement of Vote spreadsheets; None for a race the files don't have."""
-    by = {}
+    by, unread = {}, set()
     for r in records(cand_xlsx):
         if is_total_row(r):
             continue
         k = contest_key(r.get("contest name", ""))
         if k:
             by.setdefault(k, []).append(r)
+        else:
+            unread.add(r.get("contest name", ""))
     def race(k, title):
         if k not in by:
             return None
         return {"race_title": by[k][0]["contest name"], "candidates": tally(by[k]), "source_url": cand_url}
-    statewide = [race(("statewide", k), k) for k in STATEWIDE]
-    boe = [race(("boe", n), n) for n in BOE_DISTRICTS]
-    house = [race(("house", n), n) for n in HOUSE_DISTRICTS]
+    out = {"statewide": [race(("statewide", k), k) for k in STATEWIDE]}
+    for key, _, districts in DISTRICT_RACES:
+        out[key] = [race((key, n), n) for n in districts]
     ms = {}
     for r in records(measure_xlsx):
         if is_total_row(r):
@@ -221,18 +245,27 @@ def from_sov(cand_xlsx, measure_xlsx, cand_url, measure_url):
         t = x["yes_votes"] + x["no_votes"]
         x["yes_percent"] = round(100 * x["yes_votes"] / t, 1) if t else 0.0
         x["no_percent"] = round(100 * x["no_votes"] / t, 1) if t else 0.0
-    return {"statewide": statewide, "boe": boe, "house": house,
-            "measures": sorted(ms.values(), key=lambda x: int(x["number"]))}
+    out["measures"] = sorted(ms.values(), key=lambda x: int(x["number"]))
+    # For the log: contests in the file that no race here reads.
+    out["_unread_contests"] = sorted(unread)
+    return out
+
+
+def missing_races(api, sov):
+    """What the Statement of Vote files lack, as readable labels (empty when they cover every race)."""
+    out = [f"{k} {a.get('office') or a.get('district')}" for k in RACE_KINDS for a, s in zip(api[k], sov[k]) if s is None]
+    if sorted(m["number"] for m in sov["measures"]) != sorted(m["number"] for m in api["measures"]):
+        out.append("measures " + ",".join(sorted({m["number"] for m in api["measures"]} ^ {m["number"] for m in sov["measures"]})))
+    return out
 
 
 def merge_certified(api, sov):
     """Certified races carrying over the keys the page uses; None unless the files cover every race."""
-    if any(x is None for x in sov["statewide"] + sov["boe"] + sov["house"]):
+    if missing_races(api, sov):
         return None
-    if sorted(m["number"] for m in sov["measures"]) != sorted(m["number"] for m in api["measures"]):
-        return None
-    out = {"statewide": [], "boe": [], "house": [], "measures": sov["measures"]}
-    for k in ("statewide", "boe", "house"):
+    out = {k: [] for k in RACE_KINDS}
+    out["measures"] = sov["measures"]
+    for k in RACE_KINDS:
         for a, s in zip(api[k], sov[k]):
             keep = {x: a[x] for x in ("office", "district") if x in a}
             out[k].append({**keep, **s, "reporting": None, "updated_text": None, "updated": None})
@@ -259,7 +292,9 @@ def find_sov(get_text):
 
 def parse_sov_page(page, html):
     links = re.findall(r'href="([^"]+\.xlsx)"', html)
-    cand = [h for h in links if re.search(r"csv[-_](all[-_])?candidates", h, re.I)]
+    # The candidate file's name has changed between elections: csv-candidates.xlsx, and for
+    # Nov 3, 2026, csv-voter-nominated.xlsx ("CSV Files - Voter Nominated").
+    cand = [h for h in links if re.search(r"csv[-_](?:all[-_])?(?:candidates|voter[-_]?nominated)", h, re.I)]
     meas = [h for h in links if re.search(r"csv[-_]ballot[-_]?measures", h, re.I)]
     if not cand or not meas:
         return None
@@ -347,9 +382,10 @@ def build(api, legislators, sov=None, sov_meta=None, now=None):
             races, status = merged, "certified"
             page, _, _, certified_on = sov_meta
     unmatched = link_members(races["house"], ca_house_members(legislators)) if legislators is not None else None
-    times = [r["updated"] for r in races["statewide"] + races["boe"] + races["house"] if r.get("updated")]
+    every = [r for k in RACE_KINDS for r in races[k]]
+    times = [r["updated"] for r in every if r.get("updated")]
     latest = max(times, key=lambda t: datetime.fromisoformat(t)) if times else None
-    latest_text = next((r["updated_text"] for r in races["statewide"] + races["boe"] + races["house"] if r.get("updated") == latest), None)
+    latest_text = next((r["updated_text"] for r in every if r.get("updated") == latest), None)
     return {
         "state": "CA",
         "election": "2026-11-03",
@@ -368,7 +404,7 @@ def build(api, legislators, sov=None, sov_meta=None, now=None):
             "statement_of_vote": page,
         },
         "note": "Counts and percentages as published by the California Secretary of State. Semi-official results change as counties count ballots; the certified Statement of Vote replaces them. Civic Atlas does not call races.",
-        **races,
+        **{k: races[k] for k in RACE_KINDS + ["measures"]},
         "_unmatched_ca_members": unmatched,
     }
 
@@ -399,9 +435,13 @@ def main():
     unmatched = out.pop("_unmatched_ca_members")
     if sov is not None and out["status"] != "certified":
         print("Statement of Vote found but doesn't cover every race yet; staying semi-official.")
+        print("  Races not found in the files:", ", ".join(missing_races(api, sov)[:30]))
+        print("  Contest names not read:", "; ".join(sov.get("_unread_contests", [])[:30]))
+    elif meta is None:
+        print("Statement of Vote: no page with both spreadsheets found yet.")
     linked = [(r["district"], c["name"], c["bioguide_id"]) for r in out["house"] for c in r["candidates"] if c.get("bioguide_id")]
     print(f"Status: {out['status']}; last updated by the SOS: {out['updated_text']}")
-    print(f"{len(out['statewide'])} statewide offices, {len(out['boe'])} BOE districts, {len(out['house'])} House districts, {len(out['measures'])} measures")
+    print(f"{len(out['statewide'])} statewide offices, {len(out['boe'])} BOE districts, {len(out['house'])} House districts, {len(out['state_senate'])} State Senate districts, {len(out['assembly'])} Assembly districts, {len(out['measures'])} measures")
     print(f"House candidates linked to members: {len(linked)}")
     for d, n, b in linked:
         print(f"  CA-{d}: {n} -> {b}")
