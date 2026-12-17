@@ -1,6 +1,6 @@
 {
  "cycle": 2026,
- "builtAt": "2026-12-16T21:54:42.631Z",
+ "builtAt": "2026-12-17T18:37:45.499Z",
  "hasLoans": true,
  "medians": {
   "house": {
@@ -20,10 +20,10 @@
   "senate": {
    "members": 99,
    "receipts": 2978134.8,
-   "smallShare": 0.2544,
+   "smallShare": 0.2554,
    "pacShare": 0.1452,
    "partyShare": 0,
-   "inStateShare": 0.2862,
+   "inStateShare": 0.2944,
    "selfFunding": 0,
    "loansFromCandidate": 0,
    "partyMoney": 0,
