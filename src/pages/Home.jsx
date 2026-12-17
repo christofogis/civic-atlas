@@ -10,8 +10,7 @@ import { rememberRepresentatives, myRepresentatives, representativesOutdated, fo
 import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import MoreWays from "../components/HomeDashboard.jsx";
-import PresidentDesk from "../components/PresidentDesk.jsx";
-import { RecentVotes, ComingUpCard, CourtCard, KeyDates, HouseFloorCard } from "../components/home/Today.jsx";
+import Timeline from "../components/home/Timeline.jsx";
 import { weekdayDate } from "../lib/format.js";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
@@ -172,18 +171,7 @@ export default function Home() {
       </form>
     </header>
   );
-  const board = (
-    <>
-      <PresidentDesk title={t("Just happened", "Acaba de pasar")} limit={3} />
-      <div className="today-grid">
-        <HouseFloorCard />
-        <RecentVotes />
-        <ComingUpCard />
-        <CourtCard />
-        <KeyDates />
-      </div>
-    </>
-  );
+  const board = <Timeline />;
 
   return (
     <main className="page full home home-wide">
