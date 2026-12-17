@@ -37,7 +37,7 @@ export default function WhatNext({ bill, votes }) {
   if (w.stage === "desk") {
     const waiting = w.steps[1].state === "now";
     return (
-      <section className="what-next" aria-labelledby="what-next-h">
+      <section className="what-next" id="what-next" aria-labelledby="what-next-h">
         <h2 id="what-next-h">{tr("What happens next", "Qué pasa ahora")}</h2>
         <p className="wn-lead">
           {waiting
@@ -82,7 +82,7 @@ export default function WhatNext({ bill, votes }) {
   };
 
   return (
-    <section className="what-next" aria-labelledby="what-next-h">
+    <section className="what-next" id="what-next" aria-labelledby="what-next-h">
       <h2 id="what-next-h">{tr("What happens next", "Qué pasa ahora")}</h2>
       <p className="wn-lead">{lead}</p>
       <ol className="wn-steps">

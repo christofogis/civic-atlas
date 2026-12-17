@@ -4,6 +4,7 @@ import { NotesList, Ref } from "../components/Notes.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
+import PresidentDesk from "../components/PresidentDesk.jsx";
 import { billLabel, date, dateRange } from "../lib/format.js";
 import { isFinal } from "../lib/voteKind.js";
 import { KindLabel, Position, VoteMeaning } from "../components/Explain.jsx";
@@ -139,6 +140,7 @@ export default function Week() {
       <h1>{tr("This week in Congress", "Esta semana en el Congreso")}</h1>
       <p className="lede">{tr("What Congress has scheduled next, and what it did in the last week with recorded votes.", "Lo que el Congreso tiene programado y lo que hizo en la última semana con votaciones registradas.")}</p>
       <LearnLink topic="congress-day-to-day" />
+      <PresidentDesk />
 
       <SectionCard id="coming-up" title={tr("Coming up", "Próximamente")}
         sub={tr("As published by the House and Senate; schedules can change.", "Según lo publican la Cámara y el Senado; las agendas pueden cambiar.")}>
