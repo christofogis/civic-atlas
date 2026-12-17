@@ -10,7 +10,6 @@ import { rememberRepresentatives, myRepresentatives, representativesOutdated, fo
 import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import MoreWays from "../components/HomeDashboard.jsx";
-import FacesMosaic, { usePortraitSprite } from "../components/home/FacesMosaic.jsx";
 import GuessCard from "../components/home/GuessCard.jsx";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
@@ -35,7 +34,6 @@ export default function Home() {
   const loc = useLocation();
   const handed = loc.state?.address;
   const guessIndex = new URLSearchParams(loc.search).get("q") != null ? Number(new URLSearchParams(loc.search).get("q")) : undefined; // ?q=3 previews another daily question
-  const sprite = usePortraitSprite(); // the faces mosaic is drawn only when its one image exists
   const [address, setAddress] = useState(() => (typeof handed === "string" ? handed.slice(0, 200) : ""));
   const [status, setStatus] = useState("idle"); // idle | loading | done | error
   const [result, setResult] = useState(null);
@@ -169,14 +167,13 @@ export default function Home() {
         </>
       ) : (
         <>
-          <section className={sprite ? "home-hero faces-hero" : "home-hero"}>
-            <div className={sprite ? "faces-panel" : "plain-panel"}>
+          <section className="home-hero">
+            <div className="plain-panel">
               <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
               {promise}
               {lookupForm}
               {firstVoter}
             </div>
-            {sprite && <FacesMosaic sprite={sprite} />}
           </section>
           {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
           {hook}

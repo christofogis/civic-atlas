@@ -2399,27 +2399,6 @@ a.rp-bar:hover .rp-name { color: var(--text); text-decoration: underline; }
 .guess-answer p { max-width: 36rem; }
 .guess-src a { padding: 8px 0; display: inline-block; }
 
-/* Faces: one sprite tile per serving member, alphabetical by last name, no party color. On a wide screen the
-   lookup panel sits on top of the mosaic; on a phone the panel comes first, then a strip of the mosaic. */
-.faces-hero { display: grid; --face: 24px; }
-@media (min-width: 40rem) { .faces-hero { --face: 34px; } }
-.faces-hero > * { grid-area: 1 / 1; }
-@media (max-width: 39.99rem) { .faces-hero > * { grid-area: auto; } }
-.faces-wrap { min-width: 0; }
-.faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--face), 1fr)); gap: 2px; align-content: start; }
-.faces li { min-width: 0; }
-.face { display: block; aspect-ratio: 54 / 66; background: var(--border); overflow: hidden; position: relative; text-decoration: none; }
-.face:hover { outline: 2px solid var(--text); outline-offset: -2px; z-index: 1; }
-.face:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; border-radius: 0; }
-.face-img { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
-.face-initials { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 0.875rem; line-height: 1; color: var(--muted); }
-.faces-more { margin: 12px 0 0; }
-.faces-note { margin: 10px 0 0; }
-.faces-panel { position: relative; z-index: 2; align-self: start; justify-self: center; width: min(34rem, 100%); margin: 0 auto 18px; padding: 22px 22px 14px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; }
-@media (min-width: 40rem) { .faces-panel { margin: 110px auto 0; box-shadow: 0 0 0 8px var(--bg); } .faces-note { background: var(--bg); } }
-.faces-panel h1 { margin-top: 0; }
-.faces-panel .lookup, .faces-panel .first-voter-link { max-width: none; }
-
 /* What happens next (src/components/WhatNext.jsx): the paths from the President's desk or a veto. */
 .what-next { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: 0 0 18px; background: var(--card, transparent); }
 .what-next h2 { margin: 0 0 6px; font-size: 1.15rem; }

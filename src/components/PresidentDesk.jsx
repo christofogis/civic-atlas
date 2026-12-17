@@ -46,10 +46,10 @@ export default function PresidentDesk() {
   };
   const item = (x) => (
     <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind}`}>
-      <Link to={`${billPath(x.b)}#what-next`} className="desk-link">
+      <Link to={x.kind === "law" ? billPath(x.b) : `${billPath(x.b)}#what-next`} className="desk-link">
         <span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span>
         <span className="desk-line">{line(x)}</span>
-        <span className="desk-go">{tr("What happens next", "Qué pasa ahora")} ›</span>
+        <span className="desk-go">{x.kind === "law" || x.kind === "overridden" ? tr("See the bill", "Ver el proyecto") : tr("What happens next", "Qué pasa ahora")} ›</span>
       </Link>
     </li>
   );
