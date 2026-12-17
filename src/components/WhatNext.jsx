@@ -60,7 +60,10 @@ export default function WhatNext({ bill, votes }) {
   }
 
   const lead = {
-    open: tr(`The President vetoed it on ${date(bill.vetoed_date)}. It can still become law if two-thirds of the ${o.en}, then two-thirds of the ${x.en}, vote to override the veto before this Congress ends on ${date(w.ends)}.`,
+    open: w.steps[1].state === "done"
+      ? tr(`The President vetoed it on ${date(bill.vetoed_date)}. On ${date(w.steps[1].date)} the ${o.en} voted ${w.steps[1].vote.yea}–${w.steps[1].vote.nay} to override the veto. It becomes law if two-thirds of the ${x.en} vote to override too, before this Congress ends on ${date(w.ends)}.`,
+        `El Presidente lo vetó el ${date(bill.vetoed_date)}. El ${date(w.steps[1].date)} ${o.es} votó ${w.steps[1].vote.yea}–${w.steps[1].vote.nay} para anular el veto. Se convierte en ley si dos tercios ${w.other === "senate" ? "del Senado" : "de la Cámara"} también votan para anularlo, antes de que termine este Congreso, el ${date(w.ends)}.`)
+      : tr(`The President vetoed it on ${date(bill.vetoed_date)}. It can still become law if two-thirds of the ${o.en}, then two-thirds of the ${x.en}, vote to override the veto before this Congress ends on ${date(w.ends)}.`,
       `El Presidente lo vetó el ${date(bill.vetoed_date)}. Aún puede convertirse en ley si dos tercios de ${o.es} y luego dos tercios de ${x.es} votan para anular el veto antes de que termine este Congreso, el ${date(w.ends)}.`),
     sustained: tr(`The President vetoed it on ${date(bill.vetoed_date)}, and the vote to override fell short of two-thirds. The veto stands and the bill won't become law.`,
       `El Presidente lo vetó el ${date(bill.vetoed_date)} y la votación para anular el veto no alcanzó los dos tercios. El veto se mantiene y el proyecto no se convertirá en ley.`),
@@ -76,7 +79,10 @@ export default function WhatNext({ bill, votes }) {
       tr(`The bill started in the ${o.en}, so the ${o.en} votes first. Two-thirds of ${o.members[0]} voting must say yes. If they don't, the veto stands and the bill is dead.`,
         `El proyecto empezó en ${o.es}, así que ${o.es} vota primero. Dos tercios de los ${o.members[1]} que votan deben decir sí. Si no, el veto se mantiene y el proyecto muere.`)],
     second: [tr(`${x.en} votes on overriding the veto`, `${x.es[0].toUpperCase()}${x.es.slice(1)} vota sobre anular el veto`),
-      tr(`Only if the ${o.en} overrides. Two-thirds of ${x.members[0]} voting must say yes.`, `Solo si ${o.es} lo anula. Dos tercios de los ${x.members[1]} que votan deben decir sí.`)],
+      w.steps[1].state === "done"
+        ? tr(`The ${o.en} overrode the veto, so the ${x.en} votes next. Two-thirds of ${x.members[0]} voting must say yes. If they don't, the veto stands and the bill is dead.`,
+          `${o.es[0].toUpperCase()}${o.es.slice(1)} anuló el veto, así que ahora vota ${x.es}. Dos tercios de los ${x.members[1]} que votan deben decir sí. Si no, el veto se mantiene y el proyecto muere.`)
+        : tr(`Only if the ${o.en} overrides. Two-thirds of ${x.members[0]} voting must say yes.`, `Solo si ${o.es} lo anula. Dos tercios de los ${x.members[1]} que votan deben decir sí.`)],
     law: [tr("Becomes law without the President's signature", "Se convierte en ley sin la firma del Presidente"),
       tr(`Only if both chambers override, before this Congress ends on ${date(w.ends)}.`, `Solo si ambas cámaras lo anulan, antes de que termine este Congreso, el ${date(w.ends)}.`)],
   };

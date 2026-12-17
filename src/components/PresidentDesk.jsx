@@ -4,7 +4,7 @@ import { db } from "../lib/db.js";
 import { date, billLabel } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { billName } from "../../lib/billTitles.js";
-import { signDeadline, congressEnds } from "../../lib/whatNext.js";
+import { signDeadline, congressEnds, overrideVotes } from "../../lib/whatNext.js";
 import { billPath } from "../lib/paths.js";
 
 const DAY = 86_400_000;
@@ -21,7 +21,12 @@ export default function PresidentDesk() {
       db.from("bills").select(COLS).gte("presented_date", ymd(new Date(Date.now() - 30 * DAY))).is("vetoed_date", null).is("became_law_date", null),
       db.from("bills").select(COLS).gte("vetoed_date", from),
       db.from("bills").select(COLS).gte("became_law_date", lawFrom).is("vetoed_date", null),
-    ]).then(([desk, vetoed, laws]) => {
+    ]).then(async ([desk, vetoed, laws]) => {
+      // Override votes on recent vetoes, so a card says which chamber has voted (lib/whatNext.js).
+      const ids = (vetoed.data ?? []).map((b) => b.number);
+      const ov = ids.length ? (await db.from("votes").select("vote_id,chamber,voted_at,question,result,yea_total,nay_total,bill_congress,bill_type,bill_number")
+        .in("bill_number", ids).gte("voted_at", `${from}T00:00:00Z`)).data ?? [] : [];
+      for (const b of vetoed.data ?? []) b.override = overrideVotes(ov.filter((v) => v.bill_type === b.bill_type && v.bill_number === b.number && v.bill_congress === b.congress));
       const items = [
         ...(vetoed.data ?? []).map((b) => ({ b, kind: b.became_law_date ? "overridden" : "vetoed", day: b.vetoed_date })),
         ...(desk.data ?? []).map((b) => ({ b, kind: "desk", day: b.presented_date, due: signDeadline(b.presented_date) }))
@@ -35,7 +40,16 @@ export default function PresidentDesk() {
 
   const line = ({ b, kind, due }) => {
     switch (kind) {
-      case "vetoed": return tr(`Vetoed ${date(b.vetoed_date)}. Becomes law only if two-thirds of both chambers override, by ${date(congressEnds(b.congress))}.`,
+      case "vetoed": {
+        const done = b.override ?? [], failed = done.find((v) => !v.passed), CH = { house: ["House", "la Cámara"], senate: ["Senate", "el Senado"] };
+        if (failed) return tr(`Vetoed ${date(b.vetoed_date)}. The ${CH[failed.chamber][0]}'s override vote fell short of two-thirds (${failed.yea}–${failed.nay}); the veto stands.`,
+          `Vetado el ${date(b.vetoed_date)}. La votación de ${CH[failed.chamber][1]} para anular el veto no alcanzó los dos tercios (${failed.yea}–${failed.nay}); el veto se mantiene.`);
+        if (done.length === 1) { const d = done[0], other = d.chamber === "house" ? "senate" : "house";
+          return tr(`Vetoed ${date(b.vetoed_date)}. The ${CH[d.chamber][0]} voted ${d.yea}–${d.nay} to override on ${date(d.date)}; the ${CH[other][0]} votes next.`,
+            `Vetado el ${date(b.vetoed_date)}. ${CH[d.chamber][1][0].toUpperCase()}${CH[d.chamber][1].slice(1)} votó ${d.yea}–${d.nay} para anular el veto el ${date(d.date)}; ahora vota ${CH[other][1]}.`); }
+      }
+      // falls through
+      case "vetoed-open": return tr(`Vetoed ${date(b.vetoed_date)}. Becomes law only if two-thirds of both chambers override, by ${date(congressEnds(b.congress))}.`,
         `Vetado el ${date(b.vetoed_date)}. Solo se convierte en ley si dos tercios de ambas cámaras anulan el veto, antes del ${date(congressEnds(b.congress))}.`);
       case "overridden": return tr(`Vetoed ${date(b.vetoed_date)}; the veto was overridden and it became law ${date(b.became_law_date)}.`, `Vetado el ${date(b.vetoed_date)}; se anuló el veto y se convirtió en ley el ${date(b.became_law_date)}.`);
       case "desk": return due >= rows.today
