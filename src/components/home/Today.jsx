@@ -161,8 +161,10 @@ export function HouseFloorCard() {
       const day = days?.[0];
       if (!day) return setS({ none: true });
       const { data: acts } = await db.from("house_floor_actions").select("unique_id,action_at,item,bill_congress,bill_type,bill_number,description,vote_roll")
-        .eq("legislative_day", day.legislative_day).not("item", "is", null).order("action_at", { ascending: false }).limit(4);
-      setS({ day, acts: acts ?? [] });
+        .eq("legislative_day", day.legislative_day).not("item", "is", null).order("action_at", { ascending: false }).limit(40);
+      // Routine procedure that says nothing about the bill's fate is left out here (it stays in the record).
+      const routine = /^(Motion to reconsider laid on the table|The Chair directed the Clerk to notify|Considered as unfinished business|Pursuant to clause|The previous question was ordered|DEBATE - |POSTPONED PROCEEDINGS)/i;
+      setS({ day, acts: (acts ?? []).filter((a) => !routine.test(a.description)).slice(0, 4) });
     })().catch(() => setS({ none: true }));
   }, []);
   const time = (ts) => new Date(ts).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
