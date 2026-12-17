@@ -12,6 +12,7 @@
 // Covers the 118th Congress on, the same window as votes.
 import { textVersions } from "../../lib/billtext.js";
 import { XMLParser } from "fast-xml-parser";
+import { keepNewer, PROGRESS_FIELDS } from "../../lib/billprogress.js";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { billProgress } from "../../lib/billprogress.js";
 import { titleRows } from "../../lib/billTitles.js";
@@ -262,6 +263,17 @@ async function main() {
         else titleCount += data ?? 0;
       }
     };
+    // Bills the hourly job (bill-actions.mjs) may have moved ahead of the bulk files: anything with an
+    // action in the last 30 days. keepNewer stops an older file from undoing those updates.
+    const recentFrom = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+    const stored = new Map();
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from("bills").select(["congress", "bill_type", "number", "latest_action_date", "latest_action_text", ...PROGRESS_FIELDS].join(","))
+        .gte("latest_action_date", recentFrom).order("congress").order("bill_type").order("number").range(from, from + 999);
+      if (error) throw new Error(`recent bills: ${error.message}`);
+      for (const r of data) stored.set(`${r.congress}-${r.bill_type}-${r.number}`, r);
+      if (data.length < 1000) break;
+    }
     let bills = [], cosponsors = [], billCount = 0, cosponsorCount = 0, unknownPeople = 0, unparsed = 0;
     const flush = async () => {
       if (!bills.length) return;
@@ -271,7 +283,7 @@ async function main() {
       if (dryRun) return;
       if (titlesOnly) { await writeTitles(tk, t); return; }
       if (extrasOnly) { await writeExtras(ek, ex); return; }
-      await upsertBatches(db, "bills", b, "congress,bill_type,number");
+      await upsertBatches(db, "bills", b.map((x) => keepNewer(x, stored.get(`${x.congress}-${x.bill_type}-${x.number}`))), "congress,bill_type,number");
       await upsertBatches(db, "bill_cosponsors", c, "congress,bill_type,number,bioguide_id");
       await upsertBatches(db, "bill_committees", r, "congress,bill_type,number,committee_id");
       // full_text is left out so a re-read doesn't reset what bill-text.mjs found.

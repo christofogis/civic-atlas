@@ -27,3 +27,25 @@ test("signed is not enactment; earliest date wins", () => {
   assert.equal(p.became_law_date, null);
   assert.equal(p.reported_date, "2024-02-01");
 });
+
+import { fastProgress, keepNewer } from "../lib/billprogress.js";
+
+test("fastProgress reads the clerk's veto entry before the LoC code exists", () => {
+  const p = fastProgress([
+    { actionDate: "2026-12-04", actionCode: "28000", sourceSystem: { code: 9 }, text: "Presented to President." },
+    { actionDate: "2026-12-16", actionCode: "H38310", sourceSystem: { code: 2, name: "House floor actions" }, text: "Veto message received. Message read and, together with the accompanying papers, referred..." },
+  ]);
+  assert.equal(p.presented_date, "2026-12-04");
+  assert.equal(p.vetoed_date, "2026-12-16");
+  assert.equal("law_number" in p, false);
+});
+
+test("keepNewer never lets an older bulk file erase a milestone or move the latest action back", () => {
+  const stored = { vetoed_date: "2026-12-16", latest_action_date: "2026-12-17", latest_action_text: "Override vote" };
+  const fromFile = { vetoed_date: null, presented_date: "2026-12-04", latest_action_date: "2026-12-04", latest_action_text: "Presented to President." };
+  const out = keepNewer(fromFile, stored);
+  assert.equal(out.vetoed_date, "2026-12-16");
+  assert.equal(out.presented_date, "2026-12-04");
+  assert.equal(out.latest_action_text, "Override vote");
+  assert.deepEqual(keepNewer({ latest_action_date: "2026-12-18", latest_action_text: "x" }, stored).latest_action_text, "x");
+});

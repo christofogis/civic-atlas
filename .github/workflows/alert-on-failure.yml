@@ -9,6 +9,7 @@ on:
       - Ingest committee meetings
       - Ingest votes
       - Ingest bills
+      - Ingest bill actions (hourly)
       - Ingest stock trades
       - Ingest annual financial disclosures
       - Ingest lobbying reports

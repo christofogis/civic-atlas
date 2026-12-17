@@ -1,0 +1,55 @@
+name: Ingest bill actions (hourly)
+
+# Same-day milestones (sent to the President, vetoed, became law, passed a chamber) from the
+# Congress.gov API, for bills that changed in the last few hours. The daily bulk job still fills in
+# everything else. See scripts/ingest/bill-actions.mjs.
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and print; write nothing"
+        type: boolean
+        default: false
+      hours:
+        description: "Look back this many hours"
+        type: string
+        default: "6"
+      bill:
+        description: "Only this bill, e.g. 119/hr/185"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-bill-actions
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Bill actions
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          HOURS: ${{ inputs.hours || '6' }}
+          BILL: ${{ inputs.bill }}
+        run: |
+          args="--hours $HOURS"
+          [ -n "$BILL" ] && args="$args --bill $BILL"
+          [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
+          node scripts/ingest/bill-actions.mjs $args
