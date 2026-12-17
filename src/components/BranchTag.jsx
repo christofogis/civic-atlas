@@ -1,7 +1,7 @@
 import { tr } from "../lib/lang.js";
 
-// Where in government an event happened, as a label on the left of a card: the body that acted, and
-// its branch underneath. Colors mark the branch only (never party). Used by PresidentDesk.
+// Where in government an event happened, as a slim header line on a card or row: a colored mark, the
+// body that acted, and its branch. Colors mark the branch only (never party).
 const BODIES = {
   house: { name: ["House", "Cámara"], branch: "legislative" },
   senate: { name: ["Senate", "Senado"], branch: "legislative" },
@@ -18,8 +18,9 @@ export default function BranchTag({ body, compact = false }) {
   const under = body === "congress" ? null : BRANCH[b.branch];
   return (
     <span className={`branch-tag ${b.branch}${compact ? " compact" : ""}`}>
+      <span className="branch-mark" aria-hidden="true" />
       <span className="branch-body">{tr(...b.name)}</span>
-      {under && <span className="branch-of">{tr(...under)}</span>}
+      {under && <span className="branch-of"> · {tr(...under)}</span>}
     </span>
   );
 }
