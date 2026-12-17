@@ -8,6 +8,7 @@ import { stateOfficeParts } from "../lib/stateOffices.js";
 import { PartyName } from "./PartyTag.jsx";
 import Seat from "./Seat.jsx";
 import OfficeLine from "./OfficeLine.jsx";
+import { CaSeatResultLine } from "./CaResults.jsx";
 
 export { statePersonPath } from "../lib/paths.js";
 import { statePersonPath } from "../lib/paths.js";
@@ -30,6 +31,7 @@ export default function StateOfficialCard({ official, state }) {
           <p>{tr(`A new term began on ${date(official.term_ended)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(official.term_ended)}. La información de este cargo se está actualizando.`)}</p>
         )}
         {roster}
+        {state === "CA" && official.term_began && <CaSeatResultLine type={official.type} district={official.district} />}
         <OfficeLine o={official} place={{ state }} />
       </li>
     );

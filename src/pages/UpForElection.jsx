@@ -294,7 +294,7 @@ function CaMeasures({ groups }) {
 }
 
 // California's results from the Secretary of State: statewide offices, Board of Equalization, measures,
-// and the U.S. House districts (folded, since member pages show each member's own race).
+// and the U.S. House, State Senate and Assembly districts (folded, since member pages show each seat's race).
 function CaResultsBlock({ data }) {
   return (
     <div className="ca-results" id="ca-results">
@@ -318,6 +318,20 @@ function CaResultsBlock({ data }) {
           {data.house.map((r) => <RaceResult key={r.district} race={r} title={tr(`District ${r.district}`, `Distrito ${r.district}`)} />)}
         </div>
       </Disclosure>
+      {data.state_senate?.length > 0 && (
+        <Disclosure title={tr("California State Senate: the even-numbered districts on the 2026 ballot", "Senado de California: los distritos pares en la boleta de 2026")} count={data.state_senate.length}>
+          <div className="results-grid">
+            {data.state_senate.map((r) => <RaceResult key={r.district} race={r} memberLinks={false} title={tr(`District ${r.district}`, `Distrito ${r.district}`)} />)}
+          </div>
+        </Disclosure>
+      )}
+      {data.assembly?.length > 0 && (
+        <Disclosure title={tr("California State Assembly: all 80 districts", "Asamblea de California: los 80 distritos")} count={data.assembly.length}>
+          <div className="results-grid">
+            {data.assembly.map((r) => <RaceResult key={r.district} race={r} memberLinks={false} title={tr(`District ${r.district}`, `Distrito ${r.district}`)} />)}
+          </div>
+        </Disclosure>
+      )}
       <p className="fine">{tr("No U.S. Senate seat from California was on the 2026 ballot. Civic Atlas shows the counts as published and doesn't call races.", "Ningún escaño de California en el Senado de EE. UU. estuvo en la boleta de 2026. Civic Atlas muestra los conteos tal como se publican y no declara ganadores.")}</p>
     </div>
   );

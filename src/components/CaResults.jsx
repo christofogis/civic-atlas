@@ -100,6 +100,52 @@ export function MeasureResult({ m }) {
   );
 }
 
+// The 2026 race for one California legislative seat (type "upper" or "lower", district number), or null.
+// Only the 20 even-numbered State Senate districts and all 80 Assembly districts were on the ballot.
+export function caSeatRace(data, type, district) {
+  if (!data || !String(data.election ?? "").startsWith("2026-")) return null;
+  const list = type === "upper" ? data.state_senate : type === "lower" ? data.assembly : null;
+  const d = Number(String(district ?? "").replace(/\D+/g, ""));
+  return (list ?? []).find((r) => r.district === d) ?? null;
+}
+
+const seatName = (type, d) => (type === "upper"
+  ? tr(`State Senate District ${d}`, `Distrito ${d} del Senado estatal`)
+  : tr(`Assembly District ${d}`, `Distrito ${d} de la Asamblea`));
+
+// The seat's 2026 race in full, for a state legislator's page. The race is the seat's, not the person's:
+// it is shown with the seat's name, and no one is marked as winning.
+export function CaSeatResult({ type, district }) {
+  const data = useCaResults();
+  const race = caSeatRace(data, type, district);
+  if (!race) return null;
+  return (
+    <div id="ca-2026-seat-result">
+      <h3>{tr(`November 3, 2026 general election for this seat: ${seatName(type, race.district)}`, `Elección general del 3 de noviembre de 2026 para este escaño: ${seatName(type, race.district)}`)}</h3>
+      <RaceResult race={race} memberLinks={false} />
+      <ResultsStatus data={data} race={race} />
+      <PartyKey />
+    </div>
+  );
+}
+
+// One line for a lookup card: every candidate in the order the SOS lists them, with party and percent,
+// and the source on the same line.
+export function CaSeatResultLine({ type, district }) {
+  const data = useCaResults();
+  const race = caSeatRace(data, type, district);
+  if (!race) return null;
+  const certified = data.status === "certified";
+  return (
+    <p className="fine">
+      {certified ? tr("November 3, 2026 result for this seat (certified): ", "Resultado del 3 de noviembre de 2026 para este escaño (certificado): ")
+        : tr("November 3, 2026 result for this seat (semi-official): ", "Resultado del 3 de noviembre de 2026 para este escaño (semioficial): ")}
+      {race.candidates.map((c, i) => <span key={c.name}>{i ? "; " : ""}<span lang="en">{c.name}</span>{c.party ? ` (${c.party})` : ""} {pct(c.percent)}</span>)}
+      {". "}<a href={race.source_url} rel="noopener">{tr("California Secretary of State", "Secretaría de Estado de California")}</a>
+    </p>
+  );
+}
+
 export function PartyKey() {
   return (
     <p className="fine">
