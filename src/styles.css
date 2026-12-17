@@ -2464,15 +2464,16 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .branch-tag.legislative { --branch: #2f7d6d; }
 .branch-tag.executive { --branch: #9a6a1c; }
 .branch-tag.judicial { --branch: #6a4ca8; }
-.branch-body { font-size: 0.95rem; overflow-wrap: anywhere; }
+.branch-body { font-size: 0.95rem; }
 .branch-of { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
 .branch-tag.compact { padding: 6px 4px; border-right-width: 3px; border-radius: 6px 0 0 6px; }
-.branch-tag.compact .branch-body { font-size: 0.875rem; }
+.branch-tag.compact .branch-body { font-size: 0.875rem; hyphens: none; word-break: normal; }
 /* A row with a branch label: label on the left across the row's lines (src/components/home/Today.jsx). */
-.today-row:has(> .branch-tag) { grid-template-columns: 4.6rem minmax(0, 1fr) auto; column-gap: 12px; }
-.today-row:has(> .branch-tag) > .branch-tag { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; }
+.today-row:has(> .branch-tag) { grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: 12px; }
+.today-row:has(> .branch-tag) > .branch-tag { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; }
 .today-row:has(> .branch-tag) > .today-meta { grid-column: 2 / -1; grid-row: 1; }
 .today-row:has(> .branch-tag) > .today-topic { grid-column: 2; grid-row: 2; }
-.today-row:has(> .branch-tag) > .vr-result { grid-column: 3; grid-row: 2; }
+.today-row:has(> .branch-tag) > .vr-result { grid-column: 2 / -1; grid-row: 3; }
+.today-row:has(> .branch-tag) > .today-topic { grid-column: 2 / -1; }
 .today-row:has(> .branch-tag):not(:has(> .vr-result)) > .today-topic { grid-column: 2 / -1; }
-.today-row.sub { padding-left: calc(4.6rem + 18px); }
+.today-row.sub { padding-left: calc(5.25rem + 18px); }
