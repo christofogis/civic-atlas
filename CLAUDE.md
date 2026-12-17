@@ -173,7 +173,8 @@ things"](/methods#presenting). These apply to every page; the editorial rules ab
   redistricting the previous holder may have represented a different area.
 
 ## Ingest jobs (GitHub Actions, `scripts/ingest/`)
-- Daily: members + committees 4:17am PT, votes 4:47am, bills 5:23am, trades 5:53am,
+- Hourly: votes (:47) and bill milestones from the Congress.gov API (:11, `bill-actions.mjs`).
+- Daily: members + committees 4:17am PT, bills 5:23am, trades 5:53am,
   lobbying 6:23am, each again 12 hours later (GitHub sometimes starts schedules hours late;
   the second run also brings evening votes in sooner).
   FEC totals weekly Tue evening, FEC detail (sizes, employers, PACs, outside spending) Wed
