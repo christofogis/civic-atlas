@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import BranchTag from "../components/BranchTag.jsx";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
@@ -147,7 +148,8 @@ export default function Votes() {
             <ul className="vote-list votes-list">
               {rows.map((v) => (
                 <li key={v.vote_id}>
-                  <Link to={votePath(v)} className="vote-row">
+                  <Link to={votePath(v)} className="vote-row has-branch">
+                    <BranchTag body={v.chamber} compact />
                     <span className="vr-topic"><Topic v={v} plain={plain} /><WhatVoted v={v} /></span>
                     <Outcome v={v} />
                     <span className="vr-caret" aria-hidden="true" />
