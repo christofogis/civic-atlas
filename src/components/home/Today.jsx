@@ -91,7 +91,7 @@ export function ComingUpCard() {
     <Card id="today-next" title={tr("Coming up", "Próximamente")} to="/week" more={tr("The full week", "La semana completa")}>
       {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : (
         <ul className="today-list">
-          {s.convene && <li><Link to="/week#coming-up" className="today-row"><span className="today-meta">{tr("Senate", "Senado")}</span><span className="today-topic">{tr(`Next meets ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time} ET` : ""}`, `Próxima sesión: ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time} ET` : ""}`)}</span></Link></li>}
+          {s.convene && <li><Link to="/week#coming-up" className="today-row"><span className="today-meta">{tr("Senate", "Senado")}</span><span className="today-topic">{tr(`Next meets ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time.replace(/\s*ET$/, "")} ET` : ""}`, `Próxima sesión: ${weekdayDate(s.convene.event_date, "short")}${s.convene.event_time ? `, ${s.convene.event_time.replace(/\s*ET$/, "")} ET` : ""}`)}</span></Link></li>}
           {s.floor.length > 0 && <li><Link to="/week#coming-up" className="today-row"><span className="today-meta">{tr("House", "Cámara")}</span><span className="today-topic">{tr(`${s.floor.length} bills on the floor schedule for the week of ${date(s.floorWeek)}`, `${s.floor.length} proyectos en la agenda del pleno de la semana del ${date(s.floorWeek)}`)}</span></Link></li>}
           {s.floor.filter((e) => e.bill_refs?.[0]).slice(0, 2).map((e) => (
             <li key={e.event_id}><Link to={billTo(e.bill_refs[0])} className="today-row sub"><span className="today-topic" lang="en">{e.title}</span></Link></li>
@@ -119,7 +119,7 @@ export function CourtCard() {
             <li key={`${c.term}-${c.docket}`}>
               <Link to={casePath(c)} className="today-row">
                 <span className="today-meta">{tr("Decided", "Decidido")} {date(c.decided)}</span>
-                <span className="today-topic" lang="en">{c.case_name}</span>
+                <span className="today-topic" lang="en">{String(c.case_name).replace(/\s*Revisions?\s*:.*$/i, "")}</span>
                 {c.vote_majority != null && <span className="vr-result"><strong>{c.vote_majority}–{c.vote_dissent ?? 0}</strong></span>}
               </Link>
             </li>

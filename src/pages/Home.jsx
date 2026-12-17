@@ -167,7 +167,7 @@ export default function Home() {
       <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
       <form className="today-search" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/search?q=${encodeURIComponent(q.trim())}`); }}>
         <label htmlFor="today-q" className="visually-hidden">{t("Search bills, members and votes", "Buscar proyectos, miembros y votaciones")}</label>
-        <input id="today-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search a bill, a member or a topic", "Busque un proyecto, un miembro o un tema")} />
+        <input id="today-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search bills, members, topics", "Buscar proyectos, miembros, temas")} />
         <button type="submit">{t("Search", "Buscar")}</button>
       </form>
     </header>

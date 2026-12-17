@@ -36,7 +36,13 @@ export default function PresidentDesk({ title, limit = 4 }) {
       setRows({ items, today });
     }).catch(() => setRows({ items: [], failed: true }));
   }, []);
-  if (!rows || (!rows.items.length && !rows.failed)) return null;
+  if (!rows) return (
+    <section className="president-desk" aria-busy="true">
+      <h2>{title ?? tr("The President's desk", "El escritorio del Presidente")}</h2>
+      <p className="fine">{tr("Loading…", "Cargando…")}</p>
+    </section>
+  );
+  if (!rows.items.length && !rows.failed) return null;
 
   const line = ({ b, kind, due }) => {
     switch (kind) {
