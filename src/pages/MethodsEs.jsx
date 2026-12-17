@@ -996,13 +996,16 @@ export default function MethodsEs() {
         que los resultados están certificados.
       </p>
       <p>
-        Se incluyen los ocho cargos estatales, los cuatro distritos de la Junta de Igualación, las medidas estatales y los
-        52 distritos de California en la Cámara de EE. UU. (ningún escaño de California en el Senado de EE. UU. estuvo en
+        Se incluyen los ocho cargos estatales, los cuatro distritos de la Junta de Igualación, las medidas estatales, los
+        20 distritos del Senado estatal en la boleta (los de número par; la Constitución de California escalona los
+        períodos del Senado), los 80 distritos de la Asamblea y los 52 distritos de California en la Cámara de EE. UU. (ningún escaño de California en el Senado de EE. UU. estuvo en
         la boleta de 2026). Los nombres de los candidatos, el partido y los títulos de las medidas se muestran tal como
         los publica la Secretaría de Estado, en inglés. Civic Atlas no declara ganadores; muestra los votos y el
         porcentaje de cada candidato. California usó mapas congresionales nuevos en 2026, por lo que la página de un
         miembro muestra una contienda de 2026 solo cuando el nombre impreso en la boleta coincide con el nombre del
-        miembro (sin tener en cuenta mayúsculas ni puntuación), nunca solo por el número de distrito.
+        miembro (sin tener en cuenta mayúsculas ni puntuación), nunca solo por el número de distrito. La página de un
+        legislador estatal, y la búsqueda mientras se actualiza la lista de miembros de un nuevo período, muestran la
+        contienda del escaño mismo, por distrito: la contienda pertenece al escaño, y la página no dice quién la ganó.
       </p>
 
       <h2 id="election-results">Resultados electorales</h2>

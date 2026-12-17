@@ -21,10 +21,11 @@ export function PositionChip({ position }) {
 // The topic: the bill's AI plain-language lead when one is published (with the AI marker), else the bill's
 // name as published, else the plain wording of the question ("Confirm Jane Doe"). topicFrom="question"
 // leads with the question instead (lists that are all about one bill).
-export function Topic({ v, plain, topicFrom }) {
+// Vote rows are buttons or links, so the AI marker isn't a link here unless `linked` (rows that aren't).
+export function Topic({ v, plain, topicFrom, linked = false }) {
   const bill = voteBill(v);
   const hasPlain = !topicFrom && bill && plain?.get(plainKey(bill.congress, bill.bill_type, bill.number));
-  if (hasPlain) return <PlainLead map={plain} bill={bill} />;
+  if (hasPlain) return <PlainLead map={plain} bill={bill} linked={linked} />;
   if (!topicFrom && v.bill_title) return <span lang="en">{v.bill_title}</span>;
   const q = shortQuestion(v);
   return <span lang="en">{q || v.question}</span>;

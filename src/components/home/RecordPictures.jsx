@@ -13,15 +13,18 @@ const getLocale = () => (tr("en", "es") === "es" ? "es-US" : "en-US");
 function Bars({ rows, label }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
-    <ul className="rp-bars" role="img" aria-label={label}>
+    // A plain list of links (an image role would hide the links and orphan the items); each link's
+    // name is its visible text, the hint added after it for screen readers.
+    <ul className="rp-bars" aria-label={label}>
       {rows.map((r) => {
         const inner = (<>
           <span className="rp-name">{r.name}</span>
           <span className="rp-track"><span className="rp-fill" style={{ width: `${Math.max((100 * r.value) / max, r.value > 0 ? 1.5 : 0)}%`, background: r.color }} /></span>
           <span className="rp-num">{r.shown}</span>
+          {r.to && r.hint && <span className="visually-hidden"> {r.hint}</span>}
           {r.to && <span className="rp-go" aria-hidden="true">›</span>}
         </>);
-        return <li key={r.key}>{r.to ? <Link className="rp-bar" to={r.to} aria-label={`${r.name}: ${r.shown}. ${r.hint ?? ""}`}>{inner}</Link> : <div className="rp-bar">{inner}</div>}</li>;
+        return <li key={r.key}>{r.to ? <Link className="rp-bar" to={r.to}>{inner}</Link> : <div className="rp-bar">{inner}</div>}</li>;
       })}
     </ul>
   );

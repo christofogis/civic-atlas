@@ -59,7 +59,7 @@ function Entry({ e, plain }) {
       <>
         <span className="tl-kind">{tr("Vote", "Voto")}</span>
         <span className="tl-vote">
-          <span className="tl-l1"><PositionChip position={v.position} /><Topic v={v} plain={plain} /><Outcome v={v} /><WhatVoted v={v} /></span>
+          <span className="tl-l1"><PositionChip position={v.position} /><Topic v={v} plain={plain} linked /><Outcome v={v} /><WhatVoted v={v} /></span>
           <span className="fine">
             <span lang="en">{v.question}</span>
             {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}

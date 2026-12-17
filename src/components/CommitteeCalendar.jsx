@@ -15,6 +15,9 @@ import { parentCommitteePath } from "../lib/paths.js";
 const TZ = "America/New_York";
 const HOUR_PX = 66;
 const BLOCK_MIN = 60;    // meetings have a start time only; each is drawn as an hour
+// At most this many meetings side by side; beyond it, the last lane is a "+N more" button that lists
+// that day's meetings under the grid. Narrower blocks fall under the 24px touch-target minimum (WCAG 2.2).
+const MAX_LANES = 3;
 const etFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
 const et = (iso) => {
   const p = Object.fromEntries(etFmt.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
@@ -74,6 +77,7 @@ function WeekGrid({ start, mine, onGoTo }) {
   const rows = useMeetings(start, end);
   const next = useNextMeetingDay(end, rows?.length === 0);
   const today = todayEt();
+  const [openDay, setOpenDay] = useState(null);
   if (!rows) return <p>{tr("Loading…", "Cargando…")}</p>;
   const weekend = rows.some((m) => [5, 6].includes((new Date(`${m.day}T12:00:00Z`).getUTCDay() + 6) % 7));
   const days = Array.from({ length: weekend ? 7 : 5 }, (_, i) => addDays(start, i));
@@ -97,7 +101,15 @@ function WeekGrid({ start, mine, onGoTo }) {
         out.push({ ...m, lane, lanes: lanes.length });
       }
       const n = lanes.length;
-      for (const m of out.slice(out.length - group.length)) m.lanes = n;
+      const placedGroup = out.splice(out.length - group.length);
+      if (n <= MAX_LANES) {
+        for (const m of placedGroup) out.push({ ...m, lanes: n });
+      } else {
+        const extra = placedGroup.filter((m) => m.lane >= MAX_LANES - 1);
+        for (const m of placedGroup.filter((x) => x.lane < MAX_LANES - 1)) out.push({ ...m, lanes: MAX_LANES });
+        out.push({ more: extra.length, day, min: Math.min(...extra.map((m) => m.min)), lane: MAX_LANES - 1, lanes: MAX_LANES,
+          event_id: `more-${day}-${extra[0].min}` });
+      }
       group = []; groupEnd = -1;
     };
     for (const m of list) {
@@ -135,7 +147,14 @@ function WeekGrid({ start, mine, onGoTo }) {
         {days.map((d) => (
           <div key={d} className={`cal-day${d === today ? " today" : ""}`} style={{ height: hours.length * HOUR_PX }}>
             {hours.map((h) => <div key={h} className="cal-line" style={{ top: (h - startHour) * HOUR_PX }} />)}
-            {placed(d).map((m) => (
+            {placed(d).map((m) => (m.more ? (
+              <button key={m.event_id} type="button" className="cal-event cal-more" aria-expanded={openDay === d} aria-controls="cal-day-more"
+                style={{ top: ((m.min - startHour * 60) / 60) * HOUR_PX + 1, height: (BLOCK_MIN / 60) * HOUR_PX - 3,
+                  left: `calc(${(100 / m.lanes) * m.lane}% + 2px)`, width: `calc(${100 / m.lanes}% - 4px)` }}
+                onClick={() => setOpenDay(openDay === d ? null : d)}>
+                {tr(`+${m.more} more`, `+${m.more} más`)}
+              </button>
+            ) : (
               <Link key={m.event_id} to={`/hearing/${m.event_id}`} title={`${timeLabel(m.min)} · ${m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} · ${committeeOf(m, names)}\n${m.title}`}
                 className={`cal-event ${m.chamber}${isMine(m, mine) ? " mine" : ""}${/postpon|cancel/i.test(m.status ?? "") ? " off" : ""}`}
                 style={{ top: ((m.min - startHour * 60) / 60) * HOUR_PX + 1, height: (BLOCK_MIN / 60) * HOUR_PX - 3,
@@ -143,14 +162,29 @@ function WeekGrid({ start, mine, onGoTo }) {
                 {isMine(m, mine) && <MineCommittee />}<span className="cal-event-committee">{committeeOf(m, names) || (m.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado"))}</span>
                 <span className="cal-event-title">{heading(m)}</span>
               </Link>
-            ))}
+            )))}
           </div>
         ))}
       </div>}
+      {/* A day whose "+N more" button is open: all of that day's meetings, as in the list below. */}
+      {openDay && (
+        <div className="cal-day-more" id="cal-day-more">
+          <DayList d={openDay} rows={rows} mine={mine} names={names} />
+        </div>
+      )}
       {/* Below desktop width: the same week as a day-by-day list (a time grid is unreadable that narrow). */}
       <div className="cal-week-mobile">
-        {days.filter((d) => rows.some((m) => m.day === d)).map((d) => (
-          <div key={d}>
+        {days.filter((d) => rows.some((m) => m.day === d)).map((d) => <DayList key={d} d={d} rows={rows} mine={mine} names={names} />)}
+      </div>
+      {rows.some((m) => m.min === 0) && <p className="fine cal-grid-note">{tr("Some meetings have no time posted yet; they appear in the list view.", "Algunas reuniones aún no tienen hora publicada; aparecen en la vista de lista.")}</p>}
+    </>
+  );
+}
+
+// One day's meetings as a list: time, committee, chamber and the meeting's own page.
+function DayList({ d, rows, mine, names }) {
+  return (
+          <div>
             <h3 className="small">{weekdayDate(d)}</h3>
             <ul className="bare events">
               {rows.filter((m) => m.day === d).map((m) => (
@@ -165,10 +199,6 @@ function WeekGrid({ start, mine, onGoTo }) {
               ))}
             </ul>
           </div>
-        ))}
-      </div>
-      {rows.some((m) => m.min === 0) && <p className="fine cal-grid-note">{tr("Some meetings have no time posted yet; they appear in the list view.", "Algunas reuniones aún no tienen hora publicada; aparecen en la vista de lista.")}</p>}
-    </>
   );
 }
 

@@ -8,7 +8,8 @@ import { tr } from "../lib/lang.js";
 import OfficeLine from "../components/OfficeLine.jsx";
 import { stateOfficeLabel } from "../lib/stateOffices.js";
 import { NotesList, Ref } from "../components/Notes.jsx";
-import { calendarChecks, calendarStale, isCurrentStateRole, rosterFor } from "../../lib/stateleg.js";
+import { calendarChecks, calendarStale, districtKey, isCurrentStateRole, rosterFor, TERM_CALENDARS } from "../../lib/stateleg.js";
+import { CaSeatResult } from "../components/CaResults.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
@@ -25,7 +26,7 @@ export default function StatePerson() {
   const { id } = useParams();
   const [p, setP] = useState(undefined);
   const [roles, setRoles] = useState([]);
-  // Chambers on a term calendar (California) that Open States has updated since the new term began.
+  // Chambers on a term calendar (lib/stateleg.js) that Open States has updated since the new term began.
   const [refreshed, setRefreshed] = useState(null);
   useEffect(() => {
     const pid = `ocd-person/${id}`;
@@ -41,7 +42,7 @@ export default function StatePerson() {
     const checks = calendarChecks(p.state, roles.filter(current), today);
     if (!checks.length) { setRefreshed(new Set()); return; }
     Promise.all(checks.map((c) => db.from("state_roles").select("person_id").eq("state", p.state).eq("type", c.type)
-      .gte("start_date", c.termStart).lte("start_date", today).limit(1)
+      .gte("start_date", c.since).lte("start_date", today).limit(1)
       .then(({ data }) => (data?.length ? `${c.type}|${c.termStart}` : null))))
       .then((hits) => setRefreshed(new Set(hits.filter(Boolean))));
   }, [p, roles]);
@@ -96,6 +97,8 @@ export default function StatePerson() {
               </ul>
             </>
           )}
+          {p.state === "CA" && now.filter((r) => TERM_CALENDARS.CA.up(r.type, districtKey(r.district), 2026)).slice(0, 1)
+            .map((r) => <CaSeatResult key={`ca${r.type}${r.district}`} type={r.type} district={r.district} />)}
           <p className="notice">
             {tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site, linked here.",
               "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio, enlazado aquí.")}

@@ -946,12 +946,15 @@ export default function Methods() {
         up their county totals, shows those in place of the semi-official numbers, and marks the results certified.
       </p>
       <p>
-        Covered: the eight statewide offices, the four Board of Equalization districts, the statewide ballot measures and
-        all 52 U.S. House districts (no U.S. Senate seat from California was on the 2026 ballot). Candidate names, party
+        Covered: the eight statewide offices, the four Board of Equalization districts, the statewide ballot measures,
+        the 20 State Senate districts on the ballot (the even-numbered ones; the California Constitution staggers Senate
+        terms), all 80 Assembly districts and all 52 U.S. House districts (no U.S. Senate seat from California was on the 2026 ballot). Candidate names, party
         and measure titles are shown as the Secretary of State prints them. Civic Atlas doesn't call races or mark
         anyone as the winner; it shows each candidate's votes and percent. California used new congressional maps in
         2026, so a member's page shows a 2026 race only when the name printed on the ballot matches the member's name
-        (ignoring capital letters and punctuation), never by district number alone.
+        (ignoring capital letters and punctuation), never by district number alone. A state legislator's page, and the
+        lookup while a new term's member list is being updated, show the race for the seat itself, by district: the
+        race belongs to the seat, and the page doesn't say who won it.
       </p>
 
       <h2 id="election-results">Election results</h2>
