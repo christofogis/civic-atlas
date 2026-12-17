@@ -2453,3 +2453,5 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .today-more { margin: 8px 0 0; font-weight: 600; }
 .home-lookup { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0 0 24px; max-width: 46rem; }
 .home-lookup h2 { margin-top: 0; }
+.today-status { margin: 0 0 6px; font-weight: 600; }
+.floor-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

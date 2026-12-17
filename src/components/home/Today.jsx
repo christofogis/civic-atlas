@@ -150,3 +150,48 @@ export function KeyDates() {
     </Card>
   );
 }
+
+// The House floor as the Clerk records it (every 15 minutes): whether the House is meeting, and the
+// latest actions on bills, words as printed. scripts/ingest/house-floor.mjs.
+export function HouseFloorCard() {
+  const [s, setS] = useState(null);
+  useEffect(() => {
+    (async () => {
+      const { data: days } = await db.from("house_floor_days").select("legislative_day,finished,next_convenes").order("legislative_day", { ascending: false }).limit(1);
+      const day = days?.[0];
+      if (!day) return setS({ none: true });
+      const { data: acts } = await db.from("house_floor_actions").select("unique_id,action_at,item,bill_congress,bill_type,bill_number,description,vote_roll")
+        .eq("legislative_day", day.legislative_day).not("item", "is", null).order("action_at", { ascending: false }).limit(4);
+      setS({ day, acts: acts ?? [] });
+    })().catch(() => setS({ none: true }));
+  }, []);
+  const time = (ts) => new Date(ts).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  const clerk = `https://clerk.house.gov/FloorSummary`;
+  return (
+    <Card id="today-floor" title={tr("On the House floor", "En el pleno de la Cámara")} to="/week#coming-up" more={tr("This week in Congress", "Esta semana en el Congreso")}>
+      {!s ? <p className="fine">{tr("Loading…", "Cargando…")}</p> : s.none ? <p className="fine">{tr("No floor record loaded yet.", "Aún no se ha cargado el registro del pleno.")}</p> : (
+        <>
+          <p className="today-status">
+            {!s.day.finished
+              ? tr(`In session today (legislative day of ${date(s.day.legislative_day)}).`, `En sesión hoy (día legislativo del ${date(s.day.legislative_day)}).`)
+              : s.day.next_convenes
+                ? tr(`Adjourned. Next meets ${weekdayDate(new Date(s.day.next_convenes).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), "short")}, ${time(s.day.next_convenes)} ET.`,
+                  `Se levantó la sesión. Próxima: ${weekdayDate(new Date(s.day.next_convenes).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), "short")}, ${time(s.day.next_convenes)} ET.`)
+                : tr("Adjourned.", "Se levantó la sesión.")}
+          </p>
+          <ul className="today-list">
+            {s.acts.map((a) => (
+              <li key={a.unique_id}>
+                <Link to={a.bill_type ? `/bill/${a.bill_congress}/${a.bill_type}/${a.bill_number}` : "/week"} className="today-row">
+                  <span className="today-meta">{time(a.action_at)} ET · {a.item}</span>
+                  <span className="today-topic floor-text" lang="en">{a.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="fine">{tr("As recorded by the ", "Según el registro de la ")}<a href={clerk}>{tr("Clerk of the House", "Secretaría de la Cámara")}</a>{tr(", every 15 minutes.", ", cada 15 minutos.")}</p>
+        </>
+      )}
+    </Card>
+  );
+}

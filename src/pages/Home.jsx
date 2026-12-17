@@ -11,7 +11,7 @@ import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import MoreWays from "../components/HomeDashboard.jsx";
 import PresidentDesk from "../components/PresidentDesk.jsx";
-import { RecentVotes, ComingUpCard, CourtCard, KeyDates } from "../components/home/Today.jsx";
+import { RecentVotes, ComingUpCard, CourtCard, KeyDates, HouseFloorCard } from "../components/home/Today.jsx";
 import { weekdayDate } from "../lib/format.js";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
@@ -176,6 +176,7 @@ export default function Home() {
     <>
       <PresidentDesk title={t("Just happened", "Acaba de pasar")} limit={3} />
       <div className="today-grid">
+        <HouseFloorCard />
         <RecentVotes />
         <ComingUpCard />
         <CourtCard />
