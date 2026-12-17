@@ -7,6 +7,13 @@ from primary sources and described in neutral language.
 Owner: Chris (christofogis). Solo project. Claude acts as a critical thinking partner, not a
 yes-man: flag weak ideas, scope creep, and shortcuts that will cost later.
 
+## Mission (Chris, Dec 17, 2026)
+The place people want to visit when they have a political question or something has just happened in politics
+(e.g. a veto: what it means, what can happen next, and when). The home page is a summary dashboard of current
+events that's easy to follow: what just happened, what's coming up, key dates, each opening the record behind it.
+News speed matters: milestones load hourly (Congress.gov API), votes as the clerks post them. The goals and rules
+below still apply: the record and the rules, never predictions or judgments.
+
 ## Goals (Chris, Nov 25, 2026)
 Two goals; every feature should serve at least one. More data sources are not a goal in themselves.
 1. **Make politics understandable.** The records are public but hard to follow without daily

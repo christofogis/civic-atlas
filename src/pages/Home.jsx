@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import LookupResults from "../components/LookupResults.jsx";
 import { saveDistricts, savedDistricts, forgetDistricts } from "../lib/savedDistricts.js";
 import Turnstile from "../components/Turnstile.jsx";
@@ -10,7 +10,9 @@ import { rememberRepresentatives, myRepresentatives, representativesOutdated, fo
 import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import MoreWays from "../components/HomeDashboard.jsx";
-import GuessCard from "../components/home/GuessCard.jsx";
+import PresidentDesk from "../components/PresidentDesk.jsx";
+import { RecentVotes, ComingUpCard, CourtCard, KeyDates } from "../components/home/Today.jsx";
+import { weekdayDate } from "../lib/format.js";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
 // first download stays the same size. The placeholder keeps its space so nothing below jumps.
@@ -33,7 +35,6 @@ export default function Home() {
   // logged or kept in a link); it is looked up at once.
   const loc = useLocation();
   const handed = loc.state?.address;
-  const guessIndex = new URLSearchParams(loc.search).get("q") != null ? Number(new URLSearchParams(loc.search).get("q")) : undefined; // ?q=3 previews another daily question
   const [address, setAddress] = useState(() => (typeof handed === "string" ? handed.slice(0, 200) : ""));
   const [status, setStatus] = useState("idle"); // idle | loading | done | error
   const [result, setResult] = useState(null);
@@ -142,7 +143,7 @@ export default function Home() {
   );
 
   const weekly = <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>;
-  const hook = <><GuessCard index={guessIndex} />{weekly}</>;
+  const hook = weekly;
   const promise = (
     <p className="home-promise">
       {t("See everyone elected to represent you, with their records from official sources.", "Vea a todos los elegidos para representarle, con su historial según fuentes oficiales.")}
@@ -154,11 +155,41 @@ export default function Home() {
     </p>
   );
 
+  // The home page is a current-events dashboard (CLAUDE.md, Mission): what just happened and what can
+  // happen next, then the visitor's own officials, then everything else.
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const [q, setQ] = useState("");
+  const nav = useNavigate();
+  const head = (
+    <header className="today-head">
+      <p className="today-date">{weekdayDate(today)}</p>
+      <h1>{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h1>
+      <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
+      <form className="today-search" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/search?q=${encodeURIComponent(q.trim())}`); }}>
+        <label htmlFor="today-q" className="visually-hidden">{t("Search bills, members and votes", "Buscar proyectos, miembros y votaciones")}</label>
+        <input id="today-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search a bill, a member or a topic", "Busque un proyecto, un miembro o un tema")} />
+        <button type="submit">{t("Search", "Buscar")}</button>
+      </form>
+    </header>
+  );
+  const board = (
+    <>
+      <PresidentDesk title={t("Just happened", "Acaba de pasar")} limit={3} />
+      <div className="today-grid">
+        <RecentVotes />
+        <ComingUpCard />
+        <CourtCard />
+        <KeyDates />
+      </div>
+    </>
+  );
+
   return (
     <main className="page full home home-wide">
+      {head}
+      {board}
       {returning ? (
         <>
-          {/* Their own officials first, then the same hook as everyone, then the rest. */}
           <HomePersonal saved={saved} onForget={forget} hook={hook} />
           <details className="other-address" open={status !== "idle" || undefined}>
             <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
@@ -167,13 +198,11 @@ export default function Home() {
         </>
       ) : (
         <>
-          <section className="home-hero">
-            <div className="plain-panel">
-              <h1>{t("Who represents you?", "¿Quién le representa?")}</h1>
-              {promise}
-              {lookupForm}
-              {firstVoter}
-            </div>
+          <section className="home-lookup" aria-labelledby="lookup-h">
+            <h2 id="lookup-h">{t("Who represents you?", "¿Quién le representa?")}</h2>
+            {promise}
+            {lookupForm}
+            {firstVoter}
           </section>
           {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
           {hook}

@@ -13,7 +13,7 @@ const COLS = "congress,bill_type,number,title,short_title,name,presented_date,ve
 
 // Top of /week: bills at the President's desk (with the sign-by date), recent vetoes and what comes
 // next, and new laws. Same rules as a bill's "What happens next" (lib/whatNext.js). Newest first.
-export default function PresidentDesk() {
+export default function PresidentDesk({ title, limit = 4 }) {
   const [rows, setRows] = useState(null);
   useEffect(() => {
     const today = ymd(new Date()), from = ymd(new Date(Date.now() - 21 * DAY)), lawFrom = ymd(new Date(Date.now() - 8 * DAY));
@@ -67,10 +67,10 @@ export default function PresidentDesk() {
       </Link>
     </li>
   );
-  const first = rows.items.slice(0, 4), more = rows.items.slice(4);
+  const first = rows.items.slice(0, limit), more = rows.items.slice(limit);
   return (
     <section className="president-desk" aria-labelledby="desk-h">
-      <h2 id="desk-h">{tr("The President's desk", "El escritorio del Presidente")}</h2>
+      <h2 id="desk-h">{title ?? tr("The President's desk", "El escritorio del Presidente")}</h2>
       <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws. Updated every hour from Congress.gov.", "Vetos, proyectos que esperan firma y leyes nuevas. Se actualiza cada hora con Congress.gov.")}</p>
       {rows.failed ? <p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p>
         : <ul className="desk-list">{first.map(item)}</ul>}
