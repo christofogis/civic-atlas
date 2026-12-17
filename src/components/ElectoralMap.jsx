@@ -77,9 +77,15 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
   // Two lines: state and electoral votes; with results shading, "TX 40" and the margin ("R+14").
   // On the sized map the tile count already shows the electoral votes, so results labels are "TX" and "R+14".
   const lines = (st) => { const { sub, ev: evThen } = look(st); const ev = evThen ?? byState[st].electoral_votes; return sub ? [isGeo ? `${st} ${ev}` : st, sub] : [st, String(ev)]; };
+  // The words drawn on the state, as they appear: its accessible name starts with them (WCAG 2.5.3,
+  // label in name), so a voice user can say what they see; the full description follows.
+  const shown = (st) => {
+    if (isGeo && geo.states[st].callout) { const { ev, sub } = look(st); return `${st} ${ev ?? byState[st].electoral_votes}${sub ? ` ${sub}` : ""}`; }
+    return lines(st).join(" ");
+  };
   const common = (st) => ({
     ref: (el) => (el ? refs.current.set(st, el) : refs.current.delete(st)),
-    className: cls(st), role: "button", tabIndex: st === active ? 0 : -1, "aria-label": label(st), "aria-pressed": st === selected,
+    className: cls(st), role: "button", tabIndex: st === active ? 0 : -1, "aria-label": `${shown(st)}. ${label(st)}`, "aria-pressed": st === selected,
     onClick: () => { setFocusSt(st); onSelect(st); }, onKeyDown: (e) => onKey(e, st), onFocus: () => setFocusSt(st),
   });
   const aria = tr("Use the arrow keys to move between states and Enter to show a state's figures. The table below lists every state.",
@@ -132,7 +138,7 @@ export default function ElectoralMap({ view, geo, tiles, byState, look, label, s
           <g key={st} {...common(st)}>
             <title>{label(st)}</title>
             {own.map((t, i) => <path key={i} className={`ec-shape ec-hex${district.has(t) ? ` ec-district ${district.get(t).cls}` : ""}`} d={t.d} />)}
-            {[...district].map(([t, d]) => <text key={`d${d.cd}`} className={`ec-district-letter ${d.cls}`} x={t.x} y={t.y + 3}>{d.party}</text>)}
+            {[...district].map(([t, d]) => <text key={`d${d.cd}`} aria-hidden="true" className={`ec-district-letter ${d.cls}`} x={t.x} y={t.y + 3}>{d.party}</text>)}
             <text className={`ec-label${small ? " ec-small" : ""}`} x={x} y={y}>
               <tspan className="ec-st" x={x} dy="-0.15em">{lines(st)[0]}</tspan>
               <tspan className="ec-n" x={x} dy="1.05em">{lines(st)[1]}</tspan>
