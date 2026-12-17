@@ -145,3 +145,13 @@ test("seats in states whose new term has begun: updating until Open States lists
   assert.equal(rosterFor("NE", "legislature"), "https://nebraskalegislature.gov/senators/senator_list.php");
   assert.equal(rosterFor("GA", "lower"), null);
 });
+
+test("a district with several members: a newly listed member doesn't hide the re-elected ones", () => {
+  const vt = [
+    { id: "a", name: "Long-serving Senator", party: "Democratic", active: true, type: "upper", district: "Washington", district_key: "washington", start_date: "1997-01-08", end_date: null },
+    { id: "b", name: "Second Senator", party: "Democratic", active: true, type: "upper", district: "Washington", district_key: "washington", start_date: "2019-01-09", end_date: null },
+    { id: "c", name: "Newer Senator", party: "Democratic", active: true, type: "upper", district: "Washington", district_key: "washington", start_date: "2025-01-08", end_date: null },
+  ];
+  assert.deepEqual(names(resolveLegislativeSeats({ state: "VT", today: "2026-12-17", roles: vt, refreshed: new Set(["upper|2025-01-08"]) })),
+    ["Long-serving Senator", "Newer Senator", "Second Senator"]);
+});
