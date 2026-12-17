@@ -29,11 +29,11 @@ export const OFFICE_TITLES = {
   "superintendent-of-public-instruction": ["Superintendent of Public Instruction", "Superintendente de Instrucción Pública"],
 };
 
-// Party as the SOS prints it, with the site's letter badge (PartyName). A nonpartisan office ("Non")
-// gets no badge.
+// Party as the SOS prints it, with the site's letter badge (PartyName). A nonpartisan office gets no
+// badge: "Non" in the returns API, "Non-Partisan" in the Statement of Vote.
 function PrintedParty({ party }) {
   if (!party) return null;
-  if (party === "Non") return <span className="fine">{tr("Nonpartisan", "No partidista")}</span>;
+  if (party === "Non" || /^non-?partisan$/i.test(party)) return <span className="fine">{tr("Nonpartisan", "No partidista")}</span>;
   return <PartyName party={party} label={party} />;
 }
 
@@ -149,8 +149,8 @@ export function CaSeatResultLine({ type, district }) {
 export function PartyKey() {
   return (
     <p className="fine">
-      {tr("Party as printed by the Secretary of State: Dem = Democratic, Rep = Republican, NPP = No Party Preference. The Superintendent of Public Instruction is a nonpartisan office.",
-        "Partido según la Secretaría de Estado: Dem = Demócrata, Rep = Republicano, NPP = Sin preferencia de partido. El cargo de Superintendente de Instrucción Pública no es partidista.")}
+      {tr("Party as printed by the Secretary of State (its semi-official counts abbreviate: Dem = Democratic, Rep = Republican, NPP = No Party Preference). The Superintendent of Public Instruction is a nonpartisan office.",
+        "Partido según la Secretaría de Estado (sus conteos semioficiales abrevian: Dem = Demócrata, Rep = Republicano, NPP = Sin preferencia de partido). El cargo de Superintendente de Instrucción Pública no es partidista.")}
       {" "}<Link to="/methods#ca-results">{tr("About these results", "Sobre estos resultados")}</Link>
     </p>
   );
