@@ -22,3 +22,8 @@ test("totalsMismatch compares stored positions with the vote's printed totals", 
   assert.equal(totalsMismatch({}, rows(1, 1)), null);
   assert.equal(totalsMismatch(vote, [{ position_category: "other" }]), null);
 });
+
+test("the Senate's 'On Overriding the Veto' is a final vote", async () => {
+  const { isFinal } = await import("../src/lib/voteKind.js");
+  assert.equal(isFinal({ chamber: "senate", question: "On Overriding the Veto", result: "Veto Overridden" }), true);
+});

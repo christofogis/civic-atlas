@@ -16,7 +16,7 @@ const RULES = [
   // [test, kind, label, explanation]
   [/^Election of the Speaker|^Call (of the House|by States)/i, "other", "Organizational",
     "Electing the Speaker or recording who is present."],
-  [/Objections of the President|Notwithstanding/i, "passage", "Veto override",
+  [/Objections of the President|Notwithstanding|Overriding the Veto/i, "passage", "Veto override",
     "Whether to pass a bill over the President's veto. Needs two-thirds."],
   [/^On Motion to Suspend the Rules/i, "passage", "Final passage (two-thirds)",
     "Passage under expedited rules: no amendments, and two-thirds must agree."],
