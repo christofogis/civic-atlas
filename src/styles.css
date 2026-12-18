@@ -2533,5 +2533,6 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .gt-people { font-weight: 600; }
 .gt-none { font-size: 0.875rem; color: var(--muted); font-style: italic; }
 .gt-line { font-size: 0.875rem; color: var(--muted); }
-main.page.my-government { max-width: 72rem; }
+main.page.wide.my-government { max-width: 72rem; }
+main.page.wide.my-government > :is(h1, .lede) { max-width: var(--measure); }
 @media (min-width: 900px) { .gt-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gt-branch:only-child { grid-column: 1 / -1; } }
