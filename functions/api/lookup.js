@@ -59,6 +59,10 @@ export async function onRequestGet({ request, env }) {
   if (!geo.ok) return json({ error: "The address service is unavailable. Try again shortly." }, 502);
 
   const geoJson = await geo.json();
+  // A street or city with no state or ZIP ("11292 Pine Street", "Springfield") matches streets in many states, and Geocodio
+  // picks one; ask for more instead of showing someone else's officials (Chris, Dec 17, 2026).
+  const typed = geoJson.input?.address_components ?? {};
+  if (!byPoint && !typed.state && !typed.zip) return json({ error: "Add the city and state, or a ZIP code." }, 400);
   const place = districtsFromGeocodio(geoJson, askNext ? congressNow : null);
   if (!place?.state) return json({ error: byPoint ? "That location couldn't be used." : "That address couldn't be found." }, 404);
   const load = env.ASSETS ? async (path) => (await env.ASSETS.fetch(new URL(path, request.url))).json() : null;
@@ -86,7 +90,7 @@ export async function onRequestGet({ request, env }) {
       stateDistricts, local,
       asOf,
       approximate,
-    })), ...(point ? { point } : {}), ...(nextDistricts?.length ? { next_districts: nextDistricts } : {}),
+    })), ...(point ? { point } : {}), matched: matchedPlace(geoJson.results?.[0], byPoint), ...(nextDistricts?.length ? { next_districts: nextDistricts } : {}),
       // For the site's own lookup check only: which Congresses Geocodio returned districts for.
       ...(automatedCheck ? { check_congresses: (geoJson.results?.[0]?.fields?.congressional_districts ?? []).map((d) => d.congress_number ?? null) } : {}) });
   } catch {
@@ -104,4 +108,18 @@ async function pointForNewLines(state, congressNow, approximate, location, load)
     if (!(meta?.changed120 ?? []).includes(state)) return null;
   } catch { return null; }
   return { lat: Math.round(location.lat * 1e4) / 1e4, lng: Math.round(location.lng * 1e4) / 1e4 };
+}
+
+// What the lookup matched, shown at the top of the results so the reader can see whose officials these
+// are: Geocodio's own formatted address and place, and how precise the match was. Returned to the
+// browser that asked; never stored.
+function matchedPlace(r, byPoint = false) {
+  if (!r) return null;
+  const c = r.address_components ?? {};
+  return {
+    address: byPoint ? null : (r.formatted_address ?? null),
+    city: c.city ?? null, county: c.county ?? null, state: c.state ?? null, zip: c.zip ?? null,
+    accuracy_type: r.accuracy_type ?? null,
+    by_location: Boolean(byPoint),
+  };
 }

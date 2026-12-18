@@ -21,6 +21,7 @@ import SectionCard from "../components/SectionCard.jsx";
 import { billName } from "../../lib/billTitles.js";
 import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
+import LookupInline from "../components/LookupInline.jsx";
 
 const STAGE = "congress,bill_type,number,title,short_title,name,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
 const LIST = 5;
@@ -63,7 +64,7 @@ export default function Issues() {
       </Disclosure>
 
       {picks.length > 0 && mine.size === 0 && (
-        <p className="notice">{tr("To see how your own members of Congress voted, ", "Para ver cómo votaron sus propios miembros del Congreso, ")}<Link to="/">{tr("look up your address", "busque su dirección")}</Link>{tr(" on the home page. Only member IDs are kept on this device, never the address.", " en la página principal. Solo se guardan en este dispositivo los identificadores de los miembros, nunca la dirección.")}</p>
+        <div className="notice">{tr("To see how your own members of Congress voted, ", "Para ver cómo votaron sus propios miembros del Congreso, ")}<LookupInline label={tr("look up your address", "busque su dirección")} />{tr(". Only member IDs are kept on this device, never the address.", ". Solo se guardan en este dispositivo los identificadores de los miembros, nunca la dirección.")}</div>
       )}
 
       {picks.map((id) => <IssueSection key={id} issue={issueById(id)} mine={mine} />)}

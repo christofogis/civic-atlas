@@ -82,9 +82,9 @@ export default function PresidentDesk({ title, limit = 4 }) {
   const item = (x) => { const st = x.kind === "desk" ? "moving" : billStatus(x.b, undefined, overrideState(x.b.override)); return (
     <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind}${st ? ` bs-${st}` : ""}`}>
       <Link to={x.kind === "law" ? billPath(x.b) : `${billPath(x.b)}#what-next`} className="desk-link">
-        <BranchTag body={body(x)} />
+        <span className="bs-top"><BranchTag body={body(x)} /><BillStatusPill status={st} /></span>
         <span className="desk-body">
-          <span className="bs-head"><span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span><BillStatusPill status={st} /></span>
+          <span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span>
           <span className="desk-line">{line(x)}</span>
           <span className="desk-go">{x.kind === "law" || x.kind === "overridden" ? tr("See the bill", "Ver el proyecto") : tr("What happens next", "Qué pasa ahora")} ›</span>
         </span>

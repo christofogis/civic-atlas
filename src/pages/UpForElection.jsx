@@ -21,6 +21,7 @@ import LearnLink from "../components/LearnLink.jsx";
 import SeatLink from "../components/SeatLink.jsx";
 import { LINK } from "../lib/linkText.js";
 import { supervisorAnchor, councilAnchor } from "../lib/paths.js";
+import LookupInline from "../components/LookupInline.jsx";
 
 // Which seats are on the ballot in a given general-election year, and who holds each one now.
 // Worked out from term end dates, not from who is running: a seat on the ballot may have no
@@ -182,9 +183,9 @@ export default function UpForElection() {
           )}
 
           {!my.get("st") && yours.length === 0 && (
-            <p className="notice">{tr("This page lists every seat in Congress on this ballot. ", "Esta página muestra todos los escaños del Congreso en esta boleta. ")}
-              <Link to="/">{tr(...LINK.home)}</Link>{tr(" to see yours first. ", " para ver primero los suyos. ")}
-              <Link to="/first-time-voter">{tr("How to register", "Cómo inscribirse")}</Link></p>
+            <div className="notice">{tr("This page lists every seat in Congress on this ballot. ", "Esta página muestra todos los escaños del Congreso en esta boleta. ")}
+              <LookupInline />{tr(" to see yours first. ", " para ver primero los suyos. ")}
+              <Link to="/first-time-voter">{tr("How to register", "Cómo inscribirse")}</Link></div>
           )}
 
           {year % 4 === 0 && (

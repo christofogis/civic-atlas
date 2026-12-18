@@ -7,7 +7,9 @@ const once = (fn) => { let p; return () => (p ??= fn().catch((e) => { p = undefi
 const json = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
 export const loadBudget = once(() => json("/data/budget.json"));
-export const loadElectoralTiles = once(() => json("/maps/electoral-tiles.json"));
+// The home "Land doesn't vote" card: the county circle map (src/components/CountyDots.jsx), latest election.
+export const COUNTY_DOTS_YEAR = 2024;
+export const loadCountyDots = once(() => Promise.all([json("/maps/electoral-geo.json"), json(`/maps/county-dots-${COUNTY_DOTS_YEAR}.json`)]));
 export const loadMapMeta = once(() => json("/maps/meta.json"));
 
 const count = async (q) => { const { count: n, error } = await q; if (error) throw error; return n ?? 0; };

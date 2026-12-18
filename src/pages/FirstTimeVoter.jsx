@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { date, stateName } from "../lib/format.js";
 import { useLang } from "../lib/i18n.jsx";
@@ -7,6 +6,7 @@ import { savedDistricts } from "../lib/savedDistricts.js";
 import { generalElectionDate, nextElectionYear } from "../../lib/upForElection.js";
 import { AMENDMENT_26, registrationLinks, savedState } from "../../lib/firstVoter.js";
 import OfficialCard from "../components/OfficialCard.jsx";
+import AddressLookup from "../components/AddressLookup.jsx";
 
 // "First time voting?": three steps for someone about to vote for the first time. Short text first,
 // one button per step; every rule that varies by state (deadlines, ID, pre-registration ages) is left
@@ -22,7 +22,8 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 
 export default function FirstTimeVoter() {
   const { t, lang } = useLang();
-  const saved = savedDistricts();
+  // Districts from a lookup on this device; the box in step 3 fills them in without leaving the page.
+  const [saved, setSaved] = useState(() => savedDistricts());
   const state = savedState(saved);
   const [main, ...stateLinks] = registrationLinks(state, lang);
   const year = nextElectionYear(today());
@@ -86,7 +87,7 @@ export default function FirstTimeVoter() {
           ) : (
             <>
               <p>{t("Enter your address to see everyone elected to represent it, from Congress to your state.", "Escriba su dirección para ver a todos los elegidos para representarla, del Congreso a su estado.")}</p>
-              <p><Link className="button-primary" to="/">{t(...LINK.home)}</Link></p>
+              <AddressLookup id="ftv-address" onResult={() => setSaved(savedDistricts())} />
             </>
           )}
         </li>

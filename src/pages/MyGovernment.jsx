@@ -7,6 +7,7 @@ import { officialsByOffice } from "../lib/offices.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { loadLocal } from "../lib/local.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
+import LookupInline from "../components/LookupInline.jsx";
 
 // "Your government, level by level": a family-tree view of every office that represents a place,
 // from the federal government down to school and special districts, each level split into the three
@@ -68,7 +69,8 @@ export default function MyGovernment() {
       </div>
 
       {view === "mine" && !saved && (
-        <p className="notice">{t("Look up your address on the home page first; this view then fills in your officials. Only district numbers are kept on this device.", "Primero busque su dirección en la página de inicio; esta vista mostrará luego a sus funcionarios. Solo se guardan números de distrito en este dispositivo.")} <Link to="/">{t("Look up your address", "Buscar su dirección")}</Link></p>
+        <div className="notice">{t("Look up your address; this view then fills in your officials. Only district numbers are kept on this device.", "Busque su dirección; esta vista mostrará luego a sus funcionarios. Solo se guardan números de distrito en este dispositivo.")}
+          <LookupInline open id="gov-address" /></div>
       )}
       {view === "mine" && saved && !result && <p className="fine">{t("Loading your officials…", "Cargando sus funcionarios…")}</p>}
       {personal && <p className="fine">{t(`Your officials in ${stateName(result.state)}, from your last lookup on this device.`, `Sus funcionarios en ${stateName(result.state)}, según su última búsqueda en este dispositivo.`)}</p>}

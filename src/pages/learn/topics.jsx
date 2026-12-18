@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { LINK } from "../../lib/linkText.js";
 import { useLang } from "../../lib/i18n.jsx";
 import { date, partyName } from "../../lib/format.js";
 import { Explain } from "../../components/Explain.jsx";
@@ -10,6 +9,7 @@ import { RULES } from "../../../lib/learnExamples.js";
 import { generalElectionDate, nextElectionYear } from "../../../lib/upForElection.js";
 import { CA, Src, useJson, Live, Example, Pending, Deeper, BillLink, VoteBlock } from "./parts.jsx";
 import { billName } from "../../../lib/billTitles.js";
+import LookupInline from "../../components/LookupInline.jsx";
 
 // The Learn explainers. Each: a short plain-language explanation (about one phone screen), then
 // "See it live" with real records picked by the fixed rules in lib/learnExamples.js, then "Go
@@ -42,7 +42,7 @@ function WhoRepresentsYou() {
         "El mismo título puede ser trabajos distintos. Un senador de EE. UU. vota leyes federales en Washington; un senador estatal vota leyes estatales en la capital de su estado. Cuántos funcionarios tiene cada estado, condado y ciudad, y por cuánto tiempo, lo fija su propia constitución o carta orgánica.")}</p>
       <Live>
         <LevelsDiagram />
-        <p><Link className="button-primary" to="/">{t(...LINK.home)}</Link></p>
+        <LookupInline open id="levels-address" />
         <p className="fine">{t("Your lookup shows your own officials at every level we cover: Congress and state officials everywhere, and county and city officials in Orange County, California.",
           "Su búsqueda muestra a sus propios funcionarios en cada nivel que cubrimos: el Congreso y los funcionarios estatales en todas partes, y los del condado y la ciudad en el Condado de Orange, California.")}</p>
       </Live>
@@ -311,7 +311,7 @@ function MoneyInPolitics() {
         <Example title={t("Your members' campaign money", "El dinero de campaña de sus miembros")}>
           <p>{t("Every member page has a Campaign money section with FEC totals by cycle, gifts by size, top employers of donors, PACs and outside spending.",
             "Cada página de miembro tiene una sección de Dinero de campaña con los totales de la FEC por ciclo, las donaciones por tamaño, los principales empleadores de los donantes, los PAC y el gasto externo.")}</p>
-          <p><Link to="/">{t(...LINK.home)}</Link> · <Link to="/members">{t("All members of Congress", "Todos los miembros del Congreso")}</Link></p>
+          <div><LookupInline /> · <Link to="/members">{t("All members of Congress", "Todos los miembros del Congreso")}</Link></div>
         </Example>
       </Live>
       <Deeper>
@@ -424,7 +424,7 @@ function Elections() {
         </Example>
         <Example title={t("Is your district changing?", "¿Cambia su distrito?")}>
           <p>{t("Look up your address: if your House district changes when the next Congress begins, the results show your current and new district side by side.", "Busque su dirección: si su distrito de la Cámara cambia cuando empiece el próximo Congreso, los resultados muestran su distrito actual y el nuevo lado a lado.")}</p>
-          <p><Link to="/">{t(...LINK.home)}</Link> · <Link to="/map">{t("District map", "Mapa de distritos")}</Link></p>
+          <div><LookupInline /> · <Link to="/map">{t("District map", "Mapa de distritos")}</Link></div>
         </Example>
       </Live>
       <Deeper>

@@ -153,8 +153,8 @@ function Entry({ e }) {
   return (
     <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
       <Link to={e.to} className="tl-link">
-        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{/[AP]M$/.test(e.time) ? " ET" : ""}</span>}</span>
-        {e.title && <span className="bs-head"><span className="tl-title" lang={e.titleLang}>{e.title}</span><BillStatusPill status={e.status} /></span>}
+        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{/[AP]M$/.test(e.time) ? " ET" : ""}</span>}<BillStatusPill status={e.status} /></span>
+        {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
         <span className="tl-event">{e.event}</span>
         {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
       </Link>

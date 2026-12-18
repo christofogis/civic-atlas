@@ -226,7 +226,7 @@ export default function Layout() {
             <form onSubmit={submit} role="search" className="site-search header-search">
               <SearchSuggest id="hs" value={q} onValueChange={setQ} pages={SITE_PAGES}
                 ariaLabel={t("Search members and bills", "Buscar miembros y proyectos de ley")}
-                placeholder={t("Name or bill (e.g. H.R. 1)", "Nombre o proyecto (p. ej., H.R. 1)")} />
+                placeholder={t("Search members, bills, topics", "Buscar miembros, proyectos, temas")} />
             </form>
           )}
           <div id="site-menu" className={`site-menu${menuOpen ? " open" : ""}`} ref={menuRef}>
@@ -248,7 +248,7 @@ export default function Layout() {
             <form onSubmit={submit} role="search" className="site-search menu-search">
               <SearchSuggest id="ms" value={q} onValueChange={setQ} pages={SITE_PAGES}
                 ariaLabel={t("Search members and bills", "Buscar miembros y proyectos de ley")}
-                placeholder={t("Name or bill (e.g. H.R. 1)", "Nombre o proyecto (p. ej., H.R. 1)")} />
+                placeholder={t("Search members, bills, topics", "Buscar miembros, proyectos, temas")} />
             </form>
           )}
           </div>
@@ -267,6 +267,8 @@ export default function Layout() {
         </Suspense>
       </div>
       <footer className="site-footer">
+        {/* Moved from under the home address box (Chris, Dec 17, 2026): a footnote on every page. */}
+        <p className="site-inner footer-trust">{t("No ads. Your address is never stored. Every fact links to its source.", "Sin anuncios. Su dirección nunca se guarda. Cada dato enlaza a su fuente.")}</p>
         <div className="site-inner">
           <Link to="/methods">{t("How this site works", "Cómo funciona este sitio")}</Link>
           <Link to="/corrections">{t("Corrections", "Correcciones")}</Link>

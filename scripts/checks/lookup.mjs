@@ -53,4 +53,13 @@ for (const [label, address, want, local] of CASES) {
   }
   if (problems.length) { failed++; console.log(`     ${label}: ${problems.join(", ")}`); }
 }
+// A street with no city, state or ZIP is refused rather than matched to a guess (Dec 17, 2026), and every
+// successful lookup says what it matched.
+{
+  const r = await fetch(`${base}/api/lookup?address=${encodeURIComponent("11292 Pine Street")}`, { headers: { "X-Check-Token": token } });
+  if (r.status !== 400) { failed++; console.log(`FAIL bare street address: expected 400, got ${r.status}`); } else console.log("ok   bare street address refused");
+  const ok = await fetch(`${base}/api/lookup?address=${encodeURIComponent("3191 Katella Ave, Los Alamitos, CA 90720")}`, { headers: { "X-Check-Token": token } });
+  const b = await ok.json();
+  if (!b.matched?.address || b.matched.state !== "CA") { failed++; console.log(`FAIL matched place missing: ${JSON.stringify(b.matched)}`); } else console.log(`ok   matched: ${b.matched.address}`);
+}
 if (failed) { console.log(`${failed} lookup check(s) failed`); process.exit(1); }

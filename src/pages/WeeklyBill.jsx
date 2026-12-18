@@ -26,6 +26,7 @@ import { voteUrl } from "../lib/voteUrl.js";
 import { votePath } from "../lib/votePaths.js";
 import { LINK } from "../lib/linkText.js";
 import { billName } from "../../lib/billTitles.js";
+import LookupInline from "../components/LookupInline.jsx";
 
 const TYPES = new Set(["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"]);
 const filingUrl = (uuid) => `https://lda.gov/filings/public/filing/${uuid}/print/`;
@@ -112,7 +113,7 @@ function YourMembers({ votes, mainVote }) {
     ]).then(([m, p]) => setRows({ people: m.data ?? [], positions: p.data ?? [] })).catch(() => setRows({ people: [], positions: [] }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mine, ids.join(",")]);
-  if (!mine.size) return <p className="fine"><Link to="/">{tr(...LINK.home)}</Link> {tr("to see how your own members voted.", "para ver cómo votaron sus propios miembros.")}</p>;
+  if (!mine.size) return <div className="fine"><LookupInline /> {tr("to see how your own members voted.", "para ver cómo votaron sus propios miembros.")}</div>;
   if (!rows) return null;
   const chamberName = (ch) => (ch === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));
   return (

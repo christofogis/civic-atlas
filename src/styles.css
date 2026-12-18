@@ -2147,7 +2147,6 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
 /* Home: one column, one main action, the hook, then the rest under a heading */
 main.page.full.home { max-width: 46rem; }
 .home-hero .lookup { margin-top: 14px; }
-.home .trust-line { font-size: 1rem; line-height: 1.5; color: var(--muted); margin: 10px 0 0; max-width: none; }
 .home .use-location { margin: 6px 0 0; }
 .home .use-location button.link { min-height: 44px; }
 .home .first-voter-link { margin: 18px 0 0; }
@@ -2379,6 +2378,7 @@ a.rp-bar:hover .rp-name { color: var(--text); text-decoration: underline; }
 .rp-track { grid-column: 1 / 3; grid-row: 2; }
 .rp-name { grid-row: 1; } .rp-num { grid-row: 1; grid-column: 2; } .rp-go { grid-row: 1 / span 2; grid-column: 3; }
 .rp-map { display: block; width: 100%; height: auto; max-height: 15rem; }
+.rp-dots .cd-map { display: block; width: 100%; height: auto; pointer-events: none; }
 .rp-map-empty { aspect-ratio: 32 / 18; background: color-mix(in srgb, var(--chart-other) 20%, transparent); border-radius: 6px; }
 .rp-cap { margin: 8px 0 0; font-size: 0.95rem; }
 .rp-src { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); max-width: none; }
@@ -2440,9 +2440,6 @@ a.rp-bar:hover .rp-name { color: var(--text); text-decoration: underline; }
 .today-head { margin: 4px 0 18px; }
 .today-date { margin: 0; color: var(--muted); font-weight: 600; }
 .today-head h1 { margin: 2px 0 6px; }
-.today-search { display: flex; gap: 8px; max-width: 40rem; margin-top: 12px; }
-.today-search input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; border: 1px solid var(--field-border, var(--border-strong)); border-radius: 8px; background: var(--surface); color: var(--text); }
-.today-search button { min-height: 44px; }
 .today-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); margin: 0 0 24px; }
 .today-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 .today-card h2 { margin: 0 0 8px; font-size: 1.15rem; }
@@ -2561,3 +2558,15 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .bs-head > .bs-chip, .bs-head > .bs-pill-link { flex: none; margin: 0 0 0 auto; }
 .bs-head .bs-chip { margin-right: 0; white-space: nowrap; }
 .bs-pill-link { text-decoration: none; }
+/* Tiles with a top row (branch, time): the pill is that row's right end, the tile's top-right corner. */
+.tl-top > .bs-chip, .bs-top > .bs-chip { margin: 0 0 0 auto; white-space: nowrap; }
+.bs-top { display: flex; align-items: center; gap: 10px; }
+.footer-trust { display: block; color: var(--muted); margin-bottom: 8px; }
+
+/* "Showing officials for" box at the top of lookup results (src/components/LookupResults.jsx WhereBox). */
+.where-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 8px 0 14px; background: var(--surface); }
+.where-box p { margin: 0 0 4px; }
+.where-h { font-size: 0.875rem; color: var(--muted); }
+.where-addr { font-size: 1.125rem; font-weight: 600; }
+.where-list { list-style: none; padding: 0; margin: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.where-k { color: var(--muted); }
