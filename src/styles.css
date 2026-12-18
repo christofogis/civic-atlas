@@ -2572,3 +2572,21 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .where-addr { font-size: 1.125rem; font-weight: 600; }
 .where-list { list-style: none; padding: 0; margin: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 2px 18px; }
 .where-k { color: var(--muted); }
+
+/* Approval polls as bars (src/components/Polls.jsx): approve teal from the left, disapprove amber from the
+   right, the rest grey. Neutral colors, never party colors. */
+:root { --pb-approve: #2a8c80; --pb-disapprove: #c4782a; --pb-rest: color-mix(in srgb, var(--muted) 35%, transparent); }
+.poll-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--pb-rest); margin: 6px 0 4px; }
+.poll-bar > span { display: block; height: 100%; }
+.pb-approve { background: var(--pb-approve); } .pb-disapprove { background: var(--pb-disapprove); } .pb-rest { background: var(--pb-rest); }
+.poll-bar > .pb-approve + .pb-rest { border-left: 2px solid var(--surface); } .poll-bar > .pb-rest + .pb-disapprove { border-left: 2px solid var(--surface); }
+.poll-figures { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+.poll-figures strong { font-size: 1.35rem; }
+.pf-approve strong { color: var(--pb-approve); } .pf-disapprove strong { color: var(--pb-disapprove); }
+.poll-how summary { cursor: pointer; margin: 4px 0; }
+.poll-glance { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; }
+.poll-glance ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.poll-bar-label { font-weight: 600; font-size: 0.95rem; }
+.poll-glance .poll-figures strong { font-size: 1rem; }
+.pg-key { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.pg-key i { display: inline-block; width: 12px; height: 10px; border-radius: 3px; margin-left: 6px; }

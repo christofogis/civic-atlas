@@ -62,7 +62,7 @@ export default function Approval() {
         </SectionCard>
 
         <SectionCard id="president" title={tr("The President", "El Presidente")}>
-          <PollBlock note={false} official="president" none={tr(`No qualifying public poll of the President's approval in the last ${WINDOW_MONTHS} months.`, `No hay ninguna encuesta pública que cumpla la regla sobre la aprobación del Presidente en los últimos ${WINDOW_MONTHS} meses.`)} />
+          <PollBlock note={false} glance official="president" none={tr(`No qualifying public poll of the President's approval in the last ${WINDOW_MONTHS} months.`, `No hay ninguna encuesta pública que cumpla la regla sobre la aprobación del Presidente en los últimos ${WINDOW_MONTHS} meses.`)} />
         </SectionCard>
 
         <SectionCard id="members" title={tr("Members of Congress", "Miembros del Congreso")}>

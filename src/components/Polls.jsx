@@ -50,35 +50,76 @@ export const marginText = (g) => (g.margin == null
     : tr(`margin of error ±${g.margin} points`, `margen de error ±${g.margin} puntos`));
 export const groupText = (g) => `${g.sample_size == null ? `${population(g.population)}, ${tr("sample not stated", "muestra no indicada")}` : `${sampleText(g)} ${population(g.population)}`} · ${marginText(g)}`;
 
-// One result: pollster, then every group the release reports (adults, registered voters, likely
-// voters) with approve and disapprove as published and its own sample and margin, then the dates,
-// the question and the release.
+// Approve and disapprove as one bar: approve from the left, disapprove from the right, the rest
+// (unsure, no answer) in grey between. Colors are neutral (teal and amber), never party colors.
+export function PollBar({ g, label }) {
+  const rest = Math.max(0, 100 - g.approve - g.disapprove);
+  return (
+    <div className="poll-bar-wrap">
+      {label && <span className="poll-bar-label">{label}</span>}
+      <div className="poll-bar" role="img" aria-label={tr(`${g.approve}% approve, ${g.disapprove}% disapprove`, `${g.approve}% aprueba, ${g.disapprove}% desaprueba`)}>
+        <span className="pb-approve" style={{ width: `${g.approve}%` }} />
+        <span className="pb-rest" style={{ width: `${rest}%` }} />
+        <span className="pb-disapprove" style={{ width: `${g.disapprove}%` }} />
+      </div>
+      <p className="poll-figures">
+        <span className="pf-approve"><strong>{pct(g.approve)}</strong> {tr("approve", "aprueba")}</span>
+        <span className="pf-disapprove"><strong>{pct(g.disapprove)}</strong> {tr("disapprove", "desaprueba")}</span>
+      </p>
+    </div>
+  );
+}
+
+// One result: pollster and dates, then every group the release reports (adults, registered voters,
+// likely voters) as a bar with approve and disapprove as published and its own sample and margin;
+// how the poll was done (sponsor, mode, question) one tap deeper; then the release.
 export function PollCard({ r, name }) {
   return (
     <li className="poll-card">
       <h4 className="poll-pollster">{name}</h4>
+      <p className="fine poll-meta">{dateRange(r.fieldwork_start, r.fieldwork_end)}</p>
       {groupsOf(r).map((g) => (
         <div key={g.population} className="poll-group">
-          <p className="poll-figures">
-            <span><strong>{pct(g.approve)}</strong> {tr("approve", "aprueba")}</span>
-            <span><strong>{pct(g.disapprove)}</strong> {tr("disapprove", "desaprueba")}</span>
-          </p>
+          <PollBar g={g} />
           <p className="fine poll-meta">{groupText(g)}</p>
         </div>
       ))}
-      <p className="fine poll-meta">{dateRange(r.fieldwork_start, r.fieldwork_end)}</p>
-      {(r.sponsor || r.mode) && (
-        <p className="fine poll-meta">
-          {r.sponsor && <>{tr("Sponsor", "Patrocinador")}: {r.sponsor}</>}{r.sponsor && r.mode && " · "}
-          {r.mode && <>{tr("Mode, as published", "Modo, tal como se publicó, en inglés")}: {r.mode}</>}
-        </p>
-      )}
-      <p className="fine poll-question">{r.question
-        ? <>{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</>
-        : tr("Question wording not published", "Redacción de la pregunta no publicada")}</p>
+      <details className="poll-how">
+        <summary className="fine">{tr("How this poll was done", "Cómo se hizo esta encuesta")}</summary>
+        {(r.sponsor || r.mode) && (
+          <p className="fine poll-meta">
+            {r.sponsor && <>{tr("Sponsor", "Patrocinador")}: {r.sponsor}</>}{r.sponsor && r.mode && " · "}
+            {r.mode && <>{tr("Mode, as published", "Modo, tal como se publicó, en inglés")}: {r.mode}</>}
+          </p>
+        )}
+        <p className="fine poll-question">{r.question
+          ? <>{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</>
+          : tr("Question wording not published", "Redacción de la pregunta no publicada")}</p>
+      </details>
       <p className="fine"><a href={r.url} rel="noopener">{tr(`${name}'s release`, `Publicación de ${name}`)}</a>
         {(r.extra_links ?? []).map((l) => <span key={l.url}> · <a href={l.url} rel="noopener">{tr(l.label_en, l.label_es)}</a></span>)}</p>
     </li>
+  );
+}
+
+// Every pollster's latest result on one scale, one row each, by pollster name (never by number).
+// Not an average: each bar is one poll, and the cards below give its details.
+export function PollGlance({ results, data }) {
+  const name = pollsterNamer(data);
+  const rows = results.flatMap((r) => groupsOf(r).map((g) => ({ r, g })));
+  if (rows.length < 2) return null;
+  return (
+    <figure className="poll-glance">
+      <figcaption className="fine">{tr("Each pollster's latest result, one bar per poll. Not averaged.", "El resultado más reciente de cada encuestadora, una barra por encuesta. Sin promediar.")}
+        {" "}<span className="pg-key"><i className="pb-approve" /> {tr("approve", "aprueba")} <i className="pb-rest" /> {tr("neither or unsure", "ninguna o no sabe")} <i className="pb-disapprove" /> {tr("disapprove", "desaprueba")}</span></figcaption>
+      <ul>
+        {rows.map(({ r, g }) => (
+          <li key={`${r.pollster}-${g.population}`}>
+            <PollBar g={g} label={<>{name(r.pollster)} <span className="fine">· {population(g.population)} · {dateRange(r.fieldwork_start, r.fieldwork_end)}</span></>} />
+          </li>
+        ))}
+      </ul>
+    </figure>
   );
 }
 
@@ -100,13 +141,13 @@ export function PollNote() {
 
 // The polling block for one official: their results, or the same "none" sentence for everyone.
 // `none` is the sentence to use when there's no result (it names the kind of official).
-export function PollBlock({ official, none, note = true }) {
+export function PollBlock({ official, none, note = true, glance = false }) {
   const { data, results } = useOfficialPolls(official);
   if (data === null) return <p className="fine">{tr("Loading…", "Cargando…")}</p>;
   if (data === false) return <p className="notice">{tr("Approval polls aren't available right now.", "Las encuestas de aprobación no están disponibles en este momento.")}</p>;
   return (
     <>
-      {results.length ? <PollCards results={results} data={data} /> : <Empty>{none}</Empty>}
+      {results.length ? <>{glance && <PollGlance results={results} data={data} />}<PollCards results={results} data={data} /></> : <Empty>{none}</Empty>}
       {note && <PollNote />}
     </>
   );
