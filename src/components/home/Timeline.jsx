@@ -71,7 +71,10 @@ async function load() {
       const q = shortQuestion(v);
       detail = q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
     }
-    const st = !v.bill_number ? null : ov ? eventStatus(ov.passed ? "overridden" : "sustained")
+    // The override that completes the pair (both chambers) is the step that makes the bill law.
+    const otherPassed = ov && votes.some((x) => x !== v && x.bill_number === v.bill_number && x.bill_type === v.bill_type && x.chamber !== v.chamber
+      && x.voted_at < v.voted_at && overrideVotes([x])[0]?.passed);
+    const st = !v.bill_number ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? eventStatus("passed") : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
     add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
   }
