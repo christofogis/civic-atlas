@@ -18,7 +18,8 @@ import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import WhatNext from "../components/WhatNext.jsx";
-import { billStatus, BILL_STATUS, overrideState } from "../../lib/billStatus.js";
+import { billStatus, overrideState } from "../../lib/billStatus.js";
+import BillStatusPill from "../components/BillStatusPill.jsx";
 import { overrideVotes } from "../../lib/whatNext.js";
 import Follow from "../components/Follow.jsx";
 import { Explain } from "../components/Explain.jsx";
@@ -158,6 +159,7 @@ export default function Bill() {
 
   const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related } = state.data;
   const heading = billName(b);
+  const status = billStatus(b, undefined, overrideState(overrideVotes(votes)));
   const initials = headingInitials(heading, titles);
   const aka = otherNames(titles, heading);
   if (b.short_title && b.short_title.trim().toLowerCase() !== heading.trim().toLowerCase()
@@ -185,7 +187,7 @@ export default function Bill() {
     <NotesProvider>
     <main className="page full bill-page">
       <header className="page-head">
-        <p className="note">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>
+        <div className="bs-head"><p className="note">{billLabel(b)} · <Link to={billsPath({ congress: b.congress })}>{ordinal(b.congress)} {tr("Congress", "Congreso")}</Link> · <Explain id="bill-types">{tr(`What's an ${billLabel(b).replace(/\s*\d+$/, "")}?`, `¿Qué es un ${billLabel(b).replace(/\s*\d+$/, "")}?`)}</Explain></p>{status && <Link to="/methods#bill-status" className="bs-pill-link" title={tr("What this means", "Qué significa")}><BillStatusPill status={status} /></Link>}</div>
         <h1 className="bill-title" lang="en">{heading}{initials && <> (<abbr className="initials" title={tr("Initials of this title", "Iniciales de este título")}>{initials}</abbr>)</>}</h1>
         {/* The same note on every bill: the name is the sponsors' choice, not a description of the bill. */}
         <p className="note title-note">{tr("Name chosen by its sponsors", "Nombre elegido por sus patrocinadores")}</p>
@@ -204,11 +206,6 @@ export default function Bill() {
       </header>
 
       <div className="bill-main">
-      {(() => {
-        const ov = overrideVotes(votes);
-        const st = billStatus(b, undefined, overrideState(ov));
-        return st && <p className="bs-line"><span className={`bs-chip bs-${st}`}>{tr(...BILL_STATUS[st])}</span> <Link className="fine" to="/methods#bill-status">{tr("What this means", "Qué significa")}</Link></p>;
-      })()}
       <WhatNext bill={b} votes={votes} />
       <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
       {scheduled.length > 0 && (

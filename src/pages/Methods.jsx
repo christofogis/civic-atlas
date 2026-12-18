@@ -657,10 +657,12 @@ export default function Methods() {
         you pick another range, or the whole Congress). Each one is placed in a single group by the furthest milestone
         dated in its record, using the same dates as the track on a bill page (see "Where a bill stands" below): became
         law; vetoed; sent to the President; passed both chambers (not yet sent to the President); passed the Senate but
-        not the House; passed the House but not the Senate; reported by a committee; introduced only. Groups are shown
+        not the House; passed the House but not the Senate; voted down (a chamber voted on it and it passed neither); reported by a
+        committee; introduced only. Groups are shown
         in that order, furthest along first, and within a group the most recent latest action comes first, then the lower
         bill number. A simple resolution needs only its own chamber, so one agreed to is listed under the chamber that
-        agreed to it. A failed vote doesn't move a bill to another group; the bill's own page shows it. "Introduced only"
+        agreed to it. A failed vote moves a bill to "Voted down" only when it hasn't passed either chamber; a bill that
+        passed one chamber stays under that chamber, and its own page shows the failed vote. "Introduced only"
         starts closed because it holds most bills. Searching the page looks at every Congress since 2023 and sets the
         date, stage and topic choices aside.
       </p>

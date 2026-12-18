@@ -12,7 +12,8 @@ import { casePath, uniqueDecisions } from "../../lib/court.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../../lib/whatNext.js";
 import { congressOn } from "../../../lib/congress.js";
 import BranchTag from "../BranchTag.jsx";
-import { eventStatus, BILL_STATUS } from "../../../lib/billStatus.js";
+import { eventStatus } from "../../../lib/billStatus.js";
+import BillStatusPill from "../BillStatusPill.jsx";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
 // next two weeks. Each entry: branch line, the bill or case, a bold line saying what happened, and a
@@ -152,9 +153,8 @@ function Entry({ e }) {
   return (
     <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
       <Link to={e.to} className="tl-link">
-        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{/[AP]M$/.test(e.time) ? " ET" : ""}</span>}
-          {e.status && <span className={`bs-chip bs-${e.status}`}>{tr(...BILL_STATUS[e.status])}</span>}</span>
-        {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
+        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{/[AP]M$/.test(e.time) ? " ET" : ""}</span>}</span>
+        {e.title && <span className="bs-head"><span className="tl-title" lang={e.titleLang}>{e.title}</span><BillStatusPill status={e.status} /></span>}
         <span className="tl-event">{e.event}</span>
         {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
       </Link>

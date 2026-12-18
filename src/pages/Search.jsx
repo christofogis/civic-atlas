@@ -26,6 +26,8 @@ import { billName } from "../../lib/billTitles.js";
 import { parseMemberBillQuery, billQueryText, memberBillPairs } from "../lib/memberBill.js";
 import { memberBillPath } from "../lib/votePaths.js";
 import { billLabel } from "../lib/format.js";
+import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const BILL_COLUMNS = "congress,bill_type,number,title,short_title,name,latest_action_date,policy_area,sponsor_name";
 
@@ -69,6 +71,7 @@ export default function Search() {
   const [input, setInput] = useState(q);
   const [state, setState] = useState({ status: "idle" });
   const plain = usePlainSummaries(state.bills ?? []);
+  const stats = useBillStatuses(state.bills ?? []);
 
   useEffect(() => {
     setInput(q);
@@ -133,9 +136,9 @@ export default function Search() {
             {state.bills.length === 0 ? <Empty>{state.byNumber ? tr("No bills match that number since the 118th Congress (2023).", "Ningún proyecto coincide con ese número desde el 118.º Congreso (2023).") : tr("No bills match.", "Ningún proyecto coincide.")}</Empty> : (
               <ul className="plain">
                 {state.bills.map((b) => (
-                  <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
-                    <BillLink b={b} />{" "}
-                    <span className="fine">({ordinal(b.congress)})</span> <Clamp lines={2}>{billName(b)}</Clamp>
+                  <li key={`${b.congress}-${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
+                    <BillHead status={stats.get(statusKey(b))}><BillLink b={b} />{" "}
+                    <span className="fine">({ordinal(b.congress)})</span> <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
                     <MatchedName b={b} />
                     <PlainLead map={plain} bill={b} />
                     <div className="fine">{[b.sponsor_name && `${tr("Sponsor", "Patrocinador")}: ${b.sponsor_name}`, b.policy_area, b.latest_action_date && `${tr("Latest action", "Última acción")} ${date(b.latest_action_date)}`].filter(Boolean).join(" · ")}</div>

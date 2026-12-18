@@ -7,6 +7,8 @@ import { billLabel, date } from "../lib/format.js";
 import { getLang, tr } from "../lib/lang.js";
 import { billName } from "../../lib/billTitles.js";
 import HomeHookResult from "./HomeHookResult.jsx";
+import { BillHead } from "./BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 // The home page's one hook: this week's bill, asked before told. The visitor says Yes or No (kept
 // only on this page, never sent or saved); the answer then shows the recorded result, how the
@@ -16,6 +18,7 @@ import HomeHookResult from "./HomeHookResult.jsx";
 export default function HomeWeeklyBill() {
   const [s, setS] = useState(null);
   const [answer, setAnswer] = useState(null);
+  const stats = useBillStatuses(s?.pick?.bill ? [s.pick.bill] : []);
   useEffect(() => {
     let live = true;
     loadCurrentPick()
@@ -45,7 +48,7 @@ export default function HomeWeeklyBill() {
   return (
     <section className="weekly-card" aria-labelledby="weekly-card-h">
       <h2 id="weekly-card-h">{title}</h2>
-      <p className="weekly-title"><span lang="en">{billName(b)}</span> <span className="note">{billLabel(b)}</span></p>
+      <BillHead status={stats.get(statusKey(b))} className="weekly-title"><span lang="en">{billName(b)}</span> <span className="note">{billLabel(b)}</span></BillHead>
       {lead && (
         <p className="weekly-lead">
           <Link to="/methods#bill-summaries" className="ai-tag" aria-label={tr("AI summary: how it's made", "Resumen por IA: cómo se hace")}>{tr("AI", "IA")}</Link>{" "}

@@ -11,6 +11,8 @@ import BillLink from "./BillLink.jsx";
 import Clamp from "./Clamp.jsx";
 import SectionCard from "./SectionCard.jsx";
 import { billName } from "../../lib/billTitles.js";
+import { BillHead, bsClass } from "./BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const LIMIT = 5;
 const COLS = "congress,bill_type,number,title,short_title,name,latest_action_date";
@@ -39,10 +41,11 @@ export default function BillRelated({ bill, sponsor, referrals }) {
     return () => { live = false; };
   }, [congress, type, number]);
 
+  const stats = useBillStatuses([...(topic ?? []), ...(bySponsor ?? []), ...(pick ? [pick] : [])].filter((x) => x?.number));
   const list = (rows) => (
     <ul className="plain">
       {rows.slice(0, LIMIT).map((b) => (
-        <li key={`${b.congress}-${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp>{b.latest_action_date && <span className="fine"> · {date(b.latest_action_date)}</span>}</li>
+        <li key={`${b.congress}-${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}><BillHead status={stats.get(statusKey(b))}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp>{b.latest_action_date && <span className="fine"> · {date(b.latest_action_date)}</span>}</BillHead></li>
       ))}
     </ul>
   );

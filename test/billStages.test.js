@@ -5,7 +5,7 @@ import { STAGE_KEYS, billStage, compareByStage, applyStage, rangeDates } from ".
 const b = (number, dates, latest) => ({ congress: 119, bill_type: "hr", number, latest_action_date: latest, ...dates });
 
 test("each bill falls in exactly one stage, furthest milestone first", () => {
-  assert.deepEqual(STAGE_KEYS, ["law", "vetoed", "president", "both", "senate", "house", "reported", "introduced"]);
+  assert.deepEqual(STAGE_KEYS, ["law", "vetoed", "president", "both", "senate", "house", "failed", "reported", "introduced"]);
   assert.equal(billStage(b(1, { passed_house_date: "x", passed_senate_date: "y", presented_date: "z", became_law_date: "w" })), "law");
   assert.equal(billStage(b(2, { passed_house_date: "x", passed_senate_date: "y", presented_date: "z", vetoed_date: "v" })), "vetoed");
   assert.equal(billStage(b(3, { passed_house_date: "x", passed_senate_date: "y", presented_date: "z" })), "president");
@@ -14,6 +14,10 @@ test("each bill falls in exactly one stage, furthest milestone first", () => {
   assert.equal(billStage(b(6, { reported_date: "r", passed_house_date: "x" })), "house");
   assert.equal(billStage(b(7, { reported_date: "r" })), "reported");
   assert.equal(billStage(b(8, {})), "introduced");
+  // H.J.Res. 152 (119th): a two-thirds vote fell short in the House, Dec 16, 2026; not "introduced only".
+  assert.equal(billStage(b(152, { failed_house_date: "2026-12-16" })), "failed");
+  assert.equal(billStage(b(9, { reported_date: "r", failed_senate_date: "f" })), "failed");
+  assert.equal(billStage(b(10, { failed_house_date: "f", passed_house_date: "p" })), "house");
 });
 
 test("ordering: furthest along first, then most recent action, then number", () => {
@@ -34,6 +38,13 @@ test("applyStage turns a stage into null / not-null filters", () => {
   const q = { is: (c, v) => (calls.push(`${c} is ${v}`), q), not: (c, op, v) => (calls.push(`${c} not ${op} ${v}`), q) };
   applyStage(q, "senate");
   assert.deepEqual(calls, ["became_law_date is null", "vetoed_date is null", "presented_date is null", "passed_house_date is null", "passed_senate_date not is null"]);
+});
+
+test("applyStage adds an or() for stages with alternatives", () => {
+  const calls = [];
+  const q = { is: (c) => (calls.push(`${c} is null`), q), not: (c) => (calls.push(`${c} not null`), q), or: (x) => (calls.push(`or ${x}`), q) };
+  applyStage(q, "failed");
+  assert.equal(calls.at(-1), "or failed_house_date.not.is.null,failed_senate_date.not.is.null");
 });
 
 test("date ranges", () => {

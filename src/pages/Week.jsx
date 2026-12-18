@@ -26,6 +26,8 @@ import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { loadCurrentPick, storyPath, weekSpan, tierText } from "../lib/weeklyBill.js";
 import { billName } from "../../lib/billTitles.js";
+import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -35,6 +37,7 @@ const iso = (d) => d.toISOString().slice(0, 10);
 export default function Week() {
   const [state, setState] = useState({ status: "loading" });
   const plain = usePlainSummaries([...(state.laws ?? []), ...(state.passed ?? [])]);
+  const stats = useBillStatuses([...(state.laws ?? []), ...(state.vetoed ?? [])]);
   const [allVotes, setAllVotes] = useState(false);
   const mine = useMemo(() => myRepresentatives(), []);
   const [upcoming, setUpcoming] = useState(null);
@@ -184,8 +187,8 @@ export default function Week() {
             <h3 className="list-group-head">{tr("Became law", "Se convirtieron en ley")} <span className="fold-count">{laws.length}</span></h3>
             {laws.length === 0 ? <Empty>{tr("No bills became law that week.", "No hay proyectos que se convirtieran en ley esa semana.")}</Empty> : (
               <ul className="dots">{laws.map((b) => (
-                <li key={`${b.bill_type}${b.number}`}>
-                  {billLink(b)} <Clamp lines={2}>{billName(b)}</Clamp>
+                <li key={`${b.bill_type}${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
+                  <BillHead status={stats.get(statusKey(b))}>{billLink(b)} <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
                   <span className="fine item-meta">{b.law_number} · {tr("signed", "firmado el")} {date(b.became_law_date)}</span>
                   {sponsorOf(b)}
                   <PlainLead map={plain} bill={b} />

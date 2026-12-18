@@ -50,6 +50,8 @@ import { LINK } from "../lib/linkText.js";
 import { billsPath, committeePath, hearingsPath, memberVotesPath } from "../lib/paths.js";
 import { seeDifferedText } from "../lib/partySplit.js";
 import { billName } from "../../lib/billTitles.js";
+import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const BIOGUIDE = /^[A-Z][0-9]{6}$/;
 const TERRITORIES = new Set(["DC", "PR", "GU", "VI", "AS", "MP"]);
@@ -404,6 +406,7 @@ export default function Member() {
   }, [state.data]);
   // AI one-line summaries for the sponsored bills and the bills voted on, once those sections load.
   const plain = usePlainSummaries([...(more.bills?.bills ?? []), ...(more.votes?.votes ?? []).map(voteBill).filter(Boolean)]);
+  const stats = useBillStatuses([...(state.data?.bills ?? []), ...(more.bills?.bills ?? [])]);
   if (state.status === "loading") return <main className="page"><p>{tr("Loading…", "Cargando…")}</p></main>;
   if (state.status === "missing") return <main className="page"><h1>{tr("Member not found", "Miembro no encontrado")}</h1><p><Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
@@ -587,8 +590,8 @@ export default function Member() {
         {bills.length > 0 && (
           <ul className="plain">
             {bills.map((b) => (
-              <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
-                <BillLink b={b} /> ({ordinal(b.congress)}) · <span lang="en">{billName(b)}</span>{b.law_number && <> · <strong>{b.law_number}</strong></>}
+              <li key={`${b.congress}-${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
+                <BillHead status={stats.get(statusKey(b))}><BillLink b={b} /> ({ordinal(b.congress)}) · <span lang="en">{billName(b)}</span>{b.law_number && <> · <strong>{b.law_number}</strong></>}</BillHead>
                 <PlainLead map={plain} bill={b} />
                 <div className="fine">{tr("Introduced", "Presentado el")} {date(b.introduced_date)}{b.latest_action_text && <> · {tr("Latest action", "Última acción")} {date(b.latest_action_date)}: <LinkedText text={b.latest_action_text} congress={b.congress} /></>}</div>
               </li>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { billStatus, BILL_STATUS } from "../../lib/billStatus.js";
+import { billStatus } from "../../lib/billStatus.js";
 import { useOverride } from "../lib/useOverride.js";
-import BillStatusKey from "../components/BillStatusKey.jsx";
+import BillStatusPill from "../components/BillStatusPill.jsx";
 import { db } from "../lib/db.js";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import DownloadCsv from "../components/DownloadCsv.jsx";
@@ -158,8 +158,8 @@ function BillRow({ b, plain, stageLine = false, lobbying = false }) {
   const status = "became_law_date" in b ? billStatus(b, undefined, override) : null;
   return (
     <li className={`bill-row${status ? ` bs-${status}` : ""}`}>
-      <div className="bill-row-head">{status && <span className={`bs-chip bs-${status}`}>{tr(...BILL_STATUS[status])}</span>}<BillLink b={b} />{b.congress !== CURRENT && <span className="fine"> ({ordinal(b.congress)})</span>}{" "}
-        <Clamp lines={2}>{billName(b)}</Clamp></div>
+      <div className="bill-row-head bs-head"><div><BillLink b={b} />{b.congress !== CURRENT && <span className="fine"> ({ordinal(b.congress)})</span>}{" "}
+        <Clamp lines={2}>{billName(b)}</Clamp></div><BillStatusPill status={status} /></div>
       <MatchedName b={b} />
       <PlainLead map={plain} bill={b} />
       <div className="fine bill-row-meta">
@@ -372,7 +372,6 @@ export default function Bills() {
           <p className="fine bill-scope">{tr(`${total.toLocaleString()} bills and resolutions with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
             `${total.toLocaleString()} proyectos y resoluciones con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
             {f.reached && <> <button type="button" className="link" onClick={() => set({ reached: "" })}>{tr("Show all stages", "Ver todas las etapas")}</button></>}</p>
-          <BillStatusKey />
           {emptyCongress ? (
             <p>{tr(`No bills from the ${ordinal(CURRENT)} Congress are in the record yet. Bills appear here as they're introduced and published by GovInfo. `,
               `Todavía no hay proyectos del ${ordinal(CURRENT)} Congreso en el registro. Los proyectos aparecen aquí a medida que se presentan y GovInfo los publica. `)}
