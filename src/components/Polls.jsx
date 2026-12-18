@@ -92,6 +92,7 @@ export function PollCard({ r, name }) {
             {r.mode && <>{tr("Mode, as published", "Modo, tal como se publicó, en inglés")}: {r.mode}</>}
           </p>
         )}
+        {r.note && <p className="fine poll-meta">{tr("Note", "Nota (en inglés)")}: {r.note}</p>}
         <p className="fine poll-question">{r.question
           ? <>{tr("Question as published", "Pregunta tal como se publicó, en inglés")}: “{r.question}”</>
           : tr("Question wording not published", "Redacción de la pregunta no publicada")}</p>

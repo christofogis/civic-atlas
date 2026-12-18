@@ -969,6 +969,452 @@
           "disapprove": 45
         }
       ]
+    },
+    {
+      "official": "M000355",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Mitch McConnell is doing as Senator?",
+      "fieldwork_start": "2026-03-29",
+      "fieldwork_end": "2026-03-31",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1050,
+          "margin": 2.9,
+          "margin_note": "credibility interval",
+          "approve": 13,
+          "disapprove": 71
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/kentucky-2026-poll-barr-maintains-edge-in-gop-primary-as-booker-gains-among-democratic-voters/",
+      "retrieved": "2026-12-18",
+      "sponsor": "FOX56 / Nexstar Media",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1qqj3lDXBzqg7JGB-50iXMgIJYdGjUNiz/"
+        }
+      ]
+    },
+    {
+      "official": "P000603",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Rand Paul is doing as Senator?",
+      "fieldwork_start": "2026-03-29",
+      "fieldwork_end": "2026-03-31",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1050,
+          "margin": 2.9,
+          "margin_note": "credibility interval",
+          "approve": 28,
+          "disapprove": 39
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/kentucky-2026-poll-barr-maintains-edge-in-gop-primary-as-booker-gains-among-democratic-voters/",
+      "retrieved": "2026-12-18",
+      "sponsor": "FOX56 / Nexstar Media",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1qqj3lDXBzqg7JGB-50iXMgIJYdGjUNiz/"
+        }
+      ]
+    },
+    {
+      "official": "S001217",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Rick Scott is doing as Senator?",
+      "fieldwork_start": "2026-03-29",
+      "fieldwork_end": "2026-03-31",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1125,
+          "margin": 2.8,
+          "margin_note": "credibility interval",
+          "approve": 40,
+          "disapprove": 40
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/florida-2026-poll-donalds-leads-gop-primary-for-governor-republicans-outpace-democrats-in-florida-elections/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1b8oV9f1Zzl_Uew5WPkIIeFLjVMJuHNf7/"
+        }
+      ]
+    },
+    {
+      "official": "M001244",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Ashley Moody is doing as Senator?",
+      "fieldwork_start": "2026-03-29",
+      "fieldwork_end": "2026-03-31",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1125,
+          "margin": 2.8,
+          "margin_note": "credibility interval",
+          "approve": 36,
+          "disapprove": 28
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/florida-2026-poll-donalds-leads-gop-primary-for-governor-republicans-outpace-democrats-in-florida-elections/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1b8oV9f1Zzl_Uew5WPkIIeFLjVMJuHNf7/"
+        }
+      ]
+    },
+    {
+      "official": "S000148",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Chuck Schumer is doing as U.S. Senator?",
+      "fieldwork_start": "2026-10-03",
+      "fieldwork_end": "2026-10-05",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 900,
+          "margin": 3.3,
+          "margin_note": "credibility interval",
+          "approve": 30,
+          "disapprove": 50
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/new-york-2026-poll-governor-hochul-leads-blakeman-by-12/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1j4VyoZ-g2NeWjEiadGokZKv9U1AV_u_d/"
+        }
+      ]
+    },
+    {
+      "official": "G000555",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Kirsten Gillibrand is doing as U.S. Senator?",
+      "fieldwork_start": "2026-10-03",
+      "fieldwork_end": "2026-10-05",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 900,
+          "margin": 3.3,
+          "margin_note": "credibility interval",
+          "approve": 33,
+          "disapprove": 38
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/new-york-2026-poll-governor-hochul-leads-blakeman-by-12/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1j4VyoZ-g2NeWjEiadGokZKv9U1AV_u_d/"
+        }
+      ]
+    },
+    {
+      "official": "C001113",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Catherine Cortez Masto is doing as US Senator?",
+      "fieldwork_start": "2026-09-05",
+      "fieldwork_end": "2026-09-08",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 680,
+          "margin": 3.7,
+          "margin_note": "credibility interval",
+          "approve": 39,
+          "disapprove": 37
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/nevada-2026-poll-ford-and-lombardo/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1GuSiLBi4ZfLNWy2ZnM2QkmrqBwN3oywj/"
+        }
+      ]
+    },
+    {
+      "official": "R000608",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Jacky Rosen is doing as US Senator?",
+      "fieldwork_start": "2026-09-05",
+      "fieldwork_end": "2026-09-08",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 680,
+          "margin": 3.7,
+          "margin_note": "credibility interval",
+          "approve": 37,
+          "disapprove": 38
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/nevada-2026-poll-ford-and-lombardo/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1GuSiLBi4ZfLNWy2ZnM2QkmrqBwN3oywj/"
+        }
+      ]
+    },
+    {
+      "official": "R000122",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Jack Reed is doing as Senator?",
+      "fieldwork_start": "2026-05-14",
+      "fieldwork_end": "2026-05-16",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1000,
+          "margin": 3,
+          "margin_note": "credibility interval",
+          "approve": 42,
+          "disapprove": 38
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/rhode-island-2026-helena-foulkes-leads-incumbent-governor-mckee-in-democratic-primary/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1LvbFHzv5bza8y__x_pGc1WV3VaI075UZ/"
+        }
+      ]
+    },
+    {
+      "official": "T000250",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job John Thune is doing as Senator?",
+      "fieldwork_start": "2026-05-18",
+      "fieldwork_end": "2026-05-19",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 875,
+          "margin": 3.2,
+          "margin_note": "credibility interval",
+          "approve": 28,
+          "disapprove": 54
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/south-dakota-2026-poll-toby-doeden-dusty-johnson-lead-primary-for-governor/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1MCqEvX_QztbOgDQFRc7B2aPI-6DIRyWq/"
+        }
+      ]
+    },
+    {
+      "official": "R000605",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Mike Rounds is doing as Senator?",
+      "fieldwork_start": "2026-05-18",
+      "fieldwork_end": "2026-05-19",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 875,
+          "margin": 3.2,
+          "margin_note": "credibility interval",
+          "approve": 32,
+          "disapprove": 43
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/south-dakota-2026-poll-toby-doeden-dusty-johnson-lead-primary-for-governor/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1MCqEvX_QztbOgDQFRc7B2aPI-6DIRyWq/"
+        }
+      ]
+    },
+    {
+      "official": "P000145",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Alex Padilla is doing as Senator?",
+      "fieldwork_start": "2026-02-13",
+      "fieldwork_end": "2026-02-14",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1000,
+          "margin": 3,
+          "approve": 42,
+          "disapprove": 32
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/california-2026-poll-hilton-swalwell-bianco-lead-nonpartisan-primary-for-governor/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1CPUs9J2RBsWNAd7iQQsbyvg1xozh4q-8/"
+        }
+      ]
+    },
+    {
+      "official": "S001150",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Adam Schiff is doing as Senator?",
+      "fieldwork_start": "2026-02-13",
+      "fieldwork_end": "2026-02-14",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1000,
+          "margin": 3,
+          "approve": 35,
+          "disapprove": 40
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/california-2026-poll-hilton-swalwell-bianco-lead-nonpartisan-primary-for-governor/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1CPUs9J2RBsWNAd7iQQsbyvg1xozh4q-8/"
+        }
+      ]
+    },
+    {
+      "official": "H001076",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Maggie Hassan is doing as Senator?",
+      "fieldwork_start": "2026-03-21",
+      "fieldwork_end": "2026-03-23",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1000,
+          "margin": 2.9,
+          "margin_note": "credibility interval",
+          "approve": 37,
+          "disapprove": 44
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/new-hampshire-2026-sununu-leads-gop-nomination-ties-pappas-for-senate/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1-Q3fMv-ldmBe4xdMzd0q49PpV7xncHZL/"
+        }
+      ]
+    },
+    {
+      "official": "S001181",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job Jeanne Shaheen is doing as Senator?",
+      "fieldwork_start": "2026-03-21",
+      "fieldwork_end": "2026-03-23",
+      "groups": [
+        {
+          "population": "likely voters",
+          "sample_size": 1000,
+          "margin": 2.9,
+          "margin_note": "credibility interval",
+          "approve": 36,
+          "disapprove": 46
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/new-hampshire-2026-sununu-leads-gop-nomination-ties-pappas-for-senate/",
+      "retrieved": "2026-12-18",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/1-Q3fMv-ldmBe4xdMzd0q49PpV7xncHZL/"
+        }
+      ]
+    },
+    {
+      "official": "M001243",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job David McCormick is doing as U.S. Senator?",
+      "fieldwork_start": "2026-02-09",
+      "fieldwork_end": "2026-02-12",
+      "groups": [
+        {
+          "population": "adults",
+          "sample_size": 2000,
+          "margin": 2,
+          "margin_note": "credibility interval",
+          "approve": 30,
+          "disapprove": 29
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/pennsylvania-immigration-survey/",
+      "retrieved": "2026-12-18",
+      "sponsor": "RealClear Opinion Research; data collected by Emerson College Polling",
+      "note": "The release also gives Feb 10–13 in its text; the methods section says Feb 9–12.",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/11J9-5rdOu-AADUY_ESpbRaAjG7l8RyML/"
+        }
+      ]
+    },
+    {
+      "official": "F000479",
+      "pollster": "emerson",
+      "question": "Do you approve or disapprove of the job John Fetterman is doing as U.S. Senator?",
+      "fieldwork_start": "2026-02-09",
+      "fieldwork_end": "2026-02-12",
+      "groups": [
+        {
+          "population": "adults",
+          "sample_size": 2000,
+          "margin": 2,
+          "margin_note": "credibility interval",
+          "approve": 38,
+          "disapprove": 32
+        }
+      ],
+      "url": "https://emersoncollegepolling.com/pennsylvania-immigration-survey/",
+      "retrieved": "2026-12-18",
+      "sponsor": "RealClear Opinion Research; data collected by Emerson College Polling",
+      "note": "The release also gives Feb 10–13 in its text; the methods section says Feb 9–12.",
+      "extra_links": [
+        {
+          "label_en": "Full results spreadsheet (question wording)",
+          "label_es": "Hoja de cálculo con resultados completos (redacción de la pregunta)",
+          "url": "https://docs.google.com/spreadsheets/d/11J9-5rdOu-AADUY_ESpbRaAjG7l8RyML/"
+        }
+      ]
     }
   ],
   "series": {
