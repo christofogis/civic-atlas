@@ -2604,3 +2604,6 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
   :root main.page.prose, :root main.page.constitution { --measure: 80ch; }
   :root :is(.learn-body, .learn-list, .learn-ref) { max-width: 80ch; }
 }
+/* Approval, Congress: the latest result beside the long-run chart on wide screens. */
+.congress-polls { display: grid; gap: 20px; }
+@media (min-width: 1000px) { .congress-polls { grid-template-columns: minmax(260px, 1fr) 2fr; align-items: start; } .congress-polls .poll-trend svg, .congress-polls .trend svg { max-width: none; } }

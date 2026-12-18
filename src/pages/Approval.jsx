@@ -37,15 +37,21 @@ export default function Approval() {
       {data === false && <p className="notice">{tr("Approval polls aren't available right now.", "Las encuestas de aprobación no están disponibles en este momento.")}</p>}
       {data && <>
         <SectionCard id="congress" title={tr("Congress as a whole", "El Congreso en su conjunto")}>
+          <div className="congress-polls">
+          <div>
           <h3>{tr("Latest from each qualifying pollster", "Lo más reciente de cada encuestadora que cumple la regla")}</h3>
           <PollBlock note={false} official="congress" none={tr(`No qualifying public poll of Congress's approval in the last ${WINDOW_MONTHS} months.`, `No hay ninguna encuesta pública que cumpla la regla sobre la aprobación del Congreso en los últimos ${WINDOW_MONTHS} meses.`)} />
-          {series && <>
+          </div>
+          {series && <div>
             <h3>{tr(`Gallup, ${series.points[0].end.slice(0, 4)} to ${series.points.at(-1).end.slice(0, 4)}`, `Gallup, de ${series.points[0].end.slice(0, 4)} a ${series.points.at(-1).end.slice(0, 4)}`)}<Ref id="src-gallup-trend" text={<>
               {tr("Source: Gallup's trend table, ", "Fuente: tabla de tendencia de Gallup, ")}<a href={series.source_url} rel="noopener">{tr("“Congress and the Public”", "“Congress and the Public”")}</a>
               {tr(`, retrieved ${date(series.retrieved)}. Figures as Gallup published them. Gallup has asked the question monthly since 2001; earlier readings were less frequent, and the line joins them directly.`,
                 `, consultada el ${date(series.retrieved)}. Cifras tal como las publicó Gallup. Gallup hace la pregunta cada mes desde 2001; antes las mediciones eran menos frecuentes y la línea las une directamente.`)}</>} /></h3>
             <p className="fine">{tr(`Question: “${series.question}” Asked of ${population(series.population)} nationwide.`, `Pregunta (en inglés): “${series.question}” Hecha a ${population(series.population)} en todo el país.`)}</p>
             <TrendChart series={series} />
+          </div>}
+          </div>
+          {series && <>
             <Disclosure title={tr("Every Gallup reading", "Cada medición de Gallup")} count={series.points.length}>
               <div className="table-scroll" tabIndex={0} role="region" aria-label={tr("Gallup readings, newest first", "Mediciones de Gallup, de la más reciente a la más antigua")}>
                 <table className="poll-table">
