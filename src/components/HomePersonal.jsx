@@ -11,7 +11,7 @@ import MoreWays, { Line } from "./HomeDashboard.jsx";
 // of Congress first, then the one hook (passed in), then "More ways to explore" with the next thing
 // coming up for them at every level. The same template for everyone; built from saved district
 // numbers, never an address.
-export default function HomePersonal({ saved, onForget, hook }) {
+export default function HomePersonal({ saved, onForget, hook, part = "all" }) {
   const params = useMemo(() => new URLSearchParams(saved), [saved]);
   const [result, setResult] = useState(null);
   const [items, setItems] = useState(null);
@@ -51,14 +51,14 @@ export default function HomePersonal({ saved, onForget, hook }) {
           <button type="button" className="link" onClick={onForget}>{tr("Forget it", "Olvidarlo")}</button>
         </p>
       </div>
-      {hook}
-      <MoreWays first={
+      {part === "all" && hook}
+      {part === "all" && <MoreWays first={
         <Line to="/your-week" title={tr("Your week", "Su semana")}>
           {items === null ? tr("Loading…", "Cargando…")
             : next ? tr(`Next: ${date(next.date)}: ${next.text}`, `Próximo: ${date(next.date)}: ${next.text}`)
             : tr("No events scheduled in the next few weeks.", "No hay eventos programados en las próximas semanas.")}
         </Line>
-      } />
+      } />}
     </>
   );
 }

@@ -9,7 +9,7 @@ import { useLang } from "../lib/i18n.jsx";
 import { rememberRepresentatives, myRepresentatives, representativesOutdated, forgetRepresentatives } from "../lib/myReps.js";
 import HomePersonal from "../components/HomePersonal.jsx";
 import AddressInput from "../components/AddressInput.jsx";
-import MoreWays from "../components/HomeDashboard.jsx";
+import MoreWays, { Line } from "../components/HomeDashboard.jsx";
 import Timeline from "../components/home/Timeline.jsx";
 import { weekdayDate } from "../lib/format.js";
 
@@ -154,15 +154,15 @@ export default function Home() {
     </p>
   );
 
-  // The home page is a current-events dashboard (CLAUDE.md, Mission): what just happened and what can
-  // happen next, then the visitor's own officials, then everything else.
+  // The home page (Chris, Dec 17): who represents you first (the essence of the site), then the
+  // current-events timeline (CLAUDE.md, Mission), then everything else.
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const [q, setQ] = useState("");
   const nav = useNavigate();
   const head = (
     <header className="today-head">
       <p className="today-date">{weekdayDate(today)}</p>
-      <h1>{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h1>
+      <h2 className="today-h">{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h2>
       <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
       <form className="today-search" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/search?q=${encodeURIComponent(q.trim())}`); }}>
         <label htmlFor="today-q" className="visually-hidden">{t("Search bills, members and votes", "Buscar proyectos, miembros y votaciones")}</label>
@@ -175,29 +175,28 @@ export default function Home() {
 
   return (
     <main className="page full home home-wide">
-      {head}
-      {board}
       {returning ? (
         <>
-          <HomePersonal saved={saved} onForget={forget} hook={hook} />
+          <h1 className="visually-hidden">{t("Civic Atlas: your officials and what's happening in Congress", "Civic Atlas: sus funcionarios y lo que pasa en el Congreso")}</h1>
+          <HomePersonal saved={saved} onForget={forget} part="top" />
           <details className="other-address" open={status !== "idle" || undefined}>
             <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
             {lookupForm}
           </details>
         </>
       ) : (
-        <>
-          <section className="home-lookup" aria-labelledby="lookup-h">
-            <h2 id="lookup-h">{t("Who represents you?", "¿Quién le representa?")}</h2>
-            {promise}
-            {lookupForm}
-            {firstVoter}
-          </section>
-          {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
-          {hook}
-          {status !== "done" && <MoreWays />}
-        </>
+        <section className="home-lookup" aria-labelledby="lookup-h">
+          <h1 id="lookup-h">{t("Who represents you?", "¿Quién le representa?")}</h1>
+          {promise}
+          {lookupForm}
+          {firstVoter}
+        </section>
       )}
+      {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
+      {head}
+      {board}
+      {hook}
+      {status !== "done" && <MoreWays first={returning ? <Line to="/your-week" title={t("Your week", "Su semana")}>{t("What's coming up for your officials.", "Lo que viene para sus funcionarios.")}</Line> : undefined} />}
     </main>
   );
 }
