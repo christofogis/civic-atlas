@@ -160,6 +160,13 @@ function BillRow({ b, plain, stageLine = false, lobbying = false }) {
     <li className={`bill-row${status ? ` bs-${status}` : ""}`}>
       <div className="bill-row-head bs-head"><div><BillLink b={b} />{b.congress !== CURRENT && <span className="fine"> ({ordinal(b.congress)})</span>}{" "}
         <Clamp lines={2}>{billName(b)}</Clamp></div><BillStatusPill status={status} /></div>
+      {/* Both chambers overrode the veto: it is law now, though the record's law date and number come later, so the
+          row stays under "Vetoed" until then (Chris, Dec 17, 2026: H.R. 185 read "Became law" under "Vetoed"). */}
+      {b.vetoed_date && !b.became_law_date && override === "both" && (
+        <p className="fine bill-row-note">{tr(`Vetoed ${date(b.vetoed_date)}; both chambers then voted to override, so it became law. It moves to "Became law" when Congress.gov adds the law number.`,
+          `Vetado el ${date(b.vetoed_date)}; luego ambas cámaras votaron para anular el veto, así que se convirtió en ley. Pasará a "Se convirtió en ley" cuando Congress.gov agregue el número de ley.`)}
+          {" "}<Link to={`/bill/${b.congress}/${b.bill_type}/${b.number}#what-next`}>{tr("The override votes", "Las votaciones para anular el veto")}</Link></p>
+      )}
       <MatchedName b={b} />
       <PlainLead map={plain} bill={b} />
       <div className="fine bill-row-meta">
