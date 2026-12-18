@@ -17,6 +17,8 @@ import MemberLink from "../components/MemberLink.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { billsPath, parentCommitteePath } from "../lib/paths.js";
 import { billName } from "../../lib/billTitles.js";
+import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const CURRENT = congressOn();
 const BILL = "congress,bill_type,number,title,short_title,name,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
@@ -30,6 +32,7 @@ export default function Topic() {
   const area = areaFromSlug(slug);
   const [state, setState] = useState({ status: "loading" });
   const plain = usePlainSummaries([...(state.laws ?? []), ...(state.passed ?? []), ...(state.lobbied ?? [])]);
+  const stats = useBillStatuses([...(state.laws ?? []), ...(state.passed ?? []), ...(state.lobbied ?? [])]);
 
   useEffect(() => {
     if (!area) { setState({ status: "missing" }); return; }
@@ -76,14 +79,14 @@ export default function Topic() {
 
           <SectionCard title={tr("Became law", "Se convirtieron en ley")}>
             {state.laws.length === 0 ? <Empty>{tr("No bills on this topic have become law yet.", "No hay proyectos sobre este tema que se hayan convertido en ley todavía.")}</Empty> : (
-              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.law_number}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{billName(b)}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
+              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className={`item${bsClass(stats.get(statusKey(b)))}`}><BillHead status={stats.get(statusKey(b))}><span className="item-head">{link(b)} <span className="fine">· {b.law_number}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{billName(b)}</Clamp></BillHead><PlainLead map={plain} bill={b} /></li>)}</ul>
             )}
           </SectionCard>
 
           <SectionCard title={tr("Passed one chamber or more, not yet law", "Aprobados por una o más cámaras, todavía no son ley")}>
             {state.passed.length === 0 ? <Empty>{tr("No bills on this topic at this stage.", "No hay proyectos sobre este tema en esta etapa.")}</Empty> : (
               <ul className="plain">{state.passed.map((b) => (
-                <li key={b.number + b.bill_type} className="item">{link(b)} <Clamp lines={2}>{billName(b)}</Clamp>
+                <li key={b.number + b.bill_type} className={`item${bsClass(stats.get(statusKey(b)))}`}><BillHead status={stats.get(statusKey(b))}>{link(b)} <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
                   <PlainLead map={plain} bill={b} />
                   <div className="fine">{[b.passed_house_date && tr(`Passed House ${date(b.passed_house_date)}`, `Aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`Passed Senate ${date(b.passed_senate_date)}`, `Aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join(" · ")}</div></li>
               ))}</ul>

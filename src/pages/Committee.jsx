@@ -21,6 +21,8 @@ import { comparePath } from "../../lib/moneyGroup.js";
 import { billName } from "../../lib/billTitles.js";
 import { committeeActionText, reportedCount } from "../../lib/committeeAction.js";
 import { useLang } from "../lib/i18n.jsx";
+import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -43,6 +45,7 @@ export default function Committee() {
   const { open, toggle } = useFolds(["upcoming", "meetings", "members", "bills", "subcommittees"], info.status === "done", id);
   const hearingIds = useHearingIds(info.events ?? []);
   const [floor, setFloor] = useState(null);
+  const stats = useBillStatuses([...bills.rows.slice(0, shown), ...(floor ?? []).slice(0, 8)]);
   const { lang } = useLang();
   const set = (k, v) => { const n = new URLSearchParams(params); n.set(k, v); setParams(n, { replace: true }); setShown(PAGE); };
 
@@ -196,8 +199,8 @@ export default function Committee() {
             <thead><tr><th>{tr("Bill", "Proyecto")}</th><th>{tr("Referred", "Remitido")}</th><th>{tr("Latest action", "Última acción")}</th>{sort === "lobbying" && <th>{tr("Lobbying", "Cabildeo")}</th>}</tr></thead>
             <tbody>
               {bills.rows.slice(0, shown).map((b) => (
-                <tr key={`${b.bill_type}-${b.number}`}>
-                  <td><BillLink b={b} /> <Clamp lines={2}>{billName(b)}</Clamp>
+                <tr key={`${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
+                  <td><BillHead status={stats.get(statusKey(b))}><BillLink b={b} /> <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
                     {actionLine(b)}
                     {b.sponsor_name && <div className="fine">{tr("Sponsor", "Patrocinador")}: <MemberLink p={{ bioguide_id: b.sponsor_bioguide_id, name: b.sponsor_name }} /></div>}</td>
                   <td className="fine">{date(b.first_activity_date)}</td>
@@ -222,7 +225,7 @@ export default function Committee() {
             {" "}<Link className="fine" to="/methods#committee-action">{tr(...LINK.aboutData)}</Link></p>
           <ul className="plain">
             {floor.slice(0, 8).map((b) => (
-              <li key={`${b.bill_type}-${b.number}`}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp>
+              <li key={`${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}><BillHead status={stats.get(statusKey(b))}><BillLink b={b} /> <Clamp lines={1}>{billName(b)}</Clamp></BillHead>
                 <span className="fine"> · {[b.passed_house_date && tr(`passed House ${date(b.passed_house_date)}`, `aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`passed Senate ${date(b.passed_senate_date)}`, `aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join("; ")}</span>{actionLine(b)}</li>
             ))}
           </ul>

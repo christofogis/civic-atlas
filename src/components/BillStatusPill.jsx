@@ -9,3 +9,10 @@ export default function BillStatusPill({ status }) {
   if (!status || !BILL_STATUS[status]) return null;
   return <span className={`bs-chip bs-${status}`}>{tr(...BILL_STATUS[status])}</span>;
 }
+
+// The bill-name line of a tile: name (wrapping) on the left, status pill at the right end.
+export function BillHead({ status, className = "", children }) {
+  return <div className={`bs-head ${className}`.trim()}><div>{children}</div><BillStatusPill status={status} /></div>;
+}
+// Class for a list item or tile, so it gets the status shading (src/styles.css .bs-item).
+export const bsClass = (status) => (status ? ` bs-item bs-${status}` : "");

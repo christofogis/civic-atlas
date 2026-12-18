@@ -19,6 +19,8 @@ import { votePath } from "../lib/votePaths.js";
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import { billName } from "../../lib/billTitles.js";
+import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 
 const STAGE = "congress,bill_type,number,title,short_title,name,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
 const LIST = 5;
@@ -74,6 +76,7 @@ export default function Issues() {
 
 function IssueSection({ issue, mine }) {
   const [state, setState] = useState({ status: "loading" });
+  const stats = useBillStatuses(state.bills ?? []);
 
   useEffect(() => {
     const since = windowStart();
@@ -132,9 +135,9 @@ function IssueSection({ issue, mine }) {
                 {state.bills.map((b) => {
                   const s = trackShort(billTrack(b), date);
                   return (
-                    <li key={`${b.congress}-${b.bill_type}-${b.number}`}>
-                      <span className="item-head">{billLink(b)}</span>
-                      <Clamp lines={2}>{billName(b)}</Clamp>
+                    <li key={`${b.congress}-${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
+                      <BillHead status={stats.get(statusKey(b))}><span className="item-head">{billLink(b)}</span>
+                      <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
                       <div className="fine stage-line">{tr(s.en, s.es)}</div>
                     </li>
                   );

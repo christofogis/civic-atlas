@@ -683,10 +683,12 @@ export default function MethodsEs() {
         etapa más avanzada con fecha en su registro, con las mismas fechas que las etapas de la página de cada proyecto
         (vea "En qué etapa está un proyecto" más abajo): se convirtió en ley; vetado; enviado al Presidente; aprobado por
         ambas cámaras (todavía no enviado al Presidente); aprobado por el Senado pero no por la Cámara; aprobado por la
-        Cámara pero no por el Senado; informado por un comité; solo presentado. Los grupos se muestran en ese orden,
+        Cámara pero no por el Senado; rechazado en votación (una cámara lo votó y no lo aprobó ninguna); informado por
+        un comité; solo presentado. Los grupos se muestran en ese orden,
         primero los más avanzados, y dentro de cada grupo primero la última acción más reciente y luego el número más
         bajo. Una resolución simple solo necesita su propia cámara, así que una adoptada aparece bajo la cámara que la
-        adoptó. Una votación rechazada no mueve un proyecto a otro grupo; la página del proyecto la muestra. "Solo
+        adoptó. Una votación rechazada pasa un proyecto a "Rechazado en votación" solo si no lo ha aprobado ninguna
+        cámara; uno aprobado por una cámara se queda bajo esa cámara, y su página muestra la votación rechazada. "Solo
         presentado" empieza cerrado porque contiene la mayoría de los proyectos. Una búsqueda en la página abarca todos
         los Congresos desde 2023 y deja de lado las fechas, la etapa y el tema elegidos.
       </p>
