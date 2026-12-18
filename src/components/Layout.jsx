@@ -226,7 +226,7 @@ export default function Layout() {
             <form onSubmit={submit} role="search" className="site-search header-search">
               <SearchSuggest id="hs" value={q} onValueChange={setQ} pages={SITE_PAGES}
                 ariaLabel={t("Search members and bills", "Buscar miembros y proyectos de ley")}
-                placeholder={t("Name or bill (e.g. H.R. 1)", "Nombre o proyecto (p. ej., H.R. 1)")} />
+                placeholder={t("Search members, bills, topics", "Buscar miembros, proyectos, temas")} />
             </form>
           )}
           <div id="site-menu" className={`site-menu${menuOpen ? " open" : ""}`} ref={menuRef}>
@@ -248,7 +248,7 @@ export default function Layout() {
             <form onSubmit={submit} role="search" className="site-search menu-search">
               <SearchSuggest id="ms" value={q} onValueChange={setQ} pages={SITE_PAGES}
                 ariaLabel={t("Search members and bills", "Buscar miembros y proyectos de ley")}
-                placeholder={t("Name or bill (e.g. H.R. 1)", "Nombre o proyecto (p. ej., H.R. 1)")} />
+                placeholder={t("Search members, bills, topics", "Buscar miembros, proyectos, temas")} />
             </form>
           )}
           </div>

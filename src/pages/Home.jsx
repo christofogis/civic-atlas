@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import LookupResults from "../components/LookupResults.jsx";
 import { savedDistricts, forgetDistricts } from "../lib/savedDistricts.js";
 import AddressLookup from "../components/AddressLookup.jsx";
@@ -62,19 +62,12 @@ export default function Home() {
   // The home page (Chris, Dec 17): who represents you first (the essence of the site), then the
   // current-events timeline (CLAUDE.md, Mission), then everything else.
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const [q, setQ] = useState("");
-  const nav = useNavigate();
   const notesSlotRef = useRef(null);
   const head = (
     <header className="today-head">
       <p className="today-date">{weekdayDate(today)}</p>
       <h2 className="today-h">{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h2>
       <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
-      <form className="today-search" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/search?q=${encodeURIComponent(q.trim())}`); }}>
-        <label htmlFor="today-q" className="visually-hidden">{t("Search bills, members and votes", "Buscar proyectos, miembros y votaciones")}</label>
-        <input id="today-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search bills, members, topics", "Buscar proyectos, miembros, temas")} />
-        <button type="submit">{t("Search", "Buscar")}</button>
-      </form>
     </header>
   );
   const board = <Timeline />;
