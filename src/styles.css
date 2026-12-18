@@ -2592,3 +2592,15 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .pg-key i { display: inline-block; width: 12px; height: 10px; border-radius: 3px; margin-left: 6px; }
 .poll-glance ul, .poll-glance li { max-width: none; }
 .poll-coverage { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* Full width on desktop (Chris, Dec 18, 2026): every page uses the whole window, edge to edge with the
+   header's side padding; phones keep their own layout. Text blocks drop the reading-width cap too,
+   except long reading pages (Methods, the Constitution, Learn articles: .prose), which keep a line
+   length people can follow. Placed last and with :root so it wins over the older per-page widths. */
+@media (min-width: 1000px) {
+  :root { --measure: none; }
+  :root main.page, :root main.page.wide, :root main.page.full, :root main.page.full.home, :root main.page.full.home.home-wide,
+  :root main.page.wide.my-government { max-width: none; padding-left: clamp(24px, 3vw, 48px); padding-right: clamp(24px, 3vw, 48px); }
+  :root main.page.prose, :root main.page.constitution { --measure: 80ch; }
+  :root :is(.learn-body, .learn-list, .learn-ref) { max-width: 80ch; }
+}
