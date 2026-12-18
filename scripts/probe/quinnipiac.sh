@@ -7,6 +7,6 @@ for u in https://poll.qu.edu/images/polling/pa/pa10072026_pgrx47.pdf https://pol
   echo "=== $u"; f=/tmp/q.pdf; curl -sL -A "$UA" "$u" -o $f; pdftotext -layout $f /tmp/q.txt
   grep -n -iE "margin of (sampling )?error|from .* through|were surveyed" /tmp/q.txt | head -4
   for n in Fetterman McCormick Schumer Gillibrand Murphy Blumenthal; do
-    grep -n -A12 "approve or disapprove of the way $n" /tmp/q.txt | grep -E "approve or disapprove|Approve|Disapprove|DK/NA|Tot" | head -5
+    grep -n -A14 -E "approve or disapprove of the way( [A-Z][a-z.]+)* $n" /tmp/q.txt | grep -E "approve or disapprove|Approve|Disapprove|DK/NA|Tot" | head -5
   done
 done
