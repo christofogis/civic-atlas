@@ -2562,3 +2562,11 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .bs-head .bs-chip { margin-right: 0; white-space: nowrap; }
 .bs-pill-link { text-decoration: none; }
 .footer-trust { display: block; color: var(--muted); margin-bottom: 8px; }
+
+/* "Showing officials for" box at the top of lookup results (src/components/LookupResults.jsx WhereBox). */
+.where-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 8px 0 14px; background: var(--surface); }
+.where-box p { margin: 0 0 4px; }
+.where-h { font-size: 0.875rem; color: var(--muted); }
+.where-addr { font-size: 1.125rem; font-weight: 600; }
+.where-list { list-style: none; padding: 0; margin: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.where-k { color: var(--muted); }

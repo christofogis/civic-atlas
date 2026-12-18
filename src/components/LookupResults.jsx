@@ -64,6 +64,7 @@ export default function LookupResults({ result, sectionRef, shared = false, note
           {result.districts.length === 1 && result.officials.some((o) => o.chamber === "house" && o.district !== 0)
             ? t(`, congressional district ${result.districts[0]}`, `, distrito del Congreso ${result.districts[0]}`) : ""}</span>
         </h2>
+        <WhereBox result={result} shared={shared} />
         {result.stale_districts && (
           <p className="notice">
             {t(`This link was saved under the ${result.stale_districts}th Congress. House districts can change with each new Congress, so the House member isn't shown. Look up the address again to see it.`,
@@ -131,5 +132,42 @@ export default function LookupResults({ result, sectionRef, shared = false, note
         {slot ? createPortal(<NotesList />, slot) : <NotesList />}
       </section>
     </NotesProvider>
+  );
+}
+
+// Where these officials are for (Chris, Dec 17, 2026: "I can't tell" which place a lookup matched). After a
+// lookup: the address as matched and how precise the match was. Always: the state and districts. A saved or
+// shared view has no address (none is kept), so it shows the districts only.
+const PRECISE = ["rooftop", "point", "range_interpolation", "nearest_rooftop_match"];
+function WhereBox({ result, shared }) {
+  const { t } = useLang();
+  const m = result.matched;
+  const sd = result.state_districts ?? {};
+  const place = m ? [m.city, m.county, [m.state, m.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ") : "";
+  const rough = m && !PRECISE.includes(m.accuracy_type);
+  const roughText = !m ? null : {
+    street_center: t("Matched to the street, not the exact address.", "Se ubicó la calle, no la dirección exacta."),
+    place: t(`Matched to ${m.city ?? "the town"} only, not a street address.`, `Se ubicó solo ${m.city ?? "la ciudad"}, no una dirección.`),
+    zip: t(`Matched to ZIP code ${m.zip ?? ""} only.`, `Se ubicó solo el código postal ${m.zip ?? ""}.`),
+    county: t("Matched to the county only.", "Se ubicó solo el condado."),
+    state: t("Matched to the state only.", "Se ubicó solo el estado."),
+  }[m.accuracy_type] ?? t("Not matched to an exact address.", "No se ubicó una dirección exacta.");
+  const row = (label, list) => (list?.length ? <li><span className="where-k">{label}</span> {list.join(", ")}</li> : null);
+  return (
+    <div className="where-box">
+      <p className="where-h">{shared ? t("These districts", "Estos distritos") : t("Showing officials for", "Funcionarios de")}</p>
+      {m?.address && <p className="where-addr" lang="en">{m.address}</p>}
+      {m?.by_location && place && <p className="where-addr" lang="en">{t(`Near your location: ${place}`, `Cerca de su ubicación: ${place}`)}</p>}
+      {m && !m.by_location && m.address && m.county && <p className="fine" lang="en">{m.county}</p>}
+      {rough && <p className="fine">{roughText}</p>}
+      <ul className="where-list fine">
+        <li><span className="where-k">{t("State", "Estado")}</span> {stateName(result.state)}</li>
+        {row(t("Congressional district", "Distrito del Congreso"), result.districts?.map((d) => (Number(d) === 0 ? t("at large", "único") : String(d))))}
+        {row(t("State senate district", "Distrito del senado estatal"), sd.upper)}
+        {row(t("State house district", "Distrito de la cámara estatal"), sd.lower)}
+        {result.local?.place?.name && <li><span className="where-k">{t("City or community", "Ciudad o comunidad")}</span> {result.local.place.name}</li>}
+      </ul>
+      {!shared && <p className="fine">{t("Not the right place? Look up again with the city and state, or a ZIP code.", "¿No es el lugar correcto? Busque de nuevo con la ciudad y el estado, o un código postal.")}</p>}
+    </div>
   );
 }

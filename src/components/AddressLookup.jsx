@@ -19,6 +19,7 @@ const ERR_ES = {
   "The address service is unavailable. Try again shortly.": "El servicio de direcciones no está disponible. Inténtelo de nuevo en un momento.",
   "Couldn't load officials right now. Try again shortly.": "No se pudieron cargar los funcionarios. Inténtelo de nuevo en un momento.",
   "Lookup failed.": "La búsqueda falló.",
+  "Add the city and state, or a ZIP code.": "Agregue la ciudad y el estado, o un código postal.",
   "That location couldn't be used.": "No se pudo usar esa ubicación.",
 };
 
