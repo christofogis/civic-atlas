@@ -66,7 +66,7 @@ export default function Home() {
   const head = (
     <header className="today-head">
       <p className="today-date">{weekdayDate(today)}</p>
-      <h2 className="today-h">{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h2>
+      <h2 id="today-h" className="today-h">{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h2>
       <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
     </header>
   );
@@ -77,14 +77,16 @@ export default function Home() {
       {returning ? (
         <>
           <h1 className="visually-hidden">{t("Civic Atlas: your officials and what's happening in Congress", "Civic Atlas: sus funcionarios y lo que pasa en el Congreso")}</h1>
-          <HomePersonal saved={saved} onForget={forget} part="top" />
-          <details className="other-address" open={status !== "idle" || undefined}>
-            <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
-            {lookupForm}
-          </details>
+          <section className="home-band">
+            <HomePersonal saved={saved} onForget={forget} part="top" />
+            <details className="other-address" open={status !== "idle" || undefined}>
+              <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
+              {lookupForm}
+            </details>
+          </section>
         </>
       ) : (
-        <section className="home-lookup" aria-labelledby="lookup-h">
+        <section className="home-lookup home-band" aria-labelledby="lookup-h">
           <h1 id="lookup-h">{t("Who represents you?", "¿Quién le representa?")}</h1>
           {promise}
           {lookupForm}
@@ -92,9 +94,12 @@ export default function Home() {
         </section>
       )}
       {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} notesSlot={notesSlotRef} />}
-      {head}
-      {board}
-      {hook}
+      {/* Each part of the home page sits in its own panel (Chris, Dec 18, 2026: "no separation between sections"). */}
+      <section className="home-band" aria-labelledby="today-h">
+        {head}
+        {board}
+      </section>
+      <section className="home-band home-band-weekly">{hook}</section>
       {status !== "done" && <MoreWays first={returning ? <Line to="/your-week" title={t("Your week", "Su semana")}>{t("What's coming up for your officials.", "Lo que viene para sus funcionarios.")}</Line> : undefined} />}
       <div ref={notesSlotRef} className="home-notes" />
     </main>

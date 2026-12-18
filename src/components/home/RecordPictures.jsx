@@ -44,11 +44,11 @@ function Funnel() {
   ].map((r) => ({ ...r, color: "var(--chart-1)" }));
   return (
     <article className="rp" aria-busy={!f}>
-      <h2>
+      <h2><Link to="/bills" className="tile-cover">
         {f ? tr(`Of ${N(f.introduced)} bills and resolutions introduced in the ${ordinal(f.congress)} Congress, ${N(f.law)} became law.`,
           `De ${N(f.introduced)} proyectos y resoluciones presentados en el ${ordinal(f.congress)} Congreso, ${N(f.law)} se hicieron ley.`)
           : tr("How many bills become law", "Cuántos proyectos se vuelven ley")}
-      </h2>
+      </Link></h2>
       {rows ? <Bars rows={rows} label={tr(`Bars from ${N(f.introduced)} introduced to ${N(f.law)} became law`, `Barras de ${N(f.introduced)} presentados a ${N(f.law)} hechos ley`)} /> : <p className="note">{tr("Loading…", "Cargando…")}</p>}
       <p className="rp-tap">{tr("Tap a bar to see those records.", "Toque una barra para ver esos registros.")}</p>
       <p className="rp-src">
@@ -68,11 +68,11 @@ function Budget() {
   if (bad) return <article className="rp"><h2>{tr("Federal budget", "Presupuesto federal")}</h2><p className="note">{tr("Couldn't load the budget right now.", "No se pudo cargar el presupuesto.")}</p></article>;
   return (
     <article className="rp" aria-busy={!y}>
-      <h2>
+      <h2><Link to="/budget" className="tile-cover">
         {y ? tr(`In fiscal year ${y.fiscal_year} the government spent ${trillions(y.outlays_total, tr)} and took in ${trillions(y.receipts_total, tr)}.`,
           `En el año fiscal ${y.fiscal_year} el gobierno gastó ${trillions(y.outlays_total, tr)} y recaudó ${trillions(y.receipts_total, tr)}.`)
           : tr("Federal budget", "Presupuesto federal")}
-      </h2>
+      </Link></h2>
       {y ? <Bars label={tr("Spent and took in, drawn to the same scale", "Gastó y recaudó, a la misma escala")} rows={[
         { key: "s", name: tr("Spent", "Gastó"), value: y.outlays_total, shown: trillions(y.outlays_total, tr), color: "var(--chart-out)", to: "/budget#spent" },
         { key: "t", name: tr("Took in", "Recaudó"), value: y.receipts_total, shown: trillions(y.receipts_total, tr), color: "var(--chart-in)", to: "/budget#took-in" },
@@ -94,7 +94,7 @@ function People() {
   const noop = useMemo(() => () => {}, []);
   return (
     <article className="rp">
-      <h2>{tr("Land doesn't vote. People do.", "La tierra no vota. Las personas sí.")}</h2>
+      <h2><Link to="/electoral-college" className="tile-cover">{tr("Land doesn't vote. People do.", "La tierra no vota. Las personas sí.")}</Link></h2>
       {d ? (
         <Link to="/electoral-college#cd-h" className="rp-map-link rp-dots" aria-label={tr("Open the county circle map", "Abrir el mapa de círculos por condado")}>
           <CountyDots geo={d.geo} dots={d.dots} color="none" onPick={noop} />

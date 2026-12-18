@@ -72,7 +72,7 @@ export default function HomeWeeklyBill() {
           {answer !== "skip" && <p>{tr("Your answer", "Su respuesta")}: <strong>{label[answer]}</strong> <button type="button" className="link" onClick={() => setAnswer(null)}>{tr("change", "cambiar")}</button></p>}
           <HomeHookResult voteId={s.pick.vote_id} />
           <p>{tr(`From the week of ${weekSpan(s.week)}: it ${tierText(s.pick)}.`, `De la semana del ${weekSpan(s.week)}: ${tierText(s.pick)}.`)} {tr("Where it stands", "En qué etapa está")}: {tr(stands.en, stands.es)}</p>
-          <p><Link to={storyPath(b)} className="weekly-read">{tr("Read the whole story of this bill", "Lea la historia completa de este proyecto")}</Link></p>
+          <p><Link to={storyPath(b)} className="weekly-read tile-cover">{tr("Read the whole story of this bill", "Lea la historia completa de este proyecto")}</Link></p>
         </div>
       )}
       {quiz}
