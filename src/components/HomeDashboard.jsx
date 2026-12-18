@@ -117,7 +117,7 @@ function Live() {
 // in the same order for every visitor. `first` holds lines that depend on a remembered lookup.
 export default function MoreWays({ first = null }) {
   return (
-    <section className="more-ways" aria-labelledby="more-ways-h">
+    <section className="more-ways home-band" aria-labelledby="more-ways-h">
       <h2 id="more-ways-h">{tr("More ways to explore", "Más formas de explorar")}</h2>
       <RecordPictures row />
       <ul className="more-list">
