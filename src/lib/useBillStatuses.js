@@ -4,11 +4,11 @@ import { plainFilter, plainKey } from "./plainSummaries.js";
 import { overrideVotes } from "../../lib/whatNext.js";
 import { billStatus, overrideState } from "../../lib/billStatus.js";
 
-// Status (law / moving / stopped / null) for any list of bills, so every bill list on the site can show
+// Status (law / adopted / moving / stopped / introduced; null when unknown) for any list of bills, so every bill list on the site can show
 // the same pill and shading (BillStatusPill; lib/billStatus.js). Input rows need congress, bill_type and
 // number; the milestone dates are read in batches, plus override votes for the few vetoed bills.
 // Returns a Map from plainKey(congress, bill_type, number) to status; empty until loaded.
-export const STATUS_COLS = "congress,bill_type,number,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date";
+export const STATUS_COLS = "congress,bill_type,number,title,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date";
 const cache = new Map();
 export const statusKey = (b) => plainKey(b.congress, b.bill_type ?? b.type, b.number);
 

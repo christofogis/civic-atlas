@@ -766,14 +766,18 @@ export default function Methods() {
         record; it is not a measure of a committee's or its chair's work, and committees are not ranked by it.
       </p>
 
-      <h2 id="bill-status">Bill shading: became law, moving forward, stopped</h2>
+      <h2 id="bill-status">Bill status: became law, adopted, moving forward, stopped, introduced</h2>
       <p>
-        Bills are lightly shaded by where they stand, by fixed rules from the record's dates. Became law: it was enacted.
-        Moving forward: a committee reported it, a chamber passed it, or it was sent to the President. Stopped: a chamber
-        voted it down and hasn't passed it since; the President vetoed it and no override has passed; or its Congress ended
-        before it became law. A veto both chambers have overridden shows as became law. Bills that were only introduced aren't shaded. On the home timeline the shading shows what
-        each step did: a passing vote moves a bill forward, a failed vote or a veto stops it. The colors mark status only,
-        never party.
+        Every bill and resolution carries a status pill, set by fixed rules from the record's dates. Became law: it was
+        enacted. Adopted: a measure that is finished without becoming a law. A simple resolution (H.Res., S.Res.) is
+        adopted once its own chamber agrees to it; a concurrent resolution once both chambers do; a proposed constitutional
+        amendment once both chambers pass it, since it goes to the states, not the President. Moving forward: a committee
+        reported it, a chamber passed it, or it was sent to the President. Stopped: a chamber voted it down and hasn't
+        passed it since; the President vetoed it and no override has passed; or its Congress ended before it became law.
+        A veto both chambers have overridden shows as became law. Introduced: nothing has happened since it was introduced
+        and referred to committee; most bills are here, so these tiles aren't shaded. On the home timeline the pill shows
+        what each step did: a passing vote moves a bill forward or adopts a simple resolution, a failed vote or a veto stops
+        it. The colors mark status only, never party.
       </p>
       <h2 id="what-next">What happens next (President and veto)</h2>
       <p>
