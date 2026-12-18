@@ -2152,7 +2152,7 @@ main.page.full.home { max-width: 46rem; }
 .home .use-location button.link { min-height: 44px; }
 .home .first-voter-link { margin: 18px 0 0; }
 .button-secondary.big, a.button-secondary.big { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; text-decoration: none; line-height: 1.3; }
-.home .weekly-card { margin-top: 28px; min-height: 0; }
+.home .weekly-card { margin-top: 0; margin-bottom: 24px; min-height: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
 .home .weekly-card h2 { font-size: 1.3rem; }
 .home .hook-buttons { flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
 .home .hook-buttons button:not(.link) { min-height: 44px; padding: 10px 26px; }
@@ -2347,10 +2347,12 @@ body:has(.member-page, .mv-page, .votes-page, .vote-page) .stat strong small { f
 
 /* ---- Home: faces, daily guess, the record in pictures ---------------------------------------- */
 main.page.full.home.home-wide { max-width: 72rem; }
-/* One reading column (46rem), centered under the wide mosaic and above the wide row of pictures. */
-.home > :is(.home-personal, .guess, .weekly-card, .notice, .other-address, .plain-panel, .lookup, .first-voter-link) { max-width: 46rem; margin-inline: auto; }
-.home .home-hero > .plain-panel { max-width: 46rem; margin-inline: auto; }
-.more-ways > h2, .more-ways > .more-list { max-width: 46rem; margin-inline: auto; }
+/* Home (Chris, Dec 17): every section shares one width and one left edge, the timeline's. Text inside
+   keeps a readable line length (--measure). */
+.home > * { max-width: none; margin-inline: 0; }
+.home .home-lookup, .home .weekly-card, .home .home-personal, .home .other-address { max-width: none; margin-inline: 0; }
+.home .home-lookup > :is(p, form, .lookup), .home .weekly-card > p, .more-ways > h2, .more-ways > .more-list { max-width: var(--measure); }
+.more-ways > h2, .more-ways > .more-list { margin-inline: 0; }
 
 /* The record in pictures: three drawings in a row (stacked on a phone), each with its source on the same line. */
 .rp-set { display: grid; gap: 0; }
@@ -2454,7 +2456,7 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .today-topic { min-width: 0; }
 .today-row .vr-result { align-self: start; white-space: nowrap; }
 .today-more { margin: 8px 0 0; font-weight: 600; }
-.home-lookup { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0 0 24px; max-width: 46rem; }
+.home-lookup { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0 0 24px; }
 .home-lookup h2 { margin-top: 0; }
 .today-status { margin: 0 0 6px; font-weight: 600; }
 .floor-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
