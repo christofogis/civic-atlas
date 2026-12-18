@@ -2504,3 +2504,32 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 :root body :is(.wn-lead, .what-next .wn-lead, .tl-event) { font-size: 1.125rem; }
 .wn-text, .wn-vote { font-size: 0.95rem; }
 .wn-state { font-size: 0.8125rem; }
+
+/* Your government, level by level (src/pages/MyGovernment.jsx): levels stacked from the widest area
+   down to "You", joined by a spine; inside each level the three branches side by side. */
+.gt-switch { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; margin: 0 0 14px; gap: 2px; }
+.gt-switch button { border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; min-height: 40px; cursor: pointer; }
+.gt-switch button.on { background: var(--accent); color: var(--on-accent, #fff); }
+.gt-levels { list-style: none; margin: 8px 0 24px; padding: 0 0 0 22px; position: relative; }
+.gt-levels::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 22px; width: 2px; background: var(--border-strong); }
+.gt-level, .gt-you { position: relative; margin: 0 0 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.gt-level::before, .gt-you::before { content: ""; position: absolute; left: -22px; top: 20px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); box-sizing: border-box; }
+.gt-you { border-top: 3px solid var(--accent); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.gt-you > span:first-child { font-size: 1.2rem; font-weight: 700; }
+.gt-level-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px; }
+.gt-level-head h2 { margin: 0; font-size: 1.25rem; }
+.gt-area { font-size: 0.875rem; color: var(--muted); }
+.gt-branches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.gt-branch h3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; font-size: 0.95rem; }
+.gt-branch { --branch: #2f8a78; }
+.gt-branch.executive { --branch: #b07a1f; }
+.gt-branch.judicial { --branch: #7a5cc0; }
+.gt-what { font-weight: 500; color: var(--muted); font-size: 0.875rem; }
+.gt-branch ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gt-office { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--branch); border-radius: 8px; }
+.gt-title { font-weight: 700; }
+.gt-how { align-self: flex-start; font-size: 0.8125rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--muted); }
+.gt-how.how-you { border-color: var(--accent); color: var(--accent); }
+.gt-people { font-weight: 600; }
+.gt-none { font-size: 0.875rem; color: var(--muted); font-style: italic; }
+.gt-line { font-size: 0.875rem; color: var(--muted); }
