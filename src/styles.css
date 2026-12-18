@@ -2591,3 +2591,4 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .pg-key { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .pg-key i { display: inline-block; width: 12px; height: 10px; border-radius: 3px; margin-left: 6px; }
 .poll-glance ul, .poll-glance li { max-width: none; }
+.poll-coverage { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 8%, transparent); }

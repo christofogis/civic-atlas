@@ -145,8 +145,22 @@ function MembersTable({ data, name }) {
     </th>
   );
 
+  // Coverage, so a missing poll reads as missing rather than as a judgment: how many members of each
+  // chamber have at least one qualifying result. Polls of senators come mostly from in-state
+  // pollsters, so coverage differs by state; /methods#polls says how they're gathered.
+  const withPoll = (ch) => new Set(all.filter((r) => r.m.chamber === ch).map((r) => r.m.bioguide_id)).size;
+  const coverage = (
+    <p className="poll-coverage">
+      <strong>{tr(`${withPoll("senate")} of 100 senators`, `${withPoll("senate")} de 100 senadores`)}</strong>{tr(" and ", " y ")}
+      <strong>{tr(`${withPoll("house")} of 435 representatives`, `${withPoll("house")} de 435 representantes`)}</strong>
+      {tr(" have a qualifying approval poll from the last 12 months. The rest have none that meets the rule, so their pages say so. ", " tienen una encuesta de aprobación que cumple la regla en los últimos 12 meses. Los demás no tienen ninguna, y sus páginas lo indican. ")}
+      <Link to="/methods#polls">{tr("How polls are gathered", "Cómo se reúnen las encuestas")}</Link>
+    </p>
+  );
+
   return (
     <>
+      {coverage}
       <div className="filters">
         <label>{tr("Chamber", "Cámara")}{" "}
           <select value={chamber} onChange={(e) => set("chamber", e.target.value)}>

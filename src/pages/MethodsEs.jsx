@@ -1092,6 +1092,15 @@ export default function MethodsEs() {
         ordenan por aprobación a menos que el lector las ordene así; empiezan en orden alfabético.
       </p>
       <p>
+        Las encuestas sobre miembros individuales se reúnen de la misma manera para cada estado (desde el 18 de diciembre de
+        2026): en cada uno de los 50 estados buscamos preguntas de aprobación del trabajo de sus senadores de cada
+        encuestadora que cumple la regla y encuesta allí, leemos las cifras en la publicación de la propia encuestadora y
+        anotamos qué encuestadoras se revisaron aunque no se encontrara nada. Las preguntas de opinión favorable no cuentan.
+        La mayoría de estas encuestas vienen de universidades de cada estado, que encuestan algunos estados a menudo y otros
+        rara vez, así que la cobertura varía según el estado; la página de aprobación indica cuántos miembros tienen una
+        encuesta que cumple la regla.
+      </p>
+      <p>
         <strong>Qué encuestadoras cumplen la regla.</strong> Una encuestadora cumple la regla si es miembro de la{" "}
         <a href="https://aapor.org/standards-and-ethics/transparency-initiative/">Iniciativa de Transparencia</a> de la
         Asociación Estadounidense de Investigación de la Opinión Pública (AAPOR), verificado en la lista actual de

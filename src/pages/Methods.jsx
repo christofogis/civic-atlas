@@ -1032,6 +1032,14 @@ export default function Methods() {
         unless a reader sorts them that way; they start in alphabetical order.
       </p>
       <p>
+        Polls of individual members are gathered the same way for every state (since Dec 18, 2026): for each of the 50
+        states, we look for job-approval questions about its senators from every qualifying pollster that polls there,
+        read the numbers from the pollster's own release, and record which pollsters were checked even when nothing
+        was found. Favorability questions don't count. Most such polls come from in-state universities, which poll some
+        states often and others rarely, so coverage differs by state; the approval page says how many members have a
+        qualifying poll.
+      </p>
+      <p>
         <strong>Which pollsters qualify.</strong> A pollster qualifies if it is a member of the American Association
         for Public Opinion Research's <a href="https://aapor.org/standards-and-ethics/transparency-initiative/">Transparency
         Initiative</a>, checked against AAPOR's current member list, or is Gallup or Pew Research Center, two
