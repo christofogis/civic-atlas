@@ -801,14 +801,19 @@ export default function MethodsEs() {
         por él.
       </p>
 
-      <h2 id="bill-status">Color de los proyectos: ley, avanzando, detenido</h2>
+      <h2 id="bill-status">Estado de los proyectos: ley, adoptado, avanzando, detenido, presentado</h2>
       <p>
-        Los proyectos llevan un color suave según dónde están, por reglas fijas a partir de las fechas del registro. Se
-        convirtió en ley: fue promulgado. Avanzando: un comité lo informó, una cámara lo aprobó o se envió al Presidente.
+        Cada proyecto y resolución lleva una etiqueta de estado, por reglas fijas a partir de las fechas del registro. Se
+        convirtió en ley: fue promulgado. Adoptado: una medida que terminó su trámite sin convertirse en ley. Una
+        resolución simple (H.Res., S.Res.) se adopta cuando su propia cámara la aprueba; una resolución concurrente, cuando
+        lo hacen ambas cámaras; una propuesta de enmienda constitucional, cuando ambas cámaras la aprueban, porque pasa a
+        los estados y no al Presidente. Avanzando: un comité lo informó, una cámara lo aprobó o se envió al Presidente.
         Detenido: una cámara lo rechazó y no lo ha aprobado después; el Presidente lo vetó y no se ha anulado el veto; o su
-        Congreso terminó antes de que fuera ley. Un veto anulado por ambas cámaras se muestra como ley. Los proyectos solo presentados no llevan color. En la línea de tiempo de la
-        página de inicio, el color muestra lo que hizo cada paso: una votación aprobada lo hace avanzar, una votación
-        rechazada o un veto lo detiene. Los colores indican solo el estado, nunca el partido.
+        Congreso terminó antes de que fuera ley. Un veto anulado por ambas cámaras se muestra como ley. Presentado: no ha
+        pasado nada desde que se presentó y se remitió a un comité; ahí está la mayoría de los proyectos, así que esas
+        fichas no llevan color. En la línea de tiempo de la página de inicio, la etiqueta muestra lo que hizo cada paso:
+        una votación aprobada hace avanzar un proyecto o adopta una resolución simple, una votación rechazada o un veto lo
+        detiene. Los colores indican solo el estado, nunca el partido.
       </p>
       <h2 id="what-next">Qué pasa ahora (Presidente y veto)</h2>
       <p>

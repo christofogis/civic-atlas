@@ -2540,12 +2540,14 @@ main.page.wide.my-government > :is(h1, .lede) { max-width: var(--measure); }
 .home-notes:not(:empty) { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--border); }
 
 /* Bill status shading (lib/billStatus.js): light tints by status, never party colors. */
-:root { --bs-law: #1f8a4c; --bs-moving: #c08a12; --bs-stopped: #6b7480; }
-.bs-law { --bs: var(--bs-law); } .bs-moving { --bs: var(--bs-moving); } .bs-stopped { --bs: var(--bs-stopped); }
-.tl-item.bs-law, .tl-item.bs-moving, .tl-item.bs-stopped,
-.bill-row.bs-law, .bill-row.bs-moving, .bill-row.bs-stopped,
-.bs-item.bs-law, .bs-item.bs-moving, .bs-item.bs-stopped,
-.desk-item.bs-law .desk-link, .desk-item.bs-moving .desk-link, .desk-item.bs-stopped .desk-link { background: color-mix(in srgb, var(--bs) 11%, transparent); border-left: 3px solid var(--bs); border-radius: 8px; }
+:root { --bs-law: #1f8a4c; --bs-adopted: #2a8a86; --bs-moving: #c08a12; --bs-stopped: #6b7480; --bs-introduced: var(--border-strong); }
+.bs-law { --bs: var(--bs-law); } .bs-adopted { --bs: var(--bs-adopted); } .bs-moving { --bs: var(--bs-moving); } .bs-stopped { --bs: var(--bs-stopped); } .bs-introduced { --bs: var(--bs-introduced); }
+/* Introduced: a plain outlined pill and no tile shading; most bills are here. */
+.bs-chip.bs-introduced { background: transparent; color: var(--muted); font-weight: 500; }
+.tl-item.bs-law, .tl-item.bs-adopted, .tl-item.bs-moving, .tl-item.bs-stopped,
+.bill-row.bs-law, .bill-row.bs-adopted, .bill-row.bs-moving, .bill-row.bs-stopped,
+.bs-item.bs-law, .bs-item.bs-adopted, .bs-item.bs-moving, .bs-item.bs-stopped,
+.desk-item.bs-law .desk-link, .desk-item.bs-moving .desk-link, .desk-item.bs-stopped .desk-link, .desk-item.bs-adopted .desk-link { background: color-mix(in srgb, var(--bs) 11%, transparent); border-left: 3px solid var(--bs); border-radius: 8px; }
 .tl-item[class*="bs-"] { padding: 0 8px; margin: 4px 0; } .tl-item[class*="bs-"] + .tl-item { border-top: 0; }
 .bill-row[class*="bs-"], li.bs-item { padding-left: 10px; padding-right: 8px; }
 li.bs-item { list-style: none; margin: 6px 0; padding-top: 6px; padding-bottom: 6px; }
