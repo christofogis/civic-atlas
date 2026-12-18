@@ -2478,8 +2478,8 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
    columns in time order (Earlier | Today | Coming up). */
 .timeline { display: grid; gap: 18px; margin: 0 0 28px; }
 @media (min-width: 1000px) {
-  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "key key key" "past today ahead" "src src src"; align-items: start; }
-  .tl-past { grid-area: past; } .tl-today { grid-area: today; } .tl-ahead { grid-area: ahead; } .tl-source { grid-area: src; } .tl-key { grid-area: key; }
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "past today ahead" "src src src"; align-items: start; }
+  .tl-past { grid-area: past; } .tl-today { grid-area: today; } .tl-ahead { grid-area: ahead; } .tl-source { grid-area: src; }
 }
 .tl-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 .tl-group > h2 { margin: 0 0 4px; font-size: 1.2rem; }
@@ -2551,6 +2551,8 @@ main.page.wide.my-government > :is(h1, .lede) { max-width: var(--measure); }
 .tl-item[class*="bs-"] { padding: 0 8px; margin: 4px 0; } .tl-item[class*="bs-"] + .tl-item { border-top: 0; }
 .bill-row[class*="bs-"] { padding-left: 10px; padding-right: 8px; }
 .bs-chip { display: inline-block; font-size: 0.8125rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bs) 18%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--bs) 45%, transparent); margin-right: 6px; }
-.bill-row > .bs-chip { margin-bottom: 4px; }
+/* The status pill sits in the tile's top-right corner, on the tile it describes (Chris, Dec 17, 2026). */
+.tl-top > .bs-chip { margin: 0 0 0 auto; }
+.bill-row-head > .bs-chip { float: right; margin: 0 0 4px 10px; }
 .bs-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; max-width: none; }
 .bs-key .fine { margin: 0; }
