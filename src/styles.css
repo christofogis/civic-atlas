@@ -2536,3 +2536,4 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 main.page.wide.my-government { max-width: 72rem; }
 main.page.wide.my-government > :is(h1, .lede) { max-width: var(--measure); }
 @media (min-width: 900px) { .gt-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gt-branch:only-child { grid-column: 1 / -1; } }
+.gt-level, .gt-you, .gt-office { max-width: none; }
