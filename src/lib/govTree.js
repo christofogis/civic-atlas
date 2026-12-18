@@ -68,7 +68,7 @@ export function govTree({ place = {}, generic = false, covered = {} } = {}) {
 
 export const HOW = {
   you: T("You vote", "Usted vota"),
-  electors: T("Chosen by electors; your state's voters pick them", "Lo eligen electores que escogen los votantes de su estado"),
+  electors: T("You vote, through electors", "Usted vota, a través de electores"),
   appointed: T("Appointed", "Designado"),
   varies: T("Varies by state", "Varía según el estado"),
 };
