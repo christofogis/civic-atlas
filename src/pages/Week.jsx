@@ -28,6 +28,7 @@ import { loadCurrentPick, storyPath, weekSpan, tierText } from "../lib/weeklyBil
 import { billName } from "../../lib/billTitles.js";
 import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
+import LookupInline from "../components/LookupInline.jsx";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -220,7 +221,7 @@ export default function Week() {
                 <button type="button" aria-pressed={!allVotes} className={allVotes ? "" : "on"} onClick={() => setAllVotes(false)}>{tr(`Final votes (${finals})`, `Votos finales (${finals})`)}</button>
                 <button type="button" aria-pressed={allVotes} className={allVotes ? "on" : ""} onClick={() => setAllVotes(true)}>{tr(`All ${votes.length} votes`, `Los ${votes.length} votos`)}</button>
               </div>
-              {mine.size === 0 && <p className="fine"><Link to="/">{tr(...LINK.home)}</Link> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</p>}
+              {mine.size === 0 && <div className="fine"><LookupInline /> {tr("to see how your representatives voted.", "para ver cómo votaron sus representantes.")}</div>}
               {shown.length === 0 ? <Empty>{tr("No final votes that week.", "No hay votos finales esa semana.")}</Empty> : (
                 <VoteList votes={shown} showMine={false} extra={(v) => (v.bill_type && !(mine.size > 0 && positions.some((p) => p.vote_id === v.vote_id)) ? null : (
                   <>

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import Portrait from "../components/Portrait.jsx";
 import Seat from "../components/Seat.jsx";
@@ -15,6 +14,8 @@ import { TERM_CALENDARS } from "../../lib/stateleg.js";
 import { VOTE_GOV } from "../../lib/firstVoter.js";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import AddressLookup from "../components/AddressLookup.jsx";
+import LookupInline from "../components/LookupInline.jsx";
 
 // "Your 2028 ballot": every contest and statewide measure on the visitor's 2028 ballots, by election,
 // from the districts of their last lookup on this device (never an address, and nothing in the URL).
@@ -29,7 +30,7 @@ const CA_COUNTY_OFFICES = "https://www.sos.ca.gov/elections/voting-resources/cou
 const AMENDMENT_20 = "https://constitution.congress.gov/constitution/amendment-20/";
 
 export default function MyBallot() {
-  const saved = savedDistricts();
+  const [saved, setSaved] = useState(() => savedDistricts());
   const params = useMemo(() => new URLSearchParams(saved ?? ""), [saved]);
   const st = params.get("st");
   const [result, setResult] = useState(null);
@@ -55,7 +56,7 @@ export default function MyBallot() {
         <p className="lede">{tr(`Look up your address once, and this page lists every contest and statewide measure you'll vote on in ${YEAR}, with who holds each seat now and the official deadlines.`,
           `Busque su dirección una vez y esta página mostrará cada contienda y medida estatal en la que votará en ${YEAR}, con quién ocupa cada escaño ahora y las fechas límite oficiales.`)}</p>
         <LearnLink topic="elections-and-voting" />
-        <p><Link className="button-primary" to="/">{tr(...LINK.home)}</Link></p>
+        <AddressLookup id="ballot-address" button={tr("Show my ballot", "Ver mi boleta")} onResult={() => setSaved(savedDistricts())} />
         <p className="fine">{tr("Only your district numbers are kept, on this device. Your address is never stored.", "Solo se guardan los números de sus distritos, en este dispositivo. Su dirección nunca se guarda.")}</p>
         <p className="fine"><Link to={`/on-the-ballot?year=${YEAR}`}>{tr(`Every seat on the ${YEAR} ballot nationwide`, `Todos los escaños en la boleta de ${YEAR} en el país`)}</Link></p>
       </main>
@@ -75,11 +76,11 @@ export default function MyBallot() {
           `Cada contienda y medida estatal en sus boletas de ${YEAR}${where ? ` para ${where}` : ""}, en el orden de la boleta, con quién ocupa cada escaño ahora. Que un escaño esté en la boleta no significa que su titular se presente.`)}
       </p>
       <LearnLink topic="elections-and-voting" />
-      <p className="fine no-print">
+      <div className="fine no-print">
         {tr("From the districts of your last lookup on this device. Your address isn't stored. ", "Según los distritos de su última búsqueda en este dispositivo. Su dirección no se guarda. ")}
-        <Link to="/">{tr("Look up a different address", "Buscar otra dirección")}</Link>
+        <LookupInline label={tr("Look up a different address", "Buscar otra dirección")} />
         {" · "}<button type="button" className="button-secondary small" onClick={() => window.print()}>{tr("Print", "Imprimir")}</button>
-      </p>
+      </div>
 
       {result === false && <p className="notice">{tr("Your officials didn't load. Reload the page to try again.", "Sus funcionarios no se cargaron. Vuelva a cargar la página.")}</p>}
       {!ready ? <p>{tr("Loading…", "Cargando…")}</p> : (
@@ -200,9 +201,9 @@ function Contest({ c, election, state, official, presidentSource }) {
       {c.status === "not-seated" && (c.office === "us-house"
         ? <p>{tr(`Who holds this seat is shown from ${date(c.takesOffice)}, when the members elected in November 2026 take office `, `Quién ocupa este escaño se mostrará desde el ${date(c.takesOffice)}, cuando asuman los miembros elegidos en noviembre de 2026 `)}(<a href={AMENDMENT_20}>{tr("20th Amendment", "Enmienda 20")}</a>).</p>
         : <p>{tr(`Who holds this seat is shown from ${date(c.takesOffice)}, when the members elected in November 2026 take office `, `Quién ocupa este escaño se mostrará desde el ${date(c.takesOffice)}, cuando asuman los miembros elegidos en noviembre de 2026 `)}(<a href={termRule}>{tr("California Constitution, Art. IV, sec. 2", "Constitución de California, art. IV, sec. 2")}</a>).</p>)}
-      {c.status === "district-unknown" && <p>{c.reason === "new-lines"
+      {c.status === "district-unknown" && <div>{c.reason === "new-lines"
         ? tr(`${stateName(state)}'s congressional districts change on ${date(c.linesFrom)}, and your last lookup used the current lines. Look up your address again on or after ${date(c.linesFrom)} to see your district for ${YEAR}.`, `Los distritos del Congreso de ${stateName(state)} cambian el ${date(c.linesFrom)}, y su última búsqueda usó los límites actuales. Vuelva a buscar su dirección a partir del ${date(c.linesFrom)} para ver su distrito de ${YEAR}.`)
-        : tr("Look up your address again to see your district for this election.", "Vuelva a buscar su dirección para ver su distrito en esta elección.")}{" "}<Link to="/" className="no-print">{tr("Look up", "Buscar")}</Link></p>}
+        : tr("Look up your address again to see your district for this election.", "Vuelva a buscar su dirección para ver su distrito en esta elección.")}{" "}<span className="no-print"><LookupInline label={tr("Look up", "Buscar")} /></span></div>}
       {c.status === "unknown" && <p>{tr("Not on record.", "No registrado.")}</p>}
 
       {c.primary === "top-two" && <p className="fine">{tr("Top-two primary: candidates of every party are on one ballot, and the two with the most votes go on to November.", "Primaria de los dos más votados: los candidatos de todos los partidos van en una sola boleta, y los dos con más votos pasan a noviembre.")}</p>}

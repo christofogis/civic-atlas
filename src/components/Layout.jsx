@@ -267,6 +267,8 @@ export default function Layout() {
         </Suspense>
       </div>
       <footer className="site-footer">
+        {/* Moved from under the home address box (Chris, Dec 17, 2026): a footnote on every page. */}
+        <p className="site-inner footer-trust">{t("No ads. Your address is never stored. Every fact links to its source.", "Sin anuncios. Su dirección nunca se guarda. Cada dato enlaza a su fuente.")}</p>
         <div className="site-inner">
           <Link to="/methods">{t("How this site works", "Cómo funciona este sitio")}</Link>
           <Link to="/corrections">{t("Corrections", "Correcciones")}</Link>

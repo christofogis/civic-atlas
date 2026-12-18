@@ -15,6 +15,7 @@ import { partyTag, partyBadge } from "../lib/format.js";
 import SectionCard from "../components/SectionCard.jsx";
 import EqualPopMap from "../components/EqualPopMap.jsx";
 import { readMapParams, writeMapParams, densityClass, densityLabels, inkOn } from "../lib/mapShade.js";
+import LookupInline from "../components/LookupInline.jsx";
 
 // Interactive map: states, congressional districts (current lines, or the lines that take effect
 // with the next Congress), zooming down to streets, or the equal-population view (one same-size tile
@@ -471,15 +472,15 @@ export default function MapPage() {
         </SectionCard>
       )}
 
-      <p className="fine">
+      <div className="fine">
         {tr("District lines: U.S. Census Bureau boundary files", "Líneas de distrito: archivos de límites de la Oficina del Censo de EE. UU.")}
         {meta?.built && tr(` (built ${meta.built})`, ` (generados el ${meta.built})`)}. {tr("Street map: OpenFreeMap, © OpenStreetMap contributors. Lines are simplified for display; to confirm your district, ", "Mapa de calles: OpenFreeMap, © colaboradores de OpenStreetMap. Las líneas se simplifican para mostrarlas; para confirmar su distrito, ")}
-        <Link to="/">{tr("look up your address", "busque su dirección")}</Link>.{" "}
+        <LookupInline label={tr("look up your address", "busque su dirección")} />.{" "}
         {tr("Population and land area: ", "Población y superficie: ")}
         <a href={CENSUS_ACS} target="_blank" rel="noreferrer">{tr("Census Bureau American Community Survey", "Encuesta sobre la Comunidad Estadounidense de la Oficina del Censo")}</a>{", "}
         <a href={CENSUS_CD} target="_blank" rel="noreferrer">{tr("Census boundary files (land area)", "archivos de límites del Censo (superficie)")}</a>{". "}
         {tr("Equal-population tiles: our own layout, made by a program from the boundary files (see Methods).", "Casillas de población igual: diseño propio, hecho por un programa a partir de los archivos de límites (vea Métodos).")}
-      </p>
+      </div>
     </main>
   );
 }

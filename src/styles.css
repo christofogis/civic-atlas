@@ -2147,7 +2147,6 @@ button.info-median { padding: 8px 0; text-decoration: underline; text-underline-
 /* Home: one column, one main action, the hook, then the rest under a heading */
 main.page.full.home { max-width: 46rem; }
 .home-hero .lookup { margin-top: 14px; }
-.home .trust-line { font-size: 1rem; line-height: 1.5; color: var(--muted); margin: 10px 0 0; max-width: none; }
 .home .use-location { margin: 6px 0 0; }
 .home .use-location button.link { min-height: 44px; }
 .home .first-voter-link { margin: 18px 0 0; }
@@ -2562,3 +2561,4 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .bs-head > .bs-chip, .bs-head > .bs-pill-link { flex: none; margin: 0 0 0 auto; }
 .bs-head .bs-chip { margin-right: 0; white-space: nowrap; }
 .bs-pill-link { text-decoration: none; }
+.footer-trust { display: block; color: var(--muted); margin-bottom: 8px; }

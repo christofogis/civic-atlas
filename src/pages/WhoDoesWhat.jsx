@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { useLang } from "../lib/i18n.jsx";
 import { stateName } from "../lib/format.js";
@@ -11,6 +10,7 @@ import { OfficeFacts } from "../components/OfficeLine.jsx";
 import LevelsDiagram from "../components/LevelsDiagram.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import LookupInline from "../components/LookupInline.jsx";
 
 // Who does what: every office a resident can vote for, compared (how many, term, chosen by, what
 // they decide), from src/lib/offices.js with each row's sources. With a lookup remembered on this
@@ -105,7 +105,7 @@ export default function WhoDoesWhat() {
       </p>
       {showMine
         ? <p className="fine">{t("Rows name your officials from your last lookup on this device (district numbers only; no address is kept).", "Las filas nombran a sus funcionarios según su última búsqueda en este dispositivo (solo números de distrito; no se guarda ninguna dirección).")}</p>
-        : <p className="fine"><Link to="/">{t(...LINK.home)}</Link>{t(" to see your own officials in each row.", " para ver a sus propios funcionarios en cada fila.")}</p>}
+        : <div className="fine"><LookupInline />{t(" to see your own officials in each row.", " para ver a sus propios funcionarios en cada fila.")}</div>}
 
       <LevelsDiagram mine={diagramMine} stateLabel={stateName(st)} />
 

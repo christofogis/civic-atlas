@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { LINK } from "../lib/linkText.js";
 import { Link } from "react-router-dom";
 import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
@@ -12,6 +11,7 @@ import { PartyBadge } from "../components/PartyTag.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { nextElection } from "../../lib/measures.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import LookupInline from "../components/LookupInline.jsx";
 
 // "Your week": everything coming up for the officials from the visitor's last lookup, at every
 // level, on one list (and as a calendar file), followed by what their members of Congress did in
@@ -51,7 +51,7 @@ export default function YourWeek() {
       <main className="page">
         <h1>{tr("Your week", "Su semana")}</h1>
         <p className="lede">{tr("Look up your address once, and this page lists what's coming up for your officials at every level, from Congress to your city council, and what your members of Congress did in the last seven days.", "Busque su dirección una vez y esta página mostrará lo que viene para sus funcionarios en todos los niveles, del Congreso a su concejo municipal, y lo que hicieron sus miembros del Congreso en los últimos siete días.")}</p>
-        <p><Link className="button-primary" to="/">{tr(...LINK.home)}</Link></p>
+        <LookupInline open id="week-address" />
         <p className="fine">{tr("Only your district numbers are kept, on this device. Your address is never stored.", "Solo se guardan los números de sus distritos, en este dispositivo. Su dirección nunca se guarda.")}</p>
       </main>
     );
@@ -78,7 +78,7 @@ export default function YourWeek() {
           {where && <>{tr(`For ${where}.`, `Para ${where}.`)} </>}
           <Link to={`/officials?${saved}`}>{tr("All your officials", "Todos sus funcionarios")}</Link>
           {" · "}<Link to={`/your-week?${saved}`}>{tr("Link to this page", "Enlace a esta página")}</Link>
-          {" · "}<Link to="/">{tr("Look up another address", "Buscar otra dirección")}</Link>
+          {" · "}<LookupInline label={tr("Look up another address", "Buscar otra dirección")} />
         </p>
         {/* The calendar comes first and can run long; this gets straight to what already happened. */}
         <p><a href="#last-7-days">{tr("Skip to what your members of Congress did in the last 7 days", "Ir a lo que hicieron sus miembros del Congreso en los últimos 7 días")}</a></p>
