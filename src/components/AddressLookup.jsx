@@ -40,6 +40,16 @@ export default function AddressLookup({ id = "address", label, button, initialAd
 
   useEffect(() => { if (initialAddress.trim()) start(null); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (waiting && token) { setWaiting(false); runLookup(point); } }, [waiting, token]); // eslint-disable-line react-hooks/exhaustive-deps
+  // If the bot check never loads (blocked script, flaky network), say so instead of "Looking up…" forever.
+  useEffect(() => {
+    if (!waiting) return;
+    const id = setTimeout(() => {
+      setWaiting(false);
+      setError(t("The security check didn't load. Reload the page and try again.", "La verificación de seguridad no se cargó. Vuelva a cargar la página e inténtelo de nuevo."));
+      setStatus("error");
+    }, 20000);
+    return () => clearTimeout(id);
+  }, [waiting]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function start(nextPoint = null) {
     setPoint(nextPoint);
