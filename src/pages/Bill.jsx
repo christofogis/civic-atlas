@@ -18,6 +18,8 @@ import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import WhatNext from "../components/WhatNext.jsx";
+import { billStatus, BILL_STATUS, overrideState } from "../../lib/billStatus.js";
+import { overrideVotes } from "../../lib/whatNext.js";
 import Follow from "../components/Follow.jsx";
 import { Explain } from "../components/Explain.jsx";
 import { PlainSummary, PlainPoints } from "../components/PlainSummary.jsx";
@@ -202,6 +204,11 @@ export default function Bill() {
       </header>
 
       <div className="bill-main">
+      {(() => {
+        const ov = overrideVotes(votes);
+        const st = billStatus(b, undefined, overrideState(ov));
+        return st && <p className="bs-line"><span className={`bs-chip bs-${st}`}>{tr(...BILL_STATUS[st])}</span> <Link className="fine" to="/methods#bill-status">{tr("What this means", "Qué significa")}</Link></p>;
+      })()}
       <WhatNext bill={b} votes={votes} />
       <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
       {scheduled.length > 0 && (

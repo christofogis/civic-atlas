@@ -7,6 +7,7 @@ import { billName } from "../../lib/billTitles.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../lib/whatNext.js";
 import { billPath } from "../lib/paths.js";
 import BranchTag from "./BranchTag.jsx";
+import { billStatus, overrideState } from "../../lib/billStatus.js";
 
 const DAY = 86_400_000;
 const ymd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
@@ -78,7 +79,7 @@ export default function PresidentDesk({ title, limit = 4 }) {
     return kind === "vetoed" && last ? last.chamber : "president";
   };
   const item = (x) => (
-    <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind}`}>
+    <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind} bs-${x.kind === "desk" ? "moving" : billStatus(x.b, undefined, overrideState(x.b.override))}`}>
       <Link to={x.kind === "law" ? billPath(x.b) : `${billPath(x.b)}#what-next`} className="desk-link">
         <BranchTag body={body(x)} />
         <span className="desk-body">

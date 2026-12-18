@@ -12,6 +12,8 @@ import { casePath, uniqueDecisions } from "../../lib/court.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../../lib/whatNext.js";
 import { congressOn } from "../../../lib/congress.js";
 import BranchTag from "../BranchTag.jsx";
+import BillStatusKey from "../BillStatusKey.jsx";
+import { eventStatus } from "../../../lib/billStatus.js";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
 // next two weeks. Each entry: branch line, the bill or case, a bold line saying what happened, and a
@@ -69,24 +71,26 @@ async function load() {
       const q = shortQuestion(v);
       detail = q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
     }
-    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v) });
+    const st = !v.bill_number ? null : ov ? eventStatus(ov.passed ? "overridden" : "sustained")
+      : /^(Passed|Agreed)/i.test(v.result ?? "") ? eventStatus("passed") : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
+    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {
-    add({ key: `veto-${b.bill_type}${b.number}`, day: b.vetoed_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `veto-${b.bill_type}${b.number}`, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr(`Vetoed ${shortDate(b.vetoed_date)}`, `Vetado ${shortDate(b.vetoed_date)}`),
       detail: tr("It goes back to Congress. It becomes law only if two-thirds of the House and of the Senate vote to override.", "Vuelve al Congreso. Solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const b of lawR.data ?? []) {
-    add({ key: `law-${b.bill_type}${b.number}`, day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `law-${b.bill_type}${b.number}`, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr(`Became law ${shortDate(b.became_law_date)}`, `Se convirtió en ley ${shortDate(b.became_law_date)}`),
       detail: b.law_number ? tr(`Public Law ${b.law_number.replace(/^P\.?L\.?\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^P\.?L\.?\s*/i, "")}.`) : tr("The public law number is added once assigned.", "El número de ley pública se agrega cuando se asigna."),
       to: billTo(b.congress, b.bill_type, b.number) });
   }
   for (const b of deskR.data ?? []) {
     const due = signDeadline(b.presented_date);
-    if (b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, day: b.presented_date, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    if (b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, status: eventStatus("sent"), day: b.presented_date, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr(`Sent to the President ${shortDate(b.presented_date)}`, `Enviado al Presidente ${shortDate(b.presented_date)}`),
       detail: tr(`The President has until ${date(due)} to sign or veto it.`, `El Presidente tiene hasta el ${date(due)} para firmarlo o vetarlo.`),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
@@ -144,7 +148,7 @@ async function load() {
 
 function Entry({ e }) {
   return (
-    <li className="tl-item">
+    <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
       <Link to={e.to} className="tl-link">
         <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{/[AP]M$/.test(e.time) ? " ET" : ""}</span>}</span>
         {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
@@ -193,6 +197,7 @@ export default function Timeline() {
   if (s.failed) return <p className="notice">{tr("Couldn't load what's happening right now. Try again shortly.", "No se pudo cargar lo que está pasando. Inténtelo de nuevo en un momento.")}</p>;
   return (
     <div className="timeline">
+      <div className="tl-key"><BillStatusKey events /></div>
       <Group id="today" title={tr(`Today · ${weekdayDate(s.today, "short")}`, `Hoy · ${weekdayDate(s.today, "short")}`)} items={s.now} show={8}
         empty={tr("Nothing recorded yet today. Votes load every hour; the House floor every 15 minutes.", "Aún no hay nada registrado hoy. Las votaciones se cargan cada hora; el pleno de la Cámara cada 15 minutos.")} />
       <Group id="ahead" title={tr("Coming up", "Próximamente")} note={tr("Posted schedules for the next two weeks; they can change.", "Agendas publicadas para las próximas dos semanas; pueden cambiar.")} items={s.ahead} show={6}

@@ -2478,8 +2478,8 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
    columns in time order (Earlier | Today | Coming up). */
 .timeline { display: grid; gap: 18px; margin: 0 0 28px; }
 @media (min-width: 1000px) {
-  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "past today ahead" "src src src"; align-items: start; }
-  .tl-past { grid-area: past; } .tl-today { grid-area: today; } .tl-ahead { grid-area: ahead; } .tl-source { grid-area: src; }
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "key key key" "past today ahead" "src src src"; align-items: start; }
+  .tl-past { grid-area: past; } .tl-today { grid-area: today; } .tl-ahead { grid-area: ahead; } .tl-source { grid-area: src; } .tl-key { grid-area: key; }
 }
 .tl-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 .tl-group > h2 { margin: 0 0 4px; font-size: 1.2rem; }
@@ -2541,3 +2541,16 @@ main.page.wide.my-government > :is(h1, .lede) { max-width: var(--measure); }
 .today-head .today-h { font-size: 1.6rem; margin: 2px 0 6px; }
 .home .today-head { margin-top: 8px; }
 .home-notes:not(:empty) { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Bill status shading (lib/billStatus.js): light tints by status, never party colors. */
+:root { --bs-law: #1f8a4c; --bs-moving: #c08a12; --bs-stopped: #6b7480; }
+.bs-law { --bs: var(--bs-law); } .bs-moving { --bs: var(--bs-moving); } .bs-stopped { --bs: var(--bs-stopped); }
+.tl-item.bs-law, .tl-item.bs-moving, .tl-item.bs-stopped,
+.bill-row.bs-law, .bill-row.bs-moving, .bill-row.bs-stopped,
+.desk-item.bs-law .desk-link, .desk-item.bs-moving .desk-link, .desk-item.bs-stopped .desk-link { background: color-mix(in srgb, var(--bs) 11%, transparent); border-left: 3px solid var(--bs); border-radius: 8px; }
+.tl-item[class*="bs-"] { padding: 0 8px; margin: 4px 0; } .tl-item[class*="bs-"] + .tl-item { border-top: 0; }
+.bill-row[class*="bs-"] { padding-left: 10px; padding-right: 8px; }
+.bs-chip { display: inline-block; font-size: 0.8125rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bs) 18%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--bs) 45%, transparent); margin-right: 6px; }
+.bill-row > .bs-chip { margin-bottom: 4px; }
+.bs-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; max-width: none; }
+.bs-key .fine { margin: 0; }

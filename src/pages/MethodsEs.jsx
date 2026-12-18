@@ -799,6 +799,15 @@ export default function MethodsEs() {
         por él.
       </p>
 
+      <h2 id="bill-status">Color de los proyectos: ley, avanzando, detenido</h2>
+      <p>
+        Los proyectos llevan un color suave según dónde están, por reglas fijas a partir de las fechas del registro. Se
+        convirtió en ley: fue promulgado. Avanzando: un comité lo informó, una cámara lo aprobó o se envió al Presidente.
+        Detenido: una cámara lo rechazó y no lo ha aprobado después; el Presidente lo vetó y no se ha anulado el veto; o su
+        Congreso terminó antes de que fuera ley. Un veto anulado por ambas cámaras se muestra como ley. Los proyectos solo presentados no llevan color. En la línea de tiempo de la
+        página de inicio, el color muestra lo que hizo cada paso: una votación aprobada lo hace avanzar, una votación
+        rechazada o un veto lo detiene. Los colores indican solo el estado, nunca el partido.
+      </p>
       <h2 id="what-next">Qué pasa ahora (Presidente y veto)</h2>
       <p>
         Cuando un proyecto se envió al Presidente o fue vetado, su página muestra los caminos posibles desde ahí. Vienen
