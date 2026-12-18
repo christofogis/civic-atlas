@@ -2351,7 +2351,8 @@ main.page.full.home.home-wide { max-width: 72rem; }
    keeps a readable line length (--measure). */
 .home > * { max-width: none; margin-inline: 0; }
 .home .home-lookup, .home .weekly-card, .home .home-personal, .home .other-address { max-width: none; margin-inline: 0; }
-.home .home-lookup > :is(p, form, .lookup), .home .weekly-card > p, .more-ways > h2, .more-ways > .more-list { max-width: var(--measure); }
+.home .home-lookup > :is(p, form, .lookup), .home .weekly-card > p { max-width: var(--measure); }
+.more-ways > h2, .more-ways > .more-list { max-width: none; }
 .more-ways > h2, .more-ways > .more-list { margin-inline: 0; }
 
 /* The record in pictures: three drawings in a row (stacked on a phone), each with its source on the same line. */
