@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import LocalOfficials from "./LocalOfficials.jsx";
 import StateOfficialCard, { EmptySeatCard, ExtraStatewideCards } from "./StateOfficialCard.jsx";
 import { emptySeats } from "../../lib/stateleg.js";
@@ -16,8 +17,11 @@ import { Link } from "react-router-dom";
 
 // Everyone elected to represent a place, grouped by level of government. Used after an address
 // or location lookup on the home page, and on /officials for a saved or shared link.
-export default function LookupResults({ result, sectionRef, shared = false }) {
+export default function LookupResults({ result, sectionRef, shared = false, notesSlot }) {
   const { t } = useLang();
+  // On the home page the notes go at the very bottom (a slot the page provides), not mid-page.
+  const [slot, setSlot] = useState(null);
+  useEffect(() => { setSlot(notesSlot?.current ?? null); }, [notesSlot]);
   // Each level opens in place; its label lists who's in it. Federal starts open. Printing opens
   // every level first, so the printed list is complete.
   // A saved or shared list (/officials) is for seeing everyone at once, so it starts fully open.
@@ -124,7 +128,8 @@ export default function LookupResults({ result, sectionRef, shared = false }) {
         )}
         <p className="no-print"><button type="button" className="button-secondary" onClick={printList}>{t("Print this list", "Imprimir esta lista")}</button></p>
         {!shared && <ShareResults result={result} />}
-        <NotesList />      </section>
+        {slot ? createPortal(<NotesList />, slot) : <NotesList />}
+      </section>
     </NotesProvider>
   );
 }

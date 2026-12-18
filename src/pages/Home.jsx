@@ -159,6 +159,7 @@ export default function Home() {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const [q, setQ] = useState("");
   const nav = useNavigate();
+  const notesSlotRef = useRef(null);
   const head = (
     <header className="today-head">
       <p className="today-date">{weekdayDate(today)}</p>
@@ -192,11 +193,12 @@ export default function Home() {
           {firstVoter}
         </section>
       )}
-      {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} />}
+      {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} notesSlot={notesSlotRef} />}
       {head}
       {board}
       {hook}
       {status !== "done" && <MoreWays first={returning ? <Line to="/your-week" title={t("Your week", "Su semana")}>{t("What's coming up for your officials.", "Lo que viene para sus funcionarios.")}</Line> : undefined} />}
+      <div ref={notesSlotRef} className="home-notes" />
     </main>
   );
 }
