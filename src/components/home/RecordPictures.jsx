@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { tr } from "../../lib/lang.js";
 import { ordinal } from "../../lib/format.js";
-import { loadBillFunnel, loadBudget, loadElectoralTiles, trillions } from "../../lib/homeData.js";
+import { loadBillFunnel, loadBudget, loadCountyDots, COUNTY_DOTS_YEAR, trillions } from "../../lib/homeData.js";
+import CountyDots from "../CountyDots.jsx";
 
 // Home variant A, "The record in pictures": three small drawings from the site's own data, each with
 // the answer in a sentence first, its source on the same line, and a link one step deeper. Bars start
@@ -83,44 +84,26 @@ function Budget() {
   );
 }
 
-// One hexagon per electoral vote, one grey, state outlines drawn in the page's text color.
-const R = 10, W = Math.sqrt(3) * R;
-const hexPos = (c, r) => [W / 2 + W * (c + 0.5 * (r & 1)) + 2, R + 1.5 * R * r + 2];
-const corner = (x, y, i) => { const a = ((60 * i - 30) * Math.PI) / 180; return [x + R * Math.cos(a), y + R * Math.sin(a)]; };
-const across = (c, r, i) => { const o = r & 1; return [[c + 1, r], o ? [c + 1, r + 1] : [c, r + 1], o ? [c, r + 1] : [c - 1, r + 1], [c - 1, r], o ? [c, r - 1] : [c - 1, r - 1], o ? [c + 1, r - 1] : [c, r - 1]][i]; };
-const f1 = (n) => n.toFixed(1);
-
-function Tiles() {
-  const [t, setT] = useState(null);
-  useEffect(() => { loadElectoralTiles().then(setT).catch(() => {}); }, []);
-  const d = useMemo(() => {
-    if (!t) return null;
-    const at = new Map(t.tiles.map((x) => [`${x.col},${x.row}`, x.st]));
-    let hex = "", edge = "";
-    for (const x of t.tiles) {
-      const [cx, cy] = hexPos(x.col, x.row);
-      hex += "M" + [0, 1, 2, 3, 4, 5].map((i) => corner(cx, cy, i).map(f1).join(",")).join("L") + "Z";
-      for (let i = 0; i < 6; i++) {
-        if (at.get(across(x.col, x.row, i).join(",")) === x.st) continue;
-        const [a, b] = [corner(cx, cy, i), corner(cx, cy, (i + 1) % 6)];
-        edge += `M${f1(a[0])},${f1(a[1])}L${f1(b[0])},${f1(b[1])}`;
-      }
-    }
-    return { hex, edge, w: W * (t.cols + 0.5) + 4, h: 2 * R + 1.5 * R * (t.rows - 1) + 4, total: t.tiles.length };
-  }, [t]);
+// "Land doesn't vote. People do.": one circle per county, its area in proportion to the ballots cast there for
+// President (CountyDots, the same map as the Electoral College page), replacing the hexagon map (Chris, Dec 17,
+// 2026). Neutral grey: coloring by the county's winner stays opt-in on the Electoral College page (CLAUDE.md).
+function People() {
+  const [d, setD] = useState(null);
+  const [bad, setBad] = useState(false);
+  useEffect(() => { loadCountyDots().then(([geo, dots]) => setD({ geo, dots })).catch(() => setBad(true)); }, []);
+  const noop = useMemo(() => () => {}, []);
   return (
     <article className="rp">
       <h2>{tr("Land doesn't vote. People do.", "La tierra no vota. Las personas sí.")}</h2>
       {d ? (
-        <Link to="/electoral-college" className="rp-map-link" aria-label={tr("Open the Electoral College map", "Abrir el mapa del Colegio Electoral")}><svg className="rp-map" viewBox={`0 0 ${d.w} ${d.h}`} role="img"
-          aria-label={tr(`The United States drawn with one hexagon for each of its ${d.total} electoral votes`, `Estados Unidos dibujado con un hexágono por cada uno de sus ${d.total} votos electorales`)}>
-          <path d={d.hex} fill="var(--chart-other)" stroke="var(--surface)" strokeWidth="1" />
-          <path d={d.edge} fill="none" stroke="var(--text)" strokeWidth="1.2" strokeLinecap="round" />
-        </svg></Link>
-      ) : <div className="rp-map rp-map-empty" />}
-      <p className="rp-cap">{tr("Each hexagon is one electoral vote, so a state's size here follows its people, not its land.", "Cada hexágono es un voto electoral, así que el tamaño de un estado aquí sigue a su gente, no a su tierra.")}</p>
-      <p className="rp-src">{tr("Source: ", "Fuente: ")}<a href="https://www.archives.gov/electoral-college/allocation" rel="noopener">{tr("National Archives, electoral votes by state", "Archivos Nacionales, votos electorales por estado")}</a>.</p>
-      <p className="rp-links"><Link to="/electoral-college">{tr("Electoral College", "Colegio Electoral")}</Link> <Link to="/map">{tr("District map", "Mapa de distritos")}</Link></p>
+        <Link to="/electoral-college#cd-h" className="rp-map-link rp-dots" aria-label={tr("Open the county circle map", "Abrir el mapa de círculos por condado")}>
+          <CountyDots geo={d.geo} dots={d.dots} color="none" onPick={noop} />
+        </Link>
+      ) : bad ? <p className="note">{tr("Couldn't load the map right now.", "No se pudo cargar el mapa.")}</p> : <div className="rp-map rp-map-empty" />}
+      <p className="rp-cap">{tr(`Each circle is a county, sized by the ballots cast there for President in ${COUNTY_DOTS_YEAR}, not by its land.`,
+        `Cada círculo es un condado, según las boletas emitidas allí para Presidente en ${COUNTY_DOTS_YEAR}, no según su superficie.`)}</p>
+      <p className="rp-src">{tr("Source: ", "Fuente: ")}{d ? <a href={d.dots.source.url} rel="noopener">{`${d.dots.source.publisher}, ${d.dots.source.title}`}</a> : tr("MIT Election Data and Science Lab", "MIT Election Data and Science Lab")}{tr("; each state's certified results are the official count.", "; los resultados certificados de cada estado son el conteo oficial.")}</p>
+      <p className="rp-links"><Link to={`/electoral-college?year=${COUNTY_DOTS_YEAR}&dots=winner#cd-h`}>{tr("Color by county winner", "Colorear por ganador del condado")}</Link> <Link to="/electoral-college">{tr("Electoral College", "Colegio Electoral")}</Link></p>
     </article>
   );
 }
@@ -130,7 +113,7 @@ export default function RecordPictures({ row = false }) {
     <section className={row ? "rp-set rp-row" : "rp-set"} aria-label={tr("The record in pictures", "El registro en imágenes")}>
       <Funnel />
       <Budget />
-      <Tiles />
+      <People />
     </section>
   );
 }
