@@ -2590,3 +2590,4 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .poll-glance .poll-figures strong { font-size: 1rem; }
 .pg-key { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .pg-key i { display: inline-block; width: 12px; height: 10px; border-radius: 3px; margin-left: 6px; }
+.poll-glance ul, .poll-glance li { max-width: none; }
