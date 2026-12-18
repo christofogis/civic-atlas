@@ -158,8 +158,7 @@ function BillRow({ b, plain, stageLine = false, lobbying = false }) {
   const status = "became_law_date" in b ? billStatus(b, undefined, override) : null;
   return (
     <li className={`bill-row${status ? ` bs-${status}` : ""}`}>
-      {status && <span className={`bs-chip bs-${status}`}>{tr(...BILL_STATUS[status])}</span>}
-      <div className="bill-row-head"><BillLink b={b} />{b.congress !== CURRENT && <span className="fine"> ({ordinal(b.congress)})</span>}{" "}
+      <div className="bill-row-head">{status && <span className={`bs-chip bs-${status}`}>{tr(...BILL_STATUS[status])}</span>}<BillLink b={b} />{b.congress !== CURRENT && <span className="fine"> ({ordinal(b.congress)})</span>}{" "}
         <Clamp lines={2}>{billName(b)}</Clamp></div>
       <MatchedName b={b} />
       <PlainLead map={plain} bill={b} />
