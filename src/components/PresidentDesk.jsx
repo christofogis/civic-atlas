@@ -8,6 +8,7 @@ import { signDeadline, congressEnds, overrideVotes } from "../../lib/whatNext.js
 import { billPath } from "../lib/paths.js";
 import BranchTag from "./BranchTag.jsx";
 import { billStatus, overrideState } from "../../lib/billStatus.js";
+import BillStatusPill from "./BillStatusPill.jsx";
 
 const DAY = 86_400_000;
 const ymd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
@@ -78,18 +79,18 @@ export default function PresidentDesk({ title, limit = 4 }) {
     const last = (b.override ?? []).at(-1);
     return kind === "vetoed" && last ? last.chamber : "president";
   };
-  const item = (x) => (
-    <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind} bs-${x.kind === "desk" ? "moving" : billStatus(x.b, undefined, overrideState(x.b.override))}`}>
+  const item = (x) => { const st = x.kind === "desk" ? "moving" : billStatus(x.b, undefined, overrideState(x.b.override)); return (
+    <li key={`${x.b.bill_type}${x.b.number}`} className={`desk-item ${x.kind}${st ? ` bs-${st}` : ""}`}>
       <Link to={x.kind === "law" ? billPath(x.b) : `${billPath(x.b)}#what-next`} className="desk-link">
         <BranchTag body={body(x)} />
         <span className="desk-body">
-          <span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span>
+          <span className="bs-head"><span className="desk-bill">{billLabel(x.b)} · <span lang="en">{billName(x.b)}</span></span><BillStatusPill status={st} /></span>
           <span className="desk-line">{line(x)}</span>
           <span className="desk-go">{x.kind === "law" || x.kind === "overridden" ? tr("See the bill", "Ver el proyecto") : tr("What happens next", "Qué pasa ahora")} ›</span>
         </span>
       </Link>
     </li>
-  );
+  ); };
   const first = rows.items.slice(0, limit), more = rows.items.slice(limit);
   return (
     <section className="president-desk" aria-labelledby="desk-h">

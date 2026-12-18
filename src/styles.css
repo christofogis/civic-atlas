@@ -2551,8 +2551,10 @@ main.page.wide.my-government > :is(h1, .lede) { max-width: var(--measure); }
 .tl-item[class*="bs-"] { padding: 0 8px; margin: 4px 0; } .tl-item[class*="bs-"] + .tl-item { border-top: 0; }
 .bill-row[class*="bs-"] { padding-left: 10px; padding-right: 8px; }
 .bs-chip { display: inline-block; font-size: 0.8125rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bs) 18%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--bs) 45%, transparent); margin-right: 6px; }
-/* The status pill sits in the tile's top-right corner, on the tile it describes (Chris, Dec 17, 2026). */
-.tl-top > .bs-chip { margin: 0 0 0 auto; }
-.bill-row-head > .bs-chip { float: right; margin: 0 0 4px 10px; }
-.bs-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; max-width: none; }
-.bs-key .fine { margin: 0; }
+/* Status pill: on every bill tile, at the right end of the bill-name line (Chris, Dec 17, 2026);
+   src/components/BillStatusPill.jsx. The name wraps; the pill stays top right. */
+.bs-head { display: flex; align-items: flex-start; gap: 10px; }
+.bs-head > :first-child { flex: 1 1 auto; min-width: 0; margin: 0; }
+.bs-head > .bs-chip, .bs-head > .bs-pill-link { flex: none; margin: 0 0 0 auto; }
+.bs-head .bs-chip { margin-right: 0; white-space: nowrap; }
+.bs-pill-link { text-decoration: none; }

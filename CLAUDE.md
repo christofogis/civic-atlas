@@ -184,6 +184,9 @@ things"](/methods#presenting). These apply to every page; the editorial rules ab
 - Every run is logged in `ingest_runs` (public); never put secrets in error text.
 
 ## Conventions
+- Site-wide by default (Chris, Dec 17, 2026): every change applies everywhere it fits, not just the page it was asked
+  about. Before finishing, grep for every component, page and style that shows the same thing (e.g. every bill tile:
+  home timeline, President's desk, Bills, bill page, member and topic lists) and change them all, or say which were left and why.
 - Small, reviewable commits. Explain *why* in commit messages.
 - Ingest jobs are idempotent (safe to re-run) and log what they changed.
 - No committed build output (`dist/`), logs, zips, or progress files.
