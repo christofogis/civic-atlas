@@ -529,6 +529,14 @@
       "methods_url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/10/PP_2026.10.8_midterms_report.pdf"
     },
     {
+      "id": "ppic",
+      "name": "Public Policy Institute of California",
+      "basis": "aapor-ti",
+      "aapor_listed_as": "Public Policy Institute of California",
+      "aapor_checked": "2026-12-04",
+      "methods_url": "https://www.ppic.org/publication/ppic-statewide-survey-californians-and-their-government-may-2026/"
+    },
+    {
       "id": "prri",
       "name": "Public Religion Research Institute",
       "basis": "aapor-ti",
@@ -543,6 +551,14 @@
       "aapor_listed_as": "Quinnipiac University",
       "aapor_checked": "2026-12-04",
       "methods_url": "https://poll.qu.edu/images/polling/pa/pa07152026_peaq78.pdf"
+    },
+    {
+      "id": "vanderbilt",
+      "name": "Vanderbilt Poll",
+      "basis": "aapor-ti",
+      "aapor_listed_as": "Vanderbilt University’s Center for the Study of Democratic Institutions",
+      "aapor_checked": "2026-12-04",
+      "methods_url": "https://ssrs.com/news/vanderbilt-poll-fall-2026-economic-anxiety-drives-pessimism-about-tennessees-direction-to-a-historic-high/"
     }
   ],
   "results": [
@@ -841,6 +857,116 @@
           "margin_note": "including the design effect",
           "approve": 50,
           "disapprove": 40
+        }
+      ]
+    },
+    {
+      "official": "P000145",
+      "pollster": "ppic",
+      "question": "Overall, do you approve or disapprove of the way Alex Padilla is handling his job as US Senator?",
+      "fieldwork_start": "2026-05-14",
+      "fieldwork_end": "2026-05-18",
+      "url": "https://www.ppic.org/wp-content/uploads/crosstabs-all-adults-0526.pdf",
+      "retrieved": "2026-12-18",
+      "groups": [
+        {
+          "population": "adults",
+          "sample_size": 1707,
+          "margin": 3.2,
+          "approve": 42,
+          "disapprove": 52
+        },
+        {
+          "population": "likely voters",
+          "sample_size": 986,
+          "margin": 4.1,
+          "approve": 44,
+          "disapprove": 53
+        }
+      ],
+      "extra_links": [
+        {
+          "label_en": "Likely voters crosstabs",
+          "label_es": "Tablas de votantes probables",
+          "url": "https://www.ppic.org/wp-content/uploads/crosstabs-likely-voters-0526.pdf"
+        },
+        {
+          "label_en": "Report",
+          "label_es": "Informe",
+          "url": "https://www.ppic.org/publication/ppic-statewide-survey-californians-and-their-government-may-2026/"
+        }
+      ]
+    },
+    {
+      "official": "S001150",
+      "pollster": "ppic",
+      "question": "Overall, do you approve or disapprove of the way Adam Schiff is handling his job as US Senator?",
+      "fieldwork_start": "2026-05-14",
+      "fieldwork_end": "2026-05-18",
+      "url": "https://www.ppic.org/wp-content/uploads/crosstabs-all-adults-0526.pdf",
+      "retrieved": "2026-12-18",
+      "groups": [
+        {
+          "population": "adults",
+          "sample_size": 1707,
+          "margin": 3.2,
+          "approve": 37,
+          "disapprove": 58
+        },
+        {
+          "population": "likely voters",
+          "sample_size": 986,
+          "margin": 4.1,
+          "approve": 49,
+          "disapprove": 49
+        }
+      ],
+      "extra_links": [
+        {
+          "label_en": "Likely voters crosstabs",
+          "label_es": "Tablas de votantes probables",
+          "url": "https://www.ppic.org/wp-content/uploads/crosstabs-likely-voters-0526.pdf"
+        },
+        {
+          "label_en": "Report",
+          "label_es": "Informe",
+          "url": "https://www.ppic.org/publication/ppic-statewide-survey-californians-and-their-government-may-2026/"
+        }
+      ]
+    },
+    {
+      "official": "B001243",
+      "pollster": "vanderbilt",
+      "sponsor": "Fielded by SSRS",
+      "fieldwork_start": "2026-11-05",
+      "fieldwork_end": "2026-11-23",
+      "url": "https://news.vanderbilt.edu/2026/12/17/vanderbilt-poll-economic-anxiety-drives-widespread-view-that-country-and-state-are-on-wrong-track-unites-voters-on-affordability-and-ai/",
+      "retrieved": "2026-12-18",
+      "groups": [
+        {
+          "population": "registered voters",
+          "sample_size": 1046,
+          "margin": 3.3,
+          "approve": 44,
+          "disapprove": 55
+        }
+      ]
+    },
+    {
+      "official": "H000601",
+      "pollster": "vanderbilt",
+      "sponsor": "Fielded by SSRS",
+      "fieldwork_start": "2026-11-05",
+      "fieldwork_end": "2026-11-23",
+      "url": "https://news.vanderbilt.edu/2026/12/17/vanderbilt-poll-economic-anxiety-drives-widespread-view-that-country-and-state-are-on-wrong-track-unites-voters-on-affordability-and-ai/",
+      "retrieved": "2026-12-18",
+      "groups": [
+        {
+          "population": "registered voters",
+          "sample_size": 1046,
+          "margin": 3.3,
+          "approve": 53,
+          "disapprove": 45
         }
       ]
     }
