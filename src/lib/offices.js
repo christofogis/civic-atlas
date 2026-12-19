@@ -8,6 +8,7 @@
 // version in the (i) and the table; any may be missing when no checked source states it), sources.
 
 import { memberPath, statePersonPath, supervisorAnchor, councilAnchor } from "./paths.js";
+import { rolesCurrent } from "./local.js";
 
 const src = (en, es, url) => ({ label: [en, es], url });
 
@@ -443,6 +444,24 @@ export function officialsByOffice(result, local, today = new Date().toISOString(
     const city = result.local.city && local.cities?.find((c) => c.id === result.local.city.id);
     const m = city?.members.find((x) => x.district === result.local.city.council_district);
     if (m && !(m.on_ballot && m.seat_change_by && m.seat_change_by < today)) add("council", { key: `cc-${m.district}`, name: m.name, to: `/local/${result.local.id}#${councilAnchor(city.id, m.district)}` });
+    // Mayor: the council member the city lists as mayor, while the city's roles are current.
+    const mayor = city && rolesCurrent(city) && city.members.find((x) => x.role === "mayor");
+    if (mayor) add("mayor", { key: `mayor-${city.id}`, name: mayor.name, to: `/local/${result.local.id}#${councilAnchor(city.id, mayor.district)}` });
   }
+  return out;
+}
+
+// Offices that are the same for every address: the President, Vice President, the heads of the
+// executive departments (public/data/federal-executive.json, from whitehouse.gov) and the Supreme
+// Court (public/data/justices.json, from supremecourt.gov). Justices: the Chief Justice, then by
+// date seated, as the Court lists them.
+export function nationalOfficials(exec, justices, justicePath, keyOf) {
+  const out = {};
+  const adm = exec?.sources?.administration, cab = exec?.sources?.cabinet;
+  if (exec?.president) out.president = [{ key: "president", name: exec.president.name, party: exec.president.party, href: adm }];
+  if (exec?.vice_president) out.vice_president = [{ key: "vp", name: exec.vice_president.name, party: exec.vice_president.party, href: adm }];
+  if (exec?.department_heads?.length) out.cabinet = exec.department_heads.map((d) => ({ key: d.title, name: d.name, role: d.title, href: cab }));
+  const js = [...(justices?.justices ?? [])].sort((a, b) => (a.title === "chief" ? -1 : b.title === "chief" ? 1 : a.seated.localeCompare(b.seated)));
+  if (js.length) out.scotus = js.map((j) => ({ key: keyOf(j), name: j.name, role: j.title === "chief" ? "Chief Justice" : null, to: justicePath(keyOf(j)) }));
   return out;
 }

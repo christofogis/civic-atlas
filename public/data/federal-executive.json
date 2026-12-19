@@ -1,0 +1,78 @@
+{
+ "note": "The President, Vice President and the heads of the 15 executive departments, as the White House lists them. Other Cabinet-level officials (such as the EPA Administrator and the Director of National Intelligence) are not department heads and are not listed here. Update when anyone changes.",
+ "checked": "2026-12-18",
+ "sources": {
+  "administration": "https://www.whitehouse.gov/administration/",
+  "cabinet": "https://www.whitehouse.gov/administration/the-cabinet/"
+ },
+ "president": {
+  "name": "Donald J. Trump",
+  "party": "R"
+ },
+ "vice_president": {
+  "name": "JD Vance",
+  "party": "R"
+ },
+ "department_heads": [
+  {
+   "name": "Scott Bessent",
+   "title": "Secretary of the Treasury"
+  },
+  {
+   "name": "Todd Blanche",
+   "title": "Attorney General"
+  },
+  {
+   "name": "Doug Burgum",
+   "title": "Secretary of the Interior"
+  },
+  {
+   "name": "Doug Collins",
+   "title": "Secretary of Veterans Affairs"
+  },
+  {
+   "name": "Sean Duffy",
+   "title": "Secretary of Transportation"
+  },
+  {
+   "name": "Pete Hegseth",
+   "title": "Secretary of War"
+  },
+  {
+   "name": "Robert F. Kennedy, Jr.",
+   "title": "Secretary of Health and Human Services"
+  },
+  {
+   "name": "Howard Lutnick",
+   "title": "Secretary of Commerce"
+  },
+  {
+   "name": "Linda McMahon",
+   "title": "Secretary of Education"
+  },
+  {
+   "name": "Markwayne Mullin",
+   "title": "Secretary of Homeland Security"
+  },
+  {
+   "name": "Brooke Rollins",
+   "title": "Secretary of Agriculture"
+  },
+  {
+   "name": "Marco Rubio",
+   "title": "Secretary of State"
+  },
+  {
+   "name": "Keith Sonderling",
+   "title": "Secretary of Labor"
+  },
+  {
+   "name": "Scott Turner",
+   "title": "Secretary of Housing and Urban Development"
+  },
+  {
+   "name": "Chris Wright",
+   "title": "Secretary of Energy"
+  }
+ ]
+}

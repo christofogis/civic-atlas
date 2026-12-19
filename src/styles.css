@@ -2607,3 +2607,9 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 /* Approval, Congress: the latest result beside the long-run chart on wide screens. */
 .congress-polls { display: grid; gap: 20px; }
 @media (min-width: 1000px) { .congress-polls { grid-template-columns: minmax(260px, 1fr) 2fr; align-items: start; } .congress-polls .poll-trend svg, .congress-polls .trend svg { max-width: none; } }
+
+/* /my-government: names under an office; long lists (Cabinet, Supreme Court) one tap deeper */
+.gt-people-list { list-style: none; margin: 0.15rem 0 0; padding: 0; font-weight: 600; }
+.gt-people-list li { margin: 0.1rem 0; max-width: none; }
+.gt-role { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.gt-more summary { cursor: pointer; font-size: 0.875rem; font-weight: 600; }

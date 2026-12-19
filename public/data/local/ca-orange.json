@@ -111,38 +111,34 @@
         "label": "Council districts (Orange County Registrar of Voters)",
         "url": "https://ocvote.gov/maps-and-gis"
       },
-      "roles_until": "2026-12-07",
+      "roles_until": "2027-12-20",
       "members": [
         {
           "district": 1,
           "name": "Tanya Doby",
-          "role": "mayor",
           "term_end_label": "November 2028"
         },
         {
           "district": 2,
           "name": "Gary Loe",
+          "role": "mayor_pro_tem",
           "term_end_label": "November 2028"
         },
         {
           "district": 3,
           "name": "Jordan Nefulda",
-          "role": "mayor_pro_tem",
+          "role": "mayor",
           "term_end_label": "November 2028"
         },
         {
           "district": 4,
           "name": "Shelley Hasselbrink",
-          "term_end_label": "November 2026",
-          "on_ballot": "2026-11-03",
-          "seat_change_by": "2026-12-07"
+          "term_end_label": "November 2030"
         },
         {
           "district": 5,
           "name": "Emily Hibard",
-          "term_end_label": "November 2026",
-          "on_ballot": "2026-11-03",
-          "seat_change_by": "2026-12-07"
+          "term_end_label": "November 2030"
         }
       ],
       "meeting_rule": {
