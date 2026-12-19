@@ -7,11 +7,11 @@
  },
  "president": {
   "name": "Donald J. Trump",
-  "party": "R"
+  "party": "Republican"
  },
  "vice_president": {
   "name": "JD Vance",
-  "party": "R"
+  "party": "Republican"
  },
  "department_heads": [
   {
