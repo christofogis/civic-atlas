@@ -1,4 +1,5 @@
 import { db } from "./db.js";
+import { billLabel } from "./format.js";
 
 // Everything the top of a bill page needs, in parallel. Started as early as possible: main.jsx calls
 // it on a bill URL before the page's own code has downloaded (as for member pages), and the page
@@ -19,6 +20,13 @@ async function fetchBill(congress, type, number) {
   const one = (q) => q.then(({ data, error }) => { if (error) throw error; return data; });
   const key = (q) => q.eq("congress", congress).eq("bill_type", type).eq("number", number);
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  // House votes taken on a resolution that acts on this bill (a rule for its debate, or concurrence in the
+  // Senate's changes, #17): the House records them under the H.Res. number, so they're found by the bill's
+  // number in the resolution's title as the Clerk prints it.
+  const label = billLabel({ bill_type: type, number });
+  const viaRes = db.from("votes").select("vote_id,chamber,voted_at,question,description,result,yea_total,nay_total,bill_type,bill_number,source_url")
+    .eq("chamber", "house").eq("bill_congress", congress).eq("bill_type", "hres").ilike("description", `%${label}%`).order("voted_at", { ascending: false }).limit(50)
+    .then(({ data }) => (data ?? []).filter((v) => new RegExp(`${label.replace(/[.]/g, "\\.").replace(/ /g, "\\s*")}(?!\\d)`).test(v.description ?? "")), () => []);
   const [bill, sponsor, cosponsors, votes, lobbying, lobbyCount, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related] = await Promise.all([
     one(key(db.from("bills").select("*")).maybeSingle()),
     one(key(db.from("bill_sponsor_details").select("*")).maybeSingle()),
@@ -49,5 +57,6 @@ async function fetchBill(congress, type, number) {
     one(key(db.from("bill_committee_report_details").select("citation,url,issue_date")).order("seq")).catch(() => null),
     one(key(db.from("bill_related_bills").select("related_congress,related_type,related_number,title,latest_action_date,relationships")).order("seq")).catch(() => null),
   ]);
-  return { plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals, titles, cbo, reports, related };
+  const resVotes = await viaRes;
+  return { resVotes, plain, simple, bill, sponsor, cosponsors, votes, lobbying, lobbyTotal: lobbyCount?.clients ?? lobbying?.length ?? 0, freshness, scheduled, meetings, former, referrals, titles, cbo, reports, related };
 }

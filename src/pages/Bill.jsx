@@ -16,6 +16,8 @@ import { date, billLabel, ordinal, partyTag, partyName } from "../lib/format.js"
 import { tr, getLang } from "../lib/lang.js";
 import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
+import { votePath } from "../lib/votePaths.js";
+import { outcomeLine } from "../lib/votePlain.js";
 import StatusBar from "../components/StatusBar.jsx";
 import TextChangedNote from "../components/TextChangedNote.jsx";
 import SummaryVersion from "../components/SummaryVersion.jsx";
@@ -161,7 +163,7 @@ export default function Bill() {
   if (state.status === "missing") return <main className="page"><h1>{tr("Bill not found", "Proyecto no encontrado")}</h1><p>{tr("Bills from the 118th Congress (2023) on are covered.", "Se incluyen los proyectos desde el 118.º Congreso (2023).")} <Link to="/search">{tr(...LINK.search)}</Link></p></main>;
   if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this page right now. Try again shortly.", "No se pudo cargar esta página. Inténtelo de nuevo en un momento.")}</p></main>;
 
-  const { bill: b, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related } = state.data;
+  const { bill: b, resVotes, sponsor, cosponsors, votes, lobbying, lobbyTotal, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related } = state.data;
   const heading = billName(b);
   const status = billStatus(b, undefined, overrideState(overrideVotes(votes)));
   const initials = headingInitials(heading, titles);
@@ -319,7 +321,10 @@ export default function Bill() {
       <Fold id="votes" title={tr("Votes", "Votaciones")} open={open.has("votes")} onToggle={toggle}
         summary={votes.length ? tr(`${votes.length} recorded roll-call vote${votes.length === 1 ? "" : "s"}`, `${votes.length} votaci${votes.length === 1 ? "ón nominal registrada" : "ones nominales registradas"}`) : tr("No recorded roll-call votes", "No hay votaciones nominales registradas")}>
       <Section title={tr("Roll-call votes", "Votaciones nominales")} source={<>{tr("House Clerk and Senate.gov roll-call records.", "Registros de votaciones del Secretario de la Cámara y de Senate.gov.")} <Link to="/methods#vote-types">{tr("About vote types", "Sobre los tipos de votación")}</Link>.</>}>
-        {votes.length === 0 ? <p>{tr("No recorded roll-call votes on this bill. Many bills pass by voice vote or never reach the floor.", "No hay votaciones nominales registradas sobre este proyecto. Muchos proyectos se aprueban a viva voz o nunca llegan al pleno.")}</p> : (
+        {resVotes?.length > 0 && <ResolutionVotes votes={resVotes} />}
+        {votes.length === 0 ? <p>{resVotes?.length
+          ? tr("No roll-call votes recorded under this bill's own number.", "No hay votaciones nominales registradas con el número de este proyecto.")
+          : tr("No recorded roll-call votes on this bill. Many bills pass by voice vote or never reach the floor.", "No hay votaciones nominales registradas sobre este proyecto. Muchos proyectos se aprueban a viva voz o nunca llegan al pleno.")}</p> : (
           <BillVotes votes={votes} bill={b} />
         )}
         <LearnLink topic="how-to-read-a-vote" />
@@ -381,5 +386,23 @@ export default function Bill() {
       <NotesList />
     </main>
     </NotesProvider>
+  );
+}
+
+// House votes on a resolution acting on this bill (#17). The resolution's title, as the Clerk printed
+// it, says what it did (a rule for debate, or agreeing to the Senate's changes); no reading of ours.
+function ResolutionVotes({ votes }) {
+  return (
+    <div className="res-votes">
+      <h4>{tr("House votes on resolutions that act on this bill", "Votaciones de la Cámara sobre resoluciones que actúan sobre este proyecto")}</h4>
+      <p className="fine">{tr("The House records these under the resolution's number (H.Res.); its title says what it did.", "La Cámara las registra con el número de la resolución (H.Res.); su título dice qué hizo (en inglés).")}</p>
+      <ul className="plain">
+        {votes.map((v) => (
+          <li key={v.vote_id}>
+            <Link to={votePath(v)}>{date(v.voted_at)}</Link> · <strong>{outcomeLine(v).text}</strong> · H.Res. {v.bill_number}: <span lang="en">{v.description}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
