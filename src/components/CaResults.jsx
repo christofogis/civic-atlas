@@ -146,11 +146,13 @@ export function CaSeatResultLine({ type, district }) {
   );
 }
 
-export function PartyKey() {
+// superintendent: only where the statewide races are listed, since that office is among them.
+export function PartyKey({ superintendent = false }) {
   return (
     <p className="fine">
-      {tr("Party as printed by the Secretary of State (its semi-official counts abbreviate: Dem = Democratic, Rep = Republican, NPP = No Party Preference). The Superintendent of Public Instruction is a nonpartisan office.",
-        "Partido según la Secretaría de Estado (sus conteos semioficiales abrevian: Dem = Demócrata, Rep = Republicano, NPP = Sin preferencia de partido). El cargo de Superintendente de Instrucción Pública no es partidista.")}
+      {tr("Party as printed by the Secretary of State (its semi-official counts abbreviate: Dem = Democratic, Rep = Republican, NPP = No Party Preference).",
+        "Partido según la Secretaría de Estado (sus conteos semioficiales abrevian: Dem = Demócrata, Rep = Republicano, NPP = Sin preferencia de partido).")}
+      {superintendent && tr(" The Superintendent of Public Instruction is a nonpartisan office.", " El cargo de Superintendente de Instrucción Pública no es partidista.")}
       {" "}<Link to="/methods#ca-results">{tr("About these results", "Sobre estos resultados")}</Link>
     </p>
   );

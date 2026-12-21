@@ -1,3 +1,4 @@
+import { LEGISLATURES } from "../lib/offices.js";
 import Portrait from "../components/Portrait.jsx";
 import { NO_PHOTO, noPhoto } from "../lib/photo.js";
 import { useEffect, useState } from "react";
@@ -100,8 +101,9 @@ export default function StatePerson() {
           {p.state === "CA" && now.filter((r) => TERM_CALENDARS.CA.up(r.type, districtKey(r.district), 2026)).slice(0, 1)
             .map((r) => <CaSeatResult key={`ca${r.type}${r.district}`} type={r.type} district={r.district} />)}
           <p className="notice">
-            {tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site, linked here.",
-              "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio, enlazado aquí.")}
+            {tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
+              "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")}
+            {LEGISLATURES[p.state] ? <>: <a href={LEGISLATURES[p.state]} rel="noopener">{host(LEGISLATURES[p.state])}</a>.</> : "."}
           </p>
           </SectionCard>
         </div>
@@ -114,6 +116,10 @@ export default function StatePerson() {
               {o.address}{o.voice && <><br />{o.voice}</>}
             </p>
           ))}
+          {!p.email && !p.offices.length && !p.links.length && (
+            <p className="fine">{tr("No contact details on record yet.", "Aún no hay datos de contacto registrados.")}
+              {LEGISLATURES[p.state] && <> {tr("Legislature's website", "Sitio web de la legislatura")}: <a href={LEGISLATURES[p.state]} rel="noopener">{host(LEGISLATURES[p.state])}</a>.</>}</p>
+          )}
           {p.links.length > 0 && (
             <>
               <h3 className="small">{tr("Official websites", "Sitios web oficiales")}</h3>

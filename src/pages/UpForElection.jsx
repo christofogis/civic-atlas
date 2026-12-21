@@ -301,7 +301,7 @@ function CaResultsBlock({ data }) {
     <div className="ca-results" id="ca-results">
       <h3>{tr("Results from the Secretary of State", "Resultados de la Secretaría de Estado")}</h3>
       <ResultsStatus data={data} />
-      <PartyKey />
+      <PartyKey superintendent />
       <h3>{tr("Statewide offices", "Cargos estatales")}</h3>
       <div className="results-grid">
         {data.statewide.map((r) => <RaceResult key={r.office} race={r} title={tr(...(OFFICE_TITLES[r.office] ?? [r.race_title, r.race_title]))} />)}
