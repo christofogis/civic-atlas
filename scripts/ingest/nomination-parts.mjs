@@ -27,7 +27,7 @@ async function main() {
   const args = process.argv.slice(2);
   const arg = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
   const dryRun = args.includes("--dry-run"), refresh = args.includes("--refresh");
-  const max = Number(arg("--max") ?? 400);
+  const max = Number(arg("--max") ?? 1000);
   if (!process.env.DATA_GOV_API_KEY) throw new Error("DATA_GOV_API_KEY must be set");
   const db = getClient();
 
