@@ -1,4 +1,5 @@
 import { LEGISLATURES } from "../lib/offices.js";
+import { isOfficialUrl } from "../../lib/officialHost.js";
 import Portrait from "../components/Portrait.jsx";
 import { NO_PHOTO, noPhoto } from "../lib/photo.js";
 import { useEffect, useState } from "react";
@@ -51,6 +52,9 @@ export default function StatePerson() {
   if (p === undefined) return <main className="page"><p className="fine">{tr("Loading…", "Cargando…")}</p></main>;
   if (p === null) return <main className="page"><h1>{tr("Official not found", "Funcionario no encontrado")}</h1><p><Link to="/">{tr("Home", "Inicio")}</Link></p></main>;
 
+  // Only government sites (#48), by the photo rule: not campaign, caucus, news or encyclopedia sites.
+  const govSources = [...new Map((p.sources ?? []).filter(isOfficialUrl).map((u) => [host(u), u])).values()];
+  const govLinks = (p.links ?? []).filter(isOfficialUrl);
   const now = roles.filter(current), upcoming = roles.filter((r) => r.start_date && r.start_date > today), past = roles.filter((r) => r.end_date && r.end_date <= today);
   return (
     <main className="page wide">
@@ -59,8 +63,11 @@ export default function StatePerson() {
       <Portrait className="member-photo" party={p.party} src={p.image_url} alt={p.name} width="90" height="110" referrerPolicy="no-referrer" />
       <h1>{p.name}<Ref id="src" text={<>
         {tr("Source: ", "Fuente: ")}<a href={`https://github.com/openstates/people/tree/main/data/${p.state.toLowerCase()}`} rel="noopener">Open States</a>
-        {tr(" (public domain), compiled from state legislature and government websites; the photo, where shown, is the official one it links to, loaded from that website. Sources it lists: ", " (dominio público), recopilado de los sitios web de las legislaturas y gobiernos estatales; la foto, cuando aparece, es la oficial que enlaza, cargada desde ese sitio. Fuentes que cita: ")}
-        {[...new Map(p.sources.map((u) => [host(u), u])).values()].map((u, i) => <span key={u}>{i ? ", " : ""}<a href={u} rel="noopener">{host(u)}</a></span>)}.
+        {tr(" (public domain), compiled from state legislature and government websites; the photo, where shown, is the official one it links to, loaded from that website. ", " (dominio público), recopilado de los sitios web de las legislaturas y gobiernos estatales; la foto, cuando aparece, es la oficial que enlaza, cargada desde ese sitio. ")}
+        {govSources.length
+          ? <>{tr("Government sources it lists: ", "Fuentes gubernamentales que cita: ")}{govSources.map((u, i) => <span key={u}>{i ? ", " : ""}<a href={u} rel="noopener">{host(u)}</a></span>)}.</>
+          : <>{tr("Open States lists no government source for this record", "Open States no cita ninguna fuente gubernamental para este registro")}{LEGISLATURES[p.state] ? <>; {tr("the legislature's website", "sitio web de la legislatura")}: <a href={LEGISLATURES[p.state]} rel="noopener">{host(LEGISLATURES[p.state])}</a></> : ""}.</>}
+        {" "}{tr("Only government sites are listed, the same rule as for photos.", "Solo se listan sitios gubernamentales, la misma regla que para las fotos.")}
       </>} /></h1>
       <LearnLink topic="state-and-local" />
       {!p.active && <p className="meta">{tr("No longer in office", "Ya no ocupa el cargo")}</p>}
@@ -116,14 +123,14 @@ export default function StatePerson() {
               {o.address}{o.voice && <><br />{o.voice}</>}
             </p>
           ))}
-          {!p.email && !p.offices.length && !p.links.length && (
+          {!p.email && !p.offices.length && !govLinks.length && (
             <p className="fine">{tr("No contact details on record yet.", "Aún no hay datos de contacto registrados.")}
               {LEGISLATURES[p.state] && <> {tr("Legislature's website", "Sitio web de la legislatura")}: <a href={LEGISLATURES[p.state]} rel="noopener">{host(LEGISLATURES[p.state])}</a>.</>}</p>
           )}
-          {p.links.length > 0 && (
+          {govLinks.length > 0 && (
             <>
               <h3 className="small">{tr("Official websites", "Sitios web oficiales")}</h3>
-              <ul className="plain">{[...new Map(p.links.map((u) => [u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, ""), u])).values()].map((u) => <li key={u}><a href={u} rel="noopener">{host(u)}</a></li>)}</ul>
+              <ul className="plain">{[...new Map(govLinks.map((u) => [u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, ""), u])).values()].map((u) => <li key={u}><a href={u} rel="noopener">{host(u)}</a></li>)}</ul>
             </>
           )}
           </SectionCard>

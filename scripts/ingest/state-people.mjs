@@ -1,6 +1,7 @@
 // State legislators and statewide officials from openstates/people (public domain, CC0).
 // Reads a local clone: OPENSTATES_DIR=/tmp/osp node scripts/ingest/state-people.mjs
 // People whose files leave the current data (retired, moved to retired/) are marked inactive.
+import { isOfficialUrl } from "../../lib/officialHost.js";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
@@ -12,13 +13,10 @@ import { unevenChambers } from "../../lib/photoBalance.js";
 // Open States photo links point to campaign, caucus, news or image-search sites, and in some chambers
 // one party's photos come from its caucus site while the other has none, so coverage differed by
 // party. Government hosts (.gov, .us) plus official legislature sites on other domains.
-const OFFICIAL_PHOTO_HOSTS = ["senate.mn", "lawmakerdocuments.blob.core.usgovcloudapi.net"];
+// The rule is shared with the person pages' source lists (lib/officialHost.js).
 export function officialPhoto(url) {
   if (!/^https:\/\//.test(url ?? "")) return null;
-  let host;
-  try { host = new URL(url).hostname.toLowerCase(); } catch { return null; }
-  const ok = /\.(gov|us)$/.test(host) || OFFICIAL_PHOTO_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
-  return ok ? url : null;
+  return isOfficialUrl(url) ? url : null;
 }
 const DIR = join(process.env.OPENSTATES_DIR ?? "/tmp/osp", "data");
 const db = getClient();
