@@ -2618,3 +2618,11 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .gt-people-list li { margin: 0.1rem 0; max-width: none; }
 .gt-role { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
 .gt-more summary { cursor: pointer; font-size: 0.875rem; font-weight: 600; }
+
+/* The President's desk: one block per day bills were sent (#57) */
+.desk-day { border: 1px solid var(--border); border-left: 4px solid var(--bs-moving); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+.desk-day-lead { font-size: 1.125rem; font-weight: 700; margin: 6px 0 2px; }
+.desk-lines { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.875rem; }
+.desk-lines li { margin: 4px 0; max-width: none; overflow-wrap: anywhere; }
+.desk-find { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; font-weight: 600; margin: 8px 0 4px; max-width: 28rem; }
+.desk-find input { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }

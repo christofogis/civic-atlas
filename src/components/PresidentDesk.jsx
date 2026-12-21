@@ -91,13 +91,21 @@ export default function PresidentDesk({ title, limit = 4 }) {
       </Link>
     </li>
   ); };
-  const first = rows.items.slice(0, limit), more = rows.items.slice(limit);
+  // Bills waiting on the President, by the day they were sent: the shared facts (how many, the deadline)
+  // once, then one short line per bill, alphabetical, with a find box for long days (#57). Vetoes and
+  // new laws keep a card each.
+  const cards = rows.items.filter((x) => x.kind !== "desk");
+  const byDay = [...rows.items.filter((x) => x.kind === "desk").reduce((m, x) => m.set(x.day, [...(m.get(x.day) ?? []), x]), new Map())];
+  const first = cards.slice(0, limit), more = cards.slice(limit);
   return (
     <section className="president-desk" aria-labelledby="desk-h">
       <h2 id="desk-h">{title ?? tr("The President's desk", "El escritorio del Presidente")}</h2>
       <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws. Updated every hour from Congress.gov.", "Vetos, proyectos que esperan firma y leyes nuevas. Se actualiza cada hora con Congress.gov.")}</p>
       {rows.failed ? <p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p>
-        : <ul className="desk-list">{first.map(item)}</ul>}
+        : <>
+          {byDay.map(([day, xs]) => <DeskDay key={day} day={day} items={xs} today={rows.today} />)}
+          {first.length > 0 && <ul className="desk-list">{first.map(item)}</ul>}
+        </>}
       {more.length > 0 && (
         <details className="fold fold-inline">
           <summary><span className="fold-title">{tr(`More (${more.length})`, `Más (${more.length})`)}</span></summary>
@@ -105,5 +113,34 @@ export default function PresidentDesk({ title, limit = 4 }) {
         </details>
       )}
     </section>
+  );
+}
+
+const SHOW = 6;
+function DeskDay({ day, items, today }) {
+  const [q, setQ] = useState("");
+  const due = items[0].due, n = items.length;
+  const sorted = [...items].sort((a, z) => billName(a.b).localeCompare(billName(z.b)));
+  const needle = q.trim().toLowerCase();
+  const hits = needle ? sorted.filter((x) => `${billLabel(x.b)} ${billName(x.b)}`.toLowerCase().includes(needle)) : sorted;
+  const row = (x) => <li key={`${x.b.bill_type}${x.b.number}`}><Link to={`${billPath(x.b)}#what-next`}>{billLabel(x.b)}</Link> · <span lang="en">{billName(x.b)}</span></li>;
+  return (
+    <div className="desk-day bs-moving">
+      <span className="bs-top"><BranchTag body="president" /><BillStatusPill status="moving" /></span>
+      <p className="desk-day-lead">{due >= today
+        ? tr(`${n} ${n === 1 ? "bill" : "bills"} sent to the President on ${date(day)}. Sign or veto by ${date(due)}.`, `${n} ${n === 1 ? "proyecto enviado" : "proyectos enviados"} al Presidente el ${date(day)}. Firmar o vetar antes del ${date(due)}.`)
+        : tr(`${n} ${n === 1 ? "bill" : "bills"} sent to the President on ${date(day)}; the deadline was ${date(due)}. Outcomes not in our record yet.`, `${n} ${n === 1 ? "proyecto enviado" : "proyectos enviados"} al Presidente el ${date(day)}; el plazo venció el ${date(due)}. Los resultados aún no están en nuestro registro.`)}</p>
+      <p className="fine">{tr("10 days, not counting Sundays. If the President does neither, a bill becomes law without a signature, unless Congress has adjourned. ", "10 días, sin contar los domingos. Si el Presidente no hace ninguna de las dos cosas, el proyecto se convierte en ley sin firma, salvo que el Congreso haya levantado sus sesiones. ")}<Link to={`${billPath(items[0].b)}#what-next`}>{tr("What happens next", "Qué pasa ahora")} ›</Link></p>
+      {n > SHOW && (
+        <label className="desk-find">{tr("Find a bill on the desk", "Buscar un proyecto en el escritorio")}
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Number or words in the title", "Número o palabras del título")} />
+        </label>
+      )}
+      {needle ? (hits.length ? <ul className="desk-lines">{hits.map(row)}</ul> : <p className="fine">{tr("No bill on this list matches.", "Ningún proyecto de esta lista coincide.")}</p>)
+        : <>
+          <ul className="desk-lines">{sorted.slice(0, SHOW).map(row)}</ul>
+          {n > SHOW && <details className="tl-more"><summary>{tr(`All ${n}`, `Los ${n}`)}</summary><ul className="desk-lines">{sorted.slice(SHOW).map(row)}</ul></details>}
+        </>}
+    </div>
   );
 }
