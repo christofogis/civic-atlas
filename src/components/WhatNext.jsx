@@ -84,7 +84,9 @@ export default function WhatNext({ bill, votes }) {
           `${o.es[0].toUpperCase()}${o.es.slice(1)} anuló el veto, así que ahora vota ${x.es}. Dos tercios de los ${x.members[1]} que votan deben decir sí. Si no, el veto se mantiene y el proyecto muere.`)
         : tr(`Only if the ${o.en} overrides. Two-thirds of ${x.members[0]} voting must say yes.`, `Solo si ${o.es} lo anula. Dos tercios de los ${x.members[1]} que votan deben decir sí.`)],
     law: [tr("Becomes law without the President's signature", "Se convierte en ley sin la firma del Presidente"),
-      w.steps[3].state === "done" ? tr("Both chambers overrode the veto. The public law number is added to the record once it's assigned.", "Ambas cámaras anularon el veto. El número de ley pública se agrega al registro cuando se asigna.") : tr(`Only if both chambers override, before this Congress ends on ${date(w.ends)}.`, `Solo si ambas cámaras lo anulan, antes de que termine este Congreso, el ${date(w.ends)}.`)],
+      w.steps[3].state === "done" ? (bill.law_number
+        ? tr(`Both chambers overrode the veto. It is ${bill.law_number}.`, `Ambas cámaras anularon el veto. Es la ${bill.law_number.replace(/^Public Law/i, "Ley Pública")}.`)
+        : tr("Both chambers overrode the veto. The public law number is added to the record once it's assigned.", "Ambas cámaras anularon el veto. El número de ley pública se agrega al registro cuando se asigna.")) : tr(`Only if both chambers override, before this Congress ends on ${date(w.ends)}.`, `Solo si ambas cámaras lo anulan, antes de que termine este Congreso, el ${date(w.ends)}.`)],
   };
 
   return (
