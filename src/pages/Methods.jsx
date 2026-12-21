@@ -490,7 +490,9 @@ export default function Methods() {
         "undocumented", "extreme", "class warfare", "tax cuts for the rich", "common-sense") may appear only inside
         quotation marks as the speaker's words. The list is the same for every speaker. A second request compares each summary with the statement; a flagged summary is
         rewritten once and checked again, and if it still fails it is not shown (the full statement still is). Each
-        summary is labeled as written by AI and sits next to the full statement.
+        summary is labeled as written by AI and sits next to the full statement. Summaries for a debate are shown only
+        when every party's statement in it has one that passed; otherwise the page shows the full statements only, so
+        no side is easier to read than another.
       </p>
 
       <h2 id="words-and-votes">Their words and their votes</h2>

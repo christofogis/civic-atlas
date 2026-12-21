@@ -502,7 +502,9 @@ export default function MethodsEs() {
         como palabras del orador. La lista es la misma para todos los oradores. Una segunda solicitud compara cada
         resumen con la declaración; un resumen señalado se reescribe una vez y se vuelve a verificar, y si vuelve a
         fallar no se muestra (la declaración completa sí). Cada resumen está marcado como hecho por IA y aparece
-        junto a la declaración completa.
+        junto a la declaración completa. Los resúmenes de un debate se muestran solo cuando la declaración de cada
+        partido en él tiene uno aprobado; si no, la página muestra solo las declaraciones completas, para que ningún lado
+        sea más fácil de leer que otro.
       </p>
 
       <h2 id="words-and-votes">Sus palabras y sus votos</h2>

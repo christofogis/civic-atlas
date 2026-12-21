@@ -112,16 +112,24 @@ export default function FloorDebate({ congress, type, number, level = 3 }) {
           "Antes de cada votación registrada para aprobar esta medida, la declaración inicial de cada partido en el debate, del Registro del Congreso. La misma regla fija elige la declaración de cada partido; las declaraciones aparecen completas, tal como se publicaron (en inglés).")}{" "}
         <Link to="/methods#floor-statements">{tr("How statements are chosen", "Cómo se eligen las declaraciones")}</Link>
       </p>
-      {debates.map((d) => (
-        <div key={d.vote_id} className="floor-vote">
-          <H2>{chamberName(d.chamber)} · {date(d.vote_date)} · <span lang="en">{d.question}</span></H2>
-          <div className="floor-sides">
-            {[...d.sides].sort().map((letter) => (
-              <Side key={letter} d={d} letter={letter} st={statements.get(`${d.vote_id}|${letter}`)} sum={summaries.get(`${d.vote_id}|${letter}`)} />
-            ))}
+      {debates.map((d) => {
+        // Summaries show only when every party's statement in this debate has one, so no side reads in
+        // five lines while another is a long block (#9; principle 11). Otherwise, full statements only.
+        const spoke = [...d.sides].filter((l) => statements.get(`${d.vote_id}|${l}`));
+        const all = spoke.length > 0 && spoke.every((l) => summaries.get(`${d.vote_id}|${l}`));
+        const some = spoke.some((l) => summaries.get(`${d.vote_id}|${l}`));
+        return (
+          <div key={d.vote_id} className="floor-vote">
+            <H2>{chamberName(d.chamber)} · {date(d.vote_date)} · <span lang="en">{d.question}</span></H2>
+            {!all && some && <p className="fine">{tr("Summaries are shown only when every side's statement has one; here, the full statements only.", "Los resúmenes se muestran solo cuando la declaración de cada lado tiene uno; aquí, solo las declaraciones completas.")}</p>}
+            <div className="floor-sides">
+              {[...d.sides].sort().map((letter) => (
+                <Side key={letter} d={d} letter={letter} st={statements.get(`${d.vote_id}|${letter}`)} sum={all ? summaries.get(`${d.vote_id}|${letter}`) : null} />
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </section>
   );
 }
