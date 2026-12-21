@@ -27,14 +27,15 @@ function stepNote(s) {
 
 // Where a bill stands: each step with the date it happened, the current step, and one plain
 // sentence on what happens next. Steps come from lib/billTrack.js; /methods#bill-stage explains them.
-export default function StatusBar({ bill, referrals, votes, scheduled }) {
+// showSentence: false where "What happens next" already says it (a bill at the desk or vetoed, #31).
+export default function StatusBar({ bill, referrals, votes, scheduled, showSentence = true }) {
   const t = billTrack(bill, { referrals, votes, scheduled });
   const [openVote, setOpenVote] = useState(null);
   const sentence = trackSentence(t, date);
   return (
     <section className="bill-track" aria-labelledby="bill-track-h">
       <h2 id="bill-track-h" className="bill-track-h">{tr("Where it stands", "En qué etapa está")}</h2>
-      <p className="bill-track-next">{tr(sentence.en, sentence.es)}</p>
+      {showSentence && <p className="bill-track-next">{tr(sentence.en, sentence.es)}</p>}
       <ol className="status-bar">
         {t.steps.map((s, i) => {
           const shown = s.state === "done" || s.state === "failed" || s.state === "unknown" ? s.label : s.pendingLabel;

@@ -17,6 +17,7 @@ import { tr, getLang } from "../lib/lang.js";
 import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
+import { whatNext } from "../../lib/whatNext.js";
 import WhatNext from "../components/WhatNext.jsx";
 import { billStatus, overrideState } from "../../lib/billStatus.js";
 import BillStatusPill from "../components/BillStatusPill.jsx";
@@ -208,7 +209,7 @@ export default function Bill() {
 
       <div className="bill-main">
       <WhatNext bill={b} votes={votes} />
-      <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} />
+      <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} showSentence={!whatNext(b, { votes })} />
       {scheduled.length > 0 && (
         <div className="notice">
           <strong>{tr("Scheduled", "Programado")}</strong>

@@ -126,3 +126,16 @@ test("vetoed, both chambers overrode: becomes law", async () => {
   const s = trackSentence(billTrack(b, { votes, today: "2026-12-17" }));
   assert.match(s.en, /Both chambers voted to override the veto \(House 415–5, Senate 98–1\), so it becomes law/);
 });
+
+test("veto overridden by both chambers: the strip continues past 'Vetoed' to the law (#31)", () => {
+  const b = { congress: 119, bill_type: "hr", number: 185, introduced_date: "2025-01-03", passed_house_date: "2026-12-01", passed_senate_date: "2026-12-02",
+    presented_date: "2026-12-04", vetoed_date: "2026-12-16", became_law_date: "2026-12-17" };
+  const votes = [
+    { vote_id: "h", chamber: "house", voted_at: "2026-12-17T15:00:00Z", question: "On Passage, Objections of the President To The Contrary Notwithstanding", result: "Passed", yea_total: 415, nay_total: 5 },
+    { vote_id: "s", chamber: "senate", voted_at: "2026-12-17T20:00:00Z", question: "On Overriding the Veto", result: "Veto Overridden", yea_total: 98, nay_total: 1 },
+  ];
+  const t = billTrack(b, { votes });
+  assert.deepEqual(t.steps.slice(-4).map((s) => [s.label, s.state]),
+    [["Vetoed", "failed"], ["House overrode", "done"], ["Senate overrode", "done"], ["Became law", "done"]]);
+  assert.equal(t.status, "law");
+});
