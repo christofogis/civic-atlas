@@ -163,6 +163,18 @@ export default function Layout() {
   const { lang, setLang, t } = useLang();
   // Accounts are optional; the link says "Sign in" until someone is signed in on this browser.
   const account = useAccount();
+  // The address always says which language is showing (#14): Spanish pages carry ?lang=es, so a copied
+  // or shared link opens in Spanish, and the language switch is a real link a search engine can follow.
+  const withLang = (l) => {
+    const sp = new URLSearchParams(location.search);
+    if (l === "es") sp.set("lang", "es"); else sp.delete("lang");
+    const q = sp.toString();
+    return `${location.pathname}${q ? `?${q}` : ""}${location.hash}`;
+  };
+  useEffect(() => {
+    const has = new URLSearchParams(location.search).get("lang");
+    if ((lang === "es" && has !== "es") || (lang !== "es" && has)) navigate(withLang(lang), { replace: true });
+  }, [lang, location.pathname, location.search]); // eslint-disable-line react-hooks/exhaustive-deps
   const accountLabel = account.status === "signedIn" ? t("Your account", "Su cuenta") : t("Sign in", "Iniciar sesión");
   // On phones the sections and search fold behind a Menu button; it closes on every page change.
   const [menuOpen, setMenuOpen] = useState(false);
@@ -253,9 +265,10 @@ export default function Layout() {
           )}
           </div>
           {account.status !== "off" && <NavLink to="/account" className="account-link">{accountLabel}</NavLink>}
-          <button type="button" className="link lang-switch" lang={lang === "es" ? "en" : "es"} onClick={() => setLang(lang === "es" ? "en" : "es")}>
+          <a className="link lang-switch" lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} href={withLang(lang === "es" ? "en" : "es")}
+            onClick={(e) => { e.preventDefault(); const l = lang === "es" ? "en" : "es"; setLang(l); navigate(withLang(l), { replace: true }); }}>
             {lang === "es" ? "English" : "Español"}
-          </button>
+          </a>
           <ThemeSwitch />
         </div>
       </header>
