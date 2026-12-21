@@ -30,6 +30,16 @@ const shortDate = (ymd) => { const [y, m, d] = ymd.split("-"); return `${+m}/${+
 const CH = { house: ["House", "Cámara"], senate: ["Senate", "Senado"] };
 const BACK = 10, AHEAD = 14;
 
+// A nomination as "Name · Position", read from the clerk's wording by a fixed rule ("Confirmation: Samuel D.
+// Adkisson, of Tennessee, to be U.S. District Judge for the Eastern District of Tennessee"). The clerk's full
+// wording stays on the vote page. Null when the wording doesn't follow that pattern.
+export function nomineeLine(text) {
+  const m = String(text ?? "").replace(/^\s*(?:Confirmation|Cloture(?: Motion)?|On the (?:Cloture Motion|Nomination))\s*:?\s*/i, "").match(/^(?:PN\d+\S*\s*[-–]\s*)?(.+?), of (?:[^,]+), to be (?:an? |the )?(.+?)\.?$/i);
+  return m ? `${m[1].trim()} · ${m[2].charAt(0).toUpperCase()}${m[2].slice(1)}` : null;
+}
+const restates = (q, title, b) => /^(Pass|Confirm|Adopt|Agree to)\b/i.test(q) && !/(changes|amendment|conference|veto|reconsider|cloture|motion)/i.test(q)
+  && (b ? q.toLowerCase().includes(billLabel(b).toLowerCase()) : title.toLowerCase().includes(q.replace(/^Confirm\s+/i, "").toLowerCase()));
+
 const billTo = (c, t, n) => `/bill/${c}/${t}/${n}`;
 
 async function load() {
@@ -63,7 +73,7 @@ async function load() {
     const ov = overrideVotes([v])[0];
     const o = outcomeLine(v);
     const ch = CH[v.chamber];
-    const title = b ? `${billLabel(b)} · ${billName(b)}` : (v.description || shortQuestion(v) || v.question);
+    const title = b ? `${billLabel(b)} · ${billName(b)}` : nomineeLine(v.description) || (v.description || shortQuestion(v) || v.question);
     let event, detail;
     if (ov) {
       event = ov.passed ? tr(`Veto overridden ${ov.yea}–${ov.nay}`, `Veto anulado ${ov.yea}–${ov.nay}`) : tr(`Override fell short ${ov.yea}–${ov.nay}`, `No se anuló el veto ${ov.yea}–${ov.nay}`);
@@ -71,7 +81,8 @@ async function load() {
     } else {
       event = tr(`${o.word} in the ${ch[0]}${o.tally ? ` ${o.tally}` : ""}`, `${o.word} en ${ch[1] === "Cámara" ? "la Cámara" : "el Senado"}${o.tally ? ` ${o.tally}` : ""}`);
       const q = shortQuestion(v);
-      detail = q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
+      // No "Question:" line when it only restates the title (pass the bill shown, confirm the nominee shown).
+      detail = q && restates(q, title, b) ? null : q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
     }
     // The override that completes the pair (both chambers) is the step that makes the bill law.
     const otherPassed = ov && votes.some((x) => x !== v && x.bill_number === v.bill_number && x.bill_type === v.bill_type && x.chamber !== v.chamber
@@ -144,13 +155,55 @@ async function load() {
       to: "/learn/congress-day-to-day" });
   }
 
-  const past = events.filter((e) => e.day < today).sort((a, z) => sortKey(z) - sortKey(a));
-  const now = events.filter((e) => e.day === today).sort((a, z) => sortKey(a) - sortKey(z));
-  const ahead = events.filter((e) => e.day > today).sort((a, z) => sortKey(a) - sortKey(z));
+  const grouped = groupSame(events);
+  const past = grouped.filter((e) => e.day < today).sort((a, z) => sortKey(z) - sortKey(a));
+  const now = grouped.filter((e) => e.day === today).sort((a, z) => sortKey(a) - sortKey(z));
+  const ahead = grouped.filter((e) => e.day > today).sort((a, z) => sortKey(a) - sortKey(z));
   return { today, past, now, ahead };
 }
 
+// Entries that share a day, branch, event and detail (106 bills sent to the President the same day,
+// each with the same deadline) become one entry listing the bills, so the shared facts show once and
+// the bills' names carry the weight. A fixed rule: the same for every bill and party. Names in
+// alphabetical order.
+function groupSame(events) {
+  const out = [], at = new Map();
+  for (const e of events) {
+    if (!e.title || e.clock) { out.push(e); continue; }
+    const k = [e.day, e.body, e.event, e.detail, e.status].join("|");
+    const g = at.get(k);
+    if (!g) { const first = { ...e, members: [e] }; at.set(k, first); out.push(first); continue; }
+    g.members.push(e);
+  }
+  for (const g of out) {
+    if (!g.members) continue;
+    if (g.members.length === 1) { delete g.members; continue; }
+    g.members.sort((a, z) => a.title.localeCompare(z.title));
+    g.key = `group-${g.key}`;
+  }
+  return out;
+}
+
+const SHOWN = 4;
+function GroupEntry({ e }) {
+  const list = (ms) => <ul className="tl-members">{ms.map((m) => <li key={m.key}><Link to={m.to} lang={m.titleLang}>{m.title}</Link></li>)}</ul>;
+  return (
+    <li className={`tl-item tl-grouped${e.status ? ` bs-${e.status}` : ""}`}>
+      <div className="tl-link">
+        <span className="tl-top"><BranchTag body={e.body} compact /><BillStatusPill status={e.status} /></span>
+        <span className="tl-event">{e.event}: {tr(`${e.members.length} bills`, `${e.members.length} proyectos`)}</span>
+        {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
+        {list(e.members.slice(0, SHOWN))}
+        {e.members.length > SHOWN && (
+          <details className="tl-more"><summary>{tr(`and ${e.members.length - SHOWN} more`, `y ${e.members.length - SHOWN} más`)}</summary>{list(e.members.slice(SHOWN))}</details>
+        )}
+      </div>
+    </li>
+  );
+}
+
 function Entry({ e }) {
+  if (e.members) return <GroupEntry e={e} />;
   return (
     <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
       <Link to={e.to} className="tl-link">

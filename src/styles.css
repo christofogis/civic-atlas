@@ -2481,16 +2481,21 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .tl-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 .tl-group > h2 { margin: 0 0 4px; font-size: 1.2rem; }
 .tl-today { border-top: 3px solid var(--accent); }
-.tl-dayname { margin: 12px 0 2px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.tl-dayname { margin: 12px 0 2px; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
 .tl-list { list-style: none; margin: 0; padding: 0; }
 .tl-item + .tl-item { border-top: 1px solid var(--border); }
 .tl-link { display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; margin: 0 -6px; border-radius: 8px; color: inherit; text-decoration: none; }
 .tl-link:hover, .tl-link:focus-visible { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .tl-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .tl-time { font-size: 0.875rem; color: var(--muted); }
-.tl-title { font-size: 0.95rem; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
-.tl-event { font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
-.tl-detail { font-size: 0.9rem; color: var(--muted); }
+/* #32: the event line leads; the bill line is a label; sizes on the Dec 17 type scale. */
+.tl-title { font-size: 0.875rem; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+.tl-event { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.tl-detail { font-size: 0.875rem; color: var(--muted); }
+.tl-grouped .tl-link:hover { background: none; }
+.tl-members { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.875rem; }
+.tl-members li { margin: 3px 0; max-width: none; overflow-wrap: anywhere; }
+.tl-more summary { cursor: pointer; font-size: 0.875rem; font-weight: 600; margin-top: 4px; }
 .tl-source { margin: 0; }
 
 /* Type scale (Chris, Dec 17, 2026): four steps so footnotes don't read as part of the text.
