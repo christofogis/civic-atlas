@@ -12,6 +12,7 @@ import { GEOCODIO_CD120 } from "../../lib/redistrict.js";
 import { isCheckRequest, verifyTurnstile } from "../../lib/turnstile.js";
 import { stateDistrictsFromGeocodio } from "../../lib/stateleg.js";
 import { boeFor, localFor, officialsFor } from "../../lib/officials.js";
+import { namesPlace } from "../../lib/addressPlace.js";
 
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -50,6 +51,10 @@ export async function onRequestGet({ request, env }) {
   // Geocodio returns one Congress's districts per call even when asked for two (checked live
   // Nov 29, 2026: fields=cd119,cd120 came back with 119th districts only), so the next lines take a
   // second call, made below only in a changed state with a precise point.
+  // A street or city with no state or ZIP ("11292 Pine Street", "Springfield") matches streets in many states, and Geocodio
+  // picks one; ask for more instead of showing someone else's officials (Chris, Dec 17, 2026).
+  // Checked before the address service is called, from the typed text: Geocodio's API v2 no longer returns the parsed input (lib/addressPlace.js).
+  if (!byPoint && !namesPlace(address)) return json({ error: "Add the city and state, or a ZIP code." }, 400);
   const fields = `fields=cd${congressNow},stateleg&limit=1&api_key=${env.GEOCODIO_API_KEY}`;
   // Five decimal places is about a meter: plenty for districts, and no more precise than needed.
   const geo = await fetch(byPoint
@@ -59,10 +64,6 @@ export async function onRequestGet({ request, env }) {
   if (!geo.ok) return json({ error: "The address service is unavailable. Try again shortly." }, 502);
 
   const geoJson = await geo.json();
-  // A street or city with no state or ZIP ("11292 Pine Street", "Springfield") matches streets in many states, and Geocodio
-  // picks one; ask for more instead of showing someone else's officials (Chris, Dec 17, 2026).
-  const typed = geoJson.input?.address_components ?? {};
-  if (!byPoint && !typed.state && !typed.zip) return json({ error: "Add the city and state, or a ZIP code." }, 400);
   const place = districtsFromGeocodio(geoJson, askNext ? congressNow : null);
   if (!place?.state) return json({ error: byPoint ? "That location couldn't be used." : "That address couldn't be found." }, 404);
   const load = env.ASSETS ? async (path) => (await env.ASSETS.fetch(new URL(path, request.url))).json() : null;
@@ -118,7 +119,8 @@ function matchedPlace(r, byPoint = false) {
   const c = r.address_components ?? {};
   return {
     address: byPoint ? null : (r.formatted_address ?? null),
-    city: c.city ?? null, county: c.county ?? null, state: c.state ?? null, zip: c.zip ?? null,
+    // API v2 renamed state to state_province and zip to postal_code; accept either.
+    city: c.city ?? null, county: c.county ?? null, state: c.state_province ?? c.state ?? null, zip: c.postal_code ?? c.zip ?? null,
     accuracy_type: r.accuracy_type ?? null,
     by_location: Boolean(byPoint),
   };
