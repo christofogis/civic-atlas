@@ -4,6 +4,10 @@ import { db } from "../../lib/db.js";
 import { date, weekdayDate, billLabel } from "../../lib/format.js";
 import { tr } from "../../lib/lang.js";
 import { isFinal } from "../../lib/voteKind.js";
+
+// A bill's cloture or motion-to-proceed vote that failed.
+const failedStep = (v) => Boolean(v.bill_number) && /^On (Cloture on the Motion to Proceed|the Cloture Motion|the Motion to Proceed)/i.test(v.question ?? "")
+  && /^Failed|Rejected|Not Agreed/i.test(v.result ?? "");
 import { votePath } from "../../lib/votePaths.js";
 import { outcomeLine } from "../../lib/votePlain.js";
 import { shortQuestion } from "../../lib/voteMeaning.js";
@@ -60,7 +64,9 @@ async function load() {
   const add = (e) => events.push(e);
 
   // Names for the bills that votes were on.
-  const votes = (votesR.data ?? []).filter(isFinal);
+  // Final votes, plus a bill's cloture or take-up vote when it fails: a failed one is the event that stops
+  // the bill for now (#54: the NDAA's 56–42 cloture vote, 60 needed). Successful ones stay out.
+  const votes = (votesR.data ?? []).filter((v) => isFinal(v) || failedStep(v));
   const nums = [...new Set(votes.filter((v) => v.bill_number).map((v) => v.bill_number))];
   const names = new Map();
   if (nums.length) {
@@ -78,6 +84,12 @@ async function load() {
     if (ov) {
       event = ov.passed ? tr(`Veto overridden ${ov.yea}–${ov.nay}`, `Veto anulado ${ov.yea}–${ov.nay}`) : tr(`Override fell short ${ov.yea}–${ov.nay}`, `No se anuló el veto ${ov.yea}–${ov.nay}`);
       detail = tr(`The ${ch[0]} needed two-thirds of those voting: ${ov.needed} of ${ov.yea + ov.nay}.`, `${ch[1] === "Cámara" ? "La Cámara" : "El Senado"} necesitaba dos tercios de los votantes: ${ov.needed} de ${ov.yea + ov.nay}.`);
+    } else if (failedStep(v)) {
+      const q = v.question ?? "";
+      const what = /^On Cloture on the Motion to Proceed/i.test(q) ? ["start debate", "iniciar el debate"] : /^On the Cloture Motion/i.test(q) ? ["end debate", "cerrar el debate"] : ["take it up", "considerarlo"];
+      const need = /3\/5/.test(v.required ?? "") ? tr("; three-fifths of senators needed", "; se necesitaban tres quintos de los senadores") : "";
+      event = tr(`${ch[0]} vote to ${what[0]} failed${o.tally ? ` ${o.tally}` : ""}`, `Falló la votación ${ch[1] === "Cámara" ? "de la Cámara" : "del Senado"} para ${what[1]}${o.tally ? ` ${o.tally}` : ""}`) + need;
+      detail = `${tr("Question", "Pregunta")}: ${v.question}`;
     } else {
       event = tr(`${o.word} in the ${ch[0]}${o.tally ? ` ${o.tally}` : ""}`, `${o.word} en ${ch[1] === "Cámara" ? "la Cámara" : "el Senado"}${o.tally ? ` ${o.tally}` : ""}`);
       const q = shortQuestion(v);
@@ -87,7 +99,7 @@ async function load() {
     // The override that completes the pair (both chambers) is the step that makes the bill law.
     const otherPassed = ov && votes.some((x) => x !== v && x.bill_number === v.bill_number && x.bill_type === v.bill_type && x.chamber !== v.chamber
       && x.voted_at < v.voted_at && overrideVotes([x])[0]?.passed);
-    const st = !v.bill_number ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
+    const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
     add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
   }

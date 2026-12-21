@@ -7,6 +7,26 @@ import { tr } from "../lib/lang.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import { votePath } from "../lib/votePaths.js";
 import LearnLink from "./LearnLink.jsx";
+import { outcomeLine } from "../lib/votePlain.js";
+import { voteKind } from "../lib/voteKind.js";
+
+const etDay = (ts) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ts));
+
+// The latest recorded floor vote on the bill when it is newer than the last step reached (#54: a failed
+// cloture vote doesn't move a bill to a new step, but it is what just happened). Same line for every bill.
+function LatestVote({ votes, steps }) {
+  const lastStep = steps.filter((s) => s.date).map((s) => s.date).sort().at(-1) ?? "";
+  const used = new Set(steps.map((s) => s.vote?.vote_id).filter(Boolean));
+  const v = [...(votes ?? [])].sort((a, z) => String(z.voted_at).localeCompare(String(a.voted_at)))[0];
+  if (!v?.voted_at || used.has(v.vote_id) || etDay(v.voted_at) <= lastStep) return null;
+  const o = outcomeLine(v), ch = v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado");
+  return (
+    <p className="bill-track-latest">
+      <strong>{tr("Latest vote", "Última votación")}:</strong> {date(etDay(v.voted_at))}, {ch}, {voteKind(v).label}: {o.text}.
+      {" "}<Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link>
+    </p>
+  );
+}
 
 // "Became law (Public Law 119-21)" keeps the law number as published.
 export const label = (l) => tr(l, stepLabelEs(l));
@@ -36,6 +56,7 @@ export default function StatusBar({ bill, referrals, votes, scheduled, showSente
     <section className="bill-track" aria-labelledby="bill-track-h">
       <h2 id="bill-track-h" className="bill-track-h">{tr("Where it stands", "En qué etapa está")}</h2>
       {showSentence && <p className="bill-track-next">{tr(sentence.en, sentence.es)}</p>}
+      <LatestVote votes={votes} steps={t.steps} />
       <ol className="status-bar">
         {t.steps.map((s, i) => {
           const shown = s.state === "done" || s.state === "failed" || s.state === "unknown" ? s.label : s.pendingLabel;

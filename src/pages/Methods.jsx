@@ -772,7 +772,9 @@ export default function Methods() {
         enacted. Adopted: a measure that is finished without becoming a law. A simple resolution (H.Res., S.Res.) is
         adopted once its own chamber agrees to it; a concurrent resolution once both chambers do; a proposed constitutional
         amendment once both chambers pass it, since it goes to the states, not the President. Moving forward: a committee
-        reported it, a chamber passed it, or it was sent to the President. Stopped: a chamber voted it down and hasn't
+        reported it, a chamber passed it, or it was sent to the President. A failed cloture or take-up vote doesn't
+        change the status, because the vote can be held again; the bill page shows it as the latest vote, and the home
+        timeline lists it the day it happens. Stopped: a chamber voted it down and hasn't
         passed it since; the President vetoed it and no override has passed; or its Congress ended before it became law.
         A veto both chambers have overridden shows as became law. Introduced: nothing has happened since it was introduced
         and referred to committee; most bills are here, so these tiles aren't shaded. On the home timeline the pill shows
