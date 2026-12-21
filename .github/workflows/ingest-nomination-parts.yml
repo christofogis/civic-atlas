@@ -1,0 +1,49 @@
+name: Ingest group nominations
+
+# Names and positions for nominations confirmed in one group ("en bloc") Senate vote, from the
+# Congress.gov API. Only nominations not yet fetched are requested. See scripts/ingest/nomination-parts.mjs.
+on:
+  schedule:
+    - cron: "38 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and print; write nothing"
+        type: boolean
+        default: false
+      refresh:
+        description: "Fetch every nomination again"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-nomination-parts
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Group nominations
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          REFRESH: ${{ inputs.refresh }}
+        run: |
+          args=""
+          [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
+          [ "$REFRESH" = "true" ] && args="$args --refresh"
+          node scripts/ingest/nomination-parts.mjs $args
