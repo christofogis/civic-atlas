@@ -98,6 +98,10 @@ export function parseBillStatus(xml) {
       latest_action_text: str(b.latestAction?.text),
       // Text sits at summary > text in some files and summary > cdata > text in others.
       crs_summary: plain(summaries[0]?.text ?? summaries[0]?.cdata?.text),
+      // Which version the summary describes (#27), as printed: "Introduced in House", with its date.
+      crs_summary_action: summaries[0] ? String(summaries[0].actionDesc ?? "").trim() || null : null,
+      crs_summary_action_date: summaries[0]?.actionDate ? String(summaries[0].actionDate).slice(0, 10) : null,
+      crs_summary_version: summaries[0]?.versionCode != null ? String(summaries[0].versionCode) : null,
       source_url: billPage(congress, bill_type, number),
       ...progress,
     },

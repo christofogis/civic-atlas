@@ -18,6 +18,7 @@ import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import TextChangedNote from "../components/TextChangedNote.jsx";
+import SummaryVersion from "../components/SummaryVersion.jsx";
 import { whatNext } from "../../lib/whatNext.js";
 import WhatNext from "../components/WhatNext.jsx";
 import { billStatus, overrideState } from "../../lib/billStatus.js";
@@ -206,6 +207,7 @@ export default function Bill() {
             ? <PlainSummary row={plain} simple={simple} bill={b} leadOnly onCrs={openCrs} />
             : <><div className="bill-answer-crs">{b.crs_summary ? <p lang="en"><Clamp lines={4}><LinkedText text={b.crs_summary} congress={b.congress} terms /></Clamp></p> : crsBody}</div>
               <p className="note">{tr("Official summary", "Resumen oficial")} · {crsSource}</p></>}
+          <SummaryVersion bill={b} which={hasPlain ? "ai" : "official"} />
         </section>
       </header>
 
@@ -244,7 +246,7 @@ export default function Bill() {
               <span className="fold-title">{tr("Official summary (CRS)", "Resumen oficial (CRS)")}</span>
               <span className="fold-summary">{tr("Written by the Congressional Research Service, Congress's own research staff", "Escrito por el Servicio de Investigación del Congreso, el personal de investigación del propio Congreso")}</span>
             </summary>
-            <div className="fold-body">{crsBody}<p className="note">{crsSource}</p></div>
+            <div className="fold-body">{crsBody}<p className="note">{crsSource}</p><SummaryVersion bill={b} /></div>
           </details>
         </div>
       )}
