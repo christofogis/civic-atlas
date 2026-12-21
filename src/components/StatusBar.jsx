@@ -40,7 +40,7 @@ function stepNote(s) {
         ? (s.referredDate ? tr(`Referred ${date(s.referredDate)}`, `Remitido el ${date(s.referredDate)}`) : tr("In committee", "En comité"))
         : tr("Next step", "Siguiente paso");
     case "unknown": return s.notInRecord ? tr("Not in our records", "No está en nuestros registros") : tr("Date not in the record", "Fecha no registrada");
-    case "no_report": return tr("No committee report in the record", "Sin informe de comité registrado");
+    case "no_report": return tr("No committee report date in the record", "Sin fecha de informe de comité registrada");
     default: return s.notInRecord ? tr("Not in our records", "No está en nuestros registros") : "";
   }
 }

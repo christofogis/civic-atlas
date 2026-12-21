@@ -29,15 +29,23 @@ export default function BillExtras({ congress, cbo, reports, related, ready }) {
         ? <p>{tr("No CBO cost estimate on file.", "No hay una estimación de costo de la CBO registrada.")} <span className="fine">{more}</span></p>
         : (
           <>
-            <ul className="plain">
-              {cbo.map((c, i) => (
+            {/* #10: one plain line, the latest estimate in view, every estimate one tap deeper (latest first, then by date). */}
+            <p>{tr(`The Congressional Budget Office published ${cbo.length} cost ${cbo.length === 1 ? "estimate" : "estimates"} for this bill.`,
+              `La Oficina de Presupuesto del Congreso publicó ${cbo.length} ${cbo.length === 1 ? "estimación" : "estimaciones"} de costo para este proyecto.`)}</p>
+            {(() => {
+              const byDate = [...cbo].sort((a, z) => String(z.pub_date ?? "").localeCompare(String(a.pub_date ?? "")));
+              const item = (c, i) => (
                 <li key={i}>
-                  {tr("CBO cost estimate: ", "Estimación de costo de la CBO: ")}<span lang="en">{c.title}</span>{c.pub_date ? `, ${date(c.pub_date)}` : ""}{" "}
-                  (<a href={c.url}>cbo.gov</a>)
+                  <span lang="en">{c.title}</span>{c.pub_date ? `, ${date(c.pub_date)}` : ""}{" "}(<a href={c.url}>cbo.gov</a>)
                   {c.description && <div className="fine" lang="en">{c.description}</div>}
                 </li>
-              ))}
-            </ul>
+              );
+              return <>
+                <p className="fine">{tr("Latest:", "La más reciente:")}</p>
+                <ul className="plain">{item(byDate[0], 0)}</ul>
+                {byDate.length > 1 && <details className="fold fold-inline"><summary><span className="fold-title">{tr(`All ${byDate.length} estimates`, `Las ${byDate.length} estimaciones`)}</span></summary><ul className="plain">{byDate.map(item)}</ul></details>}
+              </>;
+            })()}
             <p className="fine">{more}</p>
           </>
         )}
@@ -47,7 +55,7 @@ export default function BillExtras({ congress, cbo, reports, related, ready }) {
           <ul className="plain">
             {reports.map((r, i) => (
               <li key={i}>
-                {tr("Committee report: ", "Informe de comité: ")}<span lang="en">{r.citation}</span>
+                {tr("Committee report: ", "Informe de comité: ")}<span lang="en">{String(r.citation ?? "").replace(/,(?=\S)/g, ", ")}</span>
                 {r.issue_date ? `, ${date(r.issue_date)}` : ""}
                 {r.url && <> (<a href={r.url}>Congress.gov</a>)</>}
               </li>
