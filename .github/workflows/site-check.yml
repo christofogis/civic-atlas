@@ -30,6 +30,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Plain words (sentences over 25 words; only new ones fail)
+        run: node scripts/checks/plainwords.mjs
       - run: npx playwright install --with-deps chromium
       - run: node scripts/checks/site.mjs "${{ inputs.base_url || 'https://civic-atlas-cub.pages.dev' }}"
       - name: Accessibility (axe, WCAG 2.2 AA; key pages in dark mode too)
