@@ -20,6 +20,7 @@ import { eventStatus } from "../../../lib/billStatus.js";
 import BillStatusPill from "../BillStatusPill.jsx";
 import { etClockOf, clockText, etSuffix } from "../../lib/etClock.js";
 import { sortKey } from "../../lib/timelineOrder.js";
+import { textChanged } from "../../../lib/textChanged.js";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
 // next two weeks. Each entry: branch line, the bill or case, a bold line saying what happened, and a
@@ -79,7 +80,10 @@ async function load() {
     const ov = overrideVotes([v])[0];
     const o = outcomeLine(v);
     const ch = CH[v.chamber];
-    const title = b ? `${billLabel(b)} · ${billName(b)}` : nomineeLine(v.description) || (v.description || shortQuestion(v) || v.question);
+    // A group vote on many nominations (#55): how many, from the PN numbers in the question; who they are is on the vote page.
+    const group = /^On the Nomination PN\S+ and PN/i.test(v.question ?? "") ? String(v.question).split(/\s+and\s+/).length : 0;
+    const title = b ? `${billLabel(b)} · ${billName(b)}` : group ? tr(`${group} nominations in one vote`, `${group} nominaciones en una sola votación`)
+      : nomineeLine(v.description) || (v.description || shortQuestion(v) || v.question);
     let event, detail;
     if (ov) {
       event = ov.passed ? tr(`Veto overridden ${ov.yea}–${ov.nay}`, `Veto anulado ${ov.yea}–${ov.nay}`) : tr(`Override fell short ${ov.yea}–${ov.nay}`, `No se anuló el veto ${ov.yea}–${ov.nay}`);
@@ -94,7 +98,8 @@ async function load() {
       event = tr(`${o.word} in the ${ch[0]}${o.tally ? ` ${o.tally}` : ""}`, `${o.word} en ${ch[1] === "Cámara" ? "la Cámara" : "el Senado"}${o.tally ? ` ${o.tally}` : ""}`);
       const q = shortQuestion(v);
       // No "Question:" line when it only restates the title (pass the bill shown, confirm the nominee shown).
-      detail = q && restates(q, title, b) ? null : q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
+      detail = group ? tr("See who was confirmed, and how each senator voted.", "Vea a quiénes se confirmó y cómo votó cada senador.")
+        : q && restates(q, title, b) ? null : q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
     }
     // The override that completes the pair (both chambers) is the step that makes the bill law.
     const otherPassed = ov && votes.some((x) => x !== v && x.bill_number === v.bill_number && x.bill_type === v.bill_type && x.chamber !== v.chamber
@@ -104,9 +109,12 @@ async function load() {
     if (ov?.passed && otherPassed) detail = tr("Both chambers have overridden the veto, so it becomes law without the President's signature.", "Ambas cámaras anularon el veto, así que se convierte en ley sin la firma del Presidente.");
     else if (!ov && /Motion to Concur/i.test(`${v.question} ${v.description ?? ""}`) && !/with an amendment/i.test(`${v.question} ${v.description ?? ""}`) && /^(Passed|Agreed|Motion Agreed)/i.test(v.result ?? ""))
       detail = `${detail ? `${detail}. ` : ""}${tr("Both chambers have now passed the same text. Next, it is sent to the President.", "Ambas cámaras ya aprobaron el mismo texto. Ahora se envía al Presidente.")}`;
+    // The other chamber changed the text (#53): the title may be from an earlier version.
+    const changed = b && textChanged({ bill_type: v.bill_type }, [v]);
+    if (changed) detail = `${detail ? `${detail} ` : ""}${changed.chamber === "house" ? tr("The House changed this bill's text; the title may be from an earlier version.", "La Cámara cambió el texto de este proyecto; el título puede ser de una versión anterior.") : tr("The Senate changed this bill's text; the title may be from an earlier version.", "El Senado cambió el texto de este proyecto; el título puede ser de una versión anterior.")}`;
     const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
-    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
+    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {

@@ -6,6 +6,7 @@ import { date, ordinal, billLabel } from "../lib/format.js";
 import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
 import { outcomeLine } from "../lib/votePlain.js";
 import { billTrack, trackSentence } from "../../lib/billTrack.js";
+import TextChangedNote from "../components/TextChangedNote.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
@@ -65,7 +66,7 @@ export default function Vote() {
         v.bill_type ? db.from("bills").select("congress,bill_type,number,title,short_title,name,policy_area,introduced_date,reported_date,passed_house_date,passed_senate_date,failed_house_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number").eq("congress", v.bill_congress).eq("bill_type", v.bill_type).eq("number", v.bill_number).maybeSingle() : null,
         db.from("vote_party_sides").select("d_yes,d_no,r_yes,r_no").eq("vote_key", v.vote_key).maybeSingle(),
         db.from("data_freshness").select("job,last_success_at"),
-        v.bill_type ? db.from("votes").select("vote_id,chamber,voted_at,question,result,yea_total,nay_total").eq("bill_congress", v.bill_congress).eq("bill_type", v.bill_type).eq("bill_number", v.bill_number) : null,
+        v.bill_type ? db.from("votes").select("vote_id,chamber,voted_at,question,description,result,yea_total,nay_total,congress,session,roll_number").eq("bill_congress", v.bill_congress).eq("bill_type", v.bill_type).eq("bill_number", v.bill_number) : null,
       ]);
       return { status: "done", v, bill: bill?.data ?? null, billVotes: billVotes?.data ?? [], sides: sides.data ?? null, fresh: fresh.data ?? [] };
     })().then((s) => live && setState(s)).catch(() => live && setState({ status: "error" }));
@@ -100,6 +101,8 @@ export default function Vote() {
       <PlainLead map={plain} bill={voteBill(v)} />
       <VoteMeaning v={v} showFallback />
       {bill && <BillNow bill={bill} votes={state.billVotes} />}
+      {bill && <TextChangedNote bill={bill} votes={state.billVotes} />}
+      {/^On the Nomination PN\S+ and PN/i.test(v.question ?? "") && <GroupNominees v={v} />}
       <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
 
       <SectionCard title={tr("As the clerk recorded it", "Tal como lo registró el secretario")}>
@@ -153,5 +156,36 @@ function BillNow({ bill, votes }) {
   return (
     <p className="vote-bill-now"><strong>{tr(`Where ${billLabel(bill)} stands now`, `En qué etapa está ${billLabel(bill)} ahora`)}:</strong> {tr(s.en, s.es)}{" "}
       <Link to={`/bill/${bill.congress}/${bill.bill_type}/${bill.number}`}>{tr("Bill page", "Página del proyecto")}</Link></p>
+  );
+}
+
+// A group ("en bloc") nomination vote (#55): every nomination it covered, by name and position as
+// Congress.gov lists them, alphabetical, four in view and the rest one tap deeper.
+function GroupNominees({ v }) {
+  const [list, setList] = useState(null);
+  useEffect(() => {
+    const pns = String(v.question).replace(/^On the Nomination\s+/i, "").split(/\s+and\s+/);
+    db.from("nomination_parts").select("document_name,ordinal,position_title,nominee_count,nominees").eq("congress", v.congress).in("document_name", pns)
+      .then(({ data }) => {
+        const rows = [];
+        const got = new Set();
+        for (const p of data ?? []) {
+          got.add(p.document_name);
+          if (p.nominees?.length) for (const n of p.nominees) rows.push({ name: [n.first, n.middle, n.last].filter(Boolean).join(" ") + (n.suffix ? `, ${n.suffix}` : ""), last: n.last ?? "", pos: p.position_title });
+          else rows.push({ name: tr(`${p.nominee_count ?? "Several"} nominees`, `${p.nominee_count ?? "Varias"} personas nominadas`), last: "~", pos: p.position_title });
+        }
+        rows.sort((a, z) => a.last.localeCompare(z.last) || a.name.localeCompare(z.name));
+        setList({ rows, total: pns.length, missing: pns.filter((x) => !got.has(x)) });
+      }, () => setList({ rows: [], total: 0, missing: [] }));
+  }, [v.vote_id]);
+  if (!list) return null;
+  const li = (r, i) => <li key={i}><strong>{r.name}</strong> · <span className="fine" lang="en">{r.pos}</span></li>;
+  return (
+    <SectionCard title={tr(`Nominations in this vote (${list.total})`, `Nominaciones en esta votación (${list.total})`)}>
+      {list.rows.length > 0 && <ul className="plain">{list.rows.slice(0, 4).map(li)}</ul>}
+      {list.rows.length > 4 && <details className="fold fold-inline"><summary><span className="fold-title">{tr(`All ${list.rows.length}`, `Los ${list.rows.length}`)}</span></summary><ul className="plain">{list.rows.slice(4).map(li)}</ul></details>}
+      {list.missing.length > 0 && <p className="fine">{tr(`${list.missing.length} not loaded yet: `, `${list.missing.length} aún no cargadas: `)}{list.missing.join(", ")}.</p>}
+      <p className="fine">{tr("Names and positions as printed by Congress.gov for each nomination number in the vote.", "Nombres y cargos tal como los publica Congress.gov para cada número de nominación de la votación.")}</p>
+    </SectionCard>
   );
 }

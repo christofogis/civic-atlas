@@ -17,6 +17,7 @@ import { tr, getLang } from "../lib/lang.js";
 import { committeeActionText } from "../../lib/committeeAction.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import StatusBar from "../components/StatusBar.jsx";
+import TextChangedNote from "../components/TextChangedNote.jsx";
 import { whatNext } from "../../lib/whatNext.js";
 import WhatNext from "../components/WhatNext.jsx";
 import { billStatus, overrideState } from "../../lib/billStatus.js";
@@ -195,6 +196,7 @@ export default function Bill() {
         <p className="note title-note">{tr("Name chosen by its sponsors", "Nombre elegido por sus patrocinadores")}</p>
         {akaShown.length > 0 && <p className="note aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{akaShown.join("; ")}</span>{" "}
           (<a href={`${b.source_url}/titles`}>{tr("all titles at Congress.gov", "todos los títulos en Congress.gov")}</a>)</p>}
+        <TextChangedNote bill={b} votes={votes} />
         {heading !== b.title && <p className="lede"><Clamp lines={3}><span className="note">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
         {/* Answer first: what the bill does, in one line (the published AI plain lead, labeled, or the
             CRS summary when there is none), with the simpler version one tap away. */}
