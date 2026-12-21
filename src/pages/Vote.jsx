@@ -5,6 +5,7 @@ import { tr } from "../lib/lang.js";
 import { date, ordinal, billLabel } from "../lib/format.js";
 import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
 import { outcomeLine } from "../lib/votePlain.js";
+import { billTrack, trackSentence } from "../../lib/billTrack.js";
 import { useLang } from "../lib/i18n.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
@@ -60,12 +61,13 @@ export default function Vote() {
       if (one.error) throw one.error;
       if (!one.data) return { status: "missing" };
       const v = one.data;
-      const [bill, sides, fresh] = await Promise.all([
-        v.bill_type ? db.from("bills").select("congress,bill_type,number,title,short_title,name,policy_area").eq("congress", v.bill_congress).eq("bill_type", v.bill_type).eq("number", v.bill_number).maybeSingle() : null,
+      const [bill, sides, fresh, billVotes] = await Promise.all([
+        v.bill_type ? db.from("bills").select("congress,bill_type,number,title,short_title,name,policy_area,introduced_date,reported_date,passed_house_date,passed_senate_date,failed_house_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number").eq("congress", v.bill_congress).eq("bill_type", v.bill_type).eq("number", v.bill_number).maybeSingle() : null,
         db.from("vote_party_sides").select("d_yes,d_no,r_yes,r_no").eq("vote_key", v.vote_key).maybeSingle(),
         db.from("data_freshness").select("job,last_success_at"),
+        v.bill_type ? db.from("votes").select("vote_id,chamber,voted_at,question,result,yea_total,nay_total").eq("bill_congress", v.bill_congress).eq("bill_type", v.bill_type).eq("bill_number", v.bill_number) : null,
       ]);
-      return { status: "done", v, bill: bill?.data ?? null, sides: sides.data ?? null, fresh: fresh.data ?? [] };
+      return { status: "done", v, bill: bill?.data ?? null, billVotes: billVotes?.data ?? [], sides: sides.data ?? null, fresh: fresh.data ?? [] };
     })().then((s) => live && setState(s)).catch(() => live && setState({ status: "error" }));
     return () => { live = false; };
   }, [voteId]);
@@ -97,6 +99,7 @@ export default function Vote() {
       <p className="lede"><strong>{outcomeLine(v, lang).text}</strong> · {title} · {when}</p>
       <PlainLead map={plain} bill={voteBill(v)} />
       <VoteMeaning v={v} showFallback />
+      {bill && <BillNow bill={bill} votes={state.billVotes} />}
       <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
 
       <SectionCard title={tr("As the clerk recorded it", "Tal como lo registró el secretario")}>
@@ -138,5 +141,17 @@ export default function Vote() {
         <Link to="/methods#vote-pages">{tr("What this page covers", "Qué cubre esta página")}</Link></p>
       <CiteThis title={`${title}, ${ordinal(v.congress)} Congress, ${date(v.voted_at)}: ${shortQuestion(v, "en")}`} path={votePath(v)} asOf={latestIngest(state.fresh, `votes-${v.congress}`)} />
     </main>
+  );
+}
+
+// Where the bill stands now, one line under the result (#20), from the same rules as the bill page's
+// "Where it stands". Says "now": an old vote's bill may have moved several steps since, and no wording
+// ties the vote to what came after.
+function BillNow({ bill, votes }) {
+  const t = { ...billTrack(bill, { votes }), scheduleUnknown: true };
+  const s = trackSentence(t, date);
+  return (
+    <p className="vote-bill-now"><strong>{tr(`Where ${billLabel(bill)} stands now`, `En qué etapa está ${billLabel(bill)} ahora`)}:</strong> {tr(s.en, s.es)}{" "}
+      <Link to={`/bill/${bill.congress}/${bill.bill_type}/${bill.number}`}>{tr("Bill page", "Página del proyecto")}</Link></p>
   );
 }
