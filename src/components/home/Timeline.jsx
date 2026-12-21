@@ -14,6 +14,8 @@ import { congressOn } from "../../../lib/congress.js";
 import BranchTag from "../BranchTag.jsx";
 import { eventStatus } from "../../../lib/billStatus.js";
 import BillStatusPill from "../BillStatusPill.jsx";
+import { etClockOf, clockText, etSuffix } from "../../lib/etClock.js";
+import { sortKey } from "../../lib/timelineOrder.js";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
 // next two weeks. Each entry: branch line, the bill or case, a bold line saying what happened, and a
@@ -23,7 +25,7 @@ import BillStatusPill from "../BillStatusPill.jsx";
 const DAY = 86_400_000;
 const ET = "America/New_York";
 const etYmd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: ET }).format(new Date(d));
-const etTime = (d) => new Date(d).toLocaleTimeString("en-US", { timeZone: ET, hour: "numeric", minute: "2-digit" });
+const etTime = etClockOf;
 const shortDate = (ymd) => { const [y, m, d] = ymd.split("-"); return `${+m}/${+d}/${y.slice(2)}`; };
 const CH = { house: ["House", "Cámara"], senate: ["Senate", "Senado"] };
 const BACK = 10, AHEAD = 14;
@@ -76,7 +78,7 @@ async function load() {
       && x.voted_at < v.voted_at && overrideVotes([x])[0]?.passed);
     const st = !v.bill_number ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
-    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
+    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {
@@ -111,12 +113,12 @@ async function load() {
   // What's scheduled.
   const up = upR.data ?? [];
   for (const e of up.filter((x) => x.kind === "convene")) {
-    add({ key: e.event_id, day: e.event_date, ahead: true, time: e.event_time ? `${e.event_time.replace(/\s*ET$/, "")}` : null, body: "senate",
-      event: tr("Senate meets", "Sesiona el Senado"), detail: e.title && !/^convene/i.test(e.title) ? e.title : tr("Floor session.", "Sesión en el pleno."), detailLang: "en", to: "/week#coming-up" });
+    add({ key: e.event_id, day: e.event_date, ahead: true, time: e.event_time ? clockText(e.event_time) : null, clock: Boolean(e.event_time), body: "senate",
+      event: tr("Senate meets", "Sesiona el Senado"), detail: e.title && !/^(senate\s+)?(convenes?|meets)\b/i.test(e.title) ? e.title : tr("Floor session.", "Sesión en el pleno."), detailLang: "en", to: "/week#coming-up" });
   }
   const floorDay = floorR.data?.[0];
   if (floorDay?.finished && floorDay.next_convenes && new Date(floorDay.next_convenes) > new Date()) {
-    add({ key: "house-next", day: etYmd(floorDay.next_convenes), ahead: true, time: etTime(floorDay.next_convenes), body: "house",
+    add({ key: "house-next", day: etYmd(floorDay.next_convenes), ahead: true, time: etTime(floorDay.next_convenes), clock: true, body: "house",
       event: tr("House meets", "Sesiona la Cámara"), detail: tr("As announced when the House adjourned.", "Según se anunció al levantar la sesión."), to: "/week#coming-up" });
   }
   const floor = up.filter((x) => x.kind === "floor");
@@ -142,10 +144,9 @@ async function load() {
       to: "/learn/congress-day-to-day" });
   }
 
-  const sortKey = (e) => `${e.day}T${e.at ? new Date(e.at).toISOString().slice(11, 19) : e.ahead ? "12:00:00" : "23:59:59"}`;
-  const past = events.filter((e) => e.day < today).sort((a, z) => sortKey(z).localeCompare(sortKey(a)));
-  const now = events.filter((e) => e.day === today).sort((a, z) => sortKey(a).localeCompare(sortKey(z)));
-  const ahead = events.filter((e) => e.day > today).sort((a, z) => sortKey(a).localeCompare(sortKey(z)));
+  const past = events.filter((e) => e.day < today).sort((a, z) => sortKey(z) - sortKey(a));
+  const now = events.filter((e) => e.day === today).sort((a, z) => sortKey(a) - sortKey(z));
+  const ahead = events.filter((e) => e.day > today).sort((a, z) => sortKey(a) - sortKey(z));
   return { today, past, now, ahead };
 }
 
@@ -153,7 +154,7 @@ function Entry({ e }) {
   return (
     <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
       <Link to={e.to} className="tl-link">
-        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{/[AP]M$/.test(e.time) ? " ET" : ""}</span>}<BillStatusPill status={e.status} /></span>
+        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{e.clock && /\d:\d\d/.test(e.time) ? etSuffix() : ""}</span>}<BillStatusPill status={e.status} /></span>
         {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
         <span className="tl-event">{e.event}</span>
         {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}

@@ -39,6 +39,7 @@ import { billsPath, committeePath, hearingPath } from "../lib/paths.js";
 import { memberBillPath } from "../lib/votePaths.js";
 import CiteThis from "../components/CiteThis.jsx";
 import { latestIngest } from "../lib/cite.js";
+import { clockText } from "../lib/etClock.js";
 
 const TYPES = new Set(["hr", "s", "hres", "sres", "hjres", "sjres", "hconres", "sconres"]);
 const LOBBY_PREVIEW = 40;
@@ -216,7 +217,7 @@ export default function Bill() {
               <li key={e.event_id}>
                 {e.kind === "floor"
                   ? <>{tr("On the", "En la")} <Link to="/week#floor">{tr("House floor schedule", "agenda del pleno de la Cámara")}</Link> {tr("for the week of", "para la semana del")} {date(e.event_date)}{e.category === "suspension" ? tr(" as a fast-track vote (needs two-thirds)", " como votación por vía rápida (requiere dos tercios)") : e.category === "rule" ? tr(" under a rule", " bajo una regla") : ""}.</>
-                  : <>{e.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} {e.committee_id ? <Link to={committeePath(e.committee_id)}>{e.committee_name}</Link> : e.committee_name} {hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}</Link> : tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}, {date(e.event_date)}{e.event_time ? tr(` at ${e.event_time} ET`, ` a las ${e.event_time} (hora del Este)`) : ""}.</>}
+                  : <>{e.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")} {e.committee_id ? <Link to={committeePath(e.committee_id)}>{e.committee_name}</Link> : e.committee_name} {hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}</Link> : tr(e.kind, { hearing: "audiencia", markup: "sesión de enmiendas", meeting: "reunión" }[e.kind])}, {date(e.event_date)}{e.event_time ? tr(` at ${clockText(e.event_time)} ET`, ` a las ${clockText(e.event_time)} (hora del Este)`) : ""}.</>}
                 {" "}<a href={e.source_url} className="note">{tr("Schedule", "Agenda")}</a>
               </li>
             ))}

@@ -12,6 +12,7 @@ import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { Empty } from "./SectionCard.jsx";
 import { useHearingIds } from "../lib/useHearingIds.js";
 import { committeePath, hearingPath } from "../lib/paths.js";
+import { clockText, etSuffix } from "../lib/etClock.js";
 
 const todayEastern = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 const KIND = () => ({ hearing: tr("Hearing", "Audiencia"), markup: tr("Markup", "Sesión de enmiendas"), meeting: tr("Meeting", "Reunión") });
@@ -85,7 +86,6 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
   const weeks = [...new Set(floor.map((e) => e.event_date))];
   // "02:00 PM" and "2:00 PM" both appear; sort by minutes after midnight, unknown times last.
   const minutes = (t) => { const m = /^(\d{1,2}):(\d{2})\s*([AP])M/i.exec(t ?? ""); return m ? ((+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : 9999; };
-  const tidy = (t) => (t ?? "").replace(/^0(\d)/, "$1");
   const byDay = [...meetings].sort((a, z) => a.event_date.localeCompare(z.event_date) || minutes(a.event_time) - minutes(z.event_time))
     .reduce((m, e) => m.set(e.event_date, [...(m.get(e.event_date) ?? []), e]), new Map());
 
@@ -103,7 +103,7 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
         ))}
 
       <h3 className="small">{tr("Senate floor", "Pleno del Senado")}<Ref id="src-senate-floor" text={<>{tr("Source", "Fuente")}: <a href="https://www.senate.gov/legislative/schedule/floor_schedule.htm">{tr("Senate floor schedule", "agenda del pleno del Senado")}</a>.</>} /></h3>
-      <p>{convene ? <>{tr("The Senate next meets", "El Senado se reúne de nuevo el")} {date(convene.event_date)} {tr("at", "a las")} {convene.event_time}.</> : tr("The Senate hasn't announced when it next meets.", "El Senado no ha anunciado cuándo se reúne de nuevo.")}</p>
+      <p>{convene ? <>{tr("The Senate next meets", "El Senado se reúne de nuevo el")} {date(convene.event_date)} {tr("at", "a las")} {clockText(convene.event_time)}{/\d:\d\d/.test(convene.event_time ?? "") ? etSuffix() : ""}.</> : tr("The Senate hasn't announced when it next meets.", "El Senado no ha anunciado cuándo se reúne de nuevo.")}</p>
 
       </>}
       {showCommittees && <>
@@ -115,7 +115,7 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
             {list.map((e) => (
               <li key={e.event_id} className={`event-row${myCommittees.has(e.committee_id) || myCommittees.has(e.committee_id?.slice(0, 4)) ? " mine-row" : ""}`}>
                 {(myCommittees.has(e.committee_id) || myCommittees.has(e.committee_id?.slice(0, 4))) && <MineCommittee />}
-                <span className="event-time">{tidy(e.event_time)}</span>
+                <span className="event-time">{clockText(e.event_time)}</span>
                 <span className="event-body">
                   <span className="event-meta">
                     {e.committee_id ? <Link to={committeePath(e.committee_id)}>{shortCommittee(e.committee_name)}</Link> : shortCommittee(e.committee_name)}

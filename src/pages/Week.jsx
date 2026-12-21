@@ -29,6 +29,7 @@ import { billName } from "../../lib/billTitles.js";
 import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
 import LookupInline from "../components/LookupInline.jsx";
+import { clockText } from "../lib/etClock.js";
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -157,7 +158,7 @@ export default function Week() {
           </Stats>
           <ul className="next-sessions">
             <li><strong>{tr("House", "Cámara")}:</strong> {up.floorWeek ? tr(`floor schedule posted for the week of ${date(up.floorWeek)}.`, `agenda del pleno publicada para la semana del ${date(up.floorWeek)}.`) : tr("hasn't posted its next floor schedule yet. It usually comes out the Friday before.", "aún no ha publicado su próxima agenda del pleno. Suele publicarse el viernes anterior.")}</li>
-            <li><strong>{tr("Senate", "Senado")}:</strong> {up.convene ? tr(`next meets ${date(up.convene.event_date)}${up.convene.event_time ? ` at ${up.convene.event_time}` : ""}.`, `se reúne el ${date(up.convene.event_date)}${up.convene.event_time ? ` a las ${up.convene.event_time}` : ""}.`) : tr("hasn't announced when it next meets.", "no ha anunciado cuándo se reúne de nuevo.")}</li>
+            <li><strong>{tr("Senate", "Senado")}:</strong> {up.convene ? tr(`next meets ${date(up.convene.event_date)}${up.convene.event_time ? ` at ${clockText(up.convene.event_time)}` : ""}.`, `se reúne el ${date(up.convene.event_date)}${up.convene.event_time ? ` a las ${clockText(up.convene.event_time)}` : ""}.`) : tr("hasn't announced when it next meets.", "no ha anunciado cuándo se reúne de nuevo.")}</li>
           </ul>
           <div className="folds">
             {up.floorWeek && (

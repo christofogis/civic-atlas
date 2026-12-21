@@ -23,6 +23,7 @@ import { committeeActionText, reportedCount } from "../../lib/committeeAction.js
 import { useLang } from "../lib/i18n.jsx";
 import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
+import { clockText, etSuffix } from "../lib/etClock.js";
 
 const PAGE = 50;
 const CURRENT = congressOn();
@@ -132,7 +133,7 @@ export default function Committee() {
           <ul className="plain">
             {events.map((e) => (
               <li key={e.event_id}>
-                <strong>{date(e.event_date)}</strong>{e.event_time && <> {e.event_time} {tr("ET", "(hora del Este)")}</>} · {e.kind === "markup" ? tr("Markup", "Sesión de enmiendas") : e.kind === "hearing" ? tr("Hearing", "Audiencia") : tr("Meeting", "Reunión")}
+                <strong>{date(e.event_date)}</strong>{e.event_time && <> {clockText(e.event_time)}{etSuffix()}</>} · {e.kind === "markup" ? tr("Markup", "Sesión de enmiendas") : e.kind === "hearing" ? tr("Hearing", "Audiencia") : tr("Meeting", "Reunión")}
                 {e.committee_id !== c.committee_id && <> · <Link to={committeePath(e.committee_id)}>{e.committee_name}</Link></>}: {hearingIds.get(e.event_id) ? <><Link to={hearingPath(hearingIds.get(e.event_id))}>{e.title}</Link> <a className="fine" href={e.source_url}>{tr("Official notice", "Aviso oficial")}</a></> : <a href={e.source_url}>{e.title}</a>}
                 {e.status && e.status !== "Scheduled" && <strong> ({e.status})</strong>}
               </li>
