@@ -15,6 +15,7 @@
 // lists any statement the text doesn't support. A flagged summary is rewritten once with those
 // problems named; if the rewrite is flagged too, it is held (status "held") and never published.
 // A summary is published (shown on the site) only once it passes the check.
+import { batchRefused } from "./../../lib/aiLimit.js";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { sectionsFromXml } from "../../lib/billtext.js";
 
@@ -326,7 +327,7 @@ async function send(db, { newSummaries }) {
   if (DRY) { console.log("dry run: first request:\n" + JSON.stringify(requests[0], null, 2).slice(0, 3000)); return { sent: 0 }; }
 
   const res = await anthropic("", { method: "POST", body: JSON.stringify({ requests }) });
-  if (!res.ok) throw new Error(`send batch: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) await batchRefused(res);
   const batch = await res.json();
   const { error } = await db.from("ai_batches").insert({ id: batch.id, job: JOB, model: MODEL, items });
   if (error) throw new Error(`record batch ${batch.id}: ${error.message}`);

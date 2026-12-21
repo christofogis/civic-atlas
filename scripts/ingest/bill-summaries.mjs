@@ -17,6 +17,7 @@
 //   node scripts/ingest/bill-summaries.mjs --bills 119-hr-1,119-s-5
 //   options: --wait 60 (minutes), --dry-run (build requests, print one and a token estimate; send
 //            nothing, write nothing), --collect-only, --redo (summarize again after the instructions change)
+import { batchRefused } from "./../../lib/aiLimit.js";
 import { createHash } from "node:crypto";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { parseCheck } from "./section-summaries.mjs";
@@ -345,7 +346,7 @@ async function send(db, { newSummaries }) {
   }
 
   const res = await anthropic("", { method: "POST", body: JSON.stringify({ requests }) });
-  if (!res.ok) throw new Error(`send batch: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) await batchRefused(res);
   const batch = await res.json();
   const { error } = await db.from("ai_batches").insert({ id: batch.id, job: JOB, model: MODEL, items });
   if (error) throw new Error(`record batch ${batch.id}: ${error.message}`);

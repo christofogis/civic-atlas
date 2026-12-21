@@ -92,11 +92,14 @@ export default function Committee() {
   useEffect(() => {
     if (!/^[A-Z]{4}\d{0,2}$/.test(id ?? "")) return;
     setFloor(null);
-    db.from("bills").select("congress,bill_type,number,title,short_title,name,passed_house_date,passed_senate_date,latest_action_date,bill_committees!inner(committee_id,activities)")
-      .eq("bill_committees.committee_id", id).eq("congress", congress)
-      .or("passed_house_date.not.is.null,passed_senate_date.not.is.null")
-      .order("latest_action_date", { ascending: false, nullsFirst: false }).order("number").limit(1000)
-      .then(({ data, error }) => setFloor(error ? [] : (data ?? []).map((b) => ({ ...b, activities: b.bill_committees?.[0]?.activities ?? [] }))), () => setFloor([]));
+    // From the committee's side (indexed on committee and Congress), then sorted here: starting from
+    // bills and ordering by date timed out for large committees such as Senate Finance (Dec 2026).
+    db.from("bill_committees").select("activities,bills!inner(congress,bill_type,number,title,short_title,name,passed_house_date,passed_senate_date,latest_action_date)")
+      .eq("committee_id", id).eq("congress", congress)
+      .or("passed_house_date.not.is.null,passed_senate_date.not.is.null", { referencedTable: "bills" })
+      .limit(2000)
+      .then(({ data, error }) => setFloor(error ? [] : (data ?? []).map((r) => ({ ...r.bills, activities: r.activities ?? [] }))
+        .sort((a, b) => (b.latest_action_date ?? "").localeCompare(a.latest_action_date ?? "") || a.number - b.number)), () => setFloor([]));
   }, [id, congress]);
   const actionLine = (b) => {
     const text = committeeActionText(b.activities, lang);

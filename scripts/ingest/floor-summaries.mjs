@@ -12,6 +12,7 @@
 //   options: --wait 60, --dry-run (print one request and a cost estimate), --redo, --collect-only,
 //            --from-file F (statements from a floor-debates dry run instead of the database),
 //            --print-only (with --from-file: send, wait, and print the summaries and checks; write nothing)
+import { batchRefused } from "./../../lib/aiLimit.js";
 import { readFileSync } from "node:fs";
 import { getClient, fetchAll, upsertBatches, withRun } from "./lib.mjs";
 import { parseCheck } from "./section-summaries.mjs";
@@ -197,7 +198,7 @@ async function mapLimit(items, n, fn) {
 // Send one batch and wait for it (print-only sampling, which keeps everything in memory).
 async function runBatch(requests) {
   const res = await anthropic("", { method: "POST", body: JSON.stringify({ requests }) });
-  if (!res.ok) throw new Error(`send batch: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) await batchRefused(res);
   const batch = await res.json();
   console.log(`sent batch ${batch.id} with ${requests.length} requests`);
   const until = Date.now() + WAIT_MIN * 60_000;
@@ -342,7 +343,7 @@ async function send(db, { newSummaries }) {
   if (!requests.length) return { sent: 0 };
   if (DRY) { estimate(plan); console.log("dry run: first request:\n" + JSON.stringify(requests[0], null, 2).slice(0, 3000)); return { sent: 0 }; }
   const res = await anthropic("", { method: "POST", body: JSON.stringify({ requests }) });
-  if (!res.ok) throw new Error(`send batch: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) await batchRefused(res);
   const batch = await res.json();
   const { error } = await db.from("ai_batches").insert({ id: batch.id, job: JOB, model: MODEL, items });
   if (error) throw new Error(`record batch ${batch.id}: ${error.message}`);
