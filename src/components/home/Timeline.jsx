@@ -99,6 +99,11 @@ async function load() {
     // The override that completes the pair (both chambers) is the step that makes the bill law.
     const otherPassed = ov && votes.some((x) => x !== v && x.bill_number === v.bill_number && x.bill_type === v.bill_type && x.chamber !== v.chamber
       && x.voted_at < v.voted_at && overrideVotes([x])[0]?.passed);
+    // What a completed step means, by the same rules as the bill page (#29): the second override makes it
+    // law; agreeing to the other chamber's changes means both have passed the same text.
+    if (ov?.passed && otherPassed) detail = tr("Both chambers have overridden the veto, so it becomes law without the President's signature.", "Ambas cámaras anularon el veto, así que se convierte en ley sin la firma del Presidente.");
+    else if (!ov && /Motion to Concur/i.test(`${v.question} ${v.description ?? ""}`) && !/with an amendment/i.test(`${v.question} ${v.description ?? ""}`) && /^(Passed|Agreed|Motion Agreed)/i.test(v.result ?? ""))
+      detail = `${detail ? `${detail}. ` : ""}${tr("Both chambers have now passed the same text. Next, it is sent to the President.", "Ambas cámaras ya aprobaron el mismo texto. Ahora se envía al Presidente.")}`;
     const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
     add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: "en", event, detail, detailLang: "en", to: votePath(v), status: st });
