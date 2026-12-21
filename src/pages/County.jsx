@@ -1,3 +1,4 @@
+import SplitVotes from "../components/SplitVotes.jsx";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { date } from "../lib/format.js";
@@ -52,6 +53,7 @@ export default function County() {
         <a href={data.results_url} rel="noopener">{tr("Election results (Registrar of Voters)", "Resultados electorales (Registro de Votantes)")}</a>
       </p>
       </SectionCard>
+      <SplitVotes minutes={minutes} />
       <LocalMeetings data={data} />
       {id === "ca-orange" && <CountyAgenda district={(() => { const p = new URLSearchParams(savedDistricts() ?? ""); return p.get("co") === id ? Number(p.get("sd")) || null : null; })()} />}
       <SectionCard title={tr("Countywide elected officials", "Funcionarios elegidos en todo el condado")}>
