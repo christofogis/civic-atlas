@@ -2626,3 +2626,15 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .desk-lines li { margin: 4px 0; max-width: none; overflow-wrap: anywhere; }
 .desk-find { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; font-weight: 600; margin: 8px 0 4px; max-width: 28rem; }
 .desk-find input { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Nominations (#56): plain result first, bold; the date muted beside it. On phones each row is a card. */
+.nom-table .nom-result { font-size: 1rem; }
+.nom-table .nom-date, .nom-table .nom-pos { font-size: 0.875rem; color: var(--muted); }
+.nom-table .nom-clo-text { font-size: 0.875rem; }
+@media (max-width: 599px) {
+  .nom-table thead { display: none; }
+  .nom-table, .nom-table tbody { display: block; }
+  .nom-table tr { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
+  .nom-table td { display: block; border: 0; padding: 0; }
+  .nom-table td.nom-none { display: none; }
+}
