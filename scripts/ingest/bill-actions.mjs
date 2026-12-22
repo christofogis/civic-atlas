@@ -8,6 +8,7 @@
 //
 // Needs DATA_GOV_API_KEY (sent as a header). Congress.gov allows 5,000 requests an hour; a run uses
 // one per 250 changed bills plus one per bill, capped by --max.
+import { parseReconsider, sessionOn } from "../../lib/reconsider.js";
 import { getClient, withRun } from "./lib.mjs";
 import { fastProgress } from "../../lib/billprogress.js";
 
@@ -56,6 +57,19 @@ async function main() {
     changed = changed.slice(0, max);
     console.log(`congress ${congress}: ${changed.length} bills changed since ${from}`);
 
+    // The one senator serving on a date with this surname (and state, when printed), or null.
+    const sen = new Map();
+    async function senatorOn(last, state, day) {
+      const k = `${last}|${state}|${day}`;
+      if (sen.has(k)) return sen.get(k);
+      let q = db.from("terms").select("bioguide_id,state,members!inner(last_name)").eq("chamber", "senate").lte("start_date", day).gte("end_date", day).ilike("members.last_name", last);
+      if (state) q = q.eq("state", state);
+      const { data } = await q;
+      const ids = [...new Set((data ?? []).map((r) => r.bioguide_id))];
+      const id = ids.length === 1 ? ids[0] : null;
+      sen.set(k, id);
+      return id;
+    }
     let updated = 0, unknown = 0, same = 0;
     const notes = [];
     for (const b of changed) {
@@ -68,6 +82,16 @@ async function main() {
         const page = await api(`/bill/${c}/${type}/${number}/actions`, { limit: 250, offset });
         actions.push(...(page.actions ?? []));
         if (!page.pagination?.next || !(page.actions ?? []).length) break;
+      }
+      // Motions to reconsider a Senate roll call (#19), as printed in the actions.
+      for (const a of actions) {
+        const m = parseReconsider(a.text);
+        if (!m || !a.actionDate) continue;
+        const name = m.state ? `${m.senator} (${m.state})` : m.senator;
+        const who = await senatorOn(m.senator, m.state, a.actionDate);
+        const row = { congress: c, session: sessionOn(c, a.actionDate), roll_number: m.roll, senator_printed: name, bioguide_id: who, action_date: a.actionDate, action_text: a.text, bill_type: type, bill_number: number };
+        if (dryRun || only) console.log("reconsider:", JSON.stringify(row));
+        if (!dryRun) { const { error } = await db.from("vote_reconsider_motions").upsert(row); if (error) throw new Error(`reconsider: ${error.message}`); }
       }
       const p = fastProgress(actions);
       // Latest action: the newest dated entry, Library of Congress wording preferred on a tie.
@@ -91,7 +115,7 @@ async function main() {
     const summary = `${changed.length} changed on Congress.gov; ${updated} updated${dryRun ? " (dry run)" : ""}, ${same} already current, ${unknown} not yet in our data`
       + (notes.length ? `; milestones: ${notes.slice(0, 20).join("; ")}` : "");
     console.log(summary);
-    return { rows_changed: dryRun ? 0 : updated, notes: summary };
+    return { rows_updated: dryRun ? 0 : updated, note: summary };
   };
   if (dryRun) await run();
   else await withRun(db, "bill-actions", run);

@@ -732,6 +732,15 @@ export default function Methods() {
         "none on file". The record is read again whenever a bill's file changes.
       </p>
 
+      <h2 id="reconsider">Motions to reconsider</h2>
+      <p>
+        When a bill's Senate actions record that a senator entered a motion to reconsider a roll call, that vote's
+        page says who and when, with the action as printed and a link to Senate Rule XIII, which lets only a
+        senator who voted on the winning side, or didn't vote, make the motion. The name is matched to a member
+        only where one senator then serving has that surname (and state, when printed). The page says nothing
+        about why the motion was entered.
+      </p>
+
       <h2 id="amendments">Amendment details on roll-call votes</h2>
       <p>
         For a roll call on an amendment, the vote's detail line shows what the chamber's clerk printed about the amendment,

@@ -104,6 +104,7 @@ export default function Vote() {
       {bill && <BillNow bill={bill} votes={state.billVotes} />}
       {bill && <TextChangedNote bill={bill} votes={state.billVotes} />}
       {v.amendment_ref && <OfferedBy v={v} />}
+      {v.chamber === "senate" && <Reconsider v={v} />}
       {/^On the Nomination PN\S+ and PN/i.test(v.question ?? "") && <GroupNominees v={v} />}
       <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
 
@@ -214,4 +215,25 @@ function OfferedBy({ v }) {
       {" "}<span className="fine">({v.chamber === "house" ? tr("as the House Clerk printed it", "según lo publicó la Secretaría de la Cámara") : <>{tr("from ", "de ")}<a href={url}>Congress.gov</a></>})</span>
     </p>
   );
+}
+
+// A motion to reconsider this roll call, when a bill's actions record one (#19): who entered it and when,
+// with the rule that says who may. Nothing about why.
+const RULE_XIII = "https://www.govinfo.gov/content/pkg/SMAN-113/pdf/SMAN-113-pg11.pdf";
+function Reconsider({ v }) {
+  const [rows, setRows] = useState([]);
+  useEffect(() => {
+    db.from("vote_reconsider_motions").select("senator_printed,bioguide_id,action_date,action_text,bill_type,bill_number")
+      .eq("congress", v.congress).eq("session", v.session).eq("roll_number", v.roll_number)
+      .then(({ data }) => setRows(data ?? []), () => setRows([]));
+  }, [v.vote_id]);
+  if (!rows.length) return null;
+  return rows.map((r) => (
+    <p key={r.senator_printed + r.action_date} className="vote-reconsider">
+      {r.bioguide_id ? <Link to={memberPath(r.bioguide_id)}>{tr(`Sen. ${r.senator_printed}`, `El senador ${r.senator_printed}`)}</Link> : tr(`Sen. ${r.senator_printed}`, `El senador ${r.senator_printed}`)}
+      {tr(` entered a motion to reconsider this vote on ${date(r.action_date)}.`, ` presentó una moción para reconsiderar esta votación el ${date(r.action_date)}.`)}{" "}
+      <span className="fine">{tr("Senate Rule XIII lets only a senator who voted on the winning side, or didn't vote, make this motion.", "La Regla XIII del Senado permite presentar esta moción solo a un senador que votó con el lado ganador o que no votó.")}{" "}
+        <a href={RULE_XIII}>{tr("Rule XIII", "Regla XIII")}</a> · <span lang="en">{r.action_text}</span> ({tr("Senate action on", "acción del Senado sobre")} <Link to={`/bill/${v.congress}/${r.bill_type}/${r.bill_number}`}>{billLabel({ bill_type: r.bill_type, number: r.bill_number })}</Link>)</span>
+    </p>
+  ));
 }

@@ -764,6 +764,16 @@ export default function MethodsEs() {
         archivo de un proyecto.
       </p>
 
+      <h2 id="reconsider">Mociones para reconsiderar</h2>
+      <p>
+        Cuando las acciones del Senado sobre un proyecto registran que un senador presentó una moción para
+        reconsiderar una votación nominal, la página de esa votación dice quién y cuándo, con la acción tal como se
+        publicó y un enlace a la Regla XIII del Senado, que permite presentar la moción solo a un senador que votó
+        con el lado ganador o que no votó. El nombre se vincula a un miembro solo cuando un único senador en
+        funciones en esa fecha tiene ese apellido (y estado, si se indica). La página no dice nada sobre por qué se
+        presentó la moción.
+      </p>
+
       <h2 id="amendments">Detalles de enmiendas en votaciones nominales</h2>
       <p>
         En una votación nominal sobre una enmienda, la línea de detalle de la votación muestra lo que el secretario de la
