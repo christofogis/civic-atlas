@@ -6,6 +6,7 @@ import { date, ordinal, billLabel } from "../lib/format.js";
 import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
 import { outcomeLine } from "../lib/votePlain.js";
 import { billTrack, trackSentence } from "../../lib/billTrack.js";
+import { memberPath } from "../lib/paths.js";
 import TextChangedNote from "../components/TextChangedNote.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
@@ -25,7 +26,7 @@ import CiteThis from "../components/CiteThis.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 
-const COLUMNS = "vote_id,vote_key,chamber,congress,session,roll_number,voted_at,question,description,document_name,vote_type,result,required,amendment_ref,yea_total,nay_total,present_total,not_voting_total,bill_congress,bill_type,bill_number,source_url,updated_at";
+const COLUMNS = "vote_id,vote_key,chamber,congress,session,roll_number,voted_at,question,description,document_name,vote_type,result,required,amendment_ref,amendment_author,amendment_purpose,yea_total,nay_total,present_total,not_voting_total,bill_congress,bill_type,bill_number,source_url,updated_at";
 
 // The time of day in Washington, where the vote was taken. The House XML gives no time on some
 // votes and the ingest stores noon for those, so a vote at exactly 12:00 shows its date only.
@@ -102,6 +103,7 @@ export default function Vote() {
       <VoteMeaning v={v} showFallback />
       {bill && <BillNow bill={bill} votes={state.billVotes} />}
       {bill && <TextChangedNote bill={bill} votes={state.billVotes} />}
+      {v.amendment_ref && <OfferedBy v={v} />}
       {/^On the Nomination PN\S+ and PN/i.test(v.question ?? "") && <GroupNominees v={v} />}
       <p className="fine">{tr("The sentence above is filled into a fixed template from the clerk's question, the result and the measure's number; it is not AI-written.", "La frase de arriba se completa en una plantilla fija con la pregunta del secretario, el resultado y el número de la medida; no la escribe una IA.")} <Link to="/methods#vote-sentences">{tr("How it's made", "Cómo se hace")}</Link></p>
 
@@ -187,5 +189,29 @@ function GroupNominees({ v }) {
       {list.missing.length > 0 && <p className="fine">{tr(`${list.missing.length} not loaded yet: `, `${list.missing.length} aún no cargadas: `)}{list.missing.join(", ")}.</p>}
       <p className="fine">{tr("Names and positions as printed by Congress.gov for each nomination number in the vote.", "Nombres y cargos tal como los publica Congress.gov para cada número de nominación de la votación.")}</p>
     </SectionCard>
+  );
+}
+
+// Who offered the amendment voted on (#22), the same line for both chambers. The House Clerk prints the
+// author on the roll call; the Senate's roll call doesn't, so for Senate amendments the sponsor comes
+// from Congress.gov's record of the amendment. Names and purposes as printed.
+function OfferedBy({ v }) {
+  const [a, setA] = useState(null);
+  const n = v.chamber === "senate" ? Number(String(v.amendment_ref).match(/S\.\s*Amdt\.\s*(\d+)/i)?.[1]) : null;
+  useEffect(() => {
+    if (!n) return;
+    db.from("amendments").select("sponsor_bioguide_id,sponsor_name,purpose,latest_action_text").eq("congress", v.congress).eq("amendment_type", "samdt").eq("number", n).maybeSingle()
+      .then(({ data }) => setA(data ?? false), () => setA(false));
+  }, [v.vote_id]);
+  const who = v.chamber === "house" ? v.amendment_author : a?.sponsor_name;
+  if (!who) return null;
+  const url = n ? `https://www.congress.gov/amendment/${v.congress}th-congress/senate-amendment/${n}` : null;
+  return (
+    <p className="vote-offered">
+      <strong>{tr("Amendment offered by", "Enmienda presentada por")}:</strong>{" "}
+      {a?.sponsor_bioguide_id ? <Link to={memberPath(a.sponsor_bioguide_id)} lang="en">{who}</Link> : <span lang="en">{who}</span>}
+      {(a?.purpose || (v.chamber === "house" && v.amendment_purpose)) && <> · <span lang="en">{a?.purpose ?? v.amendment_purpose}</span></>}
+      {" "}<span className="fine">({v.chamber === "house" ? tr("as the House Clerk printed it", "según lo publicó la Secretaría de la Cámara") : <>{tr("from ", "de ")}<a href={url}>Congress.gov</a></>})</span>
+    </p>
   );
 }

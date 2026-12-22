@@ -87,7 +87,7 @@ async function main() {
     }
     const summary = `${listed} listed, ${fetched} fetched, ${upserts} saved in ${Math.round((Date.now() - started) / 60000)} min${fetched >= max ? ` (stopped at --max ${max}; the next run continues)` : ""}${dryRun ? " (dry run)" : ""}`;
     console.log(summary);
-    return { rows_changed: upserts, notes: summary };
+    return { rows_updated: upserts, note: summary };
   };
   if (dryRun) await run(); else await withRun(db, "amendments", run);
 }

@@ -45,6 +45,7 @@ import LatestFinalVotes from "../components/LatestFinalVotes.jsx";
 import AnnualDisclosure from "../components/AnnualDisclosure.jsx";
 import SeatLink from "../components/SeatLink.jsx";
 import BillLink from "../components/BillLink.jsx";
+import MemberAmendments from "../components/MemberAmendments.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
 import { billsPath, committeePath, hearingsPath, memberVotesPath } from "../lib/paths.js";
@@ -599,6 +600,7 @@ export default function Member() {
           </ul>
         )}
         {sponsoredCount > 0 && <p><Link to={billsPath({ sponsor: m.bioguide_id })}>{tr(`All ${sponsoredCount.toLocaleString()} bills sponsored by this member`, `Los ${sponsoredCount.toLocaleString()} proyectos patrocinados por este miembro`)} →</Link></p>}
+        <MemberAmendments bioguide={m.bioguide_id} />
       </Section>
 
       </Fold>

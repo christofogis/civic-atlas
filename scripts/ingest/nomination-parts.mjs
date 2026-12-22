@@ -62,7 +62,7 @@ async function main() {
     }
     const summary = `${rows} positions from ${todo.length - missing} nominations${missing ? `; ${missing} not found` : ""}${dryRun ? " (dry run)" : ""}`;
     console.log(summary);
-    return { rows_changed: dryRun ? 0 : rows, notes: summary };
+    return { rows_updated: dryRun ? 0 : rows, note: summary };
   };
   if (dryRun) await run(); else await withRun(db, "nomination-parts", run);
 }
