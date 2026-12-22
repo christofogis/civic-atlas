@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-21",
+ "built_at": "2026-12-22",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -40,25 +40,6 @@
    "source": "https://lagunahillsca.portal.civicclerk.com/",
    "meetings": [
     {
-     "body": "City Council/Planning Agency Special Meeting - New Council Orientation",
-     "date": "2026-12-21",
-     "time": "1:00 PM",
-     "location": "City Council Conference Room, 24035 El Toro Road",
-     "agenda_url": "https://lagunahillsca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3065,plainText=false)",
-     "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/967/files",
-     "agenda_status": "Published",
-     "items": [
-      {
-       "number": "1.",
-       "heading": "1. Council Orientation",
-       "title": "Receive informational presentations from the City Manager, Public Works, Community Development, Community Services, Finance, City Attorney, and City Clerk regarding departmental responsibilities, organizational structure, current projects, and future considerations",
-       "file": "2026-1319",
-       "type": null,
-       "attachments": []
-      }
-     ]
-    },
-    {
      "body": "City Council / Planning Agency Regular Meeting - CANCELLED",
      "date": "2026-12-22",
      "time": "6:00 PM",
@@ -77,6 +58,16 @@
      "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/943/files",
      "agenda_status": null,
      "items": []
+    },
+    {
+     "body": "City Council / Planning Agency Regular Meeting",
+     "date": "2027-01-26",
+     "time": "6:00 PM",
+     "location": "City Council Chamber, 24035 El Toro Road",
+     "agenda_url": null,
+     "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/955/files",
+     "agenda_status": null,
+     "items": []
     }
    ]
   },
@@ -87,50 +78,6 @@
   "Santa Ana": {
    "source": "https://santa-ana.primegov.com/public/portal",
    "meetings": [
-    {
-     "body": "Special City Council Meeting",
-     "date": "2026-12-21",
-     "time": "5:30 PM",
-     "location": "22 Civic Center Plaza Santa Ana, CA 92701",
-     "agenda_url": "https://santa-ana.primegov.com/Public/CompiledDocument?meetingTemplateId=25989&compileOutputType=1",
-     "meeting_url": "https://santa-ana.primegov.com/Portal/Meeting?meetingTemplateId=25989",
-     "agenda_status": "Published",
-     "items": [
-      {
-       "number": "1.",
-       "heading": "BUSINESS CALENDAR",
-       "title": "Ward 3 Councilmember Applicant Interviews and Potential Appointment",
-       "file": null,
-       "type": null,
-       "attachments": [
-        {
-         "name": "Staff Report",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=85d1439f-89b7-4a3d-a493-8bf20155c9de"
-        },
-        {
-         "name": "Cortez, Jamillet_Redacted",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3e40046d-8b5e-4181-9641-4e79ea4c115b"
-        },
-        {
-         "name": "Ceja Villa, Alfonso_Redacted",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e87d540f-48c9-4af6-b262-3c5db1c41454"
-        },
-        {
-         "name": "Vismantas, Eric_Redacted",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=08e00755-e80e-46ee-afdf-cd6a5acc97b0"
-        },
-        {
-         "name": "Solorzano, Lucinda_Redacted",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=aee57812-e846-4de6-ae81-411bc3d9e17b"
-        },
-        {
-         "name": "Salazar Dunbar, Benjamin_Redacted",
-         "url": "https://santa-ana.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=89447440-0974-419e-a8da-bc9828637c16"
-        }
-       ]
-      }
-     ]
-    },
     {
      "body": "CANCELLED-Regular City Council Meeting",
      "date": "2027-01-05",
@@ -145,7 +92,18 @@
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "City Council Meeting",
+     "date": "2026-12-28",
+     "time": "7:00 PM",
+     "location": null,
+     "agenda_url": null,
+     "meeting_url": "https://sealbeach.primegov.com/public/portal",
+     "agenda_status": null,
+     "items": []
+    }
+   ]
   }
  }
 }
