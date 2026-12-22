@@ -80,6 +80,7 @@ const Budget = lazy(() => import("./pages/Budget.jsx"));
 const Money = lazy(() => import("./pages/Money.jsx"));
 const MoneyCompare = lazy(() => import("./pages/MoneyCompare.jsx"));
 const Measures = lazy(() => import("./pages/Measures.jsx"));
+const CaNewLaws = lazy(() => import("./pages/CaNewLaws.jsx"));
 const FirstTimeVoter = lazy(() => import("./pages/FirstTimeVoter.jsx"));
 const Officials = lazy(() => import("./pages/Officials.jsx"));
 const County = lazy(() => import("./pages/County.jsx"));
@@ -139,6 +140,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/money" element={<Money />} />
         <Route path="/money/compare" element={<MoneyCompare />} />
         <Route path="/measures" element={<Measures />} />
+        <Route path="/state/ca/new-laws" element={<CaNewLaws />} />
         <Route path="/first-time-voter" element={<FirstTimeVoter />} />
         <Route path="/officials" element={<Officials />} />
         <Route path="/local/:id" element={<County />} />

@@ -29,10 +29,13 @@ jobs:
         run: |
           pip install -q remotezip
           python3 scripts/data/ca_measure_votes.py
+      - name: New California laws (Secretary of State chapter list + Legislative Counsel)
+        if: always() && steps.build.outcome != 'cancelled'
+        run: python3 scripts/data/ca_new_laws.py 2026
       - name: Commit
         if: always()
         run: |
           git config user.name "civic-atlas bot"
           git config user.email "christofogis@users.noreply.github.com"
-          git add public/data/measures
+          git add public/data/measures public/data/state/ca-new-laws-*.json
           git diff --cached --quiet || (git commit -m "Ballot measures rebuilt from official documents" && git pull --rebase -q && git push)

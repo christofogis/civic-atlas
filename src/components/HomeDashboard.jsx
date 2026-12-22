@@ -126,6 +126,7 @@ export default function MoreWays({ first = null }) {
         <IssuesCard />
         <Line to="/map" title={tr("Explore the map", "Explore el mapa")}>{tr("Districts down to your street.", "Distritos hasta su calle.")}</Line>
         <Line to="/my-government" title={tr("Your government, level by level", "Su gobierno, nivel por nivel")}>{tr("Every office from the President to your school board, as a family tree.", "Cada cargo, del Presidente a su junta escolar, como un árbol.")}</Line>
+        <Line to="/state/ca/new-laws" title={tr("New California laws", "Nuevas leyes de California")}>{tr("Every law signed in 2026, and when each takes effect.", "Cada ley firmada en 2026 y cuándo entra en vigor.")}</Line>
         <Line to="/government" title={tr("The three branches", "Los tres poderes")}>{tr("Who does what, and who serves now.", "Quién hace qué y quién sirve ahora.")}</Line>
         <Line to="/learn" title={tr("New to this?", "¿Es nuevo en esto?")}>{tr("How government works, in short explainers.", "Cómo funciona el gobierno, en explicaciones cortas.")}</Line>
       </ul>

@@ -1013,6 +1013,19 @@ export default function MethodsEs() {
         están cubiertas.
       </p>
 
+      <h2 id="ca-new-laws">Nuevas leyes de California</h2>
+      <p>
+        La lista tiene cada estatuto que la Secretaría de Estado asignó como capítulo en el año, en orden de
+        capítulo, a partir de su Índice de capítulos, unido a la exportación masiva de la Oficina del Consejo
+        Legislativo para la línea de asunto y los autores principales de cada proyecto. Nada se elige ni se
+        clasifica, y no hay conteos por partido ni por autor. Las fechas siguen la regla que la Secretaría de Estado
+        publica con la lista (Código de Gobierno, sec. 9600): un estatuto de la sesión ordinaria entra en vigor el
+        1 de enero del año siguiente, salvo que fije una fecha posterior. Las leyes que la lista marca con A
+        (asignación), E (elección), I (relacionada con el presupuesto), T (impuesto) o U (urgencia) normalmente
+        entran en vigor al firmarse. No se lee una fecha posterior fijada en el texto de una ley; la página dice
+        "salvo que la ley fije una fecha posterior" y enlaza el texto.
+      </p>
+
       <h2 id="ca-measure-votes">California: los votos de la Legislatura sobre medidas en la boleta</h2>
       <p>
         Para cada medida que la Legislatura puso en la boleta, la página de medidas lista cada votación en el pleno

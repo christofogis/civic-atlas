@@ -963,6 +963,17 @@ export default function Methods() {
         aren't covered yet.
       </p>
 
+      <h2 id="ca-new-laws">New California laws</h2>
+      <p>
+        The list has every statute the Secretary of State chaptered in the year, in chapter order, from its Index to
+        Chapters, joined to the Legislative Counsel's bulk export for each bill's subject line and lead authors.
+        Nothing is picked or ranked, and there are no counts by party or author. Dates follow the rule the Secretary
+        of State prints with the list (Gov. Code sec. 9600): a regular-session statute takes effect January 1 of
+        the next year unless it sets a later date. Laws the list marks A (appropriation), E (election), I
+        (budget-related), T (tax levy) or U (urgency) usually take effect when signed. A later operative date set in
+        a law's text isn't read; the page says "unless the law sets a later date" and links the text.
+      </p>
+
       <h2 id="ca-measure-votes">California: the Legislature's votes on ballot measures</h2>
       <p>
         For each measure the Legislature placed on the ballot, the measures page lists every Assembly and Senate
