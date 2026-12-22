@@ -51,9 +51,41 @@ async function main() {
   if (!process.env.DATA_GOV_API_KEY) throw new Error("DATA_GOV_API_KEY must be set");
   const db = getClient();
 
+  // Up to CONC requests at a time: Congress.gov allows 5,000 an hour (about 1.4 a second); each takes 1-2 s.
+  const CONC = Number(arg("--concurrency") ?? 3);
+  async function pool(list, fn) {
+    let i = 0;
+    await Promise.all(Array.from({ length: CONC }, async () => { while (i < list.length) { const k = i++; await fn(list[k]); } }));
+  }
+  const save = async (rows) => {
+    if (dryRun || !rows.length) { if (dryRun) rows.slice(0, 5).forEach((r) => console.log(JSON.stringify(r))); return 0; }
+    const { error } = await db.from("amendments").upsert(rows);
+    if (error) throw error;
+    return rows.length;
+  };
+  const detail = async (congress, type, n, it = {}) => {
+    const d = (await api(`/amendment/${congress}/${type}/${n}`))?.amendment;
+    if (!d) return null;
+    // The list item carries purpose, description and latest action when the detail leaves them out.
+    return amendmentRow({ ...d, purpose: d.purpose ?? it.purpose, description: d.description ?? it.description,
+      latestAction: d.latestAction ?? it.latestAction, updateDate: d.updateDate ?? it.updateDate }, congress, type);
+  };
+
   const run = async () => {
     let fetched = 0, listed = 0, upserts = 0;
     const started = Date.now();
+    // First, Senate amendments that had a roll-call vote, so vote pages can name the sponsor soonest.
+    {
+      const { data: refs } = await db.from("votes").select("congress,amendment_ref").eq("chamber", "senate").not("amendment_ref", "is", null).gte("congress", Math.min(...congresses));
+      const want = [...new Set((refs ?? []).map((r) => { const m = String(r.amendment_ref).match(/S\.\s*Amdt\.\s*(\d+)/i); return m ? `${r.congress}|${m[1]}` : null; }).filter(Boolean))];
+      const { data: have } = await db.from("amendments").select("congress,number").eq("amendment_type", "samdt").limit(50000);
+      const got = new Set((have ?? []).map((r) => `${r.congress}|${r.number}`));
+      const todo = want.filter((k) => !got.has(k)).slice(0, max);
+      const rows = [];
+      await pool(todo, async (k) => { const [c, n] = k.split("|").map(Number); const r = await detail(c, "samdt", n); fetched++; if (r) rows.push(r); });
+      upserts += await save(rows);
+      console.log(`${want.length} voted-on Senate amendments; ${todo.length} fetched first`);
+    }
     outer: for (const congress of congresses) for (const type of ["samdt", "hamdt"]) {
       // What we have, to skip unchanged items.
       const have = new Map();
@@ -67,21 +99,12 @@ async function main() {
         const page = await api(`/amendment/${congress}/${type}`, { limit: 250, offset });
         const list = items(page?.amendments);
         listed += list.length;
-        for (const it of list) {
-          const n = Number(it.number);
-          if (have.has(n) && have.get(n) && it.updateDate && new Date(have.get(n)) >= new Date(it.updateDate)) continue;
-          if (fetched >= max) break outer;
-          const d = (await api(`/amendment/${congress}/${type}/${n}`))?.amendment;
-          fetched++;
-          if (!d) continue;
-          // The list item carries purpose, description and latest action when the detail leaves them out.
-          const row = amendmentRow({ ...d, purpose: d.purpose ?? it.purpose, description: d.description ?? it.description,
-            latestAction: d.latestAction ?? it.latestAction, updateDate: d.updateDate ?? it.updateDate }, congress, type);
-          if (dryRun) { if (fetched <= 15) console.log(JSON.stringify(row)); continue; }
-          const { error } = await db.from("amendments").upsert(row);
-          if (error) throw error;
-          upserts++;
-        }
+        const todo = list.filter((it) => { const n = Number(it.number); return !(have.has(n) && have.get(n) && it.updateDate && new Date(have.get(n)) >= new Date(it.updateDate)); });
+        const room = Math.max(0, max - fetched);
+        const rows = [];
+        await pool(todo.slice(0, room), async (it) => { const r = await detail(congress, type, Number(it.number), it); fetched++; if (r) rows.push(r); });
+        upserts += await save(rows);
+        if (todo.length > room) break outer;
         if (list.length < 250) break;
       }
     }
