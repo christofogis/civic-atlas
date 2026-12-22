@@ -26,7 +26,7 @@ test("California calendar: every Assembly seat each even year; Senate even distr
   assert.equal(calendarTermStart("CA", "upper", "36", "2026-12-07"), "2026-12-07"); // even: on the 2026 ballot
   assert.equal(calendarTermStart("CA", "upper", "37", "2026-12-07"), "2024-12-02");
   assert.equal(calendarTermStart("CA", "upper", "038", "2027-01-04"), "2026-12-07");
-  assert.equal(calendarTermStart("AZ", "lower", "1", "2027-01-04"), null); // no calendar: end dates decide
+  assert.equal(calendarTermStart("AR", "lower", "1", "2027-01-04"), null); // no calendar: end dates decide
 });
 
 test("before Dec 7, 2026 everyone listed shows as today", () => {
@@ -63,16 +63,16 @@ test("once Open States adds the new term's members, the seats show them", () => 
 });
 
 test("states without a calendar: an ended role with no successor shows as updating, not the holder", () => {
-  const az = [
+  const ar = [
     { id: "a", name: "Leaving Member", party: "Republican", active: true, type: "lower", district: "5", district_key: "5", start_date: "2023-01-09", end_date: "2027-01-11" },
     { id: "b", name: "Staying Member", party: "Democratic", active: true, type: "lower", district: "5", district_key: "5", start_date: "2023-01-09", end_date: null },
   ];
-  assert.deepEqual(names(resolveLegislativeSeats({ state: "AZ", today: "2027-01-10", roles: az })), ["Leaving Member", "Staying Member"]);
-  const after = resolveLegislativeSeats({ state: "AZ", today: "2027-01-11", roles: az });
+  assert.deepEqual(names(resolveLegislativeSeats({ state: "AR", today: "2027-01-10", roles: ar })), ["Leaving Member", "Staying Member"]);
+  const after = resolveLegislativeSeats({ state: "AR", today: "2027-01-11", roles: ar });
   assert.deepEqual(names(after), ["Staying Member", "updating lower 5"]);
   assert.equal(after.find((o) => o.updating).term_ended, "2027-01-11");
-  const replaced = [...az, { id: "c", name: "Successor", party: "Democratic", active: true, type: "lower", district: "5", district_key: "5", start_date: "2027-01-11", end_date: null }];
-  assert.deepEqual(names(resolveLegislativeSeats({ state: "AZ", today: "2027-01-12", roles: replaced })), ["Staying Member", "Successor"]);
+  const replaced = [...ar, { id: "c", name: "Successor", party: "Democratic", active: true, type: "lower", district: "5", district_key: "5", start_date: "2027-01-11", end_date: null }];
+  assert.deepEqual(names(resolveLegislativeSeats({ state: "AR", today: "2027-01-12", roles: replaced })), ["Staying Member", "Successor"]);
 });
 
 test("end dates are the first day not served", () => {
@@ -108,6 +108,7 @@ test("2026 term starts by state", () => {
     "NY upper": "2027-01-01", "MN lower": "2027-01-04", "WI lower": "2027-01-04", "RI lower": "2027-01-05", "MA lower": "2027-01-06",
     "CT lower": "2027-01-06", "MO lower": "2027-01-06", "NE legislature": "2027-01-06", "GA lower": "2027-01-11", "CO lower": "2027-01-11",
     "TX lower": "2027-01-12", "MD lower": "2027-01-13", "IL lower": "2027-01-13", "AK lower": "2027-01-19",
+    "AZ lower": "2027-01-04", "AZ upper": "2027-01-04", "SD lower": "2027-01-04", "SD upper": "2027-01-04",
   };
   for (const [k, v] of Object.entries(want)) { const [st, type] = k.split(" "); assert.equal(start(st, type), v, k); }
   // Wisconsin: January 3 when the first Monday is the 1st or 2nd (2023).
