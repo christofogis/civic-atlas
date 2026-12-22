@@ -14,7 +14,7 @@ on:
         default: false
       max:
         description: "Most detail requests this run"
-        default: "3000"
+        default: "5000"
 
 permissions:
   contents: read
@@ -41,7 +41,7 @@ jobs:
       - name: Amendments
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          MAX: ${{ inputs.max || '3000' }}
+          MAX: ${{ inputs.max || '5000' }}
         run: |
           args=""
           [ "$DRY_RUN" = "true" ] && args="$args --dry-run"

@@ -74,7 +74,9 @@ async function main() {
           const d = (await api(`/amendment/${congress}/${type}/${n}`))?.amendment;
           fetched++;
           if (!d) continue;
-          const row = amendmentRow({ ...d, updateDate: d.updateDate ?? it.updateDate }, congress, type);
+          // The list item carries purpose, description and latest action when the detail leaves them out.
+          const row = amendmentRow({ ...d, purpose: d.purpose ?? it.purpose, description: d.description ?? it.description,
+            latestAction: d.latestAction ?? it.latestAction, updateDate: d.updateDate ?? it.updateDate }, congress, type);
           if (dryRun) { if (fetched <= 15) console.log(JSON.stringify(row)); continue; }
           const { error } = await db.from("amendments").upsert(row);
           if (error) throw error;
