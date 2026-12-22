@@ -1,0 +1,49 @@
+name: Ingest amendments
+
+# House and Senate amendments (sponsor, purpose, what it amends, latest action) from the Congress.gov
+# API. Only new or changed amendments are fetched; a run stops at max and the next continues.
+# See scripts/ingest/amendments.mjs.
+on:
+  schedule:
+    - cron: "8 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and print; write nothing"
+        type: boolean
+        default: false
+      max:
+        description: "Most detail requests this run"
+        default: "3000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-amendments
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Amendments
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX: ${{ inputs.max || '3000' }}
+        run: |
+          args=""
+          [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
+          args="$args --max $MAX"
+          node scripts/ingest/amendments.mjs $args

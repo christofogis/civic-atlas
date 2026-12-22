@@ -11,6 +11,7 @@ on:
       - Ingest bills
       - Ingest bill actions (hourly)
       - Ingest group nominations
+      - Ingest amendments
       - Ingest House floor (every 15 minutes)
       - Ingest stock trades
       - Ingest annual financial disclosures
