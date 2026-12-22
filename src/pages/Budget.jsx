@@ -5,6 +5,7 @@ import { tr } from "../lib/lang.js";
 import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { Disclosure } from "../components/Fold.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import FundingStatus from "../components/FundingStatus.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 import { committeePath } from "../lib/paths.js";
 
@@ -491,6 +492,7 @@ export default function Budget() {
       </p>
       <LearnLink topic="budget-and-spending" />
 
+      <FundingStatus />
       <label className="fy-pick">
         {tr("Fiscal year ", "Año fiscal ")}
         <select value={fy} onChange={(e) => setFy(Number(e.target.value))}>

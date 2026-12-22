@@ -1356,6 +1356,18 @@ export default function MethodsEs() {
         <li><strong>Lo que la tabla no dice.</strong> La nota bajo ella es fija: las personas dan su propio dinero y ellas mismas escribieron el empleador; solo se incluyen las contribuciones detalladas (más de $200 por ciclo); las contribuciones pueden llegar antes o después de una audiencia y la tabla no muestra cuándo; ser miembro de un comité no es asistir. La página no tiene titular ni frase que relacione el dinero con una audiencia, con las preguntas de alguien o con una votación, y no destaca a ningún miembro. Una diferencia entre el grupo y la cámara no es prueba de que una cosa causó la otra.</li>
       </ul>
 
+      <h2 id="appropriations">Qué leyes de gasto están vigentes</h2>
+      <p>
+        La página del presupuesto lista las 12 áreas regulares de asignaciones en el orden en que las lista la
+        resolución de continuidad del año. Cada fila dice si el área tiene fondos para todo el año por una ley,
+        fondos por una resolución de continuidad, o aún no tiene fondos. Las filas se mantienen a mano en un
+        archivo, actualizado una vez por cada ley de fondos el día en que se promulga: el número de la ley, la
+        división que financia cada área, y la fecha de fin de la resolución de continuidad tal como la dice la ley,
+        con su condición en palabras sencillas y la sección citada. El código no calcula la fecha, porque leyes
+        posteriores la cambian enmendando la anterior. La Tabla de Estado de Asignaciones del CRS en Congress.gov
+        se enlaza para comparar. La página muestra la fecha, nunca una cuenta regresiva.
+      </p>
+
       <h2 id="budget">Presupuesto federal</h2>
       <p>
         La página del presupuesto usa el Estado Mensual del Tesoro, Tabla 9 ("Resumen de ingresos por fuente y gastos por

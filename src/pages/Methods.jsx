@@ -1283,6 +1283,18 @@ export default function Methods() {
         <li><strong>What the table doesn't say.</strong> The note under it is fixed: individuals give their own money and wrote the employer themselves; only itemized contributions (over $200 per cycle) are included; contributions can come before or after a hearing and the table doesn't show timing; committee membership is not attendance. The page has no headline and no sentence relating the money to a hearing, to anyone's questions or to any vote, and no member is highlighted. A difference between the group and the chamber is not evidence that one caused the other.</li>
       </ul>
 
+      <h2 id="appropriations">Which spending laws are in force</h2>
+      <p>
+        The budget page lists the 12 regular appropriations areas in the order the year's continuing resolution
+        lists them. Each row says whether the area is funded for the full year by a law, funded by a continuing
+        resolution, or not yet funded. The rows are kept by hand in one file, updated once for each funding law
+        the day it is enacted: the law's number, the division that funds each area, and the continuing
+        resolution's end date as the law states it, and its condition in plain words, with the section cited. Code
+        doesn't work out the date, because later laws change it by amending the earlier one. CRS's
+        Appropriations Status Table on Congress.gov is linked as a cross-check. The page shows the date, never a
+        countdown.
+      </p>
+
       <h2 id="budget">Federal budget</h2>
       <p>
         The budget page uses the Treasury's Monthly Treasury Statement, Table 9 ("Summary of Receipts by

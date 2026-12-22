@@ -1,0 +1,115 @@
+{
+  "fiscal_year": 2027,
+  "note": "One row per regular appropriations area, in the order section 101 of the FY2027 continuing resolution lists them. Kept by hand, one entry per enacted funding law, by the rule in Methods (#appropriations): the end date as the law states it, its condition in plain words, with the section cited. Update when a funding law is enacted.",
+  "checked": "2026-12-22",
+  "reference": {
+    "label": "CRS Appropriations Status Table",
+    "url": "https://www.congress.gov/crs-appropriations-status-table"
+  },
+  "laws": {
+    "cr": {
+      "law": "Public Law 119-103",
+      "bill": {
+        "congress": 119,
+        "bill_type": "hr",
+        "number": 6500
+      },
+      "name": "Continuing Appropriations Act, 2027 (Division A of the Continuing Appropriations and Extensions Act, 2027)",
+      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6500enr/html/BILLS-119hr6500enr.htm"
+    },
+    "further": {
+      "law": "Public Law 119-163",
+      "bill": {
+        "congress": 119,
+        "bill_type": "hr",
+        "number": 1520
+      },
+      "name": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm"
+    }
+  },
+  "cr_end": {
+    "date": "2027-03-19",
+    "cite": "Section 106 of Division A of Public Law 119-103, the date in paragraph (3) as amended by section 101(1) of Division A of Public Law 119-163",
+    "condition_en": "the first of: a full-year appropriation for the project or activity is enacted; the applicable fiscal year 2027 appropriations act is enacted without it; or March 19, 2027",
+    "condition_es": "lo primero que ocurra: se promulga una asignación para todo el año para el proyecto o la actividad; se promulga la ley de asignaciones del año fiscal 2027 correspondiente sin incluirlo; o el 19 de marzo de 2027"
+  },
+  "areas": [
+    {
+      "id": "agriculture",
+      "en": "Agriculture, Rural Development, Food and Drug Administration",
+      "es": "Agricultura, Desarrollo Rural y Administración de Alimentos y Medicamentos",
+      "status": "cr"
+    },
+    {
+      "id": "cjs",
+      "en": "Commerce, Justice, Science",
+      "es": "Comercio, Justicia y Ciencia",
+      "status": "cr"
+    },
+    {
+      "id": "defense",
+      "en": "Defense",
+      "es": "Defensa",
+      "status": "cr"
+    },
+    {
+      "id": "energy-water",
+      "en": "Energy and Water Development",
+      "es": "Energía y Desarrollo Hídrico",
+      "status": "cr"
+    },
+    {
+      "id": "fsgg",
+      "en": "Financial Services and General Government",
+      "es": "Servicios Financieros y Gobierno General",
+      "status": "cr"
+    },
+    {
+      "id": "homeland",
+      "en": "Homeland Security",
+      "es": "Seguridad Nacional",
+      "status": "cr"
+    },
+    {
+      "id": "interior",
+      "en": "Interior, Environment",
+      "es": "Interior y Medio Ambiente",
+      "status": "cr"
+    },
+    {
+      "id": "labor-hhs",
+      "en": "Labor, Health and Human Services, Education",
+      "es": "Trabajo, Salud y Servicios Humanos, y Educación",
+      "status": "cr"
+    },
+    {
+      "id": "legislative",
+      "en": "Legislative Branch",
+      "es": "Poder Legislativo",
+      "status": "full",
+      "law": "further",
+      "cite": "Division B of Public Law 119-163 (Legislative Branch Appropriations Act, 2027)"
+    },
+    {
+      "id": "milcon-va",
+      "en": "Military Construction, Veterans Affairs",
+      "es": "Construcción Militar y Asuntos de Veteranos",
+      "status": "full",
+      "law": "further",
+      "cite": "Division C of Public Law 119-163 (Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2027)"
+    },
+    {
+      "id": "national-security-state",
+      "en": "National Security, Department of State",
+      "es": "Seguridad Nacional y Departamento de Estado",
+      "status": "cr"
+    },
+    {
+      "id": "thud",
+      "en": "Transportation, Housing and Urban Development",
+      "es": "Transporte, Vivienda y Desarrollo Urbano",
+      "status": "cr"
+    }
+  ]
+}
