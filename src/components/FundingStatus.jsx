@@ -19,18 +19,22 @@ export default function FundingStatus() {
     <SectionCard id="funding" title={tr(`FY${d.fiscal_year} spending laws: where each stands`, `Leyes de gasto del AF${d.fiscal_year}: en qué punto está cada una`)}>
       <p>{tr(`Of the ${d.areas.length} yearly spending bills, ${full} ${full === 1 ? "is" : "are"} law for the full year and ${cr} ${cr === 1 ? "area is" : "areas are"} funded by a continuing resolution through ${date(d.cr_end.date)}, or earlier if a full-year law is enacted first.${none ? ` ${none} not yet funded.` : ""}`,
         `De los ${d.areas.length} proyectos anuales de gasto, ${full} ${full === 1 ? "es ley" : "son ley"} para todo el año y ${cr} ${cr === 1 ? "área tiene" : "áreas tienen"} fondos por una resolución de continuidad hasta el ${date(d.cr_end.date)}, o antes si primero se aprueba una ley para todo el año.${none ? ` ${none} aún sin fondos.` : ""}`)}</p>
-      <ul className="plain funding-rows">
-        {d.areas.map((a) => (
-          <li key={a.id}>
-            <strong>{tr(a.en, a.es)}</strong>
-            <div className="fine">{a.status === "full"
-              ? <>{tr("Funded for the full year by ", "Con fondos para todo el año por la ")}<Link to={billTo(d.laws[a.law].bill)}>{d.laws[a.law].law}</Link></>
-              : a.status === "cr"
-                ? <>{tr(`Continuing resolution, through ${date(d.cr_end.date)} or a full-year law if sooner: `, `Resolución de continuidad, hasta el ${date(d.cr_end.date)} o una ley para todo el año si es antes: `)}<Link to={billTo(crLaw.bill)}>{crLaw.law}</Link>, {tr("as extended by", "prorrogada por la")} <Link to={billTo(further.bill)}>{further.law}</Link></>
-                : tr("Not yet funded", "Aún sin fondos")}</div>
-          </li>
-        ))}
-      </ul>
+      {/* Grouped by status, so the shared law and date show once; areas within a group in the CR's order. */}
+      {[["full", tr("Funded for the full year", "Con fondos para todo el año")], ["cr", tr(`Continuing resolution: through ${date(d.cr_end.date)}, or a full-year law if sooner`, `Resolución de continuidad: hasta el ${date(d.cr_end.date)}, o una ley para todo el año si es antes`)], ["none", tr("Not yet funded", "Aún sin fondos")]].map(([st, head]) => {
+        const rows = d.areas.filter((a) => (st === "none" ? !["full", "cr"].includes(a.status) : a.status === st));
+        if (!rows.length) return null;
+        return (
+          <div key={st} className={`funding-group funding-${st}`}>
+            <h3>{head} ({rows.length})</h3>
+            {st === "cr" && <p className="fine"><Link to={billTo(crLaw.bill)}>{crLaw.law}</Link>, {tr("as extended by", "prorrogada por la")} <Link to={billTo(further.bill)}>{further.law}</Link></p>}
+            <ul className="plain funding-rows">
+              {rows.map((a) => (
+                <li key={a.id}>{tr(a.en, a.es)}{st === "full" && <> · <Link to={billTo(d.laws[a.law].bill)}>{d.laws[a.law].law}</Link></>}</li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
       <details className="fold fold-inline">
         <summary><span className="fold-title">{tr("What the laws say", "Qué dicen las leyes")}</span></summary>
         <p className="fine">{tr("The continuing resolution's funds last until ", "Los fondos de la resolución de continuidad duran hasta ")}{tr(d.cr_end.condition_en, d.cr_end.condition_es)} (<span lang="en">{d.cr_end.cite}</span>). <a href={crLaw.text_url}>{tr("Text of P.L. 119-103", "Texto de la P.L. 119-103")}</a> · <a href={further.text_url}>{tr("Text of P.L. 119-163", "Texto de la P.L. 119-163")}</a></p>
