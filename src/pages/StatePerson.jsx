@@ -110,8 +110,11 @@ export default function StatePerson() {
           {p.state === "CA" && now.filter((r) => TERM_CALENDARS.CA.up(r.type, districtKey(r.district), 2026)).slice(0, 1)
             .map((r) => <CaSeatResult key={`ca${r.type}${r.district}`} type={r.type} district={r.district} />)}
           <p className="notice">
-            {tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
-              "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")}
+            {p.state === "CA"
+              ? tr("Other votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
+                "Los demás votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")
+              : tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
+                "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")}
             {LEGISLATURES[p.state] ? <>: <a href={LEGISLATURES[p.state]} rel="noopener">{host(LEGISLATURES[p.state])}</a>.</> : "."}
           </p>
           </SectionCard>
