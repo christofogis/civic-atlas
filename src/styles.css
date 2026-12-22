@@ -2638,3 +2638,10 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
   .nom-table td { display: block; border: 0; padding: 0; }
   .nom-table td.nom-none { display: none; }
 }
+
+/* Links and the desk's "What happens next" on status-tinted rows: a darker green in the light theme, so they
+   keep 4.5:1 contrast on the tint (axe color-contrast, site check Dec 21). Dark theme keeps its own accent. */
+:root:not([data-theme="dark"]) :is(.tl-item, .bill-row, .bs-item, .desk-item, .desk-day):is(.bs-law, .bs-adopted, .bs-moving, .bs-stopped) { --accent: #0e5c37; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.tl-item, .bill-row, .bs-item, .desk-item, .desk-day):is(.bs-law, .bs-adopted, .bs-moving, .bs-stopped) { --accent: #4cc38a; }
+}
