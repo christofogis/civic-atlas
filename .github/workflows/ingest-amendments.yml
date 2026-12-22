@@ -6,6 +6,7 @@ name: Ingest amendments
 on:
   schedule:
     - cron: "8 13 * * *"
+    - cron: "8 1 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -14,7 +15,7 @@ on:
         default: false
       max:
         description: "Most detail requests this run"
-        default: "6000"
+        default: "3500"
 
 permissions:
   contents: read
@@ -41,7 +42,7 @@ jobs:
       - name: Amendments
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          MAX: ${{ inputs.max || '6000' }}
+          MAX: ${{ inputs.max || '3500' }}
         run: |
           args=""
           [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
