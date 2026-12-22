@@ -12,6 +12,7 @@ import { stateOfficeLabel } from "../lib/stateOffices.js";
 import { NotesList, Ref } from "../components/Notes.jsx";
 import { calendarChecks, calendarStale, districtKey, isCurrentStateRole, rosterFor, TERM_CALENDARS } from "../../lib/stateleg.js";
 import { CaSeatResult } from "../components/CaResults.jsx";
+import { CaMeasureVotes } from "../components/MeasureFloorVotes.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
@@ -105,6 +106,7 @@ export default function StatePerson() {
               </ul>
             </>
           )}
+          {p.state === "CA" && <CaMeasureVotes p={p} roles={roles} />}
           {p.state === "CA" && now.filter((r) => TERM_CALENDARS.CA.up(r.type, districtKey(r.district), 2026)).slice(0, 1)
             .map((r) => <CaSeatResult key={`ca${r.type}${r.district}`} type={r.type} district={r.district} />)}
           <p className="notice">

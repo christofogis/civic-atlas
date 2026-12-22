@@ -1,7 +1,8 @@
 name: Build ballot measures
 
 # Weekly, and by hand: official wording for each 2028 California measure from its official PDF,
-# and a comparison with the Secretary of State's lists. Commits public/data/measures/.
+# a comparison with the Secretary of State's lists, and the Legislature's floor votes on the bills behind
+# legislative measures (scripts/data/ca_measure_votes.py). Commits public/data/measures/.
 on:
   schedule:
     - cron: "41 17 * * 1"   # Mondays 9:41am Pacific
@@ -23,6 +24,11 @@ jobs:
       - name: Build
         id: build
         run: node scripts/data/measures.mjs
+      - name: Floor votes on the bills behind legislative measures
+        if: always() && steps.build.outcome != 'cancelled'
+        run: |
+          pip install -q remotezip
+          python3 scripts/data/ca_measure_votes.py
       - name: Commit
         if: always()
         run: |

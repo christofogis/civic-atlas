@@ -1,0 +1,2249 @@
+{
+ "built": "2026-12-22",
+ "source": "https://downloads.leginfo.legislature.ca.gov/",
+ "rule": "Every Assembly and Senate floor vote on the bill behind each legislative ballot measure; tallies, motions and names as recorded in the Legislative Counsel's bulk export.",
+ "measures": {
+  "sb-895": {
+   "bill": "SB 895",
+   "session": "20252026",
+   "bill_id": "202520260SB895",
+   "votes_url": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB895",
+   "floor_votes": [
+    {
+     "house": "assembly",
+     "date": "2026-08-31",
+     "motion": "SB 895 Wiener Third Reading Urgency By Solache",
+     "ayes": 67,
+     "noes": 6,
+     "not_voting": 6,
+     "result": "(PASS)",
+     "seats": 80,
+     "needed": 54,
+     "members": [
+      {
+       "name": "Addis",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD30"
+      },
+      {
+       "name": "Aguiar-Curry",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD04"
+      },
+      {
+       "name": "Ahrens",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD26"
+      },
+      {
+       "name": "Alanis",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD22"
+      },
+      {
+       "name": "Alvarez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD80"
+      },
+      {
+       "name": "Arambula",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD31"
+      },
+      {
+       "name": "Bains",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD35"
+      },
+      {
+       "name": "Bauer-Kahan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD16"
+      },
+      {
+       "name": "Bennett",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD38"
+      },
+      {
+       "name": "Berman",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD23"
+      },
+      {
+       "name": "Blanca Rubio",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD48"
+      },
+      {
+       "name": "Boerner",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD77"
+      },
+      {
+       "name": "Bonta",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD18"
+      },
+      {
+       "name": "Bryan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD55"
+      },
+      {
+       "name": "Calderon",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD56"
+      },
+      {
+       "name": "Caloza",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD52"
+      },
+      {
+       "name": "Carrillo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD39"
+      },
+      {
+       "name": "Castillo",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD58"
+      },
+      {
+       "name": "Celeste Rodriguez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD43"
+      },
+      {
+       "name": "Chen",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD59"
+      },
+      {
+       "name": "Connolly",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD12"
+      },
+      {
+       "name": "Davies",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD74"
+      },
+      {
+       "name": "DeMaio",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD75"
+      },
+      {
+       "name": "Dixon",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD72"
+      },
+      {
+       "name": "Elhawary",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD57"
+      },
+      {
+       "name": "Ellis",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD32"
+      },
+      {
+       "name": "Flora",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD09"
+      },
+      {
+       "name": "Fong",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD49"
+      },
+      {
+       "name": "Gabriel",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD46"
+      },
+      {
+       "name": "Garcia",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD50"
+      },
+      {
+       "name": "Gipson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD65"
+      },
+      {
+       "name": "Hadwick",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD01"
+      },
+      {
+       "name": "Haney",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD17"
+      },
+      {
+       "name": "Harabedian",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD41"
+      },
+      {
+       "name": "Hart",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD37"
+      },
+      {
+       "name": "Hoover",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD07"
+      },
+      {
+       "name": "Irwin",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD42"
+      },
+      {
+       "name": "Jackson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD60"
+      },
+      {
+       "name": "Jeff Gonzalez",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD36"
+      },
+      {
+       "name": "Johnson",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD63"
+      },
+      {
+       "name": "Kalra",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD25"
+      },
+      {
+       "name": "Krell",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD06"
+      },
+      {
+       "name": "Lackey",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD34"
+      },
+      {
+       "name": "Lee",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD24"
+      },
+      {
+       "name": "Lowenthal",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD69"
+      },
+      {
+       "name": "Macedo",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD33"
+      },
+      {
+       "name": "Mark González",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD54"
+      },
+      {
+       "name": "McKinnor",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD61"
+      },
+      {
+       "name": "Michelle Rodriguez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD53"
+      },
+      {
+       "name": "Muratsuchi",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD66"
+      },
+      {
+       "name": "Nguyen",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD10"
+      },
+      {
+       "name": "Ortega",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD20"
+      },
+      {
+       "name": "Pacheco",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD64"
+      },
+      {
+       "name": "Papan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD21"
+      },
+      {
+       "name": "Patel",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD76"
+      },
+      {
+       "name": "Patterson",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD05"
+      },
+      {
+       "name": "Pellerin",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD28"
+      },
+      {
+       "name": "Petrie-Norris",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD73"
+      },
+      {
+       "name": "Quirk-Silva",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD67"
+      },
+      {
+       "name": "Ramos",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD45"
+      },
+      {
+       "name": "Ransom",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD13"
+      },
+      {
+       "name": "Rivas",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD29"
+      },
+      {
+       "name": "Rogers",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD02"
+      },
+      {
+       "name": "Sanchez",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD71"
+      },
+      {
+       "name": "Schiavo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD40"
+      },
+      {
+       "name": "Schultz",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD44"
+      },
+      {
+       "name": "Sharp-Collins",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD79"
+      },
+      {
+       "name": "Solache",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD62"
+      },
+      {
+       "name": "Soria",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD27"
+      },
+      {
+       "name": "Stefani",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD19"
+      },
+      {
+       "name": "Ta",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD70"
+      },
+      {
+       "name": "Tangipa",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD08"
+      },
+      {
+       "name": "Valencia",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD68"
+      },
+      {
+       "name": "Wallis",
+       "vote": "AYE",
+       "party": "Republican",
+       "district": "AD47"
+      },
+      {
+       "name": "Ward",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD78"
+      },
+      {
+       "name": "Wicks",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD14"
+      },
+      {
+       "name": "Wilson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD11"
+      },
+      {
+       "name": "Zbur",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD51"
+      },
+      {
+       "name": "Ávila Farías",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD15"
+      }
+     ]
+    },
+    {
+     "house": "senate",
+     "date": "2026-08-31",
+     "motion": "Unfinished Business SB895 Wiener et al. Urgency Clause Concurrence",
+     "ayes": 28,
+     "noes": 9,
+     "not_voting": 3,
+     "result": "(PASS)",
+     "seats": 40,
+     "needed": 27,
+     "members": [
+      {
+       "name": "Allen",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD24"
+      },
+      {
+       "name": "Alvarado-Gil",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD04"
+      },
+      {
+       "name": "Archuleta",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD30"
+      },
+      {
+       "name": "Arreguín",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD07"
+      },
+      {
+       "name": "Ashby",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD08"
+      },
+      {
+       "name": "Becker",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "SD13"
+      },
+      {
+       "name": "Blakespear",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD38"
+      },
+      {
+       "name": "Cabaldon",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD03"
+      },
+      {
+       "name": "Caballero",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD14"
+      },
+      {
+       "name": "Cervantes",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD31"
+      },
+      {
+       "name": "Choi",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD37"
+      },
+      {
+       "name": "Cortese",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD15"
+      },
+      {
+       "name": "Dahle",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD01"
+      },
+      {
+       "name": "Durazo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD26"
+      },
+      {
+       "name": "Gonzalez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD33"
+      },
+      {
+       "name": "Grayson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD09"
+      },
+      {
+       "name": "Grove",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD12"
+      },
+      {
+       "name": "Hurtado",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "SD16"
+      },
+      {
+       "name": "Jones",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "SD40"
+      },
+      {
+       "name": "Laird",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD17"
+      },
+      {
+       "name": "Limón",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD21"
+      },
+      {
+       "name": "McGuire",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD02"
+      },
+      {
+       "name": "McNerney",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD05"
+      },
+      {
+       "name": "Menjivar",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD20"
+      },
+      {
+       "name": "Niello",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD06"
+      },
+      {
+       "name": "Ochoa Bogh",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD19"
+      },
+      {
+       "name": "Padilla",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD18"
+      },
+      {
+       "name": "Pérez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD25"
+      },
+      {
+       "name": "Reyes",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD29"
+      },
+      {
+       "name": "Richardson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD35"
+      },
+      {
+       "name": "Rubio",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD22"
+      },
+      {
+       "name": "Seyarto",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD32"
+      },
+      {
+       "name": "Smallwood-Cuevas",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD28"
+      },
+      {
+       "name": "Stern",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD27"
+      },
+      {
+       "name": "Strickland",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD36"
+      },
+      {
+       "name": "Umberg",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD34"
+      },
+      {
+       "name": "Valladares",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD23"
+      },
+      {
+       "name": "Wahab",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD10"
+      },
+      {
+       "name": "Weber Pierson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD39"
+      },
+      {
+       "name": "Wiener",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD11"
+      }
+     ]
+    },
+    {
+     "house": "senate",
+     "date": "2026-05-27",
+     "motion": "Senate 3rd Reading SB895 Wiener et al.",
+     "ayes": 29,
+     "noes": 9,
+     "not_voting": 2,
+     "result": "(PASS)",
+     "seats": 40,
+     "needed": 27,
+     "members": [
+      {
+       "name": "Allen",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD24"
+      },
+      {
+       "name": "Alvarado-Gil",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD04"
+      },
+      {
+       "name": "Archuleta",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD30"
+      },
+      {
+       "name": "Arreguín",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD07"
+      },
+      {
+       "name": "Ashby",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD08"
+      },
+      {
+       "name": "Becker",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD13"
+      },
+      {
+       "name": "Blakespear",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD38"
+      },
+      {
+       "name": "Cabaldon",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD03"
+      },
+      {
+       "name": "Caballero",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD14"
+      },
+      {
+       "name": "Cervantes",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD31"
+      },
+      {
+       "name": "Choi",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD37"
+      },
+      {
+       "name": "Cortese",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD15"
+      },
+      {
+       "name": "Dahle",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "SD01"
+      },
+      {
+       "name": "Durazo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD26"
+      },
+      {
+       "name": "Gonzalez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD33"
+      },
+      {
+       "name": "Grayson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD09"
+      },
+      {
+       "name": "Grove",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD12"
+      },
+      {
+       "name": "Hurtado",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "SD16"
+      },
+      {
+       "name": "Jones",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD40"
+      },
+      {
+       "name": "Laird",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD17"
+      },
+      {
+       "name": "Limón",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD21"
+      },
+      {
+       "name": "McGuire",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD02"
+      },
+      {
+       "name": "McNerney",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD05"
+      },
+      {
+       "name": "Menjivar",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD20"
+      },
+      {
+       "name": "Niello",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD06"
+      },
+      {
+       "name": "Ochoa Bogh",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD19"
+      },
+      {
+       "name": "Padilla",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD18"
+      },
+      {
+       "name": "Pérez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD25"
+      },
+      {
+       "name": "Reyes",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD29"
+      },
+      {
+       "name": "Richardson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD35"
+      },
+      {
+       "name": "Rubio",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD22"
+      },
+      {
+       "name": "Seyarto",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD32"
+      },
+      {
+       "name": "Smallwood-Cuevas",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD28"
+      },
+      {
+       "name": "Stern",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD27"
+      },
+      {
+       "name": "Strickland",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD36"
+      },
+      {
+       "name": "Umberg",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD34"
+      },
+      {
+       "name": "Valladares",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD23"
+      },
+      {
+       "name": "Wahab",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD10"
+      },
+      {
+       "name": "Weber Pierson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD39"
+      },
+      {
+       "name": "Wiener",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD11"
+      }
+     ]
+    }
+   ]
+  },
+  "aca-7": {
+   "bill": "ACA 7",
+   "session": "20252026",
+   "bill_id": "202520260ACA7",
+   "votes_url": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260ACA7",
+   "floor_votes": [
+    {
+     "house": "assembly",
+     "date": "2026-08-30",
+     "motion": "ACA 7 Jackson Concurrence in Senate Amendments",
+     "ayes": 59,
+     "noes": 19,
+     "not_voting": 1,
+     "result": "(PASS)",
+     "seats": 80,
+     "needed": 54,
+     "members": [
+      {
+       "name": "Addis",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD30"
+      },
+      {
+       "name": "Aguiar-Curry",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD04"
+      },
+      {
+       "name": "Ahrens",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD26"
+      },
+      {
+       "name": "Alanis",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD22"
+      },
+      {
+       "name": "Alvarez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD80"
+      },
+      {
+       "name": "Arambula",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD31"
+      },
+      {
+       "name": "Bains",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD35"
+      },
+      {
+       "name": "Bauer-Kahan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD16"
+      },
+      {
+       "name": "Bennett",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD38"
+      },
+      {
+       "name": "Berman",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD23"
+      },
+      {
+       "name": "Blanca Rubio",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD48"
+      },
+      {
+       "name": "Boerner",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD77"
+      },
+      {
+       "name": "Bonta",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD18"
+      },
+      {
+       "name": "Bryan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD55"
+      },
+      {
+       "name": "Calderon",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD56"
+      },
+      {
+       "name": "Caloza",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD52"
+      },
+      {
+       "name": "Carrillo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD39"
+      },
+      {
+       "name": "Castillo",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD58"
+      },
+      {
+       "name": "Celeste Rodriguez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD43"
+      },
+      {
+       "name": "Chen",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD59"
+      },
+      {
+       "name": "Connolly",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD12"
+      },
+      {
+       "name": "Davies",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD74"
+      },
+      {
+       "name": "DeMaio",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD75"
+      },
+      {
+       "name": "Dixon",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD72"
+      },
+      {
+       "name": "Elhawary",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD57"
+      },
+      {
+       "name": "Ellis",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD32"
+      },
+      {
+       "name": "Flora",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD09"
+      },
+      {
+       "name": "Fong",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD49"
+      },
+      {
+       "name": "Gabriel",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD46"
+      },
+      {
+       "name": "Garcia",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD50"
+      },
+      {
+       "name": "Gipson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD65"
+      },
+      {
+       "name": "Hadwick",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD01"
+      },
+      {
+       "name": "Haney",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD17"
+      },
+      {
+       "name": "Harabedian",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD41"
+      },
+      {
+       "name": "Hart",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD37"
+      },
+      {
+       "name": "Hoover",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD07"
+      },
+      {
+       "name": "Irwin",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD42"
+      },
+      {
+       "name": "Jackson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD60"
+      },
+      {
+       "name": "Jeff Gonzalez",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD36"
+      },
+      {
+       "name": "Johnson",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD63"
+      },
+      {
+       "name": "Kalra",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD25"
+      },
+      {
+       "name": "Krell",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD06"
+      },
+      {
+       "name": "Lackey",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD34"
+      },
+      {
+       "name": "Lee",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD24"
+      },
+      {
+       "name": "Lowenthal",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD69"
+      },
+      {
+       "name": "Macedo",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD33"
+      },
+      {
+       "name": "Mark González",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD54"
+      },
+      {
+       "name": "McKinnor",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD61"
+      },
+      {
+       "name": "Michelle Rodriguez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD53"
+      },
+      {
+       "name": "Muratsuchi",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD66"
+      },
+      {
+       "name": "Nguyen",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD10"
+      },
+      {
+       "name": "Ortega",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD20"
+      },
+      {
+       "name": "Pacheco",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD64"
+      },
+      {
+       "name": "Papan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD21"
+      },
+      {
+       "name": "Patel",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD76"
+      },
+      {
+       "name": "Patterson",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD05"
+      },
+      {
+       "name": "Pellerin",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD28"
+      },
+      {
+       "name": "Petrie-Norris",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD73"
+      },
+      {
+       "name": "Quirk-Silva",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD67"
+      },
+      {
+       "name": "Ramos",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD45"
+      },
+      {
+       "name": "Ransom",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD13"
+      },
+      {
+       "name": "Rivas",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD29"
+      },
+      {
+       "name": "Rogers",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD02"
+      },
+      {
+       "name": "Sanchez",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD71"
+      },
+      {
+       "name": "Schiavo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD40"
+      },
+      {
+       "name": "Schultz",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD44"
+      },
+      {
+       "name": "Sharp-Collins",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD79"
+      },
+      {
+       "name": "Solache",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD62"
+      },
+      {
+       "name": "Soria",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD27"
+      },
+      {
+       "name": "Stefani",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD19"
+      },
+      {
+       "name": "Ta",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD70"
+      },
+      {
+       "name": "Tangipa",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD08"
+      },
+      {
+       "name": "Valencia",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD68"
+      },
+      {
+       "name": "Wallis",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD47"
+      },
+      {
+       "name": "Ward",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD78"
+      },
+      {
+       "name": "Wicks",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD14"
+      },
+      {
+       "name": "Wilson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD11"
+      },
+      {
+       "name": "Zbur",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD51"
+      },
+      {
+       "name": "Ávila Farías",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD15"
+      }
+     ]
+    },
+    {
+     "house": "senate",
+     "date": "2026-08-27",
+     "motion": "Assembly 3rd Reading ACA7 Jackson et al. By Weber Pierson",
+     "ayes": 30,
+     "noes": 10,
+     "not_voting": 0,
+     "result": "(PASS)",
+     "seats": 40,
+     "needed": 27,
+     "members": [
+      {
+       "name": "Allen",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD24"
+      },
+      {
+       "name": "Alvarado-Gil",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD04"
+      },
+      {
+       "name": "Archuleta",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD30"
+      },
+      {
+       "name": "Arreguín",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD07"
+      },
+      {
+       "name": "Ashby",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD08"
+      },
+      {
+       "name": "Becker",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD13"
+      },
+      {
+       "name": "Blakespear",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD38"
+      },
+      {
+       "name": "Cabaldon",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD03"
+      },
+      {
+       "name": "Caballero",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD14"
+      },
+      {
+       "name": "Cervantes",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD31"
+      },
+      {
+       "name": "Choi",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD37"
+      },
+      {
+       "name": "Cortese",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD15"
+      },
+      {
+       "name": "Dahle",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD01"
+      },
+      {
+       "name": "Durazo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD26"
+      },
+      {
+       "name": "Gonzalez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD33"
+      },
+      {
+       "name": "Grayson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD09"
+      },
+      {
+       "name": "Grove",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD12"
+      },
+      {
+       "name": "Hurtado",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD16"
+      },
+      {
+       "name": "Jones",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD40"
+      },
+      {
+       "name": "Laird",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD17"
+      },
+      {
+       "name": "Limón",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD21"
+      },
+      {
+       "name": "McGuire",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD02"
+      },
+      {
+       "name": "McNerney",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD05"
+      },
+      {
+       "name": "Menjivar",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD20"
+      },
+      {
+       "name": "Niello",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD06"
+      },
+      {
+       "name": "Ochoa Bogh",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD19"
+      },
+      {
+       "name": "Padilla",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD18"
+      },
+      {
+       "name": "Pérez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD25"
+      },
+      {
+       "name": "Reyes",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD29"
+      },
+      {
+       "name": "Richardson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD35"
+      },
+      {
+       "name": "Rubio",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD22"
+      },
+      {
+       "name": "Seyarto",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD32"
+      },
+      {
+       "name": "Smallwood-Cuevas",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD28"
+      },
+      {
+       "name": "Stern",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD27"
+      },
+      {
+       "name": "Strickland",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD36"
+      },
+      {
+       "name": "Umberg",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD34"
+      },
+      {
+       "name": "Valladares",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "SD23"
+      },
+      {
+       "name": "Wahab",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD10"
+      },
+      {
+       "name": "Weber Pierson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD39"
+      },
+      {
+       "name": "Wiener",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "SD11"
+      }
+     ]
+    },
+    {
+     "house": "assembly",
+     "date": "2026-02-19",
+     "motion": "ACA 7 Jackson Assembly Third Reading",
+     "ayes": 54,
+     "noes": 14,
+     "not_voting": 12,
+     "result": "(PASS)",
+     "seats": 80,
+     "needed": 54,
+     "members": [
+      {
+       "name": "Addis",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD30"
+      },
+      {
+       "name": "Aguiar-Curry",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD04"
+      },
+      {
+       "name": "Ahrens",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD26"
+      },
+      {
+       "name": "Alanis",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD22"
+      },
+      {
+       "name": "Alvarez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD80"
+      },
+      {
+       "name": "Arambula",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD31"
+      },
+      {
+       "name": "Bains",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD35"
+      },
+      {
+       "name": "Bauer-Kahan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD16"
+      },
+      {
+       "name": "Bennett",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD38"
+      },
+      {
+       "name": "Berman",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD23"
+      },
+      {
+       "name": "Blanca Rubio",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD48"
+      },
+      {
+       "name": "Boerner",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD77"
+      },
+      {
+       "name": "Bonta",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD18"
+      },
+      {
+       "name": "Bryan",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD55"
+      },
+      {
+       "name": "Calderon",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD56"
+      },
+      {
+       "name": "Caloza",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD52"
+      },
+      {
+       "name": "Carrillo",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD39"
+      },
+      {
+       "name": "Castillo",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD58"
+      },
+      {
+       "name": "Celeste Rodriguez",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD43"
+      },
+      {
+       "name": "Chen",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD59"
+      },
+      {
+       "name": "Connolly",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD12"
+      },
+      {
+       "name": "Davies",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD74"
+      },
+      {
+       "name": "DeMaio",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD75"
+      },
+      {
+       "name": "Dixon",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD72"
+      },
+      {
+       "name": "Elhawary",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD57"
+      },
+      {
+       "name": "Ellis",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD32"
+      },
+      {
+       "name": "Flora",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD09"
+      },
+      {
+       "name": "Fong",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD49"
+      },
+      {
+       "name": "Gabriel",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD46"
+      },
+      {
+       "name": "Gallagher",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD03"
+      },
+      {
+       "name": "Garcia",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD50"
+      },
+      {
+       "name": "Gipson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD65"
+      },
+      {
+       "name": "Hadwick",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD01"
+      },
+      {
+       "name": "Haney",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD17"
+      },
+      {
+       "name": "Harabedian",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD41"
+      },
+      {
+       "name": "Hart",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD37"
+      },
+      {
+       "name": "Hoover",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD07"
+      },
+      {
+       "name": "Irwin",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD42"
+      },
+      {
+       "name": "Jackson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD60"
+      },
+      {
+       "name": "Jeff Gonzalez",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD36"
+      },
+      {
+       "name": "Johnson",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD63"
+      },
+      {
+       "name": "Kalra",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD25"
+      },
+      {
+       "name": "Krell",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD06"
+      },
+      {
+       "name": "Lackey",
+       "vote": "ABS",
+       "party": "Republican",
+       "district": "AD34"
+      },
+      {
+       "name": "Lee",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD24"
+      },
+      {
+       "name": "Lowenthal",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD69"
+      },
+      {
+       "name": "Macedo",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD33"
+      },
+      {
+       "name": "Mark González",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD54"
+      },
+      {
+       "name": "McKinnor",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD61"
+      },
+      {
+       "name": "Michelle Rodriguez",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD53"
+      },
+      {
+       "name": "Muratsuchi",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD66"
+      },
+      {
+       "name": "Nguyen",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD10"
+      },
+      {
+       "name": "Ortega",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD20"
+      },
+      {
+       "name": "Pacheco",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD64"
+      },
+      {
+       "name": "Papan",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD21"
+      },
+      {
+       "name": "Patel",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD76"
+      },
+      {
+       "name": "Patterson",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD05"
+      },
+      {
+       "name": "Pellerin",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD28"
+      },
+      {
+       "name": "Petrie-Norris",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD73"
+      },
+      {
+       "name": "Quirk-Silva",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD67"
+      },
+      {
+       "name": "Ramos",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD45"
+      },
+      {
+       "name": "Ransom",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD13"
+      },
+      {
+       "name": "Rivas",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD29"
+      },
+      {
+       "name": "Rogers",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD02"
+      },
+      {
+       "name": "Sanchez",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD71"
+      },
+      {
+       "name": "Schiavo",
+       "vote": "ABS",
+       "party": "Democratic",
+       "district": "AD40"
+      },
+      {
+       "name": "Schultz",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD44"
+      },
+      {
+       "name": "Sharp-Collins",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD79"
+      },
+      {
+       "name": "Solache",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD62"
+      },
+      {
+       "name": "Soria",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD27"
+      },
+      {
+       "name": "Stefani",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD19"
+      },
+      {
+       "name": "Ta",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD70"
+      },
+      {
+       "name": "Tangipa",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD08"
+      },
+      {
+       "name": "Valencia",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD68"
+      },
+      {
+       "name": "Wallis",
+       "vote": "NOE",
+       "party": "Republican",
+       "district": "AD47"
+      },
+      {
+       "name": "Ward",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD78"
+      },
+      {
+       "name": "Wicks",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD14"
+      },
+      {
+       "name": "Wilson",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD11"
+      },
+      {
+       "name": "Zbur",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD51"
+      },
+      {
+       "name": "Ávila Farías",
+       "vote": "AYE",
+       "party": "Democratic",
+       "district": "AD15"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

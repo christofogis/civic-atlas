@@ -4,6 +4,7 @@ import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import SectionCard from "../components/SectionCard.jsx";
+import MeasureFloorVotes from "../components/MeasureFloorVotes.jsx";
 import { LINK, onTheBallotText } from "../lib/linkText.js";
 import { electionsPath, onTheBallotPath } from "../lib/paths.js";
 import { byElection, electionNameEs } from "../../lib/measures.js";
@@ -28,7 +29,7 @@ const EVENT = {
 };
 const today = new Date().toISOString().slice(0, 10);
 
-function Measure({ m }) {
+function Measure({ m, votes }) {
   const qualified = m.status === "qualified";
   const certifies = m.dates.find((d) => d.event === "certification_due")?.date;
   return (
@@ -86,6 +87,7 @@ function Measure({ m }) {
           "Los comités de campaña a favor y en contra de una medida reportan sus contribuciones a la Secretaría de Estado; los totales de cada lado se mostrarán aquí cuando se formen los comités para esta elección.")}
       </p>
 
+      <MeasureFloorVotes v={votes?.measures?.[m.id]} />
       <h4 className="small">{tr("Path to the ballot", "Camino a la boleta")}</h4>
       <ul className="plain measure-dates">
         {m.dates.map((d) => (
@@ -100,6 +102,8 @@ function Measure({ m }) {
 
 export default function Measures() {
   const [data, setData] = useState(null);
+  const [votes, setVotes] = useState(null);
+  useEffect(() => { fetch("/data/measures/ca-measure-votes.json").then((r) => (r.ok ? r.json() : null)).then(setVotes, () => setVotes(null)); }, []);
   useEffect(() => {
     document.title = tr("California ballot measures, 2028 · Civic Atlas", "Medidas en la boleta de California, 2028 · Civic Atlas");
     fetch("/data/measures/ca-2028.json").then((r) => r.json()).then(setData).catch(() => setData(false));
@@ -123,7 +127,7 @@ export default function Measures() {
       {data && byElection(data).map((e) => (
         <section key={e.date} className="measure-election" id={`election-${e.date}`}>
           <h2>{tr(e.name, electionNameEs(e, date))}</h2>
-          {e.measures.map((m) => <Measure key={m.id} m={m} />)}
+          {e.measures.map((m) => <Measure key={m.id} m={m} votes={votes} />)}
         </section>
       ))}
       <SectionCard className="related" title={tr("Related", "Relacionado")}>

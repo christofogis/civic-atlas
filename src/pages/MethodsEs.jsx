@@ -1013,6 +1013,20 @@ export default function MethodsEs() {
         están cubiertas.
       </p>
 
+      <h2 id="ca-measure-votes">California: los votos de la Legislatura sobre medidas en la boleta</h2>
+      <p>
+        Para cada medida que la Legislatura puso en la boleta, la página de medidas lista cada votación en el pleno
+        de la Asamblea y del Senado sobre su proyecto, de la más reciente a la más antigua, a partir de la
+        exportación masiva de la Oficina del Consejo Legislativo (pubinfo): el conteo, la moción y el resultado tal
+        como se registraron, la posición de cada miembro y el umbral. Los bonos y las enmiendas constitucionales
+        legislativas necesitan dos tercios de los miembros de cada cámara (Const. de Cal. art. XVI, sec. 1; art.
+        XVIII, sec. 1): 54 de 80 en la Asamblea y 27 de 40 en el Senado. El partido viene de la tabla de
+        legisladores de esa sesión. En la página de un legislador, un voto se muestra cuando el miembro ocupaba el
+        escaño de ese distrito en esa cámara en la fecha de la votación y el apellido impreso en la votación está en
+        su nombre; si no, no se muestra en lugar de suponerlo. Por ahora son los únicos votos legislativos
+        estatales del sitio, y solo de California.
+      </p>
+
       <h2 id="ca-results">Resultados electorales de California</h2>
       <p>
         Los resultados de la elección general del 3 de noviembre de 2026 en California provienen de la Secretaría de

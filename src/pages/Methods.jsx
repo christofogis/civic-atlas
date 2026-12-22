@@ -963,6 +963,19 @@ export default function Methods() {
         aren't covered yet.
       </p>
 
+      <h2 id="ca-measure-votes">California: the Legislature's votes on ballot measures</h2>
+      <p>
+        For each measure the Legislature placed on the ballot, the measures page lists every Assembly and Senate
+        floor vote on its bill, newest first, from the Legislative Counsel's bulk export (pubinfo): the tally, the
+        motion and the result as recorded, each member's position, and the threshold. Bonds and legislative
+        constitutional amendments need two-thirds of the membership of each house (Cal. Const. art. XVI, sec. 1;
+        art. XVIII, sec. 1): 54 of 80 in the Assembly and 27 of 40 in the Senate. Party comes from the export's
+        legislator table for that session. On a legislator's page, a vote is shown when the member held that
+        chamber's seat for the district on the vote's date and the surname printed on the roll call is in their
+        name; anything else isn't shown rather than guessed. These are the only state legislative votes on the
+        site for now, and only for California.
+      </p>
+
       <h2 id="ca-results">California election results</h2>
       <p>
         Results for California's November 3, 2026 general election come from the California Secretary of State. While
