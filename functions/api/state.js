@@ -26,7 +26,7 @@ export async function onRequestGet({ request }) {
     const num = (k) => Number(String(k).match(/\d+/)?.[0] ?? 0);
     upper.sort((a, b) => num(a) - num(b) || a.localeCompare(b));
     lower.sort((a, b) => num(a) - num(b) || a.localeCompare(b));
-    const body = await officialsFor({ state: st, districts, congress: null, stateDistricts: { upper, lower }, local: null, approximate: false });
+    const body = await officialsFor({ state: st, districts, congress: null, stateDistricts: { upper, lower, all: true }, local: null, approximate: false });
     return json(body);
   } catch {
     return json({ error: "Couldn't load this state right now. Try again shortly." }, 502);
