@@ -46,8 +46,8 @@ export default function CaFloorVotes({ p, roles }) {
     <section className="ca-floor-votes">
       <h3>{tr("Floor votes", "Votaciones en el pleno")}</h3>
       {!who ? <p className="fine">{tr("No floor votes matched to this member in the Legislature's data for this session.", "No hay votaciones en el pleno vinculadas a este miembro en los datos de la Legislatura para esta sesión.")}</p> : <>
-        <p>{tr(`On ${who.votes.toLocaleString()} of the ${ch}'s ${med?.roll_calls?.toLocaleString() ?? "?"} floor roll calls this session: ${who.ayes.toLocaleString()} Aye, ${who.noes.toLocaleString()} No, ${who.not_voting.toLocaleString()} not voting.`,
-          `En ${who.votes.toLocaleString()} de las ${med?.roll_calls?.toLocaleString() ?? "?"} votaciones nominales en el pleno de la ${ch} esta sesión: ${who.ayes.toLocaleString()} Sí, ${who.noes.toLocaleString()} No, ${who.not_voting.toLocaleString()} sin votar.`)}
+        <p>{tr(`${who.ayes.toLocaleString()} Aye, ${who.noes.toLocaleString()} No and ${who.not_voting.toLocaleString()} not voting, of the ${ch}'s ${med?.roll_calls?.toLocaleString() ?? "?"} floor roll calls this session${med && who.votes < med.roll_calls ? ` (on the roll for ${who.votes.toLocaleString()} of them)` : ""}.`,
+          `${who.ayes.toLocaleString()} Sí, ${who.noes.toLocaleString()} No y ${who.not_voting.toLocaleString()} sin votar, de las ${med?.roll_calls?.toLocaleString() ?? "?"} votaciones nominales en el pleno de la ${ch} esta sesión${med && who.votes < med.roll_calls ? ` (figuraba en ${who.votes.toLocaleString()} de ellas)` : ""}.`)}
           {med && <span className="fine"> {tr(`Chamber median not voting: ${med.median_not_voting} (${med.members} members).`, `Mediana de la cámara sin votar: ${med.median_not_voting} (${med.members} miembros).`)}</span>}</p>
         <p className="fine">{tr("The record doesn't say why a member didn't vote.", "El registro no dice por qué un miembro no votó.")}</p>
         <ul className="plain record-items">

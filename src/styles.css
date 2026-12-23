@@ -2662,3 +2662,4 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
   .home .home-top-main { grid-column: span 2; min-width: 0; }
   .home .home-top-main > :is(.home-lookup, .home-personal) { margin-bottom: 24px; }
 }
+.home .key-dates ul { padding-left: 0; margin: 0; list-style: none; }
