@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-22",
+ "built_at": "2026-12-23",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -39,16 +39,6 @@
   "Laguna Hills": {
    "source": "https://lagunahillsca.portal.civicclerk.com/",
    "meetings": [
-    {
-     "body": "City Council / Planning Agency Regular Meeting - CANCELLED",
-     "date": "2026-12-22",
-     "time": "6:00 PM",
-     "location": "City Council Chamber, 24035 El Toro Road",
-     "agenda_url": null,
-     "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/856/files",
-     "agenda_status": null,
-     "items": []
-    },
     {
      "body": "City Council / Planning Agency Regular Meeting",
      "date": "2027-01-12",
