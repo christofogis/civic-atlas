@@ -1,0 +1,41 @@
+name: Ingest California floor votes
+
+# Every California Assembly and Senate floor vote, with each member's position, from the Legislative
+# Counsel's bulk export (pubinfo). Daily; each run rewrites the last 21 days. See scripts/ingest/ca_floor_votes.py.
+on:
+  schedule:
+    - cron: "41 15 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Rewrite the whole session"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-ca-floor-votes
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_URL: https://fkbzxaoeyrtzviyfzulq.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install remotezip
+      - name: California floor votes
+        env:
+          ALL: ${{ inputs.all }}
+        run: |
+          args=""
+          [ "$ALL" = "true" ] && args="--all"
+          python3 scripts/ingest/ca_floor_votes.py $args
