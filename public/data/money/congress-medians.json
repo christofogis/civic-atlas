@@ -1,11 +1,11 @@
 {
  "cycle": 2026,
- "builtAt": "2026-12-17T18:37:45.499Z",
+ "builtAt": "2026-12-23T19:41:54.575Z",
  "hasLoans": true,
  "medians": {
   "house": {
-   "members": 420,
-   "receipts": 2153546.92,
+   "members": 418,
+   "receipts": 2157651.67,
    "smallShare": 0.0668,
    "pacShare": 0.3858,
    "partyShare": 0,
