@@ -70,6 +70,7 @@ def main():
         vs = list(votes.values())
         for i in range(0, len(vs), 500): rest("POST", "state_floor_votes", vs[i:i + 500], "resolution=merge-duplicates,return=minimal")
         for i in range(0, len(pos), 2000): rest("POST", "state_floor_positions", pos[i:i + 2000], "resolution=merge-duplicates,return=minimal")
+        rest("POST", "rpc/refresh_state_floor_counts", {})
         note = f"{len(vs)} floor votes, {len(pos)} positions ({'whole session' if ALL else f'last {DAYS} days'}, session {SESS})"
         print(note)
         rest("PATCH", f"ingest_runs?id=eq.{run['id']}", {"status": "succeeded", "finished_at": datetime.now(timezone.utc).isoformat(), "rows_updated": len(vs) + len(pos), "note": note})

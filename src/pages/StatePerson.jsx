@@ -13,6 +13,7 @@ import { NotesList, Ref } from "../components/Notes.jsx";
 import { calendarChecks, calendarStale, districtKey, isCurrentStateRole, rosterFor, TERM_CALENDARS } from "../../lib/stateleg.js";
 import { CaSeatResult } from "../components/CaResults.jsx";
 import { CaMeasureVotes } from "../components/MeasureFloorVotes.jsx";
+import CaFloorVotes from "../components/CaFloorVotes.jsx";
 import SaveToggle from "../components/SaveToggle.jsx";
 import SectionCard from "../components/SectionCard.jsx";
 import LearnLink from "../components/LearnLink.jsx";
@@ -106,6 +107,7 @@ export default function StatePerson() {
               </ul>
             </>
           )}
+          {p.state === "CA" && <CaFloorVotes p={p} roles={now.length ? now : roles} />}
           {p.state === "CA" && <CaMeasureVotes p={p} roles={roles} />}
           {p.state === "CA" && (
             // Form 700 (#49): the same plain line for every California official. The FPPC portal asks
@@ -118,8 +120,8 @@ export default function StatePerson() {
             .map((r) => <CaSeatResult key={`ca${r.type}${r.district}`} type={r.type} district={r.district} />)}
           <p className="notice">
             {p.state === "CA"
-              ? tr("Other votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
-                "Los demás votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")
+              ? tr("Bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
+                "Los proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")
               : tr("Votes, bills and campaign money for state officials aren't on Civic Atlas yet. Each state's legislature publishes them on its own site",
                 "Los votos, proyectos y fondos de campaña de los funcionarios estatales aún no están en Civic Atlas. La legislatura de cada estado los publica en su propio sitio")}
             {LEGISLATURES[p.state] ? <>: <a href={LEGISLATURES[p.state]} rel="noopener">{host(LEGISLATURES[p.state])}</a>.</> : "."}

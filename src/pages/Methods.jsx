@@ -974,6 +974,16 @@ export default function Methods() {
         a law's text isn't read; the page says "unless the law sets a later date" and links the text.
       </p>
 
+      <h2 id="ca-floor-votes">California legislators' floor votes</h2>
+      <p>
+        Every Assembly and Senate floor roll call of the session, with each member's position, comes from the
+        Legislative Counsel's bulk export, updated daily: the tally, motion and result as recorded, and the
+        member's name as printed on the roll call. A legislator's page shows a vote when the name printed for
+        their chamber and district appears in their name. It gives how many roll calls they voted on, out of
+        all of the chamber's this session, with the chamber median for not voting. The record doesn't say why
+        a member didn't vote, and the page doesn't either. Committee votes aren't included yet.
+      </p>
+
       <h2 id="ca-measure-votes">California: the Legislature's votes on ballot measures</h2>
       <p>
         For each measure the Legislature placed on the ballot, the measures page lists every Assembly and Senate

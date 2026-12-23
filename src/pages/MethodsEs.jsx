@@ -1026,6 +1026,17 @@ export default function MethodsEs() {
         "salvo que la ley fije una fecha posterior" y enlaza el texto.
       </p>
 
+      <h2 id="ca-floor-votes">Votaciones en el pleno de los legisladores de California</h2>
+      <p>
+        Cada votación nominal en el pleno de la Asamblea y del Senado de la sesión, con la posición de cada
+        miembro, viene de la exportación masiva de la Oficina del Consejo Legislativo, actualizada a diario: el
+        conteo, la moción y el resultado tal como se registraron, y el nombre del miembro como aparece en la
+        votación. La página de un legislador muestra una votación cuando el nombre impreso para su cámara y
+        distrito aparece en su nombre. Indica en cuántas votaciones participó, del total de la cámara en esta
+        sesión, con la mediana de la cámara de votos no emitidos. El registro no dice por qué un miembro no votó,
+        y la página tampoco. Aún no se incluyen las votaciones en comisiones.
+      </p>
+
       <h2 id="ca-measure-votes">California: los votos de la Legislatura sobre medidas en la boleta</h2>
       <p>
         Para cada medida que la Legislatura puso en la boleta, la página de medidas lista cada votación en el pleno
