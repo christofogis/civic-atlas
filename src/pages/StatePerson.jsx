@@ -107,6 +107,13 @@ export default function StatePerson() {
             </>
           )}
           {p.state === "CA" && <CaMeasureVotes p={p} roles={roles} />}
+          {p.state === "CA" && (
+            // Form 700 (#49): the same plain line for every California official. The FPPC portal asks
+            // automated tools not to collect from it (robots.txt), so no filing dates are shown.
+            <p className="fine form700">{tr("Form 700 (Statement of Economic Interests): ", "Formulario 700 (Declaración de Intereses Económicos): ")}
+              <a href="https://form700search.fppc.ca.gov/" rel="noopener">{tr("search this official's filings at the Fair Political Practices Commission", "busque las declaraciones de este funcionario en la Comisión de Prácticas Políticas Justas")}</a>.
+              {" "}{tr("Civic Atlas doesn't copy these filings.", "Civic Atlas no copia estas declaraciones.")}</p>
+          )}
           {p.state === "CA" && now.filter((r) => TERM_CALENDARS.CA.up(r.type, districtKey(r.district), 2026)).slice(0, 1)
             .map((r) => <CaSeatResult key={`ca${r.type}${r.district}`} type={r.type} district={r.district} />)}
           <p className="notice">
