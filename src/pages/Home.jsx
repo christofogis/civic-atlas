@@ -9,6 +9,7 @@ import { myRepresentatives, forgetRepresentatives } from "../lib/myReps.js";
 import HomePersonal from "../components/HomePersonal.jsx";
 import MoreWays, { Line } from "../components/HomeDashboard.jsx";
 import Timeline from "../components/home/Timeline.jsx";
+import KeyDates from "../components/home/KeyDates.jsx";
 import { weekdayDate } from "../lib/format.js";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
@@ -74,6 +75,8 @@ export default function Home() {
 
   return (
     <main className="page full home home-wide">
+      <div className="home-top">
+      <div className="home-top-main">
       {returning ? (
         <>
           <h1 className="visually-hidden">{t("Civic Atlas: your officials and what's happening in Congress", "Civic Atlas: sus funcionarios y lo que pasa en el Congreso")}</h1>
@@ -91,6 +94,9 @@ export default function Home() {
           {firstVoter}
         </section>
       )}
+      </div>
+      <KeyDates />
+      </div>
       {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} notesSlot={notesSlotRef} />}
       {head}
       {board}

@@ -2645,3 +2645,20 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) :is(.tl-item, .bill-row, .bs-item, .desk-item, .desk-day):is(.bs-law, .bs-adopted, .bs-moving, .bs-stopped) { --accent: #4cc38a; }
 }
+
+/* Home top: the lookup (or your officials) and Key dates. Desktop: the timeline's three-column grid, the lookup
+   spanning two, Key dates in the third. Phone: one column, lookup first. */
+.home .home-top { display: block; }
+.home .key-dates { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 24px; }
+.home .key-dates h2 { font-size: 1.125rem; margin: 0 0 8px; }
+.home .key-dates li { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; border-top: 1px solid var(--border); max-width: none; }
+.home .key-dates li:first-child { border-top: 0; padding-top: 0; }
+.home .kd-date { font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.home .kd-what { font-size: 1rem; font-weight: 600; }
+.home .kd-src, .home .kd-rule { font-size: 0.8125rem; color: var(--muted); }
+.home .kd-rule { margin: 8px 0 0; }
+@media (min-width: 1000px) {
+  .home .home-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .home .home-top-main { grid-column: span 2; min-width: 0; }
+  .home .home-top-main > :is(.home-lookup, .home-personal) { margin-bottom: 24px; }
+}

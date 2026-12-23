@@ -1,0 +1,18 @@
+{
+  "note": "Federal dates set by the Constitution, a statute or an enacted law, kept by hand. Home shows the next four by date (src/components/home/KeyDates.jsx). Posted floor schedules and sign-or-veto deadlines stay in the timeline. Add an item only with its legal source.",
+  "checked": "2026-12-23",
+  "dates": [
+    { "date": "2027-01-03", "time_en": "noon ET", "time_es": "mediodía (hora del Este)",
+      "en": "Terms of the 120th Congress begin", "es": "Comienzan los mandatos del 120.º Congreso",
+      "source_en": "20th Amendment, sec. 1", "source_es": "Enmienda XX, sec. 1", "url": "https://constitution.congress.gov/constitution/amendment-20/", "to": "/constitution" },
+    { "date": "2027-02-01",
+      "en": "President's budget for fiscal 2028 due to Congress (first Monday in February)", "es": "Vence el presupuesto del Presidente para el año fiscal 2028 (primer lunes de febrero)",
+      "source_en": "31 U.S.C. 1105(a)", "source_es": "31 U.S.C. 1105(a)", "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title31-section1105&num=0&edition=prelim", "to": "/budget" },
+    { "date": "2027-03-19",
+      "en": "Temporary funding ends for 10 of the 12 spending areas, unless a law replaces it first", "es": "Termina el financiamiento temporal de 10 de las 12 áreas de gasto, salvo que antes lo sustituya una ley",
+      "source_en": "P.L. 119-103, Div. A, sec. 106, as amended by P.L. 119-163", "source_es": "P.L. 119-103, Div. A, sec. 106, enmendada por la P.L. 119-163", "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm", "to": "/budget#funding" },
+    { "date": "2027-10-01",
+      "en": "Fiscal year 2028 begins", "es": "Comienza el año fiscal 2028",
+      "source_en": "31 U.S.C. 1102", "source_es": "31 U.S.C. 1102", "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title31-section1102&num=0&edition=prelim", "to": "/budget" }
+  ]
+}
