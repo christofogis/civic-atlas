@@ -34,10 +34,10 @@ export default function CaFloorVotes({ p, roles }) {
   const who = d?.counts?.[0];
   useEffect(() => {
     if (!who) return;
-    db.from("state_floor_votes").select("vote_key,bill_id,bill_label,voted_at,motion,ayes,noes,not_voting,result,subject,state_floor_positions!inner(vote)")
-      .eq("state_floor_positions.district", who.district).eq("state_floor_positions.printed_name", who.printed_name).eq("session", who.session)
+    db.from("state_floor_positions").select("vote,state_floor_votes(vote_key,bill_id,bill_label,voted_at,motion,ayes,noes,not_voting,result,subject)")
+      .eq("district", who.district).eq("printed_name", who.printed_name).eq("session", who.session)
       .order("voted_at", { ascending: false }).limit(n)
-      .then(({ data }) => setList(data ?? []), () => setList([]));
+      .then(({ data }) => setList((data ?? []).map((r) => ({ ...r.state_floor_votes, vote: r.vote }))), () => setList([]));
   }, [who?.district, who?.printed_name, n]);
   if (!code || !d) return null;
   const med = who && d.medians.find((x) => x.session === who.session);
@@ -53,7 +53,7 @@ export default function CaFloorVotes({ p, roles }) {
         <ul className="plain record-items">
           {list.map((v) => (
             <li key={v.vote_key}>
-              <strong>{tr(...VOTE[v.state_floor_positions[0]?.vote] ?? [v.state_floor_positions[0]?.vote, v.state_floor_positions[0]?.vote])}</strong> · <a href={`https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=${v.bill_id}`} rel="noopener">{v.bill_label}</a>
+              <strong>{tr(...(VOTE[v.vote] ?? [v.vote, v.vote]))}</strong> · <a href={`https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=${v.bill_id}`} rel="noopener">{v.bill_label}</a>
               {v.subject && <> · <span lang="en">{v.subject}</span></>}
               <div className="fine">{date(v.voted_at.slice(0, 10))} · <span lang="en">{v.motion}</span> · {v.ayes}–{v.noes}, {v.result}</div>
             </li>

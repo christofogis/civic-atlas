@@ -65,7 +65,7 @@ def main():
             key = f"{r[0]}|{r[1]}|{r[3]}|{r[4]}"
             if key not in votes: continue
             d, party = leg.get(("A" if r[1] == "AFLOOR" else "S", r[2]), (None, None))
-            pos.append({"vote_key": key, "printed_name": r[2], "district": d, "party": party, "vote": r[5]})
+            pos.append({"vote_key": key, "printed_name": r[2], "district": d, "party": party, "vote": r[5], "voted_at": votes[key]["voted_at"], "session": SESS})
         pos = list({(p["vote_key"], p["printed_name"]): p for p in pos}.values())
         vs = list(votes.values())
         for i in range(0, len(vs), 500): rest("POST", "state_floor_votes", vs[i:i + 500], "resolution=merge-duplicates,return=minimal")
