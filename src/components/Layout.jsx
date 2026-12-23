@@ -54,8 +54,9 @@ const MENU_GROUPS = [
       ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],
       ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/on-the-ballot", "On the ballot", "En la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
       ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] }] },
-  { id: "local", title: ["State and local", "Estatal y local"], also: ["/local/", "/state/"], sections: [
-    { links: [["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] }] },
+  { id: "local", title: ["State and local", "Estatal y local"], also: ["/local/", "/state/", "/states"], sections: [
+    { links: [["/states", "By state", "Por estado"], ["/state/ca", "California", "California"], ["/state/ca/new-laws", "New California laws", "Nuevas leyes de California"],
+      ["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] }] },
   { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], sections: [
     { title: ["How it works", "Cómo funciona"], links: [
       ["/learn", "Start here", "Empiece aquí"], ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"],

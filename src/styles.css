@@ -2663,3 +2663,7 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
   .home .home-top-main > :is(.home-lookup, .home-personal) { margin-bottom: 24px; }
 }
 .home .key-dates ul { padding-left: 0; margin: 0; list-style: none; }
+.states-index .states-grid { columns: 3 12rem; column-gap: 24px; }
+.states-index .states-grid li { break-inside: avoid; margin: 0 0 6px; }
+.state-hub .state-seats ul { columns: 2 16rem; column-gap: 24px; }
+.state-hub .state-seats li { break-inside: avoid; }
