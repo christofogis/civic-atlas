@@ -1,15 +1,15 @@
 {
  "cycle": 2026,
- "builtAt": "2026-12-23T19:41:54.575Z",
+ "builtAt": "2026-12-24T19:40:00.211Z",
  "hasLoans": true,
  "medians": {
   "house": {
    "members": 418,
    "receipts": 2157651.67,
-   "smallShare": 0.0668,
+   "smallShare": 0.0661,
    "pacShare": 0.3858,
    "partyShare": 0,
-   "inStateShare": 0.5626,
+   "inStateShare": 0.5619,
    "selfFunding": 0,
    "loansFromCandidate": 0,
    "partyMoney": 0,
