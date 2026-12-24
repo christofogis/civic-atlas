@@ -169,6 +169,17 @@ export default function MethodsEs() {
         El copatrocinio refleja apoyo a la presentación de un proyecto, no cómo vota el miembro después.
       </p>
 
+      <h2 id="missed-votes">Votaciones no emitidas</h2>
+      <p>
+        La página <a href="/missed-votes?lang=es">Votaciones no emitidas</a> muestra a cada miembro de una cámara que
+        sirvió en el Congreso actual (o, en California, en la sesión actual). Una votación no emitida es una votación
+        nominal celebrada mientras el miembro ocupaba el cargo en la que la secretaría no registró posición. "Presente"
+        cuenta como voto. La proporción divide las no emitidas entre las votaciones celebradas mientras el miembro
+        ocupaba el cargo. La página abre en orden alfabético; ordenar por cantidad o proporción lo elige el lector. La
+        mediana es el miembro del medio de la misma lista. El registro no da los motivos de las ausencias, y la página
+        tampoco.
+      </p>
+
       <h2 id="vote-types">Tipos de votación</h2>
       <p>
         Muchas votaciones tratan sobre el procedimiento y no sobre un proyecto en sí, y un "no" en una votación de

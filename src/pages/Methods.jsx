@@ -176,6 +176,17 @@ export default function Methods() {
         support for introducing a bill, not how a member later votes on it.
       </p>
 
+      <h2 id="missed-votes">Missed votes</h2>
+      <p>
+        The <a href="/missed-votes">Missed votes</a> page lists every member of a chamber who served in the current
+        Congress (or, for California, the current session). A missed vote is a roll call held while the member served
+        on which the clerk recorded no position ("Not Voting" in the House, no vote in the Senate; "not voting" or
+        absent in California). "Present" counts as voting. The share is missed votes divided by roll calls held while
+        the member served, so a member who joined late is not counted for votes before they arrived. The page opens in
+        alphabetical order; sorting by count or share is the reader's choice. The median is the middle member of the
+        same list. The record does not give reasons for absences, and the page doesn't either.
+      </p>
+
       <h2 id="vote-types">Vote types</h2>
       <p>
         Many roll calls are about procedure rather than a bill itself, and a "no" on a procedural

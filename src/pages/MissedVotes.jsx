@@ -112,7 +112,7 @@ export default function MissedVotes() {
           ))}
         </ol>
         <p className="fine">{tr(`Bars to the same scale; the longest is ${pct(max)}. The thin line marks the median (${pct(medShare)}).`, `Barras a la misma escala; la más larga es ${pct(max)}. La línea fina marca la mediana (${pct(medShare)}).`)}</p>
-        <p className="fine sources">{tr("Source: ", "Fuente: ")}{meta.source}. {tr("A member who joined or left mid-term is counted only for roll calls held while they served. ", "A un miembro que llegó o se fue a mitad de mandato solo se le cuentan las votaciones celebradas mientras ocupaba el cargo. ")}<Link to="/methods#medians">{tr("How this is counted", "Cómo se cuenta")}</Link></p>
+        <p className="fine sources">{tr("Source: ", "Fuente: ")}{meta.source}. {tr("A member who joined or left mid-term is counted only for roll calls held while they served. ", "A un miembro que llegó o se fue a mitad de mandato solo se le cuentan las votaciones celebradas mientras ocupaba el cargo. ")}<Link to="/methods#missed-votes">{tr("How this is counted", "Cómo se cuenta")}</Link></p>
       </>}
     </main>
   );
