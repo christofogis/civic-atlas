@@ -41,7 +41,7 @@ const MENU_GROUPS = [
       ["/members", "Members", "Miembros"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
       ["/compare", "Compare two members", "Comparar dos miembros"], ["/approval", "Approval polls", "Encuestas de aprobación"], ["/map", "District map", "Mapa de distritos"]] },
     { title: ["Bills and hearings", "Proyectos y audiencias"], links: [
-      ["/bills", "Bills", "Proyectos de ley"], ["/votes", "All roll call votes", "Todas las votaciones nominales"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
+      ["/bills", "Bills", "Proyectos de ley"], ["/votes", "All roll call votes", "Todas las votaciones nominales"], ["/missed-votes", "Missed votes", "Votaciones no emitidas"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
       ["/hearings", "Hearings and meetings", "Audiencias y reuniones"], ["/nominations", "Nominations", "Nominaciones"]] }] },
   { id: "money", title: ["Money", "Dinero"], also: ["/money/"], sections: [
     { links: [

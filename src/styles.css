@@ -2667,3 +2667,19 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
 .states-index .states-grid li { break-inside: avoid; margin: 0 0 6px; }
 .state-hub .state-seats ul { columns: 2 16rem; column-gap: 24px; }
 .state-hub .state-seats li { break-inside: avoid; }
+
+/* Missed votes: one row per member, name | bar | number. The bar is one hue (a magnitude), never party color. */
+.missed-votes .mv-median { font-size: 1.125rem; margin: 12px 0; }
+.missed-votes .mv-list { margin: 0; padding: 0; }
+.missed-votes .mv-row { display: grid; grid-template-columns: minmax(9rem, 16rem) 1fr 7.5rem; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); max-width: none; }
+.missed-votes .mv-who { display: flex; flex-direction: column; min-width: 0; }
+.missed-votes .mv-name { font-weight: 600; overflow-wrap: anywhere; }
+.missed-votes .mv-bar { position: relative; height: 10px; background: color-mix(in srgb, var(--muted) 14%, transparent); border-radius: 4px; }
+.missed-votes .mv-bar span { position: absolute; inset: 0 auto 0 0; background: var(--text); border-radius: 4px; min-width: 2px; }
+.missed-votes .mv-bar i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--accent); }
+.missed-votes .mv-num { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.missed-votes .mv-num strong { font-size: 1.25rem; }
+@media (max-width: 599px) {
+  .missed-votes .mv-row { grid-template-columns: 1fr auto; grid-template-areas: "who num" "bar bar"; row-gap: 6px; }
+  .missed-votes .mv-who { grid-area: who; } .missed-votes .mv-num { grid-area: num; } .missed-votes .mv-bar { grid-area: bar; }
+}
