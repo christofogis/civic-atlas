@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25",
+ "built_at": "2026-12-26",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -56,6 +56,16 @@
      "location": "City Council Chamber, 24035 El Toro Road",
      "agenda_url": null,
      "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/955/files",
+     "agenda_status": null,
+     "items": []
+    },
+    {
+     "body": "City Council / Planning Agency Regular Meeting",
+     "date": "2027-02-09",
+     "time": "6:00 PM",
+     "location": "City Council Chamber, 24035 El Toro Road",
+     "agenda_url": null,
+     "meeting_url": "https://lagunahillsca.portal.civicclerk.com/event/944/files",
      "agenda_status": null,
      "items": []
     }
