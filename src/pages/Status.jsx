@@ -1,3 +1,4 @@
+import { resolveTerms } from "../../lib/localTerms.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -172,7 +173,7 @@ function ComingUp() {
   useEffect(() => {
     Promise.all([
       fetch("/data/state/ca-statewide.json").then((r) => r.json()).catch(() => null),
-      fetch("/data/local/ca-orange.json").then((r) => r.json()).catch(() => null),
+      fetch("/data/local/ca-orange.json").then((r) => r.json()).then(resolveTerms).catch(() => null),
     ]).then(([st, oc]) => {
       const list = [["2027-01-03", tr("The 120th Congress begins: new House and Senate terms, and new district lines in nine states", "Comienza el 120.º Congreso: nuevos períodos en la Cámara y el Senado, y nuevos distritos en nueve estados")],
         [firstMondayOfDecember(2026), tr("New terms for the California Assembly and the even-numbered state Senate districts", "Nuevos períodos para la Asamblea de California y los distritos pares del Senado estatal")]];

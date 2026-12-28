@@ -6,6 +6,7 @@ import { memberPath, statePersonPath } from "../lib/paths.js";
 import { lowerChamber, stateOfficeParts } from "../lib/stateOffices.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import SectionCard from "../components/SectionCard.jsx";
+import { ExtraStatewideList } from "../components/StateOfficialCard.jsx";
 import { LEGISLATURES } from "../lib/offices.js";
 
 // One page per state (Chris, Dec 23, 2026): everyone in office, then what the site has for the state's
@@ -72,7 +73,7 @@ export default function StateHub() {
             render={(o) => <li key={o.district}>{o.district === 0 ? tr("At large", "En general") : tr(`District ${o.district}`, `Distrito ${o.district}`)}: <Name o={o} fed /></li>} />
           <p className="fine"><Link to={`/members?state=${st}`}>{tr("Their records", "Sus historiales")}</Link> · <Link to={`/map?state=${st}`}>{tr("District map", "Mapa de distritos")}</Link></p>
           <h3>{tr("Statewide officials", "Funcionarios estatales")}</h3>
-          {exec.length ? <ul className="plain">{exec.map((o, i) => <li key={o.id ?? i}>{stateOfficeParts(o, st)[0]}: <Name o={o} /></li>)}</ul>
+          {exec.length || st === "CA" ? <ul className="plain">{exec.map((o, i) => <li key={o.id ?? i}>{stateOfficeParts(o, st)[0]}: <Name o={o} /></li>)}<ExtraStatewideList state={st} /></ul>
             : <p className="fine">{tr("None on record.", "Ninguno registrado.")}</p>}
           <h3>{tr("State legislature", "Legislatura estatal")}</h3>
           <Seats title={tr("State Senate", "Senado estatal")} rows={upper} render={(o, i) => <li key={`${o.district}-${o.id ?? i}`}>{tr(`District ${o.district}`, `Distrito ${o.district}`)}: <Name o={o} /></li>} />

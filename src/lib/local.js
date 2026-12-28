@@ -1,4 +1,6 @@
 import { tr } from "./lang.js";
+import { resolveTerms } from "../../lib/localTerms.js";
+export { resolveTerms };
 
 // Local offices (pilot: Orange County, CA). County offices in California are nonpartisan, so
 // these cards carry no party badge, for anyone.
@@ -20,9 +22,10 @@ export const roleName = (r) => (r === "chair" ? tr("Chair", "Presidente(a)") : r
 // A term that has ended with no newer record means the file is behind: show the seat as updating.
 export const termEnded = (s) => Boolean(s.term_end && s.term_end < new Date().toISOString().slice(0, 10));
 
+
 let cache = {};
 export function loadLocal(id) {
-  cache[id] ??= fetch(`/data/local/${id}.json`).then((r) => r.json());
+  cache[id] ??= fetch(`/data/local/${id}.json`).then((r) => r.json()).then((d) => resolveTerms(d));
   return cache[id];
 }
 

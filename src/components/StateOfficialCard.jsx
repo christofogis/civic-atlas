@@ -65,6 +65,25 @@ export function EmptySeatCard({ seat, state }) {
   );
 }
 
+// The same offices as a compact list for the state page (#85: it showed 4 of 8 statewide offices).
+// Same seat rule as the cards: from seat_change_by, the certified winner, or "being updated".
+export function ExtraStatewideList({ state }) {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    if (state !== "CA") return;
+    fetch(`/data/state/${state.toLowerCase()}-statewide.json`).then((r) => (r.ok ? r.json() : null)).then(setData).catch(() => {});
+  }, [state]);
+  if (!data) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const updating = data.seat_change_by && data.seat_change_by <= today;
+  const holder = (x) => (updating && x.next ? { ...x, ...x.next } : updating ? null : x);
+  const who = (x, url) => (x ? <a href={url} rel="noopener">{x.name}</a> : <span className="fine">{tr("being updated", "en actualización")}</span>);
+  return <>
+    {data.offices.map((o) => <li key={o.office}>{tr(o.title[0], o.title[1])}: {who(holder(o), o.website)}</li>)}
+    {(data.boe?.members ?? []).map((m) => <li key={`boe-${m.district}`}>{tr(`${data.boe.title[0]}, District ${m.district}`, `${data.boe.title[1]}, Distrito ${m.district}`)}: {who(holder(m), data.boe.website)}</li>)}
+  </>;
+}
+
 // California statewide offices that Open States doesn't list, from /data/state/ca-statewide.json.
 // Same card layout; the name links to the office's own website (there's no person page).
 export function ExtraStatewideCards({ state, boe = [] }) {
@@ -76,9 +95,12 @@ export function ExtraStatewideCards({ state, boe = [] }) {
   if (!data) return null;
   const today = new Date().toISOString().slice(0, 10);
   const updating = data.seat_change_by && data.seat_change_by <= today;
-  const boeCards = (data.boe?.members ?? []).filter((m) => boe.includes(m.district)).map((m) => {
+  // From seat_change_by, a seat shows its certified winner ("next") if the file has one; otherwise
+  // the "being updated" card (#85).
+  const holder = (x) => (updating && x.next ? { ...x, ...x.next, next: null, pending: false } : { ...x, pending: updating });
+  const boeCards = (data.boe?.members ?? []).filter((m) => boe.includes(m.district)).map(holder).map((m) => {
     const seat = <Seat parts={[tr(`${stateName(state)} ${data.boe.title[0]}`, `${data.boe.title[1]} de ${stateName(state)}`), tr(`District ${m.district}`, `Distrito ${m.district}`)]} />;
-    return updating ? (
+    return m.pending ? (
       <li key={`boe-${m.district}`} className="card pending">
         {seat}
         <p>{tr(`A new term began on ${date(data.seat_change_by)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(data.seat_change_by)}. La información de este cargo se está actualizando.`)}</p>
@@ -96,8 +118,8 @@ export function ExtraStatewideCards({ state, boe = [] }) {
       </li>
     );
   });
-  return [...data.offices.map((o) => (
-    updating ? (
+  return [...data.offices.map(holder).map((o) => (
+    o.pending ? (
       <li key={o.office} className="card pending">
         <Seat parts={[tr(o.title[0], o.title[1]), stateName(state)]} />
         <p>{tr(`A new term began on ${date(data.seat_change_by)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(data.seat_change_by)}. La información de este cargo se está actualizando.`)}</p>

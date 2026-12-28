@@ -1,3 +1,4 @@
+import { resolveTerms } from "../../lib/localTerms.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Portrait from "../components/Portrait.jsx";
@@ -42,7 +43,7 @@ export default function MyBallot() {
     const opt = (p) => getJson(p).catch(() => null);
     Promise.all([
       opt("/data/measures/ca-2028.json"),
-      params.get("co") === "ca-orange" ? opt("/data/local/ca-orange.json") : null,
+      params.get("co") === "ca-orange" ? opt("/data/local/ca-orange.json").then(resolveTerms) : null,
       opt("/maps/meta.json"),
       opt("/data/us-control.json"),
       st === "CA" ? opt("/data/ballot/ca-2028.json") : null,

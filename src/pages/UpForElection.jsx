@@ -1,3 +1,4 @@
+import { resolveTerms } from "../../lib/localTerms.js";
 import Portrait from "../components/Portrait.jsx";
 import { noPhoto } from "../lib/photo.js";
 import { useEffect, useMemo, useState } from "react";
@@ -58,7 +59,7 @@ export default function UpForElection() {
       const names = new Map((m.data ?? []).map((x) => [x.bioguide_id, x.name]));
       setSeats((s.data ?? []).map((x) => ({ ...x, name: names.get(x.bioguide_id) })));
     });
-    fetch("/data/local/ca-orange.json").then((r) => r.json()).then(setLocal).catch(() => setLocal(false));
+    fetch("/data/local/ca-orange.json").then((r) => r.json()).then((d) => setLocal(resolveTerms(d))).catch(() => setLocal(false));
     fetch("/data/measures/ca-2028.json").then((r) => r.json()).then(setMeasures).catch(() => {});
   }, []);
 

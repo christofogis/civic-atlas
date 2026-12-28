@@ -1,6 +1,6 @@
 {
  "state": "CA",
- "note": "California statewide offices that Open States doesn't list, and the four elected members of the Board of Equalization (the controller is the fifth member). All were on the Nov 3, 2026 ballot; new terms begin Jan 4, 2027. Update from the Secretary of State's certified Statement of Vote.",
+ "note": "California statewide offices that Open States doesn't list, and the four elected members of the Board of Equalization (the controller is the fifth member). All were on the Nov 3, 2026 ballot; new terms begin Jan 4, 2027. Each 'next' entry is the winner in the Secretary of State's certified Statement of Vote; the site shows it from seat_change_by.",
  "seat_change_by": "2027-01-04",
  "results_url": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results",
  "offices": [
@@ -14,7 +14,13 @@
    "check_name": "Fiona Ma",
    "party": "Democratic",
    "start_date": "2019-01-07",
-   "website": "https://www.treasurer.ca.gov/"
+   "website": "https://www.treasurer.ca.gov/",
+   "next": {
+    "name": "Eleni Kounalakis",
+    "party": "Democratic",
+    "start_date": "2027-01-04",
+    "source": "certified Statement of Vote, Nov 3, 2026"
+   }
   },
   {
    "office": "controller",
@@ -26,7 +32,13 @@
    "check_name": "Cohen",
    "party": "Democratic",
    "start_date": "2023-01-02",
-   "website": "https://www.sco.ca.gov/"
+   "website": "https://www.sco.ca.gov/",
+   "next": {
+    "name": "Malia M. Cohen",
+    "party": "Democratic",
+    "start_date": "2023-01-02",
+    "source": "certified Statement of Vote, Nov 3, 2026"
+   }
   },
   {
    "office": "insurance_commissioner",
@@ -38,7 +50,13 @@
    "check_name": "Lara",
    "party": "Democratic",
    "start_date": "2019-01-07",
-   "website": "https://www.insurance.ca.gov/"
+   "website": "https://www.insurance.ca.gov/",
+   "next": {
+    "name": "Jane Kim",
+    "party": "Democratic",
+    "start_date": "2027-01-04",
+    "source": "certified Statement of Vote, Nov 3, 2026"
+   }
   },
   {
    "office": "superintendent",
@@ -51,7 +69,13 @@
    "party": null,
    "nonpartisan": true,
    "start_date": "2019-01-07",
-   "website": "https://www.cde.ca.gov/"
+   "website": "https://www.cde.ca.gov/",
+   "next": {
+    "name": "Richard Barrera",
+    "party": null,
+    "start_date": "2027-01-04",
+    "source": "certified Statement of Vote, Nov 3, 2026"
+   }
   }
  ],
  "boe": {
@@ -68,28 +92,52 @@
     "name": "Ted Gaines",
     "check_name": "Gaines",
     "party": "Republican",
-    "start_date": "2019-01-07"
+    "start_date": "2019-01-07",
+    "next": {
+     "name": "Nelson Esparza",
+     "party": "Democratic",
+     "start_date": "2027-01-04",
+     "source": "certified Statement of Vote, Nov 3, 2026"
+    }
    },
    {
     "district": 2,
     "name": "Sally Lieber",
     "check_name": "Lieber",
     "party": "Democratic",
-    "start_date": "2023-01-02"
+    "start_date": "2023-01-02",
+    "next": {
+     "name": "Sally Lieber",
+     "party": "Democratic",
+     "start_date": "2023-01-02",
+     "source": "certified Statement of Vote, Nov 3, 2026"
+    }
    },
    {
     "district": 3,
     "name": "Tony Vazquez",
     "check_name": "Vazquez",
     "party": "Democratic",
-    "start_date": "2019-01-07"
+    "start_date": "2019-01-07",
+    "next": {
+     "name": "Mike Gipson",
+     "party": "Democratic",
+     "start_date": "2027-01-04",
+     "source": "certified Statement of Vote, Nov 3, 2026"
+    }
    },
    {
     "district": 4,
     "name": "Mike Schaefer",
     "check_name": "Schaefer",
     "party": "Democratic",
-    "start_date": "2019-01-07"
+    "start_date": "2019-01-07",
+    "next": {
+     "name": "Tom Umberg",
+     "party": "Democratic",
+     "start_date": "2027-01-04",
+     "source": "certified Statement of Vote, Nov 3, 2026"
+    }
    }
   ]
  }

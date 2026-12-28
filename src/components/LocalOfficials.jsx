@@ -34,11 +34,20 @@ export function SupervisorCard({ s, county, minutes, localId = "ca-orange" }) {
 }
 
 export function OfficerCard({ o, county }) {
+  if (termEnded(o)) {
+    return (
+      <li className="card pending">
+        <Seat parts={[officeName(o.office), tr(county, countyEs(county))]} />
+        <p>{tr(`A new term began on ${date(o.term_end)}. Information for this office is being updated.`, `Un nuevo período comenzó el ${date(o.term_end)}. La información de este cargo se está actualizando.`)}</p>
+        <OfficeLine o={{ office: o.office }} place={{ state: "CA" }} />
+      </li>
+    );
+  }
   return (
     <li className="card">
       <Seat parts={[officeName(o.office), tr(county, countyEs(county))]} />
       <h3>{o.name}</h3>
-      <p className="meta">{tr("Nonpartisan office · elected countywide", "Cargo no partidista · elegido en todo el condado")}</p>
+      <p className="meta">{tr("Nonpartisan office · elected countywide", "Cargo no partidista · elegido en todo el condado")}{o.term_end && <> · {tr("term ends", "el período termina el")} {date(o.term_end)}</>}</p>
       <OfficeLine o={{ office: o.office }} place={{ state: "CA" }} />
     </li>
   );
