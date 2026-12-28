@@ -22,9 +22,11 @@ test("H.R. 1 (119th) milestones", () => {
   assert.equal(p.reported_date, null);
 });
 
-test("signed is not enactment; earliest date wins", () => {
+test("signed by the President is enactment, before a law number exists; earliest date wins", () => {
   const p = billProgress([a("2025-07-04", "36000", "Signed by President."), a("2024-03-01", "5000", "Reported"), a("2024-02-01", "5000", "Reported")]);
-  assert.equal(p.became_law_date, null);
+  assert.equal(p.became_law_date, "2025-07-04");
+  assert.equal(p.law_number, null);
+  assert.equal(billProgress([a("2025-07-04", "36000", "Signed by President of the Senate pro tempore.")]).became_law_date, null);
   assert.equal(p.reported_date, "2024-02-01");
 });
 

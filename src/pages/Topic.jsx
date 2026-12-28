@@ -79,7 +79,7 @@ export default function Topic() {
 
           <SectionCard title={tr("Became law", "Se convirtieron en ley")}>
             {state.laws.length === 0 ? <Empty>{tr("No bills on this topic have become law yet.", "No hay proyectos sobre este tema que se hayan convertido en ley todavía.")}</Empty> : (
-              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className={`item${bsClass(stats.get(statusKey(b)))}`}><BillHead status={stats.get(statusKey(b))}><span className="item-head">{link(b)} <span className="fine">· {b.law_number}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{billName(b)}</Clamp></BillHead><PlainLead map={plain} bill={b} /></li>)}</ul>
+              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className={`item${bsClass(stats.get(statusKey(b)))}`}><BillHead status={stats.get(statusKey(b))}><span className="item-head">{link(b)} <span className="fine">· {b.law_number ?? tr("law number not yet assigned", "número de ley aún no asignado")}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{billName(b)}</Clamp></BillHead><PlainLead map={plain} bill={b} /></li>)}</ul>
             )}
           </SectionCard>
 

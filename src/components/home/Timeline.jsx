@@ -1,3 +1,4 @@
+import { lawHow } from "../../../lib/lawHow.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../../lib/db.js";
@@ -50,7 +51,7 @@ const billTo = (c, t, n) => `/bill/${c}/${t}/${n}`;
 async function load() {
   const today = etYmd(Date.now());
   const from = etYmd(Date.now() - BACK * DAY), until = etYmd(Date.now() + AHEAD * DAY);
-  const COLS = "congress,bill_type,number,title,short_title,name,presented_date,vetoed_date,became_law_date,law_number";
+  const COLS = "congress,bill_type,number,title,short_title,name,presented_date,vetoed_date,became_law_date,law_number,latest_action_text";
   const [votesR, deskR, vetoR, lawR, courtR, upR, floorR] = await Promise.all([
     db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number,amendment_ref")
       .gte("voted_at", `${from}T00:00:00Z`).order("voted_at", { ascending: false }).limit(300),
@@ -125,8 +126,10 @@ async function load() {
   }
   for (const b of lawR.data ?? []) {
     add({ key: `law-${b.bill_type}${b.number}`, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
-      event: tr(`Became law ${shortDate(b.became_law_date)}`, `Se convirtió en ley ${shortDate(b.became_law_date)}`),
-      detail: b.law_number ? tr(`Public Law ${b.law_number.replace(/^P\.?L\.?\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^P\.?L\.?\s*/i, "")}.`) : tr("The public law number is added once assigned.", "El número de ley pública se agrega cuando se asigna."),
+      event: { signed: tr(`Signed into law ${shortDate(b.became_law_date)}`, `Firmado como ley ${shortDate(b.became_law_date)}`),
+        unsigned: tr(`Became law without signature ${shortDate(b.became_law_date)}`, `Se convirtió en ley sin firma ${shortDate(b.became_law_date)}`),
+        override: tr(`Became law over a veto ${shortDate(b.became_law_date)}`, `Se convirtió en ley pese al veto ${shortDate(b.became_law_date)}`) }[lawHow(b)],
+      detail: b.law_number ? tr(`Public Law ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`) : tr("The public law number is added once assigned.", "El número de ley pública se agrega cuando se asigna."),
       to: billTo(b.congress, b.bill_type, b.number) });
   }
   for (const b of deskR.data ?? []) {

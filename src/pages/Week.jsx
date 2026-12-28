@@ -1,3 +1,4 @@
+import { lawHow, LAW_HOW } from "../../lib/lawHow.js";
 import { congressOn } from "../../lib/congress.js";
 import LinkedText from "../components/LinkedText.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
@@ -79,7 +80,7 @@ export default function Week() {
       const end = new Date(last[0].voted_at);
       const start = new Date(end.getTime() - 6 * DAY);
       const from = iso(start), to = iso(end);
-      const cols = "congress,bill_type,number,title,short_title,name,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date";
+      const cols = "congress,bill_type,number,title,short_title,name,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date,latest_action_text";
       const [votes, laws, passed, vetoed] = await Promise.all([
         db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,amendment_ref,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number")
           .gte("voted_at", `${from}T00:00:00Z`).order("voted_at", { ascending: false }).limit(500),
@@ -191,7 +192,7 @@ export default function Week() {
               <ul className="dots">{laws.map((b) => (
                 <li key={`${b.bill_type}${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
                   <BillHead status={stats.get(statusKey(b))}>{billLink(b)} <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
-                  <span className="fine item-meta">{b.law_number} · {tr("signed", "firmado el")} {date(b.became_law_date)}</span>
+                  <span className="fine item-meta">{b.law_number ?? tr("Law number not yet assigned", "Número de ley aún no asignado")} · {tr(LAW_HOW[lawHow(b)].en, LAW_HOW[lawHow(b)].es)} {date(b.became_law_date)}</span>
                   {sponsorOf(b)}
                   <PlainLead map={plain} bill={b} />
                 </li>
