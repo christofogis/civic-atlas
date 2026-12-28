@@ -1,3 +1,4 @@
+import { vacatedEarly } from "../../lib/seatVacancy.js";
 import Portrait from "./Portrait.jsx";
 import { Link } from "react-router-dom";
 import { seatParts, date } from "../lib/format.js";
@@ -15,7 +16,11 @@ export default function OfficialCard({ official }) {
     return (
       <li className="card pending">
         <Seat parts={seatParts(official)} />
-        <p>{t(`A new term began on ${date(official.end_date)}. Information for this seat is being updated.`, `Un nuevo período comenzó el ${date(official.end_date)}. La información de este escaño se está actualizando.`)}</p>
+        {vacatedEarly(official)
+          ? <p>{t(`Vacant since ${date(official.end_date)}${official.name ? `, when ${official.name}'s service ended` : ""}. The seat stays empty until the next member is sworn in.`,
+              `Vacante desde el ${date(official.end_date)}${official.name ? `, cuando terminó el servicio de ${official.name}` : ""}. El escaño queda vacío hasta que preste juramento el próximo miembro.`)}{official.chamber === "house" && <>{" "}
+              <a href="https://clerk.house.gov/Members/ViewVacancies" rel="noopener">{t("House Clerk's vacancies", "Vacantes según la Secretaría de la Cámara")}</a></>}</p>
+          : <p>{t(`A new term began on ${date(official.end_date)}. Information for this seat is being updated.`, `Un nuevo período comenzó el ${date(official.end_date)}. La información de este escaño se está actualizando.`)}</p>}
         <OfficeLine o={official} />
       </li>
     );

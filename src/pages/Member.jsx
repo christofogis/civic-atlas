@@ -1,3 +1,4 @@
+import { vacatedEarly } from "../../lib/seatVacancy.js";
 import { congressOn } from "../../lib/congress.js";
 import LinkedText from "../components/LinkedText.jsx";
 import Portrait from "../components/Portrait.jsx";
@@ -478,7 +479,10 @@ export default function Member() {
           // The term ended (Jan 3 for a Congress) and the member list doesn't have the seat's next
           // term yet: don't say whether this member is serving, either way.
           <><p className="lede"><SeatLink s={seat} /></p>
-          <p className="member-meta">{tr(`Term ${date(seat.start_date)} – ${date(seat.end_date)}. A new term for this seat began on ${date(seat.end_date)}; information is being updated.`,
+          <p className="member-meta">{vacatedEarly(seat)
+            ? tr(`Served ${date(seat.start_date)} – ${date(seat.end_date)}. The seat has been vacant since then, until the next member is sworn in.`,
+              `En el cargo del ${date(seat.start_date)} al ${date(seat.end_date)}. El escaño está vacante desde entonces, hasta que preste juramento el próximo miembro.`)
+            : tr(`Term ${date(seat.start_date)} – ${date(seat.end_date)}. A new term for this seat began on ${date(seat.end_date)}; information is being updated.`,
             `Período ${date(seat.start_date)} – ${date(seat.end_date)}. Un nuevo período para este escaño comenzó el ${date(seat.end_date)}; la información se está actualizando.`)}</p></>
         ) : (
           <p className="lede">{tr("Not currently serving. Most recent", "No está en el cargo. Último cargo")}: <SeatLink s={latest} />, {date(latest.start_date)} – {date(latest.end_date)} <PartyName party={latest.party} /></p>
