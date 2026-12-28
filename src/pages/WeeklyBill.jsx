@@ -1,3 +1,4 @@
+import { floorWeekLive } from "../../lib/floorWeek.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -244,7 +245,7 @@ export default function WeeklyBill() {
   const vote = (entry && votes.find((v) => v.vote_id === entry.pick.vote_id))
     ?? votes.filter(isPassageVote).sort((a, z) => z.voted_at.localeCompare(a.voted_at))[0] ?? null;
   const today = new Date().toISOString().slice(0, 10);
-  const ahead = scheduled.filter((e) => e.kind === "floor" || e.event_date >= today);
+  const ahead = scheduled.filter((e) => (e.kind === "floor" && floorWeekLive(e.event_date, today)) || (e.kind !== "floor" && e.event_date >= today));
 
   return (
     <main className="page story-page">

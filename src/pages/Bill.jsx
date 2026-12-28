@@ -1,3 +1,4 @@
+import { floorWeekLive } from "../../lib/floorWeek.js";
 import { topicSlug } from "../lib/policyAreas.js";
 import LinkedText from "../components/LinkedText.jsx";
 import { Disclosure, Fold, useFolds } from "../components/Fold.jsx";
@@ -173,7 +174,7 @@ export default function Bill() {
   const akaShown = initials ? aka.filter((x) => x.trim().toUpperCase() !== initials.toUpperCase()) : aka;
   // Floor items are dated by the Monday of their week, so this week's stay; other events must be ahead.
   const today = new Date().toISOString().slice(0, 10);
-  const ahead = scheduled.filter((e) => e.kind === "floor" || e.event_date >= today);
+  const ahead = scheduled.filter((e) => (e.kind === "floor" && floorWeekLive(e.event_date, today)) || (e.kind !== "floor" && e.event_date >= today));
   const fresh = Object.fromEntries(freshness.map((f) => [f.job, f.last_success_at]));
   const updated = (job) => (fresh[job] ? tr(` Updated ${date(fresh[job])}.`, ` Actualizado el ${date(fresh[job])}.`) : "");
   const current = cosponsors.filter((x) => !x.withdrawn_date);

@@ -1,3 +1,4 @@
+import { floorWeekLive } from "../../lib/floorWeek.js";
 import { Ref } from "./Notes.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -72,7 +73,7 @@ export default function ComingUp({ myCommittees = new Set(), floor: showFloor = 
         const rows = data ?? [];
         setState({
           status: "done",
-          floor: rows.filter((e) => e.kind === "floor"),
+          floor: rows.filter((e) => e.kind === "floor" && floorWeekLive(e.event_date, today)),
           convene: rows.find((e) => e.kind === "convene" && e.event_date >= today),
           meetings: rows.filter((e) => !["floor", "convene"].includes(e.kind) && e.event_date >= today),
         });

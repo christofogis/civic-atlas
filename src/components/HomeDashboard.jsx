@@ -1,3 +1,4 @@
+import { floorWeekLive } from "../../lib/floorWeek.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -40,7 +41,7 @@ function CongressLine() {
         if (error) { setS({ error: true }); return; }
         const rows = data ?? [];
         // House floor items are dated by the week they're scheduled for (its Monday).
-        const floorWeek = rows.filter((e) => e.kind === "floor").map((e) => e.event_date).sort()[0];
+        const floorWeek = rows.filter((e) => e.kind === "floor" && floorWeekLive(e.event_date, today)).map((e) => e.event_date).sort()[0];
         setS({
           floorWeek,
           floor: rows.filter((e) => e.kind === "floor" && e.event_date === floorWeek).length,

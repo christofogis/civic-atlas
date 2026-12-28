@@ -1,3 +1,4 @@
+import { floorWeekLive } from "../../lib/floorWeek.js";
 import { lawHow, LAW_HOW } from "../../lib/lawHow.js";
 import { congressOn } from "../../lib/congress.js";
 import LinkedText from "../components/LinkedText.jsx";
@@ -63,7 +64,7 @@ export default function Week() {
       .then(({ data, error }) => {
         if (error) { setUpcoming({ ok: false, floorItems: [], meetings: [] }); return; }
         const rows = data ?? [];
-        const floorWeek = rows.filter((e) => e.kind === "floor").map((e) => e.event_date).sort()[0];
+        const floorWeek = rows.filter((e) => e.kind === "floor" && floorWeekLive(e.event_date, today)).map((e) => e.event_date).sort()[0];
         const meetings = rows.filter((e) => !["floor", "convene"].includes(e.kind) && e.event_date >= today);
         setUpcoming({ ok: true,
           floorWeek, floorItems: rows.filter((e) => e.kind === "floor" && e.event_date === floorWeek), meetings,
