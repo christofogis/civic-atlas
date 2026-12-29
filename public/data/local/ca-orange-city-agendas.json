@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-28",
+ "built_at": "2026-12-29",
  "source": "Each city's agenda system: Legistar (webapi.legistar.com), CivicClerk (api.civicclerk.com) or PrimeGov (primegov.com)",
  "cities": {
   "Fountain Valley": {
@@ -92,18 +92,7 @@
   },
   "Seal Beach": {
    "source": "https://sealbeach.primegov.com/public/portal",
-   "meetings": [
-    {
-     "body": "City Council Meeting",
-     "date": "2026-12-28",
-     "time": "7:00 PM",
-     "location": null,
-     "agenda_url": null,
-     "meeting_url": "https://sealbeach.primegov.com/public/portal",
-     "agenda_status": null,
-     "items": []
-    }
-   ]
+   "meetings": []
   }
  }
 }
