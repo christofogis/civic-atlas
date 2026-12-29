@@ -216,8 +216,8 @@ export default function Bill() {
       </header>
 
       <div className="bill-main">
-      <WhatNext bill={b} votes={votes} />
       <WhiteHouseNotice bill={b} />
+      <WhatNext bill={b} votes={votes} />
       <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} showSentence={!whatNext(b, { votes })} />
       {scheduled.length > 0 && (
         <div className="notice">
