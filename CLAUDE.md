@@ -149,6 +149,9 @@ things"](/methods#presenting). These apply to every page; the editorial rules ab
   one request a second (robots.txt Crawl-delay: 1; /rss/, incl. the docket JSON, is disallowed, so it isn't used).
   Preliminary prints map fi/fl ligatures to "f"; `scripts/ingest/court_pdftext.py` (pypdf) fixes the fonts before pdftotext.
   Positions come only from the Court's printed line/headings by fixed rules (`courtParse.mjs`); anything unread is held for review.
+- White House notices (Chris, Dec 28, 2026): "Congressional Bill(s) … Signed into Law / Vetoed" pages, found via
+  whitehouse.gov's post sitemaps (wp-json is blocked; not used). Bill numbers, action and printed date only, for bills
+  already in our record; shown "according to the White House" only until Congress.gov posts the action.
 - Address → district: Geocodio `cd` field (free tier 2,500 lookups/day). Results may be stored.
 - Do not use: ProPublica Congress API (no new keys issued). Prefer the official sources above
   over third-party aggregators.

@@ -132,7 +132,20 @@ async function load() {
       detail: b.law_number ? tr(`Public Law ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`) : tr("The public law number is added once assigned.", "El número de ley pública se agrega cuando se asigna."),
       to: billTo(b.congress, b.bill_type, b.number) });
   }
-  for (const b of deskR.data ?? []) {
+  // White House notices (#90): signed or vetoed per the White House, not yet on Congress.gov.
+  const deskBills = deskR.data ?? [];
+  const wh = deskBills.length ? (await db.from("white_house_notices").select("congress,bill_type,number,action,action_date,url").gte("action_date", from)).data ?? [] : [];
+  for (const b of deskBills) {
+    const n = wh.find((x) => x.congress === b.congress && x.bill_type === b.bill_type && x.number === b.number);
+    if (!n) continue;
+    b.wh = true;
+    add({ key: `wh-${b.bill_type}${b.number}`, status: eventStatus(n.action === "signed" ? "law" : "vetoed"), day: n.action_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+      event: n.action === "signed" ? tr(`Signed into law ${shortDate(n.action_date)}`, `Firmado como ley ${shortDate(n.action_date)}`) : tr(`Vetoed ${shortDate(n.action_date)}`, `Vetado ${shortDate(n.action_date)}`),
+      detail: tr("According to the White House; Congress.gov hasn't posted it yet.", "Según la Casa Blanca; Congress.gov aún no lo ha publicado."),
+      to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
+  }
+  for (const b of deskBills) {
+    if (b.wh) continue;
     const due = signDeadline(b.presented_date);
     if (b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, status: eventStatus("sent"), day: b.presented_date, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr(`Sent to the President ${shortDate(b.presented_date)}`, `Enviado al Presidente ${shortDate(b.presented_date)}`),

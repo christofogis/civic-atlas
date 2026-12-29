@@ -53,3 +53,12 @@ jobs:
           [ -n "$BILL" ] && args="$args --bill $BILL"
           [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
           node scripts/ingest/bill-actions.mjs $args
+      - name: White House notices (signed / vetoed)
+        # Same-day signing and veto notices, shown only while Congress.gov hasn't posted the action (#90).
+        if: ${{ !inputs.bill }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=""
+          [ "$DRY_RUN" = "true" ] && args="--dry-run"
+          node scripts/ingest/white-house-notices.mjs $args

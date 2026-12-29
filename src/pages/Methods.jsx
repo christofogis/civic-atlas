@@ -1337,6 +1337,16 @@ export default function Methods() {
         <li><strong>What the table doesn't say.</strong> The note under it is fixed: individuals give their own money and wrote the employer themselves; only itemized contributions (over $200 per cycle) are included; contributions can come before or after a hearing and the table doesn't show timing; committee membership is not attendance. The page has no headline and no sentence relating the money to a hearing, to anyone's questions or to any vote, and no member is highlighted. A difference between the group and the chamber is not evidence that one caused the other.</li>
       </ul>
 
+      <h2 id="white-house-notices">White House notices of signed and vetoed bills</h2>
+      <p>
+        Congress.gov can take several days to post that the President signed a bill. The White House posts a notice
+        ("Congressional Bill … Signed into Law" or "… Vetoed") the same day. Every hour we read those notices from the
+        White House's site map and keep only the bill numbers, the action and the date printed in the notice, for bills
+        already in our record. A notice is shown only while Congress.gov hasn't posted the same action, and it is always
+        labeled "according to the White House" with a link. The notices' own descriptions of each bill are not used.
+        Once Congress.gov posts the action, the record shows that instead.
+      </p>
+
       <h2 id="appropriations">Which spending laws are in force</h2>
       <p>
         The budget page lists the 12 regular appropriations areas in the order the year's continuing resolution

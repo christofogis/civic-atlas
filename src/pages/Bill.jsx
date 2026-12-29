@@ -1,3 +1,4 @@
+import WhiteHouseNotice from "../components/WhiteHouseNotice.jsx";
 import { floorWeekLive } from "../../lib/floorWeek.js";
 import { topicSlug } from "../lib/policyAreas.js";
 import LinkedText from "../components/LinkedText.jsx";
@@ -216,6 +217,7 @@ export default function Bill() {
 
       <div className="bill-main">
       <WhatNext bill={b} votes={votes} />
+      <WhiteHouseNotice bill={b} />
       <StatusBar bill={b} referrals={referrals} votes={votes} scheduled={ahead} showSentence={!whatNext(b, { votes })} />
       {scheduled.length > 0 && (
         <div className="notice">

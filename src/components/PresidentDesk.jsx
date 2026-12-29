@@ -30,10 +30,18 @@ export default function PresidentDesk({ title, limit = 4 }) {
       const ids = (vetoed.data ?? []).map((b) => b.number);
       const ov = ids.length ? (await db.from("votes").select("vote_id,chamber,voted_at,question,result,yea_total,nay_total,bill_congress,bill_type,bill_number")
         .in("bill_number", ids).gte("voted_at", `${from}T00:00:00Z`)).data ?? [] : [];
+      // White House notices (#90): a bill still on the desk in Congress.gov's record but already signed or
+      // vetoed per the White House moves to its own group, labeled as the White House's notice.
+      const deskBills = desk.data ?? [];
+      const wh = deskBills.length ? (await db.from("white_house_notices").select("congress,bill_type,number,action,action_date,url")
+        .gte("action_date", ymd(new Date(Date.now() - 30 * DAY)))).data ?? [] : [];
+      const whFor = (b) => wh.find((n) => n.congress === b.congress && n.bill_type === b.bill_type && n.number === b.number);
+      for (const b of deskBills) b.wh = whFor(b);
       for (const b of vetoed.data ?? []) b.override = overrideVotes(ov.filter((v) => v.bill_type === b.bill_type && v.bill_number === b.number && v.bill_congress === b.congress));
       const items = [
         ...(vetoed.data ?? []).map((b) => ({ b, kind: b.became_law_date ? "overridden" : "vetoed", day: b.vetoed_date })),
-        ...(desk.data ?? []).map((b) => ({ b, kind: "desk", day: b.presented_date, due: signDeadline(b.presented_date) }))
+        ...deskBills.filter((b) => b.wh).map((b) => ({ b, kind: "wh", day: b.wh.action_date })),
+        ...deskBills.filter((b) => !b.wh).map((b) => ({ b, kind: "desk", day: b.presented_date, due: signDeadline(b.presented_date) }))
           .filter((x) => x.due >= ymd(new Date(Date.now() - 2 * DAY))),
         ...(laws.data ?? []).map((b) => ({ b, kind: "law", day: b.became_law_date })),
       ].sort((a, z) => z.day.localeCompare(a.day) || a.b.number - z.b.number);
@@ -95,16 +103,18 @@ export default function PresidentDesk({ title, limit = 4 }) {
   // Bills waiting on the President, by the day they were sent: the shared facts (how many, the deadline)
   // once, then one short line per bill, alphabetical, with a find box for long days (#57). Vetoes and
   // new laws keep a card each.
-  const cards = rows.items.filter((x) => x.kind !== "desk");
+  const cards = rows.items.filter((x) => x.kind !== "desk" && x.kind !== "wh");
+  const whDays = [...rows.items.filter((x) => x.kind === "wh").reduce((m, x) => { const k = `${x.b.wh.action}|${x.day}`; return m.set(k, [...(m.get(k) ?? []), x]); }, new Map())];
   const byDay = [...rows.items.filter((x) => x.kind === "desk").reduce((m, x) => m.set(x.day, [...(m.get(x.day) ?? []), x]), new Map())];
   const first = cards.slice(0, limit), more = cards.slice(limit);
   return (
     <section className="president-desk" aria-labelledby="desk-h">
       <h2 id="desk-h">{title ?? tr("The President's desk", "El escritorio del Presidente")}</h2>
-      <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws. Updated every hour from Congress.gov.", "Vetos, proyectos que esperan firma y leyes nuevas. Se actualiza cada hora con Congress.gov.")}</p>
+      <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws. Updated every hour from Congress.gov, and from White House notices until Congress.gov posts them.", "Vetos, proyectos que esperan firma y leyes nuevas. Se actualiza cada hora con Congress.gov y con los avisos de la Casa Blanca hasta que Congress.gov los publique.")}</p>
       <p className="bill-types-note"><Explain id="bill-types">{tr("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
       {rows.failed ? <p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p>
         : <>
+          {whDays.map(([k, xs]) => <WhDay key={k} items={xs} />)}
           {byDay.map(([day, xs]) => <DeskDay key={day} day={day} items={xs} today={rows.today} />)}
           {first.length > 0 && <ul className="desk-list">{first.map(item)}</ul>}
         </>}
@@ -119,6 +129,26 @@ export default function PresidentDesk({ title, limit = 4 }) {
 }
 
 const SHOW = 6;
+// Bills the White House says it signed or vetoed on one day, before Congress.gov has posted it (#90).
+function WhDay({ items }) {
+  const { action, action_date: day } = items[0].b.wh, n = items.length;
+  const urls = [...new Set(items.map((x) => x.b.wh.url))];
+  const sorted = [...items].sort((a, z) => billName(a.b).localeCompare(billName(z.b)));
+  const row = (x) => <li key={`${x.b.bill_type}${x.b.number}`}><Link to={`${billPath(x.b)}#what-next`}>{billLabel(x.b)}</Link> · <span lang="en">{billName(x.b)}</span></li>;
+  const signed = action === "signed";
+  return (
+    <div className={`desk-day ${signed ? "bs-law" : "bs-stopped"}`}>
+      <span className="bs-top"><BranchTag body="president" /></span>
+      <p className="desk-day-lead">{signed
+        ? tr(`${n} ${n === 1 ? "bill" : "bills"} signed into law on ${date(day)}, according to the White House.`, `${n} ${n === 1 ? "proyecto firmado" : "proyectos firmados"} como ley el ${date(day)}, según la Casa Blanca.`)
+        : tr(`${n} ${n === 1 ? "bill" : "bills"} vetoed on ${date(day)}, according to the White House.`, `${n} ${n === 1 ? "proyecto vetado" : "proyectos vetados"} el ${date(day)}, según la Casa Blanca.`)}</p>
+      <p className="fine">{tr("Congress.gov hasn't posted this yet; it usually follows within days. ", "Congress.gov aún no lo ha publicado; suele hacerlo en pocos días. ")}
+        {urls.map((u, i) => <span key={u}>{i > 0 && " · "}<a href={u} rel="noopener">{tr("White House notice", "Aviso de la Casa Blanca")}{urls.length > 1 ? ` ${i + 1}` : ""}</a></span>)}</p>
+      <ul className="desk-lines">{sorted.slice(0, SHOW).map(row)}</ul>
+      {n > SHOW && <details className="tl-more"><summary>{tr(`All ${n}`, `Los ${n}`)}</summary><ul className="desk-lines">{sorted.slice(SHOW).map(row)}</ul></details>}
+    </div>
+  );
+}
 function DeskDay({ day, items, today }) {
   const [q, setQ] = useState("");
   const due = items[0].due, n = items.length;

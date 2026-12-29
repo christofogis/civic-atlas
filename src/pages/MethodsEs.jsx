@@ -1415,6 +1415,16 @@ export default function MethodsEs() {
         <li><strong>Lo que la tabla no dice.</strong> La nota bajo ella es fija: las personas dan su propio dinero y ellas mismas escribieron el empleador; solo se incluyen las contribuciones detalladas (más de $200 por ciclo); las contribuciones pueden llegar antes o después de una audiencia y la tabla no muestra cuándo; ser miembro de un comité no es asistir. La página no tiene titular ni frase que relacione el dinero con una audiencia, con las preguntas de alguien o con una votación, y no destaca a ningún miembro. Una diferencia entre el grupo y la cámara no es prueba de que una cosa causó la otra.</li>
       </ul>
 
+      <h2 id="white-house-notices">Avisos de la Casa Blanca sobre proyectos firmados y vetados</h2>
+      <p>
+        Congress.gov puede tardar varios días en publicar que el Presidente firmó un proyecto. La Casa Blanca publica
+        un aviso el mismo día. Cada hora leemos esos avisos desde el mapa del sitio de la Casa Blanca y guardamos solo
+        los números de los proyectos, la acción y la fecha impresa en el aviso, para proyectos que ya están en nuestro
+        registro. Un aviso se muestra solo mientras Congress.gov no haya publicado la misma acción, y siempre lleva la
+        indicación "según la Casa Blanca" con un enlace. No usamos las descripciones de cada proyecto que hacen los
+        avisos. Cuando Congress.gov publica la acción, el registro muestra eso en su lugar.
+      </p>
+
       <h2 id="appropriations">Qué leyes de gasto están vigentes</h2>
       <p>
         La página del presupuesto lista las 12 áreas regulares de asignaciones en el orden en que las lista la
