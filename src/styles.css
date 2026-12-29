@@ -622,6 +622,8 @@ header.site nav.top-nav { display: none; }
 .level-jump { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 4px; padding: 0; list-style: none; }
 .level-jump a { display: inline-block; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: 999px; text-decoration: none; font-size: 0.9rem; color: var(--text); }
 .level-jump a:hover { border-color: var(--accent); }
+/* "What do H.R., S. and H.J.Res. mean?": explains bill numbers at first use (presentation principle 5); a label, so 0.875rem. */
+.bill-types-note { font-size: 0.875rem; color: var(--muted); margin: 6px 0 0; }
 .home-promise { font-size: 1.15rem; color: var(--muted); margin: 6px 0 0; max-width: 46ch; }
 .home-levels { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
 .home-levels li::before { content: "✓ "; color: var(--accent); }

@@ -7,6 +7,7 @@ import { billName } from "../../lib/billTitles.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../lib/whatNext.js";
 import { billPath } from "../lib/paths.js";
 import BranchTag from "./BranchTag.jsx";
+import { Explain } from "./Explain.jsx";
 import { billStatus, overrideState } from "../../lib/billStatus.js";
 import BillStatusPill from "./BillStatusPill.jsx";
 
@@ -101,6 +102,7 @@ export default function PresidentDesk({ title, limit = 4 }) {
     <section className="president-desk" aria-labelledby="desk-h">
       <h2 id="desk-h">{title ?? tr("The President's desk", "El escritorio del Presidente")}</h2>
       <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws. Updated every hour from Congress.gov.", "Vetos, proyectos que esperan firma y leyes nuevas. Se actualiza cada hora con Congress.gov.")}</p>
+      <p className="bill-types-note"><Explain id="bill-types">{tr("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
       {rows.failed ? <p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p>
         : <>
           {byDay.map(([day, xs]) => <DeskDay key={day} day={day} items={xs} today={rows.today} />)}

@@ -11,6 +11,7 @@ import MoreWays, { Line } from "../components/HomeDashboard.jsx";
 import Timeline from "../components/home/Timeline.jsx";
 import KeyDates from "../components/home/KeyDates.jsx";
 import { weekdayDate } from "../lib/format.js";
+import { Explain } from "../components/Explain.jsx";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
 // first download stays the same size. The placeholder keeps its space so nothing below jumps.
@@ -69,6 +70,7 @@ export default function Home() {
       <p className="today-date">{weekdayDate(today)}</p>
       <h2 className="today-h">{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h2>
       <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
+      <p className="bill-types-note"><Explain id="bill-types">{t("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
     </header>
   );
   const board = <Timeline />;

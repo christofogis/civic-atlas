@@ -18,6 +18,7 @@ import { usePlainSummaries, plainFilter, plainKey } from "../lib/plainSummaries.
 import { Empty } from "../components/SectionCard.jsx";
 import MemberLink from "../components/MemberLink.jsx";
 import BillLink from "../components/BillLink.jsx";
+import { Explain } from "../components/Explain.jsx";
 import MatchedName from "../components/MatchedName.jsx";
 import { memberPath } from "../lib/paths.js";
 import { BILL_TYPES, parseBillQuery, prefixTsquery, rankBills, congressesSince118 } from "../lib/suggest.js";
@@ -379,6 +380,7 @@ export default function Bills() {
           <p className="fine bill-scope">{tr(`${total.toLocaleString()} bills and resolutions with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
             `${total.toLocaleString()} proyectos y resoluciones con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
             {f.reached && <> <button type="button" className="link" onClick={() => set({ reached: "" })}>{tr("Show all stages", "Ver todas las etapas")}</button></>}</p>
+          <p className="bill-types-note"><Explain id="bill-types">{tr("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
           {emptyCongress ? (
             <p>{tr(`No bills from the ${ordinal(CURRENT)} Congress are in the record yet. Bills appear here as they're introduced and published by GovInfo. `,
               `Todavía no hay proyectos del ${ordinal(CURRENT)} Congreso en el registro. Los proyectos aparecen aquí a medida que se presentan y GovInfo los publica. `)}
