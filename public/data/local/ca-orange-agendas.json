@@ -2,7 +2,346 @@
  "built_at": "2026-12-30",
  "source": "Orange County Clerk of the Board, Board of Supervisors meeting agendas",
  "source_url": "https://board.oc.gov/meetings-agendas",
- "meetings": [],
+ "meetings": [
+  {
+   "title": "Board Of Supervisors Regular Meeting",
+   "date": "2027-01-12",
+   "time": "09:30",
+   "location": "County Administration North",
+   "agenda_url": "https://ocagendaext.oc.gov/ExtDocViewer/c5fca7ea-f724-4c81-ba90-8bdc35a18779",
+   "modifications_url": null,
+   "register_url": "https://publicinput.com/I36834",
+   "video_url": "https://ocagendaext.oc.gov/MeetingVideo/88",
+   "items": [
+    {
+     "number": "1",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Clerk of the Board",
+     "text": "Clerk of the Board - Approve the proposed amendments to the Conflict of Interest Code Designated Filer Exhibits for Probation - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/82166a6b-41e6-43ef-9b41-fe4257c8fa55"
+    },
+    {
+     "number": "2",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Clerk of the Board",
+     "text": "Clerk of the Board - Approve proposed amendments to the Conflict of Interest Code Designated Filer Exhibits for Rancho Santiago Community College District - Districts 2 and 3",
+     "districts": [
+      2,
+      3
+     ],
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/470a3ef7-1574-4fd0-bb43-f6092038486d"
+    },
+    {
+     "number": "3",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Clerk of the Board",
+     "text": "Clerk of the Board - Approve the proposed amendments to the Conflict of Interest Code Designated Filer Exhibits for OC Community Resources - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/83d28eeb-e35b-45a7-9151-cc93e6eec982"
+    },
+    {
+     "number": "4",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Clerk of the Board",
+     "text": "Clerk of the Board - Approve proposed amendments to the Conflict of Interest Code Designated Filer Exhibits for Orange County Mosquito and Vector Control District - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/b0738061-13c7-4e9b-80e6-09b105795121"
+    },
+    {
+     "number": "5",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Clerk of the Board",
+     "text": "Clerk of the Board - Approve proposed amendments to the Conflict of Interest Code Designated Filer Exhibits for Orange County Employees Retirement System - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/a5b83ea8-4336-4645-9e88-06de5c0edc48"
+    },
+    {
+     "number": "6",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Clerk of the Board",
+     "text": "Clerk of the Board - Approve proposed amendments to the Conflict of Interest Code Designated Filer Exhibits for Moulton Niguel Water District - Districts 3 and 5",
+     "districts": [
+      3,
+      5
+     ],
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/8c628e8d-ffaf-41ac-af53-f6aa502d5ca5"
+    },
+    {
+     "number": "7",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Social Services Agency",
+     "text": "Social Services Agency - Approve revised provision to General Relief Regulations Manual making changes regarding office safety, required verifications, administrative hearing requests and other non-substantive revisions, effective 1/12/27 - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/e04ad4b8-080e-4712-9a07-53fe0e180fdb"
+    },
+    {
+     "number": "8",
+     "section": "Consent Calendar",
+     "group": "County Departments",
+     "status": null,
+     "department": "Social Services Agency",
+     "text": "Social Services Agency - Approve non-financial Memorandum of Understanding (MOU) with Garden Grove Housing Authority, City of Garden Grove and Orange County Continuum of Care to allow Social Services Agency to participate in Foster Youth to Independence program to support eligible former foster youth obtain housing choice voucher assistance, indefinite term until MOU is terminated; and authorize County Procurement Officer or Deputized designee to execute MOU - Districts 1 and 2",
+     "districts": [
+      1,
+      2
+     ],
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/d1f91668-4cc0-4ccf-b22f-b1aa55aa59f2"
+    },
+    {
+     "number": "9",
+     "section": "Discussion Items",
+     "group": "Elected Departments",
+     "status": null,
+     "department": "Sheriff-Coroner",
+     "text": "Sheriff-Coroner - Approve continuation of Local Emergency for 2026 Garden Grove Hazardous Material Incident; and set review to determine continuing need for emergency action for 3/9/27, 9:30 a.m. and every 60 days thereafter until terminated - All Districts (Continued from Special Meeting 5/27/26, Item 1; 6/23/26, Item 59; 8/11/26, Item 28; 9/29/26, Item 14; 11/17/26, Item 7)",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/acb555f8-f57b-4b0f-b89a-625b9c81c5f3"
+    },
+    {
+     "number": "10",
+     "section": "Discussion Items",
+     "group": "Elected Departments",
+     "status": null,
+     "department": "Sheriff-Coroner",
+     "text": "Sheriff-Coroner - Approve continuation of Local Emergency for 2026 Coastal Flooding due to Hurricane Marie and El Nino Winter Season; and set review to determine continuing need for emergency action for 3/9/27, 9:30 a.m. and every 60 days thereafter until terminated - All Districts (Continued from Special Meeting 9/24/26, Item 1)",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/db95d579-bdcd-41d9-a368-6167f02bf6e1"
+    },
+    {
+     "number": "11",
+     "section": "Discussion Items",
+     "group": "Elected Departments",
+     "status": null,
+     "department": "Sheriff-Coroner",
+     "text": "Sheriff-Coroner - Approve retroactive amendment 2 to contract with Orange County Transportation Authority for law enforcement services and special supplemental services to amend Attachment E - Patrol Areas, 10/30/26 - 6/30/30 - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/8933b0af-5ade-4ce3-8653-8a7ef65745cd"
+    },
+    {
+     "number": "12",
+     "section": "Discussion Items",
+     "group": "Elected Departments",
+     "status": null,
+     "department": "Sheriff-Coroner",
+     "text": "Sheriff-Coroner - Approve contract CT-060-27010212 with Tactical Support Equipment, Inc. for one-time purchase of U100 Native 5G Identifier Nyxcell System Add-On, ($78,879); and authorize County Procurement Officer or Deputized designee to execute contract - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/014a8a11-8e02-4c93-841a-13418bc5c595"
+    },
+    {
+     "number": "13",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "Board of Supervisors",
+     "text": "Board of Supervisors - Election of 2027 Officers",
+     "districts": null,
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/9f0b9e03-39ae-4ccf-a1b3-4736eaf168e6"
+    },
+    {
+     "number": "14",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Counsel",
+     "text": "County Counsel - Consider second reading and adoption of \"An Ordinance of the County of Orange, California, Amending Sections 1-8-11, 1-8-12, 1-8-14, 2-1-1, 2-1-11, 2-1-19, 2-1-30.1, 2- 1-30.3, 2-1-30.4, 2-1-30.5, 2-1-30.7, 2-1-30.8, 2-1-30.10, 2-1-30.14, 2-1-43, 2-1-48, 4-13-30, 4-13- 70, 4-13-71, 4-13-72, 4-13-77, 4-13-78, and 5-3-357, of the Codified Ordinances of the County of Orange\" to reflect the name of Orange County Airport and remove the name of John Wayne from County ordinances - All Districts (Continued from 12/15/26, Item S38G )",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/340b2807-0a8e-4eab-80a5-e6cc5a320734"
+    },
+    {
+     "number": "15",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - Approve lease agreement with Anaheim Hills Shopping Village, LLC for Ramon Peralta Adobe Parcel, 6398 E. Santa Ana Canyon Road, Anaheim, for security, parking, and continued operation of surrounding commercial building, 38-year term; renewable for two additional 10-year terms; authorize Chief Real Estate Officer or designee to execute subsequent documents or amendments under certain conditions; under lease agreement, adopt resolution authorizing alcoholic beverage service; and make California Environmental Quality Act (CEQA) exemption findings under CEQA Guidelines Section 15301 - District 3 (4/5 vote of members present)",
+     "districts": [
+      3
+     ],
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/9699f32a-05ca-417f-8a47-4e4b259fd476"
+    },
+    {
+     "number": "16",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - Approve model contract for commercial card services; select and approve respondent and alternate respondent from solicitation results; and authorize County Procurement Officer or Deputized designee to negotiate and execute contract under certain conditions - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/a7aaa728-d1a3-4263-acc6-0b478bc2479e"
+    },
+    {
+     "number": "17",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - Adopt resolution approving increase to compensation paid to eligible trustees on Orange County Employees Retirement System (OCERS) Board of Retirement for attending Board and committee meetings from $100 to not more than $320 per meeting; and increasing the permissible number of meetings per month from three to five, under Government Code Section 31521 - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/a258e153-caa8-4e1b-a593-4e4512d8662b"
+    },
+    {
+     "number": "18",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - Approve grant applications/awards submitted in 1/12/27 grant report and other actions as recommended - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/f9ec2a7e-58f9-4eb5-a51c-bbae418df24f"
+    },
+    {
+     "number": "19",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - Approve amendment 2 to lease with OC Storage, LLC for vehicle storage operations, term ending 3/31/32; renewable for one additional five-year term; and authorize Chief Real Estate Officer or designee to make minor modifications under certain conditions and execute amendment - District 3 (4/5 vote of members present)",
+     "districts": [
+      3
+     ],
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/8e474497-8c08-4a9f-b935-684dd17be529"
+    },
+    {
+     "number": "20",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - Approve recommended positions on introduced or amended legislation and/or consider other legislative subject matters - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/6312902e-cbb8-433d-b03f-2edc330d89c8"
+    },
+    {
+     "number": "21",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "Health Care Agency",
+     "text": "Health Care Agency - Approve Orange County Behavioral Health Integrated Plan Intermittent Update for Behavioral Health Services Act programs and services; and authorize Director or designee to execute and submit update to California Department of Health Care Services - All Districts (Continued from 12/1/26, Item 30)",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/65f7365d-5339-4f3f-bbb5-0512c9f3ff89"
+    },
+    {
+     "number": "22",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "Health Care Agency",
+     "text": "Health Care Agency - Approve amendment 2 to contract MA-042-26011458 with Motorola Solutions Inc for Motorola products, equipment, software and related services, 1/12/27 - 6/30/29 ($437,740; cumulative total $937,506); and authorize County Procurement Officer or Deputized designee to execute amendment - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/2d822e2d-c805-488b-9c43-330da24a171f"
+    },
+    {
+     "number": "23",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "OC Community Resources",
+     "text": "OC Community Resources - Approve subordinate contract MA-012-26011554 with Citiguard, Inc. for unarmed security guard services at OC Parks Regional Trails and Park facilities, term ending 3/31/30 ($700,000); and authorize County Procurement Officer or Deputized designee to execute contract - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/d7d68d47-1afd-483a-9148-5df10a038170"
+    },
+    {
+     "number": "24",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "OC Public Works",
+     "text": "OC Public Works - Acting as Board of Supervisors and Orange County Flood Control District - Approve model contract for architect-engineer flood control engineering services - task order contracts, 2/28/27 - 2/27/30 ($2,000,000 each; cumulative total $14,000,000); select and approve 7 Respondents and 4 Alternates from solicitation results; authorize Director or designee to negotiate and execute contracts under certain conditions - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/c3412201-abb7-4708-a4c1-f83af8d0adee"
+    },
+    {
+     "number": "25",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "OC Public Works",
+     "text": "OC Public Works - Acting as Board of Supervisors and Orange County Flood Control District - Approve subordinate contracts with various contractors for geotechnical & materials testing services - task order contracts, 1/24/27 - 1/23/30 ($1,350,000 each); and authorize Director or designee to execute contracts - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/ad38ab6d-2723-4c83-9b50-9bae401ca4e8"
+    },
+    {
+     "number": "26",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "OC Public Works",
+     "text": "OC Public Works - Acting as Board of Supervisors and Orange County Flood Control District - Approve model contract for architect-engineer green infrastructure task order contract, 2/13/27 - 2/12/30 ($1,500,000 each; aggregate total $7,500,000); select and approve 5 respondents and 2 alternates from solicitation results; and authorize Director or designee to negotiate and execute contracts - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/40bb717e-3708-49ea-9311-558c22a55223"
+    },
+    {
+     "number": "27",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "OC Waste & Recycling",
+     "text": "OC Waste & Recycling - Approve Fifth Cycle Regional Recycling and Edible Food Recovery grant funding agreements with various entities, 1/12/27 - 1/10/31 (cumulative total $4,224,845); and authorize Director or designee to execute agreements - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/885d50df-91c3-4b0a-aa07-719a89ffc49d"
+    },
+    {
+     "number": "28",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "Probation",
+     "text": "Probation - Select and approve 3 respondents from solicitation results for Youth Educational Services; and authorize County Procurement Officer or Deputized designee to negotiate contracts - All Districts",
+     "districts": "all",
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/d57919de-8976-44d7-b704-27761fac70a8"
+    },
+    {
+     "number": "29",
+     "section": "Discussion Items",
+     "group": "County Departments",
+     "status": null,
+     "department": "Probation",
+     "text": "Probation - Approve contract MA-057-27010031 with North Orange County Regional Occupational Program for Design, Visual, and Media Arts Vocational Services, three-year term ($773,393); renewable for two additional one-year terms; and authorize County Procurement Officer or Deputized designee to execute contract - District 2",
+     "districts": [
+      2
+     ],
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/8e842751-9d27-4e7a-b6fa-35e1d1e41c56"
+    },
+    {
+     "number": "CS1",
+     "section": "Closed Session",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - PUBLIC EMPLOYEE APPOINTMENT – Pursuant to Government Code Section 54957(b): Title: County Counsel",
+     "districts": null,
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/9b8c0cdb-7108-48e2-9a79-7952f8c3b214"
+    },
+    {
+     "number": "CS2",
+     "section": "Closed Session",
+     "group": "County Departments",
+     "status": null,
+     "department": "County Executive Office",
+     "text": "County Executive Office - CONFERENCE WITH LABOR NEGOTIATOR - Pursuant to Government Code Section 54957.6: Agency Negotiator: Jamie Newton, Chief Human Resources Officer Employee Organizations: Association of Orange County Deputy Sheriffs (AOCDS), Orange County Employees Association (OCEA), Association of County Law Enforcement Managers (ACLEM), and other non-represented employees RE: Terms and Conditions of Employment",
+     "districts": null,
+     "files_url": "https://ocagendaext.oc.gov/meetingitemfiles/e3a3a610-78aa-431e-985d-74bdaa8ce527"
+    }
+   ],
+   "agenda_updated": "2026-12-29"
+  }
+ ],
  "previous": [
   {
    "title": "Board Of Supervisors Regular Meeting",
