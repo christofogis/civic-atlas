@@ -12,6 +12,7 @@ import VoteResult from "./VoteResult.jsx";
 import VoteBreakdown from "./VoteBreakdown.jsx";
 import { amendmentParts, useAmendmentDetails } from "../lib/amendments.js";
 import BillLink from "./BillLink.jsx";
+import { TextChangedLine } from "./TextChangedNote.jsx";
 import { PositionChip, Topic, WhatVoted, Outcome } from "./VoteLine.jsx";
 
 // A list of roll-call votes. Each row leads with the answer (Chris, Dec 10, 2026): line 1 is the member's
@@ -45,10 +46,11 @@ export default function VoteList({ votes, positionOf, position, positionLabel, e
               <Outcome v={v} />
               <span className="vr-caret" aria-hidden="true" />
             </button>
+            {!topicFrom && <TextChangedLine v={v} />}
             {amendmentParts(amendment(v.vote_id)) && (
               <div className="vote-extra fine">{tr("Amendment details as printed by the clerk: ", "Detalles de la enmienda tal como los imprime el secretario: ")}<span lang="en">{amendmentParts(amendment(v.vote_id)).join(" · ")}</span></div>
             )}
-                        <div className="vote-extra fine">
+            <div className="vote-extra fine">
               {date(v.voted_at)} · {chamber(v)} · <span lang="en">{v.question}</span>
               {v.bill_type && <> · <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
               {mine && <> · {clerkWordNote(mine, lang)}</>}

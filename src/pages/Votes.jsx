@@ -12,6 +12,7 @@ import { congressOn } from "../../lib/congress.js";
 import { readFilters, searchArgs, filterParams, voteListColumns, PAGE } from "../lib/voteSearch.js";
 import { votePath } from "../lib/votePaths.js";
 import BillLink from "../components/BillLink.jsx";
+import { TextChangedLine } from "../components/TextChangedNote.jsx";
 import DownloadCsv from "../components/DownloadCsv.jsx";
 import LearnLink from "../components/LearnLink.jsx";
 
@@ -154,6 +155,7 @@ export default function Votes() {
                     <Outcome v={v} />
                     <span className="vr-caret" aria-hidden="true" />
                   </Link>
+                  <TextChangedLine v={v} />
                   <div className="vote-extra fine">
                     {date(v.voted_at)} · {chamberName(v.chamber)} · <span lang="en">{v.question}</span>
                     {v.bill_type && <> · <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}

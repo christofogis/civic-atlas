@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import { votePath } from "../lib/votePaths.js";
 import { Empty } from "./SectionCard.jsx";
 import { billName } from "../../lib/billTitles.js";
+import { TextChangedLine } from "./TextChangedNote.jsx";
 
 // A member's record in date order: roll-call votes (their recorded position, the clerk's wording),
 // bills they introduced, their bills that became law, and stock trades they reported. Every member
@@ -60,6 +61,7 @@ function Entry({ e, plain }) {
         <span className="tl-kind">{tr("Vote", "Voto")}</span>
         <span className="tl-vote">
           <span className="tl-l1"><PositionChip position={v.position} /><Topic v={v} plain={plain} linked /><Outcome v={v} /><WhatVoted v={v} /></span>
+          <TextChangedLine v={v} as="span" className="fine" />
           <span className="fine">
             <span lang="en">{v.question}</span>
             {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}

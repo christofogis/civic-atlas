@@ -23,3 +23,18 @@ export default function TextChangedNote({ bill, votes, compact = false }) {
     </p>
   );
 }
+
+// The same fact on a single vote row (VoteList, a member's Record by date, Votes search), read from that
+// row's own clerk wording, as the home timeline does: a concurrence vote or the other chamber passing the
+// bill "as amended". Same words as the home timeline; nothing about what the new text does.
+export function TextChangedLine({ v, as: Tag = "div", className = "vote-extra fine" }) {
+  const c = v?.bill_type ? textChanged({ bill_type: v.bill_type }, [v]) : null;
+  if (!c) return null;
+  return (
+    <Tag className={`${className} text-changed-line`}>
+      {c.chamber === "house"
+        ? tr("The House changed this bill's text; the title may be from an earlier version.", "La Cámara cambió el texto de este proyecto; el título puede ser de una versión anterior.")
+        : tr("The Senate changed this bill's text; the title may be from an earlier version.", "El Senado cambió el texto de este proyecto; el título puede ser de una versión anterior.")}
+    </Tag>
+  );
+}
