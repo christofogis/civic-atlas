@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { date, billLabel, ordinal } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { areaName } from "../lib/policyAreas.js";
@@ -8,6 +8,7 @@ import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import TextReplaced from "../components/TextReplaced.jsx";
 import LearnLink from "../components/LearnLink.jsx";
+import { NEXT } from "../../lib/newCongress.js";
 
 // What one Congress did (/congress/119): how many bills became law, how they passed, what they were about,
 // and the full list, from public/data/congress/<n>.json (scripts/data/congress-summary.mjs). Counts only,
@@ -52,6 +53,8 @@ export default function Congress() {
   const shown = all ? laws : laws.slice(0, SHOW);
   const plain = usePlainSummaries(shown.map((l) => ({ congress: Number(n), bill_type: l.t, number: l.n })));
   if (d === null) return <main className="page"><p>{tr("Loading…", "Cargando…")}</p></main>;
+  // The new Congress has nothing to count until its first bills are in: show who is in it instead.
+  if (!d && Number(n) === NEXT) return <Navigate to="/new-congress" replace />;
   if (!d) return <main className="page"><h1>{tr("Not found", "No encontrado")}</h1><p>{tr("This site's records start with the 118th Congress (2023).", "Los registros de este sitio empiezan con el 118.º Congreso (2023).")} <Link to="/congress/119">{tr("The 119th Congress", "El 119.º Congreso")}</Link></p></main>;
   const c = d.congress, y = 1787 + 2 * c, ord = ordinal(c), base = `/congress/${c}`;
   const rec = d.recorded, voted = d.law - rec.none, pct = (a, b) => `${Math.round((100 * a) / b)}%`;
@@ -108,7 +111,7 @@ export default function Congress() {
         {laws.length > shown.length && <button type="button" className="button-secondary" onClick={() => setAll(true)}>{tr(`Show all ${N(laws.length)}`, `Mostrar las ${N(laws.length)}`)}</button>}
       </SectionCard>
       <p className="fine sources">{tr("Source: ", "Fuente: ")}<a href="https://www.govinfo.gov/bulkdata/BILLSTATUS" rel="noopener">{tr("GovInfo bill status", "estado de proyectos, GovInfo")}</a>{tr(", House Clerk and Senate roll calls", ", votaciones de la Secretaría de la Cámara y del Senado")}. {tr("Lines marked AI are plain-language summaries of the official summary. ", "Las líneas marcadas IA son resúmenes en lenguaje sencillo del resumen oficial. ")}
-        <Link to="/methods#congress-summary">{tr("How this is counted", "Cómo se cuenta")}</Link> · {c === 119 ? <Link to="/congress/118">{tr("The 118th Congress", "El 118.º Congreso")}</Link> : <Link to="/congress/119">{tr("The 119th Congress", "El 119.º Congreso")}</Link>}</p>
+        <Link to="/methods#congress-summary">{tr("How this is counted", "Cómo se cuenta")}</Link> · <Link to="/new-congress">{tr("Who is in the 120th Congress", "Quiénes integran el 120.º Congreso")}</Link> · {c === 119 ? <Link to="/congress/118">{tr("The 118th Congress", "El 118.º Congreso")}</Link> : <Link to="/congress/119">{tr("The 119th Congress", "El 119.º Congreso")}</Link>}</p>
     </main>
   );
 }

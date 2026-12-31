@@ -39,6 +39,8 @@ export const PAGES = [
   ["/map?state=CA", ["Map", "Senators (whole state)", "Alex Padilla", "District 12"]],
   ["/state/ca", ["California", "Who represents the state", "U.S. senators", "Every law signed in 2026"]],
   ["/states", ["States", "Wyoming"]],
+  ["/new-congress", ["Who is in the new Congress", "is a majority", "Who is arriving and who is leaving", "Every state and territory", "What happens on January 3"]],
+  ["/new-congress?state=CA&lang=es", ["Quiénes integran el nuevo Congreso", "Llegan", "Se van"]],
   ["/congress/119", ["What the 119th Congress did", "bills introduced", "What the laws are about", "Find a law"]],
   ["/congress/119?how=both&lang=es", ["Qué hizo el 119.º Congreso", "Votación registrada en ambas cámaras"]],
   ["/learn", ["The record in pictures", "Tap a bar to see those records"]],

@@ -4,7 +4,7 @@
   "dates": [
     { "date": "2027-01-03", "time_en": "noon ET", "time_es": "mediodía (hora del Este)",
       "en": "Terms of the 120th Congress begin", "es": "Comienzan los mandatos del 120.º Congreso",
-      "source_en": "20th Amendment, sec. 1", "source_es": "Enmienda XX, sec. 1", "url": "https://constitution.congress.gov/constitution/amendment-20/", "to": "/constitution" },
+      "source_en": "20th Amendment, sec. 1", "source_es": "Enmienda XX, sec. 1", "url": "https://constitution.congress.gov/constitution/amendment-20/", "to": "/new-congress" },
     { "date": "2027-02-01",
       "en": "President's budget for fiscal 2028 due to Congress (first Monday in February)", "es": "Vence el presupuesto del Presidente para el año fiscal 2028 (primer lunes de febrero)",
       "source_en": "31 U.S.C. 1105(a)", "source_es": "31 U.S.C. 1105(a)", "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title31-section1105&num=0&edition=prelim", "to": "/budget" },
