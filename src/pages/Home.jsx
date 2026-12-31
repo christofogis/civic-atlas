@@ -9,6 +9,8 @@ import { myRepresentatives, forgetRepresentatives } from "../lib/myReps.js";
 import HomePersonal from "../components/HomePersonal.jsx";
 import MoreWays, { Line } from "../components/HomeDashboard.jsx";
 import Timeline from "../components/home/Timeline.jsx";
+import CongressBand from "../components/home/CongressBand.jsx";
+import LawsBySubject from "../components/home/LawsBySubject.jsx";
 import SearchSuggest from "../components/SearchSuggest.jsx";
 import { SITE_PAGES } from "../components/Layout.jsx";
 
@@ -56,8 +58,8 @@ export default function Home() {
   const [q, setQ] = useState("");
   const navigate = useNavigate();
   const find = (
-    <form className="home-find" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) navigate(`/search?q=${encodeURIComponent(q.trim())}`); }}>
-      <label htmlFor="home-find-q">{t("Heard about something? Find the record", "¿Oyó hablar de algo? Busque el registro")}</label>
+    <form className="home-find" role="search" aria-labelledby="home-find-l" onSubmit={(e) => { e.preventDefault(); if (q.trim()) navigate(`/search?q=${encodeURIComponent(q.trim())}`); }}>
+      <label id="home-find-l" htmlFor="home-find-q">{t("Heard about something? Find the record", "¿Oyó hablar de algo? Busque el registro")}</label>
       <div className="row">
         <SearchSuggest id="home-find-q" value={q} onValueChange={setQ} pages={SITE_PAGES} ariaLabel={t("Search bills, votes, people and topics", "Buscar proyectos, votaciones, personas y temas")}
           placeholder={t("A bill, a name or a topic", "Un proyecto, un nombre o un tema")} />
@@ -72,24 +74,26 @@ export default function Home() {
       {returning ? (
         <>
           <h1 className="visually-hidden">{t("Civic Atlas: what government just did and how your officials voted", "Civic Atlas: lo que acaba de hacer el gobierno y cómo votaron sus funcionarios")}</h1>
-          <HomePersonal saved={saved} onForget={forget} part="top" />
+          <HomePersonal saved={saved} mine={mine} onForget={forget} />
+          <div className="home-again">
+          {find}
           <details className="other-address" open={status !== "idle" || undefined}>
             <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
             {lookupForm}
           </details>
-          {find}
+          </div>
         </>
       ) : (
         <section className="home-lookup" aria-labelledby="lookup-h">
           <h1 id="lookup-h">{t("See what government just did and how your officials voted", "Vea qué acaba de hacer el gobierno y cómo votaron sus funcionarios")}</h1>
-          <p className="home-promise">{t("What it does, who voted for it, and what can happen next. Straight from the official record.", "Qué hace, quién votó a favor y qué puede pasar ahora. Directamente del registro oficial.")}</p>
           <div className="home-ways">{lookupForm}{find}</div>
         </section>
       )}
       </div>
       {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} notesSlot={notesSlotRef} />}
+      <CongressBand />
       <Timeline mine={mine} />
-      {weekly}
+      <div className="home-pair"><LawsBySubject />{weekly}</div>
       {status !== "done" && <MoreWays first={returning ? <Line to="/your-week" title={t("Your week", "Su semana")}>{t("What's coming up for your officials.", "Lo que viene para sus funcionarios.")}</Line> : undefined} />}
       <div ref={notesSlotRef} className="home-notes" />
     </main>

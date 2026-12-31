@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { date, ordinal } from "../lib/format.js";
-import { congressOn } from "../../lib/congress.js";
+import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { loadLocal } from "../lib/local.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
@@ -74,14 +73,11 @@ function Live() {
 // "More ways to explore": at most a handful of lines, in the same order for every visitor (Dec 30, 2026:
 // the news is the page; everything else is in the menu). `first` depends on a remembered lookup.
 export default function MoreWays({ first = null }) {
-  // Until a new Congress has made law for two months, the finished one is the fuller record.
-  const c = congressOn(new Date(Date.now() - 60 * 86_400_000).toISOString().slice(0, 10));
   return (
     <section className="more-ways" aria-labelledby="more-ways-h">
       <h2 id="more-ways-h">{tr("More ways to explore", "Más formas de explorar")}</h2>
       <ul className="more-list">
         {first}
-        <Line to={`/congress/${c}`} title={tr(`What the ${ordinal(c)} Congress did`, `Qué hizo el ${ordinal(c)} Congreso`)}>{tr("Every law it passed, what they were about, and how many had a recorded vote.", "Cada ley que aprobó, de qué trataban y cuántas tuvieron votación registrada.")}</Line>
         <Live />
         <Line to="/first-time-voter" title={tr("First time voting?", "¿Va a votar por primera vez?")}>{tr("Three steps to get ready.", "Tres pasos para prepararse.")}</Line>
         <Line to="/learn" title={tr("New to this?", "¿Es nuevo en esto?")}>{tr("How government works, in short explainers.", "Cómo funciona el gobierno, en explicaciones cortas.")}</Line>

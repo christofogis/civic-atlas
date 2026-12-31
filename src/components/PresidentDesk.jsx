@@ -1,5 +1,6 @@
 import { ifUnsigned, outlastsCongress } from "../lib/deskText.js";
 import BillGroup from "./BillGroup.jsx";
+import { useLastChecked, checkedAt } from "../lib/lastChecked.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -21,6 +22,7 @@ const COLS = "congress,bill_type,number,title,short_title,name,presented_date,ve
 // next, and new laws. Same rules as a bill's "What happens next" (lib/whatNext.js). Newest first.
 export default function PresidentDesk({ title, limit = 4 }) {
   const [rows, setRows] = useState(null);
+  const checked = useLastChecked();
   useEffect(() => {
     const today = ymd(new Date()), from = ymd(new Date(Date.now() - 21 * DAY)), lawFrom = ymd(new Date(Date.now() - 8 * DAY));
     Promise.all([
@@ -114,7 +116,7 @@ export default function PresidentDesk({ title, limit = 4 }) {
   return (
     <section className="president-desk" aria-labelledby="desk-h">
       <h2 id="desk-h">{title ?? tr("The President's desk", "El escritorio del Presidente")}</h2>
-      <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws. Updated every hour from Congress.gov, and from White House notices until Congress.gov posts them.", "Vetos, proyectos que esperan firma y leyes nuevas. Se actualiza cada hora con Congress.gov y con los avisos de la Casa Blanca hasta que Congress.gov los publique.")}</p>
+      <p className="note">{tr("Vetoes, bills waiting for a signature, and new laws, from Congress.gov. White House notices fill in until Congress.gov posts them.", "Vetos, proyectos que esperan firma y leyes nuevas, según Congress.gov. Los avisos de la Casa Blanca completan lo que Congress.gov aún no publica.")}{checked?.bills && tr(` Last checked ${checkedAt(checked.bills)}.`, ` Última revisión: ${checkedAt(checked.bills)}.`)}</p>
       <p className="bill-types-note"><Explain id="bill-types">{tr("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
       {rows.failed ? <p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p>
         : <>

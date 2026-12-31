@@ -1,6 +1,8 @@
+import { congressBand } from "../../lib/congressBand.js";
+const band = congressBand();
 // Pages the site and accessibility checks open: [path, text that must appear].
 export const PAGES = [
-  ["/", ["Civic Atlas", "See what government just did", "Find my officials", "What just happened", "What comes next", "would you have voted", "More ways to explore", "What the 119th Congress did"]],
+  ["/", ["Civic Atlas", "See what government just did", "Find my officials", "What just happened", "What comes next", "would you have voted", "More ways to explore", `${band.congress}th Congress`, "What the new laws are about"]],
   ["/member/P000145", ["Alex Padilla", "At a glance", "Contact", "Washington office", "Votes", "Voted on", "Campaign money", "next up for election"]],
   ["/member/P000145#votes", ["Voting record", "Recent roll-call votes"]],
   ["/member/P000145#record", ["Record by date", "Main events", "Every roll call"]],

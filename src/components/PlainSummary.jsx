@@ -66,7 +66,8 @@ export function PlainPoints({ row }) {
 // The one-line version for lists: the lead under a bill's official title, marked as AI.
 // linked={false} inside a row that is itself a button or link (a vote row): a link can't sit inside
 // another control, so the marker is plain text there, read as "AI summary"; the row's page explains it.
-export function PlainLead({ map, bill, linked = true }) {
+// `to`: the line itself is the link to the bill (a row whose official title is long legal text, #79).
+export function PlainLead({ map, bill, linked = true, to }) {
   if (!bill) return null;
   const row = map?.get(plainKey(bill.congress, bill.bill_type, bill.number));
   if (!row) return null;
@@ -78,7 +79,7 @@ export function PlainLead({ map, bill, linked = true }) {
         ? <Link to="/methods#bill-summaries" className="ai-tag" title={title}
           aria-label={tr("AI summary: how it's made", "Resumen por IA: cómo se hace")}>{tr("AI", "IA")}</Link>
         : <span className="ai-tag" title={title}>{tr("AI", "IA")}<span className="visually-hidden">{tr(" summary:", " resumen:")}</span></span>}{" "}
-      <span lang={lang}>{lead}</span>
+      {to ? <Link to={to} lang={lang} className="plain-lead-link">{lead}</Link> : <span lang={lang}>{lead}</span>}
     </span>
   );
 }

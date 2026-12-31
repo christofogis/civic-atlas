@@ -4,6 +4,7 @@ import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { votePath } from "../lib/votePaths.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { useLastChecked, checkedAt } from "../lib/lastChecked.js";
 import { ifUnsigned, CRS_POCKET } from "../lib/deskText.js";
 
 const CH = { house: { en: "House", es: "la Cámara", members: ["representatives", "representantes"] }, senate: { en: "Senate", es: "el Senado", members: ["senators", "senadores"] } };
@@ -31,6 +32,7 @@ function VoteLine({ v }) {
 // What can happen next for a bill sent to the President or vetoed, step by step, from the
 // Constitution's rules (Art. I, § 7) and the recorded votes. lib/whatNext.js; /methods#what-next.
 export default function WhatNext({ bill, votes }) {
+  const checked = useLastChecked();
   const w = whatNext(bill, { votes });
   if (!w) return null;
   const o = CH[w.origin], x = CH[w.other];
@@ -44,8 +46,8 @@ export default function WhatNext({ bill, votes }) {
           {waiting
             ? tr(`It was sent to the President on ${date(bill.presented_date)}. The President has until ${date(w.deadline)} to act: 10 days, not counting Sundays.`,
               `Se envió al Presidente el ${date(bill.presented_date)}. Tiene hasta el ${date(w.deadline)} para actuar: 10 días, sin contar los domingos.`)
-            : tr(`It was sent to the President on ${date(bill.presented_date)}, and the 10-day deadline was ${date(w.deadline)}. What the President did isn't in our record yet; it updates every hour.`,
-              `Se envió al Presidente el ${date(bill.presented_date)} y el plazo de 10 días venció el ${date(w.deadline)}. Lo que hizo aún no está en nuestro registro; se actualiza cada hora.`)}
+            : tr(`It was sent to the President on ${date(bill.presented_date)}, and the 10-day deadline was ${date(w.deadline)}. What the President did isn't in our record yet.${checked?.bills ? ` We last checked Congress.gov on ${checkedAt(checked.bills)}.` : ""}`,
+              `Se envió al Presidente el ${date(bill.presented_date)} y el plazo de 10 días venció el ${date(w.deadline)}. Lo que hizo aún no está en nuestro registro.${checked?.bills ? ` Revisamos Congress.gov por última vez el ${checkedAt(checked.bills)}.` : ""}`)}
         </p>
         <p className="wn-sub">{tr("The President can:", "El Presidente puede:")}</p>
         <ul className="wn-options">

@@ -2,7 +2,7 @@ import { lawHow } from "../../../lib/lawHow.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../../lib/db.js";
-import { date, weekdayDate, billLabel } from "../../lib/format.js";
+import { date, weekdayDate, billLabel, ordinal } from "../../lib/format.js";
 import { tr } from "../../lib/lang.js";
 import { isFinal } from "../../lib/voteKind.js";
 
@@ -20,14 +20,15 @@ import BranchTag from "../BranchTag.jsx";
 import { eventStatus } from "../../../lib/billStatus.js";
 import BillStatusPill from "../BillStatusPill.jsx";
 import { etClockOf, clockText, etSuffix } from "../../lib/etClock.js";
-import { sortKey } from "../../lib/timelineOrder.js";
+import { sortKey, leadEntry } from "../../lib/timelineOrder.js";
 import { textChanged } from "../../../lib/textChanged.js";
 import { positionPlain } from "../../lib/votePlain.js";
 import { usePlainSummaries } from "../../lib/plainSummaries.js";
 import { PlainLead } from "../PlainSummary.jsx";
-import BillGroup from "../BillGroup.jsx";
+import BillGroup, { wordy } from "../BillGroup.jsx";
 import { loadAmended, changedAfter } from "../../lib/earlierText.js";
-import { ifUnsigned } from "../../lib/deskText.js";
+import { outlastsCongress } from "../../lib/deskText.js";
+import { useLastChecked, checkedAt } from "../../lib/lastChecked.js";
 import TextReplaced from "../TextReplaced.jsx";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
@@ -52,6 +53,14 @@ export function nomineeLine(text) {
 const restates = (q, title, b) => /^(Pass|Confirm|Adopt|Agree to)\b/i.test(q) && !/(changes|amendment|conference|veto|reconsider|cloture|motion)/i.test(q)
   && (b ? q.toLowerCase().includes(billLabel(b).toLowerCase()) : title.toLowerCase().includes(q.replace(/^Confirm\s+/i, "").toLowerCase()));
 
+// One line for several bills that share an event: "102 bills signed into law".
+const GROUP = {
+  signed: (n) => tr(`${n} bills signed into law`, `${n} proyectos firmados como ley`),
+  unsigned: (n) => tr(`${n} bills became law without a signature`, `${n} proyectos se convirtieron en ley sin firma`),
+  override: (n) => tr(`${n} bills became law over a veto`, `${n} proyectos se convirtieron en ley pese al veto`),
+  vetoed: (n) => tr(`${n} bills vetoed`, `${n} proyectos vetados`),
+  due: (n) => tr(`Last day to sign or veto ${n} bills`, `Último día para firmar o vetar ${n} proyectos`),
+};
 const billTo = (c, t, n) => `/bill/${c}/${t}/${n}`;
 
 async function load(mine) {
@@ -122,20 +131,23 @@ async function load(mine) {
       detail = `${detail ? `${detail}. ` : ""}${tr("Both chambers have now passed the same text. Next, it is sent to the President.", "Ambas cámaras ya aprobaron el mismo texto. Ahora se envía al Presidente.")}`;
     // The other chamber changed the text (#53): the title may be from an earlier version.
     const changed = b && textChanged({ bill_type: v.bill_type }, [v]);
-    if (changed) detail = `${detail ? `${detail} ` : ""}${changed.chamber === "house" ? tr("The House changed this bill's text; the title may be from an earlier version.", "La Cámara cambió el texto de este proyecto; el título puede ser de una versión anterior.") : tr("The Senate changed this bill's text; the title may be from an earlier version.", "El Senado cambió el texto de este proyecto; el título puede ser de una versión anterior.")}`;
+    // Text replaced outright: the entry names the new parts instead (TextReplaced), on the vote that settled it.
+    const rep = changed && !early && b.summary_text_replaced ? b : null;
+    if (changed && !rep) detail = `${detail ? `${detail} ` : ""}${changed.chamber === "house" ? tr("The House changed this bill's text; the title may be from an earlier version.", "La Cámara cambió el texto de este proyecto; el título puede ser de una versión anterior.") : tr("The Senate changed this bill's text; the title may be from an earlier version.", "El Senado cambió el texto de este proyecto; el título puede ser de una versión anterior.")}`;
     const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
-      : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
-    add({ key: v.vote_id, vote: v, b: changed || early ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
+      : /^(Passed|Agreed|Motion Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
+    const step = st === "law" ? "law" : ov ? "override" : failedStep(v) ? "other" : ["hr", "s", "hjres", "sjres"].includes(String(v.bill_type).toLowerCase()) && !early ? "billVote" : "vote";
+    add({ key: v.vote_id, step, vote: v, rep, b: changed || early ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {
-    add({ key: `veto-${b.bill_type}${b.number}`, b, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `veto-${b.bill_type}${b.number}`, step: "vetoed", many: GROUP.vetoed, b, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Vetoed", "Vetado"),
-      detail: tr("It goes back to Congress. It becomes law only if two-thirds of the House and of the Senate vote to override.", "Vuelve al Congreso. Solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
+      detail: tr("A vetoed bill becomes law only if two-thirds of the House and of the Senate vote to override.", "Un proyecto vetado solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const b of lawR.data ?? []) {
-    add({ key: `law-${b.bill_type}${b.number}`, b, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `law-${b.bill_type}${b.number}`, step: "law", many: GROUP[lawHow(b)], b, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: { signed: tr("Signed into law", "Firmado como ley"),
         unsigned: tr("Became law without signature", "Se convirtió en ley sin firma"),
         override: tr("Became law over a veto", "Se convirtió en ley pese al veto") }[lawHow(b)],
@@ -149,7 +161,7 @@ async function load(mine) {
     const n = wh.find((x) => x.congress === b.congress && x.bill_type === b.bill_type && x.number === b.number);
     if (!n) continue;
     b.wh = true;
-    add({ key: `wh-${b.bill_type}${b.number}`, b, status: eventStatus(n.action === "signed" ? "law" : "vetoed"), day: n.action_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `wh-${b.bill_type}${b.number}`, step: n.action === "signed" ? "law" : "vetoed", many: n.action === "signed" ? GROUP.signed : GROUP.vetoed, b, status: eventStatus(n.action === "signed" ? "law" : "vetoed"), day: n.action_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: n.action === "signed" ? tr("Signed into law", "Firmado como ley") : tr("Vetoed", "Vetado"),
       detail: tr("According to the White House; Congress.gov hasn't posted it yet.", "Según la Casa Blanca; Congress.gov aún no lo ha publicado."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
@@ -158,17 +170,18 @@ async function load(mine) {
     if (b.wh) continue;
     const due = signDeadline(b.presented_date);
     // While the deadline is ahead the bill is listed there, once; after it, say the outcome isn't posted.
-    if (due < today && b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, b, status: null, day: due, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    if (due < today && b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, step: "other", b, status: null, day: due, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Deadline to sign or veto passed", "Venció el plazo para firmar o vetar"),
       detail: tr("The outcome isn't in the public record yet.", "El resultado aún no está en el registro público."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
-    if (due >= today && due <= until) add({ key: `due-${b.bill_type}${b.number}`, b, day: due, ahead: true, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    if (due >= today && due <= until) add({ key: `due-${b.bill_type}${b.number}`, due: true, many: GROUP.due, b, day: due, ahead: true, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Last day to sign or veto", "Último día para firmar o vetar"),
-      detail: ifUnsigned(due, b.congress),
+      // The rule for an unsigned bill is said once, over the list (DueRule); here only the case it doesn't cover.
+      detail: outlastsCongress(due, b.congress) ? tr(`Congress ${congressEnds(b.congress) < today ? "ended" : "ends"} first, on ${date(congressEnds(b.congress))}. A bill left unsigned doesn't become law.`, `El Congreso ${congressEnds(b.congress) < today ? "terminó" : "termina"} antes, el ${date(congressEnds(b.congress))}. Un proyecto sin firmar no se convierte en ley.`) : null,
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const c of uniqueDecisions(courtR.data ?? [])) {
-    add({ key: `court-${c.term}-${c.docket}`, day: c.decided, body: "court", title: String(c.case_name).replace(/\s*Revisions?\s*:.*$/i, ""), titleLang: "en",
+    add({ key: `court-${c.term}-${c.docket}`, step: "court", day: c.decided, body: "court", title: String(c.case_name).replace(/\s*Revisions?\s*:.*$/i, ""), titleLang: "en",
       event: c.vote_majority != null ? tr(`Decided ${c.vote_majority}–${c.vote_dissent ?? 0}`, `Decidido ${c.vote_majority}–${c.vote_dissent ?? 0}`) : tr("Decided", "Decidido"),
       detail: tr("Read the opinion and how each justice joined.", "Lea la opinión y cómo se sumó cada juez."), to: casePath(c) });
   }
@@ -202,8 +215,8 @@ async function load(mine) {
   const c = congressOn(today), ends = congressEnds(c);
   if (ends >= today && ends <= etYmd(Date.now() + 30 * DAY)) {
     add({ key: "congress-ends", day: ends, ahead: true, time: tr("Noon", "Mediodía"), body: "congress",
-      event: tr(`The ${c}th Congress ends; the ${c + 1}th begins`, `Termina el ${c}.º Congreso; comienza el ${c + 1}.º`),
-      detail: tr("Bills that haven't passed both chambers die and would have to be introduced again. Bills already sent to the President can still be signed until their deadline. Members elected in November take office.", "Los proyectos que no aprobaron ambas cámaras mueren y tendrían que presentarse de nuevo. Los ya enviados al Presidente aún pueden firmarse hasta su plazo. Asumen los miembros elegidos en noviembre."),
+      event: tr(`The ${ordinal(c)} Congress ends; the ${ordinal(c + 1)} begins`, `Termina el ${ordinal(c)} Congreso; comienza el ${ordinal(c + 1)}`),
+      detail: tr("Members elected in November take office. Bills already sent to the President can still be signed until their deadline.", "Asumen los miembros elegidos en noviembre. Los proyectos ya enviados al Presidente aún pueden firmarse hasta su plazo."),
       to: "/learn/congress-day-to-day" });
   }
 
@@ -245,40 +258,77 @@ function groupSame(events) {
   return out;
 }
 
-function GroupEntry({ e }) {
+const eventText = (e) => (e.members ? e.many?.(e.members.length) ?? `${e.event}: ${tr(`${e.members.length} bills`, `${e.members.length} proyectos`)}` : e.event);
+
+// Branch and time on the left, wrapping among themselves; the status pill keeps the right end (#77).
+const Top = ({ e, day }) => (
+  <span className="tl-top">
+    <span className="tl-where"><BranchTag body={e.body} compact />{day && <span className="tl-time">{day}</span>}{e.time && <span className="tl-time">{e.time}{e.clock && /\d:\d\d/.test(e.time) ? etSuffix() : ""}</span>}</span>
+    <BillStatusPill status={e.status} />
+  </span>
+);
+
+function GroupBills({ e, shown, bar, compact }) {
   const bills = e.members.map((m) => m.b).filter(Boolean);
   const to = new Map(e.members.filter((m) => m.b).map((m) => [m.b, m.to]));
+  return <BillGroup bills={bills} shown={shown} bar={bar} compact={compact} to={(b) => to.get(b)} />;
+}
+
+// What a single entry is about: the bill or case, its plain line, and the smaller details. A long legal title
+// goes under the plain line when there is one (#79).
+function About({ e, plain }) {
+  const lead = e.b && plain.get(`${e.b.congress}-${String(e.b.bill_type).toLowerCase()}-${e.b.number}`) && <span className="bg-lead"><PlainLead map={plain} bill={e.b} linked={false} /></span>;
+  const title = e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>;
   return (
-    <li className={`tl-item tl-grouped${e.status ? ` bs-${e.status}` : ""}`}>
-      <div className="tl-link">
-        <span className="tl-top"><BranchTag body={e.body} compact /><BillStatusPill status={e.status} /></span>
-        <span className="tl-event">{e.event}: {tr(`${e.members.length} bills`, `${e.members.length} proyectos`)}</span>
-        {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
-        <BillGroup bills={bills} shown={e.ahead ? 0 : 3} to={(b) => to.get(b)} />
-      </div>
-    </li>
+    <>
+      {lead && wordy(billName(e.b)) ? <>{lead}{title}</> : <>{title}{lead}</>}
+      <TextReplaced bill={e.b ?? e.rep} />
+      {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
+      {e.mine?.length > 0 && <span className="tl-mine">{tr("Your members: ", "Sus miembros: ")}{e.mine.map((p) => `${p.last_name}, ${positionPlain(p.position)}`).join(" · ")}</span>}
+    </>
+  );
+}
+
+// The one large item: the latest day's furthest step (leadEntry in src/lib/timelineOrder.js).
+function Lead({ e, plain, today }) {
+  const day = e.day === today ? tr("Today", "Hoy") : weekdayDate(e.day, "short");
+  return (
+    <article className={`tl-lead${e.status ? ` bs-${e.status}` : ""}`}>
+      <Top e={e} day={day} />
+      {e.members ? (
+        <>
+          <h3>{eventText(e)}</h3>
+          {e.detail && <p className="tl-detail" lang={e.detailLang}>{e.detail}</p>}
+          <GroupBills e={e} shown={3} bar />
+        </>
+      ) : (
+        <Link to={e.to} className="tl-lead-link"><h3>{e.event}</h3><About e={e} plain={plain} /></Link>
+      )}
+    </article>
   );
 }
 
 function Entry({ e, plain }) {
-  if (e.members) return <GroupEntry e={e} />;
-  return (
-    <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
-      <Link to={e.to} className="tl-link">
-        <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{e.clock && /\d:\d\d/.test(e.time) ? etSuffix() : ""}</span>}<BillStatusPill status={e.status} /></span>
-        <span className="tl-event">{e.event}</span>
-        {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
-        {e.b && <span className="bg-lead"><PlainLead map={plain} bill={e.b} linked={false} /></span>}
-        <TextReplaced bill={e.b} />
+  const cls = `tl-item${e.status ? ` bs-${e.status}` : ""}`;
+  if (e.members) return (
+    <li className={`${cls} tl-grouped`}>
+      <div className="tl-link">
+        <Top e={e} />
+        <span className="tl-event">{eventText(e)}</span>
         {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
-        {e.mine?.length > 0 && <span className="tl-mine">{tr("Your members: ", "Sus miembros: ")}{e.mine.map((p) => `${p.last_name}, ${positionPlain(p.position)}`).join(" · ")}</span>}
-      </Link>
+        <GroupBills e={e} shown={!e.ahead && e.members.length <= 3 ? 3 : 0} compact={e.members.length <= 3} />
+      </div>
+    </li>
+  );
+  return (
+    <li className={cls}>
+      <Link to={e.to} className="tl-link"><Top e={e} /><span className="tl-event">{e.event}</span><About e={e} plain={plain} /></Link>
     </li>
   );
 }
 
-// One column, with day headings; the first `show` entries, the rest one tap away.
-function Column({ id, title, items, show, empty, plain, today, before = null, after = null }) {
+// One column, with the day at the left of its entries; the first `show` entries, the rest one tap away.
+function Column({ id, title, lead = null, items, show, empty, plain, today, before = null, after = null }) {
   const days = (list) => {
     const out = [];
     for (const e of list) {
@@ -296,8 +346,9 @@ function Column({ id, title, items, show, empty, plain, today, before = null, af
   return (
     <section className={`tl-group tl-${id}`} aria-labelledby={`tl-${id}-h`}>
       <h2 id={`tl-${id}-h`}>{title}</h2>
+      {lead && <Lead e={lead} plain={plain} today={today} />}
       {before}
-      {!items.length ? <p className="fine">{empty}</p> : render(items.slice(0, show))}
+      {!items.length ? !lead && <p className="fine">{empty}</p> : render(items.slice(0, show))}
       {items.length > show && (
         <details className="fold fold-inline">
           <summary><span className="fold-title">{tr(`${items.length - show} more`, `${items.length - show} más`)}</span></summary>
@@ -309,6 +360,20 @@ function Column({ id, title, items, show, empty, plain, today, before = null, af
   );
 }
 
+// What happens to a bill the President leaves unsigned, once for every deadline listed (#75).
+const DueRule = () => (
+  <p className="tl-rule">{tr("Bills the President neither signs nor vetoes by their last day become law without a signature. If Congress has adjourned for good by then, they don't (a \"pocket veto\").",
+    "Los proyectos que el Presidente no firma ni veta en su último día se convierten en ley sin firma. Si para entonces el Congreso levantó sus sesiones definitivamente, no (un \"veto de bolsillo\").")} <Link to="/methods#what-next">{tr("The rules", "Las reglas")}</Link></p>
+);
+
+function Checked() {
+  const c = useLastChecked();
+  if (!c?.bills && !c?.votes) return null;
+  return <>{" "}{c.bills && tr(`Congress.gov last checked ${checkedAt(c.bills)}.`, `Última revisión de Congress.gov: ${checkedAt(c.bills)}.`)}
+    {c.votes && tr(` Votes last checked ${checkedAt(c.votes)}.`, ` Última revisión de votaciones: ${checkedAt(c.votes)}.`)}{" "}
+    <Link to="/status">{tr("Site status", "Estado del sitio")}</Link>.</>;
+}
+
 const SHOW = 4;
 export default function Timeline({ mine }) {
   const [s, setS] = useState(null);
@@ -317,6 +382,7 @@ export default function Timeline({ mine }) {
   const plain = usePlainSummaries([...(s?.past ?? []), ...(s?.ahead ?? [])].filter((e) => !e.members && e.b).map((e) => e.b));
   if (!s) return <section className="home-timeline" aria-busy="true"><div className="tl-group"><h2>{tr("What just happened", "Lo que acaba de pasar")}</h2><p className="fine">{tr("Loading…", "Cargando…")}</p></div></section>;
   if (s.failed) return <p className="notice">{tr("Couldn't load what's happening right now. Try again shortly.", "No se pudo cargar lo que está pasando. Inténtelo de nuevo en un momento.")}</p>;
+  const lead = leadEntry(s.past), rest = s.past.filter((e) => e !== lead);
   const meetLine = s.meets.length > 0 && (
     <p className="tl-meets"><strong>{tr("Next in session", "Próximas sesiones")}:</strong> {s.meets.filter((e, i) => s.meets.findIndex((x) => x.body === e.body) === i).map((e, i) => (
       <span key={e.key}>{i > 0 && " · "}{CH[e.body] ? tr(...CH[e.body]) : ""}, {e.day === s.today ? tr("today", "hoy") : weekdayDate(e.day, "short")}{e.time ? ` ${e.time}${e.clock ? etSuffix() : ""}` : ""}</span>
@@ -338,12 +404,12 @@ export default function Timeline({ mine }) {
   );
   return (
     <div className="home-timeline">
-      <Column id="past" title={tr("What just happened", "Lo que acaba de pasar")} items={s.past} show={SHOW} plain={plain} today={s.today}
+      <Column id="past" title={tr("What just happened", "Lo que acaba de pasar")} lead={lead} items={rest} show={SHOW - 1} plain={plain} today={s.today}
         empty={tr("Nothing in the last ten days.", "Nada en los últimos diez días.")}
         after={<p className="tl-all"><Link to="/week" className="button-secondary">{tr("See all updates", "Ver todas las novedades")}</Link></p>} />
-      <Column id="ahead" title={tr("What comes next", "Lo que sigue")} items={s.ahead} show={SHOW} plain={plain} today={s.today} before={meetLine} after={laterList || null}
+      <Column id="ahead" title={tr("What comes next", "Lo que sigue")} items={s.ahead} show={SHOW} plain={plain} today={s.today} before={<>{meetLine}{s.ahead.some((e) => e.due) && <DueRule />}</>} after={laterList || null}
         empty={tr("Nothing posted for the next two weeks yet.", "Aún no hay nada publicado para las próximas dos semanas.")} />
-      <p className="fine tl-source">{tr("The last ten days and the next two weeks, from the House and Senate clerks, Congress.gov, the White House and the Supreme Court. Final votes only; every vote is under ", "Los últimos diez días y las próximas dos semanas. Fuentes: secretarías de la Cámara y el Senado, Congress.gov, la Casa Blanca y la Corte Suprema. Solo votaciones finales; todas están en ")}<Link to="/votes">{tr("Votes", "Votaciones")}</Link>. {tr("Schedules can change.", "Las agendas pueden cambiar.")}</p>
+      <p className="fine tl-source">{tr("The last ten days and the next two weeks, from the House and Senate clerks, Congress.gov, the White House and the Supreme Court. Final votes only; every vote is under ", "Los últimos diez días y las próximas dos semanas. Fuentes: secretarías de la Cámara y el Senado, Congress.gov, la Casa Blanca y la Corte Suprema. Solo votaciones finales; todas están en ")}<Link to="/votes">{tr("Votes", "Votaciones")}</Link>. {tr("Schedules can change.", "Las agendas pueden cambiar.")}<Checked />{" "}<Link to="/methods#home-lead">{tr("How the first item is chosen", "Cómo se elige el primer elemento")}</Link>.</p>
     </div>
   );
 }
