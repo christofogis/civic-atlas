@@ -195,6 +195,14 @@ export default function MethodsEs() {
         Cuando el título del secretario lo dice, la contamos como el voto de la Cámara. Para el H.R. 6703 fue 408–15.
       </p>
 
+      <h2 id="member-congress">El Congreso de un miembro en una página</h2>
+      <p>
+        Para cada ley mostramos el último voto final del miembro en que se aprobó. Eso incluye los votos que aceptan la
+        versión de la otra cámara. No se cuentan los votos sobre <a href="#earlier-text">un texto anterior</a>. No aparece
+        una ley sin votación registrada en su cámara, o aprobada cuando no estaba en el cargo. Los proyectos presentados son
+        los que patrocinó, contados por el paso más avanzado. Las reglas son iguales para todos los miembros.
+      </p>
+
       <h2 id="congress-summary">Qué hizo un Congreso</h2>
       <p>
         La <a href="/congress/119?lang=es">página del Congreso</a> cuenta proyectos de ley y resoluciones conjuntas, los que

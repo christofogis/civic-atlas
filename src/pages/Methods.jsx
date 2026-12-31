@@ -202,6 +202,14 @@ export default function Methods() {
         clerk's title says so, we count that as the House's vote. For H.R. 6703 it was 408–15.
       </p>
 
+      <h2 id="member-congress">A member's Congress on one page</h2>
+      <p>
+        For each law we show the member's latest successful final vote on it. That includes votes agreeing to the other
+        chamber's version. Votes on <a href="#earlier-text">an earlier text</a> are left out. A law with no recorded vote
+        in the member's chamber, or passed while they weren't in office, isn't listed. Introduced bills are those the
+        member sponsored, counted by the furthest step in the record. The rules are the same for every member.
+      </p>
+
       <h2 id="congress-summary">What a Congress did</h2>
       <p>
         The <a href="/congress/119">Congress page</a> counts bills and joint resolutions, the kinds that can become law.

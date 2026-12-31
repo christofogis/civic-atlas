@@ -49,7 +49,7 @@ import BillLink from "../components/BillLink.jsx";
 import MemberAmendments from "../components/MemberAmendments.jsx";
 import VoteList from "../components/VoteList.jsx";
 import { LINK } from "../lib/linkText.js";
-import { billsPath, committeePath, hearingsPath, memberVotesPath } from "../lib/paths.js";
+import { billsPath, committeePath, hearingsPath, memberPath, memberVotesPath } from "../lib/paths.js";
 import { seeDifferedText } from "../lib/partySplit.js";
 import { billName } from "../../lib/billTitles.js";
 import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
@@ -497,6 +497,12 @@ export default function Member() {
       <AtAGlance terms={terms} chamber={latest?.chamber} voteStats={voteStats} medians={medians} billStats={billStats} laws={laws}
         finance={finance} bySize={bySize} tradeSummary={ts} delegate={delegate(latest)} bioguide={m.bioguide_id} committees={fullCommittees.length} />
 
+      {voteStats?.length > 0 && (
+        <Link className="mc-entry" to={`${memberPath(m.bioguide_id)}/congress/${Math.max(...voteStats.map((x) => x.congress))}`}>
+          <strong>{tr(`Their ${ordinal(Math.max(...voteStats.map((x) => x.congress)))} Congress on one page`, `Su ${ordinal(Math.max(...voteStats.map((x) => x.congress)))} Congreso en una página`)}</strong>
+          <span>{tr("How they voted on what became law, and what happened to the bills they introduced", "Cómo votó sobre lo que se convirtió en ley y qué pasó con los proyectos que presentó")}</span>
+        </Link>
+      )}
       <LatestFinalVotes bioguide={m.bioguide_id} />
 
       <nav className="member-jump" aria-label={tr("Jump to a section", "Ir a una sección")}>

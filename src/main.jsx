@@ -33,6 +33,7 @@ const lazy = (load) => lazyReact(() => load().catch((err) => {
 }).then((m) => { sessionStorage.removeItem("civic-atlas:reloaded"); return m; }));
 const Member = lazy(() => import("./pages/Member.jsx"));
 const Bill = lazy(() => import("./pages/Bill.jsx"));
+const MemberCongress = lazy(() => import("./pages/MemberCongress.jsx"));
 const MemberVotes = lazy(() => import("./pages/MemberVotes.jsx"));
 const Vote = lazy(() => import("./pages/Vote.jsx"));
 const VoteRedirect = lazy(() => import("./pages/Vote.jsx").then((m) => ({ default: m.VoteRedirect })));
@@ -156,6 +157,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/committees" element={<Committees />} />
         <Route path="/committee/:id" element={<Committee />} />
         <Route path="/member/:bioguide" element={<Member />} />
+        <Route path="/member/:bioguide/congress/:n" element={<MemberCongress />} />
         <Route path="/member/:bioguide/votes" element={<MemberVotes />} />
         <Route path="/member/:bioguide/bill/:congress/:type/:number" element={<MemberBill />} />
         <Route path="/vote/:chamber/:congress/:session/:roll" element={<Vote />} />
