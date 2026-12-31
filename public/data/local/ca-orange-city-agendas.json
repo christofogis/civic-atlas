@@ -73,7 +73,184 @@
   },
   "Lake Forest": {
    "source": "https://lakeforest.primegov.com/public/portal",
-   "meetings": []
+   "meetings": [
+    {
+     "body": "City Council - Regular Meeting",
+     "date": "2027-01-05",
+     "time": "5:30 PM",
+     "location": "City Council Chambers, 100 Civic Center Drive, Lake Forest, California",
+     "agenda_url": "https://lakeforest.primegov.com/Public/CompiledDocument?meetingTemplateId=12537&compileOutputType=1",
+     "meeting_url": "https://lakeforest.primegov.com/Portal/Meeting?meetingTemplateId=12539",
+     "agenda_status": "Published",
+     "items": [
+      {
+       "number": "2.",
+       "heading": "PRESENTATIONS (Item Nos. 2 – 3)",
+       "title": "INSTALLATION OF MAYOR FOR 2027 AND COMMENTS BY INCOMING MAYOR CIRBO",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=7ec06ec2-bfc6-4eaf-92d0-de0b58651f07"
+        },
+        {
+         "name": "ATTACHMENT-Minute Excerpt",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=d8db0036-a15c-4dd7-b4c5-4da68b65a298"
+        }
+       ]
+      },
+      {
+       "number": "3.",
+       "heading": "PRESENTATIONS (Item Nos. 2 – 3)",
+       "title": "RECOGNITION OF ORANGE COUNTY SHERIFF’S DEPARTMENT CAPTAIN DAVID PULTZ",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=28e5f0ab-4abf-4c7a-9390-b24a5733ae15"
+        },
+        {
+         "name": "Certificate of Recognition - Pultz 010726",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=56a7e9e4-a2ad-47e9-a8c5-ef3e9b5f07e6"
+        }
+       ]
+      },
+      {
+       "number": "4.",
+       "heading": "CONSENT CALENDAR (Item Nos. 4 – 7)",
+       "title": "MOTION TO WAIVE READING OF RESOLUTIONS AND ORDINANCES",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "MOTION TO WAIVE READING OF RESOLUTIONS AND ORDINANCES",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=1a7def58-6c81-4a79-bca4-aaebc8567bdf"
+        }
+       ]
+      },
+      {
+       "number": "5.",
+       "heading": "CONSENT CALENDAR (Item Nos. 4 – 7)",
+       "title": "MINUTES OF THE REGULAR MEETING OF THE CITY COUNCIL HELD ON DECEMBER 15, 2026",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "12.15.26 Minutes",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fdf16c27-4c4a-44ac-9553-0a82ef493588"
+        }
+       ]
+      },
+      {
+       "number": "6.",
+       "heading": "CONSENT CALENDAR (Item Nos. 4 – 7)",
+       "title": "RESOLUTION APPROVING THE APPLICATION FOR THE LAND AND WATER CONSERVATION FUND CAVANAUGH PARK RENOVATION PROJECT",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=28828ac2-6d42-4e1c-ab31-a367028b95e5"
+        },
+        {
+         "name": "Attachment - Resolution",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=41a5d7b7-4101-45eb-9361-255c8d75833f"
+        }
+       ]
+      },
+      {
+       "number": "7.",
+       "heading": "CONSENT CALENDAR (Item Nos. 4 – 7)",
+       "title": "ORDINANCE AMENDING ACCESSORY DWELLING UNIT REGULATIONS TO COMPLY WITH RECENT CHANGES TO STATE LAW (ZC 10-26-5903)",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c3338c87-2977-4eba-8ef7-17a15cd060ec"
+        },
+        {
+         "name": "ATTACHMENT - ORDINANCE",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8d932ec4-30f0-4175-a663-e34463d06ce7"
+        }
+       ]
+      },
+      {
+       "number": "8.",
+       "heading": "PUBLIC HEARING(S) (Item No. 8)",
+       "title": "AN ORDINANCE UPDATING REGULATIONS FOR MASSAGE ESTABLISHMENTS AND SPA AND WELLNESS ESTABLISHMENTS",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6a5a97e4-197c-4cec-b49b-0989cd5cfa98"
+        },
+        {
+         "name": "Attachment 1 - Massage and Day Spa Ordinance_12.29.26-c1",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=27053bdb-9857-4774-8e95-2e8211226e0e"
+        },
+        {
+         "name": "Exhibit A - Massage Ordinance Ch 5.07",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=575009fc-a729-4258-af2d-0a1f67abc4d5"
+        },
+        {
+         "name": "Exhibit B - Massage Ordinance Ch 5.06",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b8362b81-f018-4045-8963-4a8d6cc866aa"
+        },
+        {
+         "name": "Attachment 2 - Redline - LFMC Chapter 5.07",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b2649f34-cc0d-4a18-b46b-7363e1040deb"
+        }
+       ]
+      },
+      {
+       "number": "9.",
+       "heading": "DISCUSSION/ACTION ITEMS (Item Nos. 9 – 10)",
+       "title": "2026 COMMUNITY OPINION SURVEY",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b7af539d-1290-4d94-af93-7f5ce95a7b53"
+        },
+        {
+         "name": "ATTACHMENT 1_2026 COMMUNITY SATISFACTION SURVEY_DRAFT",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f79bc080-0466-4a1d-9d93-f0fc358c22aa"
+        },
+        {
+         "name": "ATTACHMENT 2_2026 COMMUNITY SATISFACTION SURVEY_DRAFT",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=e03ab3e4-158b-4d4d-9aa5-21b62937cd6c"
+        }
+       ]
+      },
+      {
+       "number": "10.",
+       "heading": "DISCUSSION/ACTION ITEMS (Item Nos. 9 – 10)",
+       "title": "STRATEGIC PLAN QUARTERLY UPDATE",
+       "file": null,
+       "type": null,
+       "attachments": [
+        {
+         "name": "City Council Staff Report",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=6029fcb8-47da-4869-91e8-7873bec95c6b"
+        },
+        {
+         "name": "Attachment 1 - 2025-2032 Strategic Business Plan",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=57575d6c-c1b9-4705-8ab6-e45bb6330336"
+        },
+        {
+         "name": "Attachment 2 - Strategic Business Plan 2025-2032 Quarterly Update Y2,Q2",
+         "url": "https://lakeforest.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=0d31f537-d89c-445a-93ba-fc63c00760b2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "Santa Ana": {
    "source": "https://santa-ana.primegov.com/public/portal",
