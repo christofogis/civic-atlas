@@ -64,9 +64,9 @@ export default function Congress() {
       <div className="cg-cols">
         <SectionCard title={tr(`${pct(d.law, d.introduced) === "0%" ? "<1%" : pct(d.law, d.introduced)} of bills became law`, `El ${pct(d.law, d.introduced)} de los proyectos se convirtió en ley`)}>
           <Bars label={tr("Bills by the furthest step reached", "Proyectos por el paso más avanzado")} rows={[
-            { key: "i", name: tr("Introduced", "Presentados"), value: d.introduced, to: `/bills?congress=${c}` },
-            { key: "1", name: tr("Passed at least one chamber", "Aprobados por al menos una cámara"), value: d.one, to: `/bills?congress=${c}&reached=chamber` },
-            { key: "2", name: tr("Passed both chambers", "Aprobados por ambas cámaras"), value: d.both, to: `/bills?congress=${c}&reached=both` },
+            { key: "i", name: tr("Introduced", "Presentados"), value: d.introduced, to: `/bills?congress=${c}&range=congress&kind=law` },
+            { key: "1", name: tr("Passed at least one chamber", "Aprobados por al menos una cámara"), value: d.one, to: `/bills?congress=${c}&reached=chamber&range=congress&kind=law` },
+            { key: "2", name: tr("Passed both chambers", "Aprobados por ambas cámaras"), value: d.both, to: `/bills?congress=${c}&reached=both&range=congress&kind=law` },
             { key: "l", name: tr("Became law", "Se convirtieron en ley"), value: d.law, to: `${base}#laws` }]} />
           <p className="fine">{tr("Only bills and joint resolutions, the kinds that can become law. A bill folded into a larger law counts as not enacted.", "Solo proyectos de ley y resoluciones conjuntas, los que pueden convertirse en ley. Un proyecto incorporado a una ley mayor cuenta como no promulgado.")}</p>
         </SectionCard>

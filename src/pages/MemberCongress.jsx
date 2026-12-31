@@ -31,7 +31,9 @@ const one = (q) => q.then(({ data, error }) => { if (error) throw error; return 
 async function load(id, n) {
   const [member, summary, votes, bills, stats, medians, amended] = await Promise.all([
     one(db.from("member_directory").select("bioguide_id,name,chamber,state,district,party,start_date,end_date,serving").eq("bioguide_id", id).maybeSingle()),
-    fetch(`/data/congress/${n}.json`).then((r) => (r.ok ? r.json() : null)),
+    fetch(`/data/congress/${n}.json`).then((r) => (r.ok && /json/.test(r.headers.get("content-type") ?? "") ? r.json() : null))
+      // The first days of a new Congress, before its first summary file is built.
+      .then((d) => d ?? (n === congressOn() ? { laws: [], law: 0, over: false, as_of: new Date().toISOString().slice(0, 10) } : null)),
     one(db.from("member_votes").select(VOTE_COLS).eq("bioguide_id", id).eq("congress", n).or(finalQuestionFilter()).order("voted_at", { ascending: false }).limit(1000)),
     one(db.from("bills").select(BILL_COLS).eq("sponsor_bioguide_id", id).eq("congress", n).order("introduced_date", { ascending: false }).limit(1000)),
     one(db.from("member_vote_stats").select("congress,chamber,roll_calls,missed").eq("bioguide_id", id).eq("congress", n)),

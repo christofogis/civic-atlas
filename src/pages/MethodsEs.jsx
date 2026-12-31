@@ -185,6 +185,16 @@ export default function MethodsEs() {
         retiramos nuestro resumen por IA hasta que el resumen oficial se actualice, y decimos que el texto se reemplazó.
       </p>
 
+      <h2 id="home-lead">El primer elemento de la página de inicio</h2>
+      <p>
+        Nadie elige el elemento grande que abre "Lo que acaba de pasar". Sale del día más reciente con alguna entrada. Si
+        ese día hay varias, va primero la más avanzada en esta lista: un proyecto que se convirtió en ley, una votación
+        para anular un veto, un veto, una decisión de la Corte Suprema, una votación para aprobar un proyecto, cualquier
+        otra votación final. Los empates se resuelven por la entrada con más proyectos y luego por la más reciente. La
+        regla es la misma para cada proyecto, miembro y partido. En la lista de proyectos de un día, los primeros siguen
+        la regla de agrupación anterior: primero los que tuvieron votación registrada, en orden alfabético.
+      </p>
+
       <h2 id="earlier-text">Votaciones sobre un texto anterior</h2>
       <p>
         Un mismo número puede llevar dos proyectos distintos. La Cámara aprobó el H.R. 6703 en diciembre de 2025 como "Lower
@@ -897,8 +907,9 @@ export default function MethodsEs() {
         impar) muere.
       </p>
       <p>
-        Los hitos (enviado al Presidente, vetado, convertido en ley) se revisan cada hora en la API de Congress.gov, así
-        que un veto aparece el mismo día. Hasta que la Biblioteca del Congreso agrega su propia entrada "Vetoed by
+        Los hitos (enviado al Presidente, vetado, convertido en ley) se leen de la API de Congress.gov. La revisión está
+        programada cada hora, pero suele empezar con horas de retraso, así que la página de inicio y la de la semana
+        muestran cuándo se hizo por última vez. Hasta que la Biblioteca del Congreso agrega su propia entrada "Vetoed by
         President", la fecha del veto es la de las entradas del pleno de la Cámara o el Senado sobre el mensaje de veto.
       </p>
       <h2 id="bill-stage">En qué etapa está un proyecto</h2>

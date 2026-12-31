@@ -90,6 +90,8 @@ function readParams(params) {
     sponsor, allCongresses, congress, sort, range,
     from: params.get("from") ?? "", to: params.get("to") ?? "",
     issue: params.get("issue") ?? "",
+    // kind=law: only the kinds that can become law, so a list matches the counts that link here (home, /congress).
+    kind: params.get("kind") === "law" ? "law" : "",
     stage: STAGE_KEYS.includes(params.get("stage")) ? params.get("stage") : "",
     reached: REACHED[params.get("reached")] && !STAGE_KEYS.includes(params.get("stage")) ? params.get("reached") : "",
     q: (params.get("q") ?? "").trim(),
@@ -101,6 +103,7 @@ function filtered(q, f, { dates = true } = {}) {
   if (!f.allCongresses) q = q.eq("congress", f.congress);
   if (f.sponsor) q = q.eq("sponsor_bioguide_id", f.sponsor);
   if (f.issue) q = q.eq("policy_area", f.issue);
+  if (f.kind) q = q.in("bill_type", ["hr", "s", "hjres", "sjres"]);
   if (dates) {
     const { from, to } = rangeDates(f.range, { today: today(), from: f.from, to: f.to });
     if (from) q = q.gte("latest_action_date", from);
@@ -377,9 +380,10 @@ export default function Bills() {
 
       {mode === "stages" && (
         <>
-          <p className="fine bill-scope">{tr(`${total.toLocaleString()} bills and resolutions with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
-            `${total.toLocaleString()} proyectos y resoluciones con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
-            {f.reached && <> <button type="button" className="link" onClick={() => set({ reached: "" })}>{tr("Show all stages", "Ver todas las etapas")}</button></>}</p>
+          <p className="fine bill-scope">{tr(`${total.toLocaleString()} ${f.kind ? "bills and joint resolutions" : "bills and resolutions"} with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
+            `${total.toLocaleString()} ${f.kind ? "proyectos de ley y resoluciones conjuntas" : "proyectos y resoluciones"} con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
+            {f.reached && <> <button type="button" className="link" onClick={() => set({ reached: "" })}>{tr("Show all stages", "Ver todas las etapas")}</button></>}
+            {f.kind && <> <button type="button" className="link" onClick={() => set({ kind: "" })}>{tr("Include other resolutions", "Incluir otras resoluciones")}</button></>}</p>
           <p className="bill-types-note"><Explain id="bill-types">{tr("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
           {emptyCongress ? (
             <p>{tr(`No bills from the ${ordinal(CURRENT)} Congress are in the record yet. Bills appear here as they're introduced and published by GovInfo. `,

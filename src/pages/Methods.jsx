@@ -192,6 +192,16 @@ export default function Methods() {
         more, we withhold our AI summary until the official summary catches up, and say the text was replaced.
       </p>
 
+      <h2 id="home-lead">The first item on the home page</h2>
+      <p>
+        No one chooses the large first item under "What just happened". It comes from the latest day with an entry. If
+        that day has several, the one furthest along this list goes first: a bill that became law, a vote to override a
+        veto, a veto, a Supreme Court decision, a vote on passing a bill, any other final vote. Ties go to the entry with
+        more bills, then to the later one. The rule is the same for every bill, member and party. In a day's list of
+        bills, the first ones shown follow the grouping rule above: bills with a recorded vote first, in alphabetical
+        order.
+      </p>
+
       <h2 id="earlier-text">Votes on an earlier text</h2>
       <p>
         One bill number can carry two different bills. The House passed H.R. 6703 in December 2025 as the Lower Health Care
@@ -858,8 +868,8 @@ export default function Methods() {
         A bill not enacted when a Congress ends (Jan 3 of an odd year) dies.
       </p>
       <p>
-        Milestones (sent to the President, vetoed, became law) are checked every hour on the Congress.gov API, so a veto
-        shows the same day. Until the Library of Congress adds its own "Vetoed by President" entry, the date of the veto
+        Milestones (sent to the President, vetoed, became law) are read from the Congress.gov API. The check is
+        scheduled hourly but often starts hours late, so the home page and the week page show when it last ran. Until the Library of Congress adds its own "Vetoed by President" entry, the date of the veto
         is the date of the House or Senate floor entries on the veto message.
       </p>
       <h2 id="bill-stage">Where a bill stands</h2>

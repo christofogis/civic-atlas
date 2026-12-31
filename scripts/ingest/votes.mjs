@@ -178,8 +178,22 @@ async function get(url) {
   await sleep(PAUSE_MS);
   const res = await fetch(url, { headers: { "User-Agent": "civic-atlas (github.com/christofogis/civic-atlas)" } });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`GET ${url}: HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`GET ${url}: HTTP ${res.status}`), { status: res.status });
   return res.text();
+}
+
+// Since Dec 29, 2026 the House Clerk answers HTTP 500, not 404, for a roll call that doesn't exist. A 500 is
+// read as "past the last roll call" only when the number is higher than any we have stored and the next two
+// numbers don't exist either; otherwise it is an outage or a gap, and the run fails so someone looks.
+export async function houseRoll(url, n, maxStored, read = get) {
+  try { return await read(url(n)); } catch (e) {
+    if (!(e.status >= 500) || n <= maxStored) throw e;
+    for (const k of [n + 1, n + 2]) {
+      const next = await read(url(k)).catch((x) => { if (x.status >= 500) return null; throw x; });
+      if (next) throw e;
+    }
+    return null;
+  }
 }
 
 const houseUrl = (year, n) => `https://clerk.house.gov/evs/${year}/roll${String(n).padStart(3, "0")}.xml`;
@@ -336,7 +350,7 @@ async function main() {
       const year = yearFor(congress, s);
       for (let n = fromStart ? 1 : Math.max(1, maxStored("house", s) - REFETCH_LAST + 1); fetched < MAX_FETCHES_PER_RUN && voteCount < limit; n++) {
         const url = houseUrl(year, n);
-        const xml = await get(url);
+        const xml = await houseRoll((k) => houseUrl(year, k), n, maxStored("house", s));
         fetched++;
         const parsed = xml && parseHouse(xml, url);
         if (!parsed) break; // past the last roll call of the session
