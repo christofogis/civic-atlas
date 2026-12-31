@@ -185,6 +185,16 @@ export default function MethodsEs() {
         retiramos nuestro resumen por IA hasta que el resumen oficial se actualice, y decimos que el texto se reemplazó.
       </p>
 
+      <h2 id="earlier-text">Votaciones sobre un texto anterior</h2>
+      <p>
+        Un mismo número puede llevar dos proyectos distintos. La Cámara aprobó el H.R. 6703 en diciembre de 2025 como "Lower
+        Health Care Premiums for All Americans Act". Un año después, el Senado reemplazó su texto por el "America the
+        Beautiful Act". Cuando la enmienda de la otra cámara tiene fecha posterior a una votación (versiones "Engrossed
+        Amendment" de GovInfo), no contamos esa votación como un voto sobre el proyecto tal como está ahora. Mostramos las
+        palabras del secretario sobre lo que se votó y decimos cuándo cambió el texto. La Cámara suele aceptar el texto del Senado mediante una resolución aparte (H.Res.).
+        Cuando el título del secretario lo dice, la contamos como el voto de la Cámara. Para el H.R. 6703 fue 408–15.
+      </p>
+
       <h2 id="congress-summary">Qué hizo un Congreso</h2>
       <p>
         La <a href="/congress/119?lang=es">página del Congreso</a> cuenta proyectos de ley y resoluciones conjuntas, los que

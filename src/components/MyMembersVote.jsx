@@ -6,6 +6,7 @@ import { tr } from "../lib/lang.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { positionMeaning } from "../lib/voteKind.js";
 import { isPassageVote } from "../../lib/weeklyBill.js";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import { votePath } from "../lib/votePaths.js";
 import MemberLink from "./MemberLink.jsx";
@@ -28,7 +29,9 @@ export const plainPosition = (p) => {
 export default function MyMembersVote({ votes, mainVote = null, title = tr("How your members voted", "Cómo votaron sus miembros"), level = 2 }) {
   const mine = useMemo(() => myRepresentatives(), []);
   const [rows, setRows] = useState(null);
-  const passage = (votes ?? []).filter(isPassageVote);
+  // Only votes on the bill as it reads now or with no later change by the other chamber (lib/earlierText.js).
+  const amended = useAmended();
+  const passage = amended ? (votes ?? []).filter((v) => isPassageVote(v) && !changedAfter(v, amended)) : [];
   const finalFor = (chamber) => (mainVote?.chamber === chamber ? mainVote
     : passage.filter((x) => x.chamber === chamber).sort((a, z) => z.voted_at.localeCompare(a.voted_at))[0] ?? null);
   const ids = [...new Set(["house", "senate"].map(finalFor).filter(Boolean).map((v) => v.vote_id))];

@@ -192,6 +192,16 @@ export default function Methods() {
         more, we withhold our AI summary until the official summary catches up, and say the text was replaced.
       </p>
 
+      <h2 id="earlier-text">Votes on an earlier text</h2>
+      <p>
+        One bill number can carry two different bills. The House passed H.R. 6703 in December 2025 as the Lower Health Care
+        Premiums for All Americans Act. A year later the Senate replaced its text with the America the Beautiful Act. When
+        the other chamber's amendment is dated after a vote (GovInfo's "Engrossed Amendment" versions), we don't count that
+        vote as a vote on the bill as it reads now. We show the clerk's own words for what was voted on, and say when the
+        text changed. The House often agrees to the Senate's text through a separate resolution (H.Res.). When the
+        clerk's title says so, we count that as the House's vote. For H.R. 6703 it was 408–15.
+      </p>
+
       <h2 id="congress-summary">What a Congress did</h2>
       <p>
         The <a href="/congress/119">Congress page</a> counts bills and joint resolutions, the kinds that can become law.

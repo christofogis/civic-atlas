@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { billLabel, date, partyTag } from "../lib/format.js";
+import { loadAmended } from "../lib/earlierText.js";
 import { quizCandidates, QUIZ_QUESTIONS } from "../lib/quizPick.js";
 import { myRepresentatives } from "../lib/myReps.js";
 import { congressOn } from "../../lib/congress.js";
@@ -28,7 +29,7 @@ async function loadQuestions() {
     .eq("congress", congress).not("bill_type", "is", null)
     .order("voted_at", { ascending: false }).limit(1000);
   if (error) throw error;
-  const candidates = quizCandidates(votes);
+  const candidates = quizCandidates(votes, await loadAmended().catch(() => null));
   // Two requests instead of one per candidate (up to 40, each with its own CORS preflight, which
   // made this the slowest page on a phone): first which candidates have a CRS summary, then the
   // full rows for the ten asked about.

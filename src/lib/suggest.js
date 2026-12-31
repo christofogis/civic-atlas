@@ -170,6 +170,12 @@ export function highlightParts(text, q) {
   return parts.length ? parts : [{ text: s, match: false }];
 }
 
+// How far a bill got: law, sent to the President, passed both chambers, passed one, reported, introduced.
+export const stageOf = (b) => b.stage ?? (b.became_law_date ? 5 : b.presented_date ? 4 : b.passed_house_date && b.passed_senate_date ? 3 : b.passed_house_date || b.passed_senate_date ? 2 : b.reported_date ? 1 : 0);
+
+// Dec 31, 2026: people search for what they heard about in the news, which is nearly always a bill that
+// moved. So after an exact acronym, title matches come before matches in a summary, then the furthest step
+// reached, then the closeness of the title below. A fixed rule, the same for every bill and party.
 // Bills found by title words, best match first: a short title whose first words are exactly what's
 // typed, then one that starts with it, then
 // one where every typed word starts a word of the short title, then the rest; most recent action
@@ -189,8 +195,8 @@ export function rankBills(bills, q, limit = 5) {
   const named = (t) => /^(short|popular|display)/i.test(t ?? "");
   const score = (b) => (b.acronym ? 4 : Math.max(words(billName(b)), named(b.matched_type) ? words(b.matched_title) : 0));
   return bills
-    .map((b, i) => ({ b, s: score(b), i }))
-    .sort((x, y) => y.s - x.s || x.i - y.i)
+    .map((b, i) => ({ b, s: score(b), g: stageOf(b), t: b.title_match === false ? 0 : 1, i }))
+    .sort((x, y) => (y.s === 4) - (x.s === 4) || y.t - x.t || y.g - x.g || y.s - x.s || x.i - y.i)
     .slice(0, limit)
     .map((x) => x.b);
 }

@@ -8,6 +8,7 @@ import { PostgrestClient } from "@supabase/postgrest-js";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "../../src/lib/config.js";
 import { congressOn } from "../../lib/congress.js";
 import { billName } from "../../lib/billTitles.js";
+import { amendedMap, changedAfter, concurrenceBill, AMENDED_CODES } from "../../lib/earlierText.js";
 import { isNaming } from "../../lib/lawKind.js";
 import { voteKind } from "../../src/lib/voteKind.js";
 
@@ -29,11 +30,13 @@ async function build(congress) {
   const bills = await all(() => db.from("bills").select("bill_type,number,title,short_title,name,policy_area,introduced_date,passed_house_date,passed_senate_date,vetoed_date,became_law_date,law_number,summary_text_replaced")
     .eq("congress", congress).in("bill_type", TYPES).order("bill_type").order("number"));
   if (!bills.length) return;
-  const votes = await all(() => db.from("votes").select("vote_id,chamber,question,description,result,bill_type,bill_number").eq("congress", congress).not("bill_number", "is", null).order("vote_id"));
+  const votes = await all(() => db.from("votes").select("vote_id,chamber,voted_at,question,description,result,bill_congress,bill_type,bill_number").eq("congress", congress).not("bill_number", "is", null).order("vote_id"));
+  const amended = amendedMap(await all(() => db.from("bill_text_versions").select("congress,bill_type,number,version_code,version_date").eq("congress", congress).in("version_code", AMENDED_CODES).order("bill_type").order("number").order("version_code")));
   const recorded = new Map();
   for (const v of votes) {
     if (voteKind(v).kind !== "passage" || !/^(Passed|Agreed|Bill Passed|Joint Resolution Passed|Motion Agreed|Motion to Concur|Veto Overridden)/i.test(v.result ?? "")) continue;
-    const k = `${v.bill_type}${v.bill_number}`;
+    if (changedAfter(v, amended)) continue; // a recorded vote on text the other chamber later changed
+    const c = concurrenceBill(v), k = c ? `${c.bill_type}${c.number}` : `${v.bill_type}${v.bill_number}`;
     recorded.set(k, new Set([...(recorded.get(k) ?? []), v.chamber]));
   }
   const laws = bills.filter((b) => b.became_law_date).map((b) => {

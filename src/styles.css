@@ -554,6 +554,7 @@ header.site nav.top-nav { display: none; }
   .site-menu.open .menu-account a { display: block; padding: 12px 0; font-size: 1.05rem; color: var(--text); text-decoration: none; }
   header.site .site-inner { gap: 6px 10px; }
   .header-search { display: none; }
+  .search-icon.search-icon { display: inline-flex; }
   .site-menu.open { left: 0; width: 100%; border-radius: 0; border-left: 0; border-right: 0; padding: 6px 16px 16px; }
   .site-menu.open nav > a { padding: 12px 0; font-size: 1.05rem; }
   .site-menu.open .menu-group summary { padding: 12px 0; font-size: 1.05rem; }
@@ -2714,3 +2715,19 @@ a.kd-src { display: inline-block; min-height: 24px; line-height: 24px; font-size
   .missed-votes .mv-row { grid-template-columns: 1fr auto; grid-template-areas: "who num" "bar bar"; row-gap: 6px; }
   .missed-votes .mv-who { grid-area: who; } .missed-votes .mv-num { grid-area: num; } .missed-votes .mv-bar { grid-area: bar; }
 }
+
+/* Bill page (Dec 31, 2026): one order on every bill: what happened, what it does, how they voted, what
+   comes next, then everything else folded. */
+.bill-happened { font-size: 1.125rem; font-weight: 600; margin: 8px 0 14px; max-width: var(--measure); }
+.bill-answer-replaced { font-size: 1.125rem; line-height: 1.5; margin: 0; }
+.how-voted { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
+.how-voted h2 { margin: 0 0 8px; font-size: 1.125rem; }
+.how-voted h3 { margin: 12px 0 4px; font-size: 1rem; }
+.hv-list { list-style: none; margin: 0; padding: 0; }
+.hv-list li { padding: 6px 0; max-width: none; }
+.hv-list li + li { border-top: 1px solid var(--border); }
+.hv-list .note, .how-voted .my-members-vote .note { font-size: 0.875rem; }
+.hv-lookup { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.bill-page .more-h { font-size: 1.25rem; margin: 24px 0 10px; }
+.search-icon { display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; color: var(--text); }
+.search-icon:hover { background: var(--surface); }

@@ -1,5 +1,6 @@
 import { PlainLead } from "./PlainSummary.jsx";
 import { useLang, tr } from "../lib/i18n.jsx";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { plainKey, voteBill } from "../lib/plainSummaries.js";
 import { shortQuestion } from "../lib/voteMeaning.js";
 import { isFinal } from "../lib/voteKind.js";
@@ -24,6 +25,10 @@ export function PositionChip({ position }) {
 // Vote rows are buttons or links, so the AI marker isn't a link here unless `linked` (rows that aren't).
 export function Topic({ v, plain, topicFrom, linked = false }) {
   const bill = voteBill(v);
+  // On an earlier text: the bill's current name and summary would be about something written later, so the
+  // row shows the clerk's own words for what was voted on.
+  const later = changedAfter(v, useAmended());
+  if (later && !topicFrom) return <span lang="en">{(v.chamber === "house" && v.description) || shortQuestion(v) || v.question}</span>;
   const hasPlain = !topicFrom && bill && plain?.get(plainKey(bill.congress, bill.bill_type, bill.number));
   if (hasPlain) return <PlainLead map={plain} bill={bill} linked={linked} />;
   if (!topicFrom && v.bill_title) return <span lang="en">{v.bill_title}</span>;

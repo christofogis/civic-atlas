@@ -5,6 +5,7 @@ import { date, billLabel } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import { votePath } from "../lib/votePaths.js";
+import { TextChangedLine } from "./TextChangedNote.jsx";
 import { Position } from "./Explain.jsx";
 import { wordsAndVotes, excerpt, billKey } from "../../lib/wordsVotes.js";
 
@@ -92,6 +93,7 @@ function Entry({ e }) {
               <span className="wv-date">{date(v.voted_at)}</span> · {chamberName(v.chamber)} · <Link to={votePath(v)} lang="en">{v.question}</Link>
               {" "}· <Position v={v} position={v.position} />
               {" "}<span className="fine">· {tr("Result", "Resultado")}: <span lang="en">{v.result}</span></span>
+              <TextChangedLine v={v} />
             </li>
           ))}
         </ul>

@@ -7,12 +7,10 @@ import { extractBillRefs } from "../../lib/billrefs.js";
 import { BILL_TYPES, congressesSince118 } from "../lib/suggest.js";
 import { congressOn } from "../../lib/congress.js";
 import { tr } from "../lib/lang.js";
-import Clamp from "../components/Clamp.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
 import MemberLink from "../components/MemberLink.jsx";
-import BillLink from "../components/BillLink.jsx";
 import { matchByWords, parseBillQuery } from "../lib/suggest.js";
 import { loadCommittees, fetchStatePeople, searchBillTitles } from "../lib/suggestData.js";
 import { rankBills } from "../lib/suggest.js";
@@ -26,8 +24,10 @@ import { billName } from "../../lib/billTitles.js";
 import { parseMemberBillQuery, billQueryText, memberBillPairs } from "../lib/memberBill.js";
 import { memberBillPath } from "../lib/votePaths.js";
 import { billLabel } from "../lib/format.js";
-import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
+import { BillHead } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
+import TextReplaced from "../components/TextReplaced.jsx";
+import { billPath } from "../lib/paths.js";
 
 const BILL_COLUMNS = "congress,bill_type,number,title,short_title,name,latest_action_date,policy_area,sponsor_name";
 
@@ -56,7 +56,7 @@ async function searchBills(q) {
   if (words.length < 3) return { byNumber: false, bills: [] };
   // Every title of every type, and acronyms derived from short and popular titles ("BAAJA"); an
   // exact acronym match first. Falls back to the bills table until bill_titles exists.
-  const viaTitles = await searchBillTitles(q, { limit: 30 });
+  const viaTitles = await searchBillTitles(q, { limit: 100 });
   if (viaTitles) return { byNumber: false, bills: rankBills(viaTitles, q, 30) };
   const { data, error } = await db.from("bill_list").select(BILL_COLUMNS)
     .textSearch("search", words, { type: "websearch", config: "english" })
@@ -97,7 +97,7 @@ export default function Search() {
     <main className="page">
       <h1>{tr("Search", "Buscar")}</h1>
       <form className="lookup" role="search" onSubmit={(e) => { e.preventDefault(); setParams(input.trim() ? { q: input.trim() } : {}); }}>
-        <label htmlFor="q">{tr("Member name, bill number or words from a bill's title", "Nombre de un miembro, número de proyecto o palabras del título (los títulos están en inglés)")}</label>
+        <label htmlFor="q">{tr("A bill, a person or a topic you heard about", "Un proyecto, una persona o un tema del que oyó hablar")}</label>
         <div className="row">
           <input id="q" type="search" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Padilla, H.R. 1, farm bill" />
           <button type="submit">{tr("Search", "Buscar")}</button>
@@ -120,8 +120,9 @@ export default function Search() {
               </ul>
             </SectionCard>
           )}
-          <SectionCard title={tr("Members", "Miembros")}>
-            {state.members.length === 0 ? <Empty>{tr("No members match.", "Ningún miembro coincide.")}</Empty> : (
+          {/* Only kinds that matched are shown: "No members match" above the bill someone was looking for helped no one. */}
+          {state.members.length > 0 && (
+            <SectionCard title={tr("Members", "Miembros")}>
               <ul className="plain">
                 {state.members.map((m) => (
                   <li key={m.bioguide_id}>
@@ -130,24 +131,28 @@ export default function Search() {
                   </li>
                 ))}
               </ul>
-            )}
-          </SectionCard>
-          <SectionCard title={tr("Bills", "Proyectos de ley")}>
-            {state.bills.length === 0 ? <Empty>{state.byNumber ? tr("No bills match that number since the 118th Congress (2023).", "Ningún proyecto coincide con ese número desde el 118.º Congreso (2023).") : tr("No bills match.", "Ningún proyecto coincide.")}</Empty> : (
-              <ul className="plain">
+            </SectionCard>
+          )}
+          {state.bills.length > 0 && (
+            <SectionCard title={tr("Bills", "Proyectos de ley")} sub={state.byNumber ? undefined : tr("Those that got furthest come first", "Primero los que llegaron más lejos")}>
+              <ul className="bg-list">
                 {state.bills.map((b) => (
-                  <li key={`${b.congress}-${b.bill_type}-${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
-                    <BillHead status={stats.get(statusKey(b))}><BillLink b={b} />{" "}
-                    <span className="fine">({ordinal(b.congress)})</span> <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
+                  <li key={`${b.congress}-${b.bill_type}-${b.number}`} className="bg-row">
+                    <BillHead status={stats.get(statusKey(b))}><Link className="bg-name" lang="en" to={billPath(b)}>{billName(b)}</Link></BillHead>
+                    <span className="bg-lead"><PlainLead map={plain} bill={b} /></span>
+                    <TextReplaced bill={b} />
                     <MatchedName b={b} />
-                    <PlainLead map={plain} bill={b} />
-                    <div className="fine">{[b.sponsor_name && `${tr("Sponsor", "Patrocinador")}: ${b.sponsor_name}`, b.policy_area, b.latest_action_date && `${tr("Latest action", "Última acción")} ${date(b.latest_action_date)}`].filter(Boolean).join(" · ")}</div>
+                    <span className="bg-meta">{[billLabel(b), `${ordinal(b.congress)} ${tr("Congress", "Congreso")}`, b.latest_action_date && `${tr("latest action", "última acción")} ${date(b.latest_action_date)}`].filter(Boolean).join(" · ")}</span>
                   </li>
                 ))}
               </ul>
-            )}
-            {!state.byNumber && state.bills.length === 30 && <p className="fine">{tr("Showing the 30 with the most recent action. Add words to narrow the search.", "Se muestran los 30 con la acción más reciente. Agregue palabras para afinar la búsqueda.")}</p>}
-          </SectionCard>
+              {!state.byNumber && state.bills.length === 30 && <p className="fine">{tr("Showing the first 30. Add words to narrow the search.", "Se muestran los primeros 30. Agregue palabras para afinar la búsqueda.")}</p>}
+            </SectionCard>
+          )}
+          {!state.members.length && !state.bills.length && ![state.statePeople, state.committees, state.topics, state.pages].some((x) => x?.length) && (
+            <Empty>{state.byNumber ? tr("No bills match that number since the 118th Congress (2023).", "Ningún proyecto coincide con ese número desde el 118.º Congreso (2023).")
+              : tr("Nothing matches. Try fewer words, a bill number, or a topic such as health or taxes.", "Nada coincide. Pruebe con menos palabras, un número de proyecto o un tema como salud o impuestos.")}</Empty>
+          )}
           {state.statePeople?.length > 0 && (
             <SectionCard title={tr("State officials", "Funcionarios estatales")}>
               <ul className="plain">

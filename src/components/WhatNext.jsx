@@ -4,6 +4,7 @@ import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { votePath } from "../lib/votePaths.js";
 import { voteUrl } from "../lib/voteUrl.js";
+import { ifUnsigned, CRS_POCKET } from "../lib/deskText.js";
 
 const CH = { house: { en: "House", es: "la Cámara", members: ["representatives", "representantes"] }, senate: { en: "Senate", es: "el Senado", members: ["senators", "senadores"] } };
 const RULES = "https://constitution.congress.gov/constitution/article-1/";
@@ -51,10 +52,9 @@ export default function WhatNext({ bill, votes }) {
           <li><strong>{tr("Sign it.", "Firmarlo.")}</strong> {tr("It becomes law.", "Se convierte en ley.")}</li>
           <li><strong>{tr("Veto it.", "Vetarlo.")}</strong> {tr(`It goes back to the ${o.en}, where it started. It becomes law only if two-thirds of the ${o.en} and then two-thirds of the ${x.en} vote to override the veto.`,
             `Vuelve a ${o.es}, donde empezó. Solo se convierte en ley si dos tercios de ${o.es} y luego dos tercios de ${x.es} votan para anular el veto.`)}</li>
-          <li><strong>{tr("Do nothing.", "No hacer nada.")}</strong> {tr(`It becomes law without a signature after ${date(w.deadline)}. The exception: if Congress has adjourned and can't receive a veto, the bill dies (a "pocket veto").`,
-            `Se convierte en ley sin su firma después del ${date(w.deadline)}. La excepción: si el Congreso levantó sus sesiones y no puede recibir un veto, el proyecto muere (un "veto de bolsillo").`)}</li>
+          <li><strong>{tr("Do nothing.", "No hacer nada.")}</strong> {ifUnsigned(w.deadline, bill.congress)}</li>
         </ul>
-        <p className="note">{tr("Rules: ", "Reglas: ")}<a href={RULES}>{tr("U.S. Constitution, Article I, Section 7", "Constitución de EE. UU., Artículo I, Sección 7")}</a> · <Link to="/methods#what-next">{tr("How the deadline is counted", "Cómo se cuenta el plazo")}</Link></p>
+        <p className="note">{tr("Rules: ", "Reglas: ")}<a href={RULES}>{tr("U.S. Constitution, Article I, Section 7", "Constitución de EE. UU., Artículo I, Sección 7")}</a> · <a href={CRS_POCKET}>{tr("CRS on the pocket veto", "El CRS sobre el veto de bolsillo (en inglés)")}</a> · <Link to="/methods#what-next">{tr("How the deadline is counted", "Cómo se cuenta el plazo")}</Link></p>
       </section>
     );
   }

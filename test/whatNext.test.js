@@ -60,3 +60,18 @@ test("not for simple resolutions or bills still in Congress", () => {
   assert.equal(whatNext({ congress: 119, bill_type: "hres", number: 1, presented_date: "2026-12-04" }), null);
   assert.equal(whatNext({ congress: 119, bill_type: "hr", number: 1 }), null);
 });
+
+import { deskState } from "../lib/whatNext.js";
+import { billStatus } from "../lib/billStatus.js";
+import { billTrack } from "../lib/billTrack.js";
+test("a bill at the desk when its Congress ends stays open until the deadline (#75)", () => {
+  const b = { congress: 119, bill_type: "hr", number: 2001, introduced_date: "2025-03-01", passed_house_date: "2026-12-01", passed_senate_date: "2026-12-10", presented_date: "2026-12-23" };
+  assert.equal(deskState(b, "2027-01-04"), "open");
+  assert.equal(deskState(b, "2027-01-10"), "unposted");
+  assert.equal(deskState(b, "2027-02-10"), null);
+  assert.equal(billStatus(b, "2027-01-04"), "moving");
+  assert.equal(billStatus(b, "2027-01-10"), null);
+  assert.equal(billStatus(b, "2027-02-10"), "stopped");
+  assert.equal(billTrack(b, { today: "2027-01-04" }).endedCongress, false);
+  assert.equal(billTrack(b, { today: "2027-02-10" }).endedCongress, true);
+});

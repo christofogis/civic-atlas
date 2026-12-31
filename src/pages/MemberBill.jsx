@@ -9,6 +9,7 @@ import { buildLedger } from "../lib/memberBill.js";
 import { shortQuestion } from "../lib/voteMeaning.js";
 import { excerpt } from "../../lib/wordsVotes.js";
 import { billName } from "../../lib/billTitles.js";
+import { TextChangedLine } from "../components/TextChangedNote.jsx";
 import { KindLabel, Position } from "../components/Explain.jsx";
 import VoteResult from "../components/VoteResult.jsx";
 import MemberLink from "../components/MemberLink.jsx";
@@ -66,6 +67,7 @@ function Row({ e, who, bill }) {
       <>
         {chamberName(d.chamber)}: <KindLabel v={d} /><Link to={votePath(d)} lang="en">{d.question}</Link>
         {" "}· {tr("Recorded position", "Voto registrado")}: <Position v={d} position={d.position} />
+        <TextChangedLine v={{ ...d, bill_congress: bill.congress, bill_type: bill.bill_type, bill_number: bill.number }} />
         <span className="fine"> · {tr("Result", "Resultado")}: <VoteResult v={d} /> · <a href={voteUrl(d.source_url)}>{tr("Official record", "Registro oficial")}</a></span>
         {d.description && shortQuestion(d) !== d.question && <div className="fine" lang="en">{d.description}</div>}
       </>

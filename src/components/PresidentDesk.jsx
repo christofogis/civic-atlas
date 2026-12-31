@@ -1,3 +1,4 @@
+import { ifUnsigned, outlastsCongress } from "../lib/deskText.js";
 import BillGroup from "./BillGroup.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -173,7 +174,7 @@ function DeskDay({ day, items, today, rule }) {
       <p className="desk-day-lead">{due >= today
         ? tr(`${n} ${n === 1 ? "bill" : "bills"} sent to the President on ${date(day)}. Sign or veto by ${date(due)}.`, `${n} ${n === 1 ? "proyecto enviado" : "proyectos enviados"} al Presidente el ${date(day)}. Firmar o vetar antes del ${date(due)}.`)
         : tr(`${n} ${n === 1 ? "bill" : "bills"} sent to the President on ${date(day)}; the deadline was ${date(due)}. Outcomes not in our record yet.`, `${n} ${n === 1 ? "proyecto enviado" : "proyectos enviados"} al Presidente el ${date(day)}; el plazo venció el ${date(due)}. Los resultados aún no están en nuestro registro.`)}</p>
-      {rule && <p className="fine">{tr("10 days, not counting Sundays. If the President does neither, a bill becomes law without a signature, unless Congress has adjourned. ", "10 días, sin contar los domingos. Si el Presidente no hace ninguna de las dos cosas, el proyecto se convierte en ley sin firma, salvo que el Congreso haya levantado sus sesiones. ")}<Link to={`${billPath(items[0].b)}#what-next`}>{tr("What happens next", "Qué pasa ahora")} ›</Link></p>}
+      {(rule || outlastsCongress(due, items[0].b.congress)) && due >= today && <p className="fine">{tr("10 days, not counting Sundays. ", "10 días, sin contar los domingos. ")}{ifUnsigned(due, items[0].b.congress)}{" "}<Link to={`${billPath(items[0].b)}#what-next`}>{tr("What happens next", "Qué pasa ahora")} ›</Link></p>}
       {n > SHOW && (
         <label className="desk-find">{tr("Find a bill on the desk", "Buscar un proyecto en el escritorio")}
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Number or words in the title", "Número o palabras del título")} />

@@ -1,3 +1,4 @@
+import { plainFilter } from "./plainSummaries.js";
 import { db } from "./db.js";
 import { congressOn } from "../../lib/congress.js";
 import { acronymQuery } from "../../lib/billTitles.js";
@@ -70,7 +71,7 @@ export async function fetchBills(q, signal) {
   if (!tsq) return { byNumber: false, bills: [] };
   // Every title and derived acronym (bill_titles); the bills-table search below is the fallback
   // until that table exists.
-  const viaTitles = await searchBillTitles(q, { limit: 25, signal });
+  const viaTitles = await searchBillTitles(q, { limit: 100, signal });
   if (viaTitles) {
     let bills = rankBills(viaTitles, q, 5);
     const shorter = prefixTsquery(q, { trim: 2 });
@@ -111,7 +112,12 @@ export async function searchBillTitles(q, { congress = null, limit = 30, signal,
     if (error.code === "PGRST202" || error.code === "42883") return null;
     throw error;
   }
-  return data;
+  if (!data.length || data[0].stage != null) return data;
+  // Until the database function returns each bill's step, read the dates here (for ranking).
+  const { data: steps } = await db.from("bills").select("congress,bill_type,number,reported_date,passed_house_date,passed_senate_date,presented_date,became_law_date,summary_text_replaced")
+    .or(plainFilter(data).join(",")).limit(200);
+  const by = new Map((steps ?? []).map((x) => [`${x.congress}-${x.bill_type}-${x.number}`, x]));
+  return data.map((b) => ({ ...b, ...(by.get(`${b.congress}-${b.bill_type}-${b.number}`) ?? {}) }));
 }
 
 // State officials (every state alike) whose name contains each typed word, with their current

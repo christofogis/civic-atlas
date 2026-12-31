@@ -21,6 +21,8 @@ import SectionCard from "../components/SectionCard.jsx";
 import { billName } from "../../lib/billTitles.js";
 import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
+import { TextChangedLine } from "../components/TextChangedNote.jsx";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 import LookupInline from "../components/LookupInline.jsx";
 
 const STAGE = "congress,bill_type,number,title,short_title,name,policy_area,introduced_date,reported_date,passed_house_date,failed_house_date,passed_senate_date,failed_senate_date,presented_date,vetoed_date,became_law_date,law_number,latest_action_date";
@@ -77,6 +79,7 @@ export default function Issues() {
 
 function IssueSection({ issue, mine }) {
   const [state, setState] = useState({ status: "loading" });
+  const amended = useAmended();
   const stats = useBillStatuses(state.bills ?? []);
 
   useEffect(() => {
@@ -157,7 +160,8 @@ function IssueSection({ issue, mine }) {
                     <div className="fine">{date(v.voted_at)} · {v.chamber === "house" ? tr("House", "Cámara") : tr("Senate", "Senado")}</div>
                     <VoteMeaning v={v} />
                     <div className="fine"><KindLabel v={v} /> <Link to={votePath(v)} lang="en">{v.question}</Link>: {v.result}{v.yea_total != null && ` (${v.yea_total}–${v.nay_total})`}</div>
-                    <div className="fine">{billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {v.bill_title}</div>
+                    <div className="fine">{billLink({ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number })} {changedAfter(v, amended) ? v.description : v.bill_title}</div>
+                    <TextChangedLine v={v} />
                     {v.mine.length > 0 && (
                       <ul className="bare my-votes" aria-label={tr("How your members voted", "Cómo votaron sus miembros")}>
                         {v.mine.map((p) => (

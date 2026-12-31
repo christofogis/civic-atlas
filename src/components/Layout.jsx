@@ -260,6 +260,10 @@ export default function Layout() {
           )}
           </div>
           {account.status !== "off" && <NavLink to="/account" className="account-link">{accountLabel}</NavLink>}
+          {/* Search is one tap away on phones too; it was inside the menu. */}
+          <Link to="/search" className="search-icon" aria-label={t("Search", "Buscar")}>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="8.5" cy="8.5" r="5.5" /><line x1="12.8" y1="12.8" x2="17" y2="17" /></svg>
+          </Link>
           <a className="link lang-switch" lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} href={withLang(lang === "es" ? "en" : "es")}
             onClick={(e) => { e.preventDefault(); const l = lang === "es" ? "en" : "es"; setLang(l); navigate(withLang(l), { replace: true }); }}>
             {lang === "es" ? "English" : "Español"}

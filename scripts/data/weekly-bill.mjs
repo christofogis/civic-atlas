@@ -6,6 +6,7 @@
 // workflow after each bills or votes ingest.
 //   node scripts/data/weekly-bill.mjs            (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY or SUPABASE_READ_KEY)
 //   node scripts/data/weekly-bill.mjs --dry-run  (print a summary; write nothing)
+import { amendedMap, changedAfter, AMENDED_CODES } from "../../lib/earlierText.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { TYPES, weekEnd, lastCompletedWeek, weeklyPicks } from "../../lib/weeklyBill.js";
@@ -60,6 +61,10 @@ async function main() {
     paged(() => db.from("bills").select(BILL_COLS.join(",")).in("bill_type", TYPES).or(or).order("congress").order("bill_type").order("number")),
     paged(() => db.from("votes").select(VOTE_COLS).in("bill_type", TYPES).lte("voted_at", `${to}T23:59:59-05:00`).order("vote_id")),
   ]);
+  const { data: texts, error } = await db.from("bill_text_versions").select("congress,bill_type,number,version_code,version_date").in("version_code", AMENDED_CODES).limit(1000);
+  if (error) throw error;
+  const amended = amendedMap(texts);
+  for (const v of votes) v.changed_on = changedAfter(v, amended)?.date;
   const file = buildWeeklyBill(bills, votes, { today });
   const cur = file.picks[0];
   console.log(`read ${bills.length} bills, ${votes.length} roll calls; ${file.picks.length} weekly picks through the week of ${file.latest}`);

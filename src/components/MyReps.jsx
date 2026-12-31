@@ -8,6 +8,7 @@ import { forgetRepresentatives } from "../lib/myReps.js";
 import { forgetDistricts, savedDistricts } from "../lib/savedDistricts.js";
 import { KindLabel, Position } from "./Explain.jsx";
 import { PartyTag } from "./PartyTag.jsx";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { billName } from "../../lib/billTitles.js";
 
 // The home page for a returning visitor: what each of their members of Congress did in the last
@@ -24,6 +25,7 @@ export default function MyReps({ ids, onForget, embedded = false }) {
     requestAnimationFrame(() => { window.scrollTo({ top: 0 }); document.getElementById("address")?.focus(); });
   };
   const [rows, setRows] = useState(null);
+  const amended = useAmended();
   const { t } = useLang();
 
   useEffect(() => {
@@ -108,7 +110,7 @@ export default function MyReps({ ids, onForget, embedded = false }) {
                       <div className="fine">
                         {t("Latest vote", "Último voto")}, {date(v.voted_at)}: <Position v={v} position={v.position} /> · <KindLabel v={v} />{" "}
                         {v.bill_type
-                          ? <Link to={`/bill/${v.bill_congress}/${v.bill_type}/${v.bill_number}`}>{v.bill_title ?? v.question}</Link>
+                          ? <Link to={`/bill/${v.bill_congress}/${v.bill_type}/${v.bill_number}`}>{(changedAfter(v, amended) ? v.description : v.bill_title) ?? v.question}</Link>
                           : v.description ?? v.question}
                       </div>
                     )}

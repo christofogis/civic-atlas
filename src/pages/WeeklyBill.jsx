@@ -23,6 +23,7 @@ import MemberLink from "../components/MemberLink.jsx";
 import { areaName } from "../lib/policyAreas.js";
 import { areaPath, committeePath } from "../lib/paths.js";
 import FloorDebate from "../components/FloorDebate.jsx";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { voteUrl } from "../lib/voteUrl.js";
 import { votePath } from "../lib/votePaths.js";
 import { LINK } from "../lib/linkText.js";
@@ -104,7 +105,8 @@ function Lobbying({ congress, type, number }) {
 function YourMembers({ votes, mainVote }) {
   const mine = useMemo(() => myRepresentatives(), []);
   const [rows, setRows] = useState(null);
-  const passage = votes.filter(isPassageVote);
+  const amended = useAmended();
+  const passage = amended ? votes.filter((v) => isPassageVote(v) && !changedAfter(v, amended)) : [];
   const ids = passage.map((v) => v.vote_id);
   useEffect(() => {
     if (!mine.size) return;
@@ -209,6 +211,7 @@ export default function WeeklyBill() {
   const valid = !asked || (Number.isInteger(asked.congress) && TYPES.has(asked.bill_type) && Number.isInteger(asked.number) && asked.number > 0);
   const [picks, setPicks] = useState(null);       // { latest, picks }
   const [state, setState] = useState({ status: "loading" });
+  const amended = useAmended();
 
   useEffect(() => {
     let live = true;
@@ -235,15 +238,15 @@ export default function WeeklyBill() {
   if (!valid || state.status === "missing") return <main className="page"><h1>{heading}</h1><p>{tr("That bill isn't in our records.", "Ese proyecto no está en nuestros registros.")} <Link to="/bill-of-the-week">{tr("This week's bill", "El proyecto de la semana")}</Link></p></main>;
   if (state.status === "error") return <main className="page"><h1>{heading}</h1><p className="notice">{tr("Couldn't load this right now. Try again shortly.", "No se pudo cargar en este momento. Inténtelo de nuevo en un momento.")}</p></main>;
   if (state.status === "none") return <main className="page"><h1>{heading}</h1><Empty>{tr("No bill has met the rule yet.", "Ningún proyecto ha cumplido la regla todavía.")} <Link to="/methods#weekly-bill">{tr("How bills are picked", "Cómo se eligen los proyectos")}</Link></Empty></main>;
-  if (state.status === "loading") return <main className="page"><h1>{heading}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
+  if (state.status === "loading" || !amended) return <main className="page"><h1>{heading}</h1><p>{tr("Loading…", "Cargando…")}</p></main>;
 
   const { votes, plain, simple, referrals, scheduled, sponsor } = state.data;
   // The week this bill was picked for, if it was (newest first).
   const entry = picks?.picks.find((p) => p.pick && p.pick.bill.congress === b.congress && p.pick.bill.bill_type === b.bill_type && p.pick.bill.number === b.number) ?? null;
   const newest = picks?.picks.find((p) => p.pick) ?? null;
   const isCurrent = entry && newest && entry.week === newest.week;
-  const vote = (entry && votes.find((v) => v.vote_id === entry.pick.vote_id))
-    ?? votes.filter(isPassageVote).sort((a, z) => z.voted_at.localeCompare(a.voted_at))[0] ?? null;
+  const vote = (entry && votes.find((v) => v.vote_id === entry.pick.vote_id && !changedAfter(v, amended)))
+    ?? votes.filter((v) => isPassageVote(v) && !changedAfter(v, amended)).sort((a, z) => z.voted_at.localeCompare(a.voted_at))[0] ?? null;
   const today = new Date().toISOString().slice(0, 10);
   const ahead = scheduled.filter((e) => (e.kind === "floor" && floorWeekLive(e.event_date, today)) || (e.kind !== "floor" && e.event_date >= today));
 

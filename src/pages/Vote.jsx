@@ -7,7 +7,8 @@ import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
 import { outcomeLine } from "../lib/votePlain.js";
 import { billTrack, trackSentence } from "../../lib/billTrack.js";
 import { memberPath } from "../lib/paths.js";
-import TextChangedNote from "../components/TextChangedNote.jsx";
+import TextChangedNote, { TextChangedLine } from "../components/TextChangedNote.jsx";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { useLang } from "../lib/i18n.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
@@ -75,6 +76,7 @@ export default function Vote() {
   }, [voteId]);
 
   const v = state.v;
+  const amended = useAmended();
   const { lang } = useLang();
   const plain = usePlainSummaries(v ? [voteBill(v)].filter(Boolean) : []);
   useEffect(() => {
@@ -89,6 +91,7 @@ export default function Vote() {
   );
 
   const { bill, sides } = state;
+  const later = changedAfter(v, amended);
   const time = timeET(v.voted_at);
   const tally = voteTally(v);
   const title = `${chamberName(v.chamber)} ${tr("roll call vote", "votación nominal")} ${v.roll_number}`;
@@ -97,12 +100,13 @@ export default function Vote() {
   return (
     <main className="page wide vote-page">
       <p className="fine"><Link to="/votes">{tr("All roll call votes", "Todas las votaciones nominales")}</Link> · {ordinal(v.congress)} {tr("Congress", "Congreso")}, {tr(`session ${v.session}`, `sesión ${v.session}`)}</p>
-      <h1>{(bill && billName(bill)) || shortQuestion(v) || title}</h1>
+      <h1>{(later ? v.chamber === "house" && v.description : bill && billName(bill)) || shortQuestion(v) || title}</h1>
       <p className="lede"><strong>{outcomeLine(v, lang).text}{outcomeLine(v, lang).need && ` (${outcomeLine(v, lang).need})`}</strong> · {title} · {when}</p>
-      <PlainLead map={plain} bill={voteBill(v)} />
+      {!later && <PlainLead map={plain} bill={voteBill(v)} />}
+      {later && <TextChangedLine v={v} as="p" className="notice" />}
       <VoteMeaning v={v} showFallback />
       {bill && <BillNow bill={bill} votes={state.billVotes} />}
-      {bill && <TextChangedNote bill={bill} votes={state.billVotes} />}
+      {bill && !later && <TextChangedNote bill={bill} votes={state.billVotes} />}
       {v.amendment_ref && <OfferedBy v={v} />}
       {v.chamber === "senate" && <Reconsider v={v} />}
       {/^On the Nomination PN\S+ and PN/i.test(v.question ?? "") && <GroupNominees v={v} />}

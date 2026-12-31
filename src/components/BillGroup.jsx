@@ -4,6 +4,7 @@ import { db } from "../lib/db.js";
 import { billLabel } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { isFinal, voteKind } from "../lib/voteKind.js";
+import { loadAmended, loadConcurrence, changedAfter, concurrenceBill } from "../lib/earlierText.js";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { billName } from "../../lib/billTitles.js";
 import { LAW_GROUPS, lawGroup, byName } from "../../lib/lawKind.js";
@@ -31,15 +32,16 @@ export function usePassageVotes(bills) {
     if (!bills.length) { setMap(new Map()); return undefined; }
     let live = true;
     const wanted = new Set(bills.map(keyOf)), nums = [...new Set(bills.map((b) => b.number))];
-    db.from("votes").select("vote_id,chamber,voted_at,question,description,result,yea_total,nay_total,bill_congress,bill_type,bill_number")
-      .in("bill_congress", [...new Set(bills.map((b) => b.congress))]).in("bill_number", nums).order("voted_at", { ascending: false }).limit(1000)
-      .then(({ data, error }) => {
+    Promise.all([loadAmended(), db.from("votes").select("vote_id,chamber,voted_at,question,description,result,yea_total,nay_total,bill_congress,bill_type,bill_number")
+      .in("bill_congress", [...new Set(bills.map((b) => b.congress))]).in("bill_number", nums).order("voted_at", { ascending: false }).limit(1000), loadConcurrence()])
+      .then(([amended, { data, error }, concurred]) => {
         if (!live) return;
         if (error) { setMap(false); return; }
         const m = new Map();
-        for (const v of data ?? []) {
-          const k = `${v.bill_congress}-${v.bill_type}-${v.bill_number}`;
-          if (!wanted.has(k) || !isFinal(v) || voteKind(v).kind !== "passage" || !PASSED.test(v.result ?? "")) continue;
+        const all = [...(data ?? []), ...concurred].sort((a, z) => z.voted_at.localeCompare(a.voted_at));
+        for (const v of all) {
+          const c = concurrenceBill(v), k = c ? keyOf(c) : `${v.bill_congress}-${v.bill_type}-${v.bill_number}`;
+          if (!wanted.has(k) || !isFinal(v) || voteKind(v).kind !== "passage" || !PASSED.test(v.result ?? "") || changedAfter(v, amended)) continue;
           const row = m.get(k) ?? {};
           row[v.chamber] ??= v;
           m.set(k, row);

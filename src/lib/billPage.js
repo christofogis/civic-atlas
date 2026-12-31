@@ -24,14 +24,14 @@ async function fetchBill(congress, type, number) {
   // Senate's changes, #17): the House records them under the H.Res. number, so they're found by the bill's
   // number in the resolution's title as the Clerk prints it.
   const label = billLabel({ bill_type: type, number });
-  const viaRes = db.from("votes").select("vote_id,chamber,voted_at,question,description,result,yea_total,nay_total,bill_type,bill_number,source_url")
+  const viaRes = db.from("votes").select("vote_id,chamber,voted_at,question,description,result,yea_total,nay_total,bill_congress,bill_type,bill_number,source_url")
     .eq("chamber", "house").eq("bill_congress", congress).eq("bill_type", "hres").ilike("description", `%${label}%`).order("voted_at", { ascending: false }).limit(50)
     .then(({ data }) => (data ?? []).filter((v) => new RegExp(`${label.replace(/[.]/g, "\\.").replace(/ /g, "\\s*")}(?!\\d)`).test(v.description ?? "")), () => []);
   const [bill, sponsor, cosponsors, votes, lobbying, lobbyCount, freshness, scheduled, meetings, former, referrals, plain, simple, titles, cbo, reports, related] = await Promise.all([
     one(key(db.from("bills").select("*")).maybeSingle()),
     one(key(db.from("bill_sponsor_details").select("*")).maybeSingle()),
     one(key(db.from("bill_cosponsor_details").select("*")).order("sponsored_date").order("last_name")),
-    one(db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,amendment_ref,bill_type,bill_number,yea_total,nay_total,present_total,not_voting_total,source_url")
+    one(db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,amendment_ref,bill_congress,bill_type,bill_number,yea_total,nay_total,present_total,not_voting_total,source_url")
       .eq("bill_congress", congress).eq("bill_type", type).eq("bill_number", number).order("voted_at", { ascending: false })),
     // Lobbying is the heaviest query; if it fails, the rest of the page still shows.
     one(key(db.from("bill_lobbying_clients").select("*")).order("quarters", { ascending: false }).order("client_name").limit(1000)).catch(() => null),

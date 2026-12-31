@@ -4,6 +4,7 @@ import { congressBillUrl } from "../../lib/billExtras.js";
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { votePath } from "../lib/votePaths.js";
+import { useAmended, changedAfter } from "../lib/earlierText.js";
 
 // One line when the other chamber changed a bill's text (#53), so a title from the earlier version isn't
 // read as what was voted on. Says only that the text changed, with the vote that shows it and the
@@ -28,6 +29,13 @@ export default function TextChangedNote({ bill, votes, compact = false }) {
 // row's own clerk wording, as the home timeline does: a concurrence vote or the other chamber passing the
 // bill "as amended". Same words as the home timeline; nothing about what the new text does.
 export function TextChangedLine({ v, as: Tag = "div", className = "vote-extra fine" }) {
+  const later = changedAfter(v, useAmended());
+  if (later) return (
+    <Tag className={`${className} text-changed-line`}>
+      {later.chamber === "senate" ? tr(`This vote was on an earlier text. The Senate changed the bill on ${date(later.date)}.`, `Esta votación fue sobre un texto anterior. El Senado cambió el proyecto el ${date(later.date)}.`)
+        : tr(`This vote was on an earlier text. The House changed the bill on ${date(later.date)}.`, `Esta votación fue sobre un texto anterior. La Cámara cambió el proyecto el ${date(later.date)}.`)}
+    </Tag>
+  );
   const c = v?.bill_type ? textChanged({ bill_type: v.bill_type }, [v]) : null;
   if (!c) return null;
   return (

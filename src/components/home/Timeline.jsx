@@ -26,6 +26,8 @@ import { positionPlain } from "../../lib/votePlain.js";
 import { usePlainSummaries } from "../../lib/plainSummaries.js";
 import { PlainLead } from "../PlainSummary.jsx";
 import BillGroup from "../BillGroup.jsx";
+import { loadAmended, changedAfter } from "../../lib/earlierText.js";
+import { ifUnsigned } from "../../lib/deskText.js";
 import TextReplaced from "../TextReplaced.jsx";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
@@ -67,6 +69,7 @@ async function load(mine) {
     db.from("house_floor_days").select("legislative_day,finished,next_convenes").order("legislative_day", { ascending: false }).limit(1),
   ]);
   const lawDates = await fetch("/data/key-dates.json").then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  const amended = await loadAmended().catch(() => new Map());
   const events = [];
   const add = (e) => events.push(e);
 
@@ -88,7 +91,8 @@ async function load(mine) {
     const ch = CH[v.chamber];
     // A group vote on many nominations (#55): how many, from the PN numbers in the question; who they are is on the vote page.
     const group = /^On the Nomination PN\S+ and PN/i.test(v.question ?? "") ? String(v.question).split(/\s+and\s+/).length : 0;
-    const title = b ? `${billLabel(b)} · ${billName(b)}` : group ? tr(`${group} nominations in one vote`, `${group} nominaciones en una sola votación`)
+    const early = changedAfter(v, amended);
+    const title = early ? `${billLabel(b ?? { bill_type: v.bill_type, number: v.bill_number })} · ${(v.chamber === "house" && v.description) || shortQuestion(v) || v.question}` : b ? `${billLabel(b)} · ${billName(b)}` : group ? tr(`${group} nominations in one vote`, `${group} nominaciones en una sola votación`)
       : nomineeLine(v.description) || (v.description || shortQuestion(v) || v.question);
     let event, detail;
     if (ov) {
@@ -121,7 +125,7 @@ async function load(mine) {
     if (changed) detail = `${detail ? `${detail} ` : ""}${changed.chamber === "house" ? tr("The House changed this bill's text; the title may be from an earlier version.", "La Cámara cambió el texto de este proyecto; el título puede ser de una versión anterior.") : tr("The Senate changed this bill's text; the title may be from an earlier version.", "El Senado cambió el texto de este proyecto; el título puede ser de una versión anterior.")}`;
     const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
-    add({ key: v.vote_id, vote: v, b: changed ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
+    add({ key: v.vote_id, vote: v, b: changed || early ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {
@@ -160,7 +164,7 @@ async function load(mine) {
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
     if (due >= today && due <= until) add({ key: `due-${b.bill_type}${b.number}`, b, day: due, ahead: true, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Last day to sign or veto", "Último día para firmar o vetar"),
-      detail: tr("If the President does neither, it becomes law without a signature (unless Congress has adjourned).", "Si el Presidente no hace ninguna de las dos cosas, se convierte en ley sin firma (salvo que el Congreso haya levantado sus sesiones)."),
+      detail: ifUnsigned(due, b.congress),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const c of uniqueDecisions(courtR.data ?? [])) {
@@ -199,7 +203,7 @@ async function load(mine) {
   if (ends >= today && ends <= etYmd(Date.now() + 30 * DAY)) {
     add({ key: "congress-ends", day: ends, ahead: true, time: tr("Noon", "Mediodía"), body: "congress",
       event: tr(`The ${c}th Congress ends; the ${c + 1}th begins`, `Termina el ${c}.º Congreso; comienza el ${c + 1}.º`),
-      detail: tr("Bills not yet law die and would have to be introduced again. Members elected in November take office.", "Los proyectos que no sean ley mueren y tendrían que presentarse de nuevo. Asumen los miembros elegidos en noviembre."),
+      detail: tr("Bills that haven't passed both chambers die and would have to be introduced again. Bills already sent to the President can still be signed until their deadline. Members elected in November take office.", "Los proyectos que no aprobaron ambas cámaras mueren y tendrían que presentarse de nuevo. Los ya enviados al Presidente aún pueden firmarse hasta su plazo. Asumen los miembros elegidos en noviembre."),
       to: "/learn/congress-day-to-day" });
   }
 
