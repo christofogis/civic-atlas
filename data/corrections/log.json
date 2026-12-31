@@ -2,6 +2,62 @@
   "about": "Public corrections log, shown at /corrections (newest first) and published as /data/corrections.json. One entry for each fix that changed a fact the site showed the public. 'shown' is what the site showed, 'now' what it shows after the fix, in plain words, without overstating. cause: code (our own code or AI text), upstream (a dataset we read, such as congress-legislators or Open States, differed from the official record) or source (the official record itself was wrong and was later corrected). Each entry links its commit(s) and the official source. Leadership corrections to congress-legislators are added automatically from data/corrections/leadership.json. Add an entry here in the same commit as the fix.",
   "entries": [
     {
+      "id": "votes-on-earlier-text",
+      "date": "2026-12-31",
+      "area": "votes",
+      "shown": {
+        "en": "When one chamber replaced or changed a bill after the other had voted, the earlier vote was shown as a vote on the bill as it reads now. For H.R. 6703, the House's 216–211 vote in December 2025 on a health care bill appeared under the America the Beautiful Act, whose text the Senate wrote in December 2026.",
+        "es": "Cuando una cámara reemplazaba o cambiaba un proyecto después de que la otra votara, el voto anterior aparecía como un voto sobre el proyecto actual. En el H.R. 6703, la votación de la Cámara de 216–211 de diciembre de 2025 sobre un proyecto de salud aparecía bajo el \"America the Beautiful Act\", cuyo texto escribió el Senado en diciembre de 2026."
+      },
+      "now": {
+        "en": "Such votes are labeled as votes on an earlier text, with the clerk's own words for what was voted on, and are left out of a bill's tally. A House vote agreeing to the Senate's text through a resolution now counts as the House's vote on the bill. For H.R. 6703 that was 408–15 on Dec 16, 2026.",
+        "es": "Esos votos ahora se marcan como votos sobre un texto anterior, con las palabras del secretario sobre lo que se votó, y no cuentan en el resultado del proyecto. Un voto de la Cámara que acepta el texto del Senado mediante una resolución ahora cuenta como su voto sobre el proyecto. En el H.R. 6703 fue 408–15, el 16 de diciembre de 2026."
+      },
+      "cause": "code",
+      "commits": [
+        "7abd460ec6af"
+      ],
+      "sources": [
+        {
+          "label": "House roll call 349, Dec 17, 2025",
+          "url": "https://clerk.house.gov/evs/2025/roll349.xml"
+        },
+        {
+          "label": "House roll call 376, Dec 16, 2026",
+          "url": "https://clerk.house.gov/evs/2026/roll376.xml"
+        },
+        {
+          "label": "Senate amendment to H.R. 6703 (GovInfo)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6703eas/xml/BILLS-119hr6703eas.xml"
+        }
+      ],
+      "page": "/bill/119/hr/6703"
+    },
+    {
+      "id": "unsigned-bills-at-congress-end",
+      "date": "2026-12-31",
+      "area": "bills",
+      "shown": {
+        "en": "The home page said that bills not yet law die when the 119th Congress ends on Jan 3, 2027. That is wrong for a bill already sent to the President.",
+        "es": "La página de inicio decía que los proyectos que no fueran ley morían al terminar el 119.º Congreso, el 3 de enero de 2027. Eso es incorrecto para un proyecto ya enviado al Presidente."
+      },
+      "now": {
+        "en": "It says that bills that haven't passed both chambers die, and that bills already sent to the President can still be signed until their deadline.",
+        "es": "Ahora dice que mueren los proyectos que no aprobaron ambas cámaras, y que los ya enviados al Presidente pueden firmarse hasta su plazo."
+      },
+      "cause": "code",
+      "commits": [
+        "7abd460ec6af"
+      ],
+      "sources": [
+        {
+          "label": "Congressional Research Service on the pocket veto",
+          "url": "https://www.congress.gov/crs-product/IN11569"
+        }
+      ],
+      "page": "/"
+    },
+    {
       "id": "constitution-summaries-order",
       "date": "2026-11-28",
       "area": "ai",
