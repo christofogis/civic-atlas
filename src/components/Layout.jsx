@@ -14,7 +14,7 @@ import { LINK } from "../lib/linkText.js";
 // Site header on every page: name, main sections, and a search box for members and bills.
 const TITLES = {
   "/": ["What government just did and how your officials voted", "Qué acaba de hacer el gobierno y cómo votaron sus funcionarios"],
-  "/congress": ["What Congress did", "Qué hizo el Congreso"], "/missed-votes": ["Missed votes", "Votaciones no emitidas"], "/states": ["States", "Estados"], "/votes": ["Votes", "Votaciones"],
+  "/congress": ["What Congress did", "Qué hizo el Congreso"], "/new-congress": ["The new Congress", "El nuevo Congreso"], "/missed-votes": ["Missed votes", "Votaciones no emitidas"], "/states": ["States", "Estados"], "/votes": ["Votes", "Votaciones"],
   "/search": ["Search", "Buscar"], "/members": ["Members of Congress", "Miembros del Congreso"],
   "/bills": ["Bills", "Proyectos de ley"], "/compare": ["Compare two members", "Comparar dos miembros"],
   "/week": ["This week in Congress", "Esta semana en el Congreso"], "/bill-of-the-week": ["This week's bill", "El proyecto de la semana"], "/glossary": ["Glossary", "Glosario"],
@@ -49,7 +49,7 @@ const MENU_GROUPS = [
       ["/week", "All updates", "Todas las novedades"], ["/bills", "Bills", "Proyectos de ley"], ["/votes", "Votes", "Votaciones"], ["/court", "Supreme Court rulings", "Fallos de la Corte Suprema"], ["/nominations", "Nominations", "Nominaciones"],
       ["/hearings", "Hearings", "Audiencias"], ["/topics", "Topics", "Temas"], ["/congress/119", "What the 119th Congress did", "Qué hizo el 119.º Congreso"]] },
     { title: ["People", "Personas"], links: [
-      ["/members", "Members of Congress", "Miembros del Congreso"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
+      ["/members", "Members of Congress", "Miembros del Congreso"], ["/new-congress", "The new Congress", "El nuevo Congreso"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
       ["/compare", "Compare two members", "Comparar dos miembros"], ["/missed-votes", "Missed votes", "Votaciones no emitidas"], ["/approval", "Approval polls", "Encuestas de aprobación"]] },
     { title: ["Money", "Dinero"], links: [
       ["/money", "Campaign money", "Dinero de campaña"], ["/trades", "Members' stock trades", "Compraventa de acciones"], ["/budget", "Federal budget", "Presupuesto federal"]] }] },

@@ -10,7 +10,7 @@ const BASE = process.argv[2] || "https://civic-atlas-cub.pages.dev";
 const DEFAULT_PATHS = [
   "/", "/members", "/member/S001150", "/member/T000491", "/member/S001150/votes", "/member/S001150/bill/119/hr/1",
   "/bills", "/bill/119/hr/2347", "/votes", "/vote/senate/119/1/100", "/vote/house/119/1/17",
-  "/week", "/your-week", "/bill-of-the-week", "/committees", "/hearings", "/leadership", "/nominations",
+  "/week", "/your-week", "/bill-of-the-week", "/committees", "/hearings", "/leadership", "/new-congress", "/new-congress?list=house-Democrat", "/nominations",
   "/topics", "/issues", "/compare", "/approval", "/map",
   "/money", "/money/compare?committee=SSBK&congress=119&employer=anthropic", "/trades",
   "/court", "/elections", "/on-the-ballot", "/my-ballot", "/measures", "/first-time-voter", "/local/ca-orange",

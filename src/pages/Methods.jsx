@@ -230,6 +230,18 @@ export default function Methods() {
         and for two months after a Congress ends.
       </p>
 
+      <h2 id="new-congress">Who is in the new Congress</h2>
+      <p>
+        <a href="/new-congress">The page on the 120th Congress</a> uses official lists only. House names and parties are the House
+        Clerk's Unofficial List of Members. Our count must match the totals the Clerk prints, or we don't publish it. No single
+        official list names all 100 senators before January 3. Seats not on the 2026 ballot show the senator now serving,
+        from senate.gov. New senators come from the Senate Daily Press Gallery's list, with the party the House Clerk's list
+        of nominees gives. For re-elected senators we read each state's own results. The senator now serving must have the most votes there.
+        Where we can't read a state's result, the seat has no name, and the page says so. We don't use news projections. "Arriving" means not
+        serving in that chamber in late December 2026, so it includes former members who are coming back. "Leaving" is the
+        reverse. From January 3, each name is replaced by the holder in our member record once the new term appears there.
+      </p>
+
       <h2 id="missed-votes">Missed votes</h2>
       <p>
         The <a href="/missed-votes">Missed votes</a> page lists every member of a chamber who served in the current

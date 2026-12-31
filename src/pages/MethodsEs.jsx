@@ -224,6 +224,20 @@ export default function MethodsEs() {
         que termina un Congreso.
       </p>
 
+      <h2 id="new-congress">Quiénes integran el nuevo Congreso</h2>
+      <p>
+        <a href="/new-congress?lang=es">La página del 120.º Congreso</a> usa solo listas oficiales. Los nombres y partidos de la
+        Cámara vienen de la lista no oficial de miembros de la Secretaría de la Cámara. Nuestro conteo debe coincidir con los
+        totales que imprime la Secretaría; si no, no lo publicamos. Ninguna lista oficial nombra a los 100 senadores antes del
+        3 de enero. Los escaños que no estuvieron en la boleta de 2026 muestran a quien los ocupa, según senate.gov. Los senadores nuevos
+        vienen de la lista de la galería de prensa del Senado, con el partido que indica la lista de candidatos de la Secretaría.
+        Para los reelegidos leemos los resultados de cada estado. Allí, quien ocupa el escaño debe tener la mayor cantidad de votos. Si no podemos leer
+        el resultado de un estado, el escaño queda sin nombre y la página lo dice. No usamos proyecciones de medios. "Llegan"
+        significa que no estaban en esa cámara a fines de diciembre de 2026, así que incluye a exmiembros que vuelven. "Se van"
+        es lo contrario. Desde el 3 de enero, cada nombre se reemplaza por quien ocupa el escaño en nuestro registro
+        cuando aparece allí el nuevo mandato.
+      </p>
+
       <h2 id="missed-votes">Votaciones no emitidas</h2>
       <p>
         La página <a href="/missed-votes?lang=es">Votaciones no emitidas</a> muestra a cada miembro de una cámara que

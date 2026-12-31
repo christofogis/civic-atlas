@@ -28,7 +28,8 @@ as `serving`, and every seat without a new term showed as `pending_update`.
 4. New members' pages: FEC totals appear after the next weekly FEC run.
 
 ## Known gaps
-- No "incoming members" page: no official machine-readable list of members-elect is
-  published before they're sworn in.
+- `/new-congress` names West Virginia's class 2 senator only once the member data has the term: the
+  state's results site refused automated requests (Dec 31, 2026). `scripts/data/new_congress.py` rebuilds the
+  page's file from official lists; re-run it if the House Clerk reissues its list before Jan 3.
 - Finance detail switches to the 2028 cycle once members report 2028 receipts, so early-2027
   pages show small new-cycle numbers. A cycle picker would help.

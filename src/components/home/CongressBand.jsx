@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { NEXT } from "../../../lib/newCongress.js";
 import { congressBand } from "../../../lib/congressBand.js";
 import { date, ordinal } from "../../lib/format.js";
 import { locale, tr } from "../../lib/lang.js";
@@ -44,6 +45,7 @@ export default function CongressBand({ now = new Date() }) {
         <p>{w.text}</p>
         {steps.length > 0 && <Link className="cb-more" to={`/congress/${c}`}>{band.state === "did" ? tr("Every law it passed", "Todas las leyes que aprobó")
           : tr(`What the ${o} Congress has done so far`, `Qué ha hecho el ${o} Congreso hasta ahora`)}</Link>}
+        {c + 1 === NEXT && <div><Link className="cb-more" to="/new-congress">{tr(`Who is in the ${ordinal(NEXT)} Congress`, `Quiénes integran el ${ordinal(NEXT)} Congreso`)}</Link></div>}
       </div>
       {steps.length > 0 && (
         <div className="cb-figs">
