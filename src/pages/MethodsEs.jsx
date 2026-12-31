@@ -371,6 +371,26 @@ export default function MethodsEs() {
         como la elección del Presidente de la Cámara o mociones sobre el procedimiento, se agrupan como "Otras votaciones".
       </p>
 
+      <h2 id="topics">Temas</h2>
+      <p>
+        La <a href="/topics?lang=es">página de Temas</a> da a cada área de política de la Biblioteca del Congreso un nombre
+        cotidiano. El nombre oficial está en la página de cada tema y en la tabla comparativa. Los temas aparecen en orden
+        alfabético por el nombre mostrado; el lector puede elegir más leyes primero. La barra es la parte que le toca al tema
+        de todas las leyes de ese Congreso. La ley que se nombra es la más reciente; si varias se convirtieron en ley ese día, la
+        primera por orden alfabético. Las leyes que solo dan un nombre, o crean una moneda o medalla (vea <a href="#bill-groups">la
+        regla</a>), se cuentan, pero solo se nombran si no hay otra. El gráfico de temas de la página del Congreso no las
+        incluye, así que sus números pueden ser menores. Un proyecto sin área de política asignada no está en ningún tema.
+      </p>
+      <p>
+        La página de un tema muestra sus leyes, de la más reciente a la más antigua. "Aprobados por una cámara, no por la
+        otra" cuenta los proyectos de ley y resoluciones conjuntas con fecha de aprobación en una sola cámara; la misma idea
+        puede haberse convertido en ley dentro de otro proyecto, lo que esta lista no muestra. Las resoluciones simples y
+        concurrentes, que no pueden convertirse en ley, van aparte. Las votaciones son las de aprobación final
+        (vea <a href="#final-votes">cuáles cuentan</a>), incluidas las que fracasaron. Las votaciones sobre <a href="#earlier-text">un
+        texto anterior</a> se omiten y se cuentan en una nota. Cuando la Cámara aceptó el texto del Senado mediante una
+        resolución, esa votación aparece en el tema del proyecto.
+      </p>
+
       <h2 id="issues">Los temas que le importan</h2>
       <p>
         La página de temas usa nombres cotidianos, como "Empleo y salarios", para las áreas de política de la

@@ -11,6 +11,7 @@ import { loadAmended, loadConcurrence } from "../lib/earlierText.js";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
 import { billName } from "../../lib/billTitles.js";
 import { lawVotes, sponsored, stepOf } from "../../lib/memberCongress.js";
+import CountBars from "../components/CountBars.jsx";
 import Portrait from "../components/Portrait.jsx";
 import { PartyTag } from "../components/PartyTag.jsx";
 import { PlainLead } from "../components/PlainSummary.jsx";
@@ -41,21 +42,6 @@ async function load(id, n) {
     loadAmended(), loadConcurrence(),
   ]);
   return { member, summary, stats, medians, made: sponsored(bills), laws: summary ? lawVotes(summary.laws, votes, amended) : [] };
-}
-
-function Bars({ rows, label }) {
-  const max = Math.max(1, ...rows.map((r) => r.value));
-  return (
-    <ul className="rp-bars cg-bars" aria-label={label}>
-      {rows.map((r) => (
-        <li key={r.key}><Link className={`rp-bar${r.on ? " on" : ""}`} to={r.to} aria-current={r.on || undefined} preventScrollReset>
-          <span className="rp-name">{r.name}</span>
-          <span className="rp-track"><span className="rp-fill" style={{ width: `${r.value ? Math.max((100 * r.value) / max, 1) : 0}%`, background: "var(--chart-1)" }} /></span>
-          <span className="rp-num">{N(r.value)}</span><span aria-hidden="true">›</span>
-        </Link></li>
-      ))}
-    </ul>
-  );
 }
 
 function More({ total, shown, onClick }) {
@@ -119,7 +105,7 @@ export default function MemberCongress() {
         <SectionCard id="laws" title={tr("How they voted on what became law", "Cómo votó sobre lo que se convirtió en ley")}
           sub={tr(`${N(s.summary.law)} laws in all. Most passed without a recorded vote, so there is no list of who was for or against them.`, `${N(s.summary.law)} leyes en total. La mayoría se aprobó sin votación registrada, así que no hay lista de quién estuvo a favor o en contra.`)}>
           {total === 0 ? <Empty>{tr("No recorded vote by this member on a bill that became law in this Congress.", "Este miembro no tiene votos registrados sobre proyectos que se convirtieron en ley en este Congreso.")}</Empty> : <>
-            <Bars label={tr("Laws by this member's vote", "Leyes según el voto de este miembro")} rows={Object.keys(SIDES).filter((k) => k !== "present" || count(k)).map((k) => ({ key: k, name: tr(...SIDES[k]), value: count(k), on: vote === k, to: link("vote", vote === k ? null : k) }))} />
+            <CountBars label={tr("Laws by this member's vote", "Leyes según el voto de este miembro")} rows={Object.keys(SIDES).filter((k) => k !== "present" || count(k)).map((k) => ({ key: k, name: tr(...SIDES[k]), value: count(k), on: vote === k, to: link("vote", vote === k ? null : k) }))} />
             <p className="fine">{vote ? <>{tr(...SIDES[vote])}: {N(laws.length)} · <Link to={base} preventScrollReset>{tr("Show every vote", "Mostrar todos los votos")}</Link></> : tr("Newest law first", "Leyes más recientes primero")}</p>
             {laws.length === 0 ? <Empty>{tr("None.", "Ninguna.")}</Empty> : <ul className="bg-list">
               {shownLaws.map(({ law, vote: v }) => {
@@ -145,7 +131,7 @@ export default function MemberCongress() {
         <SectionCard id="bills" title={tr("What happened to the bills they introduced", "Qué pasó con los proyectos que presentó")}
           sub={made.resolutions > 0 ? tr(`Plus ${N(made.resolutions)} resolution${made.resolutions === 1 ? "" : "s"}, which can't become law.`, `Además de ${N(made.resolutions)} resoluci${made.resolutions === 1 ? "ón, que no puede" : "ones, que no pueden"} convertirse en ley.`) : undefined}>
           {made.introduced === 0 ? <Empty>{tr("No bills introduced as the sponsor in this Congress.", "No presentó proyectos como patrocinador en este Congreso.")}</Empty> : <>
-            <Bars label={tr("Bills by the furthest step reached", "Proyectos por el paso más avanzado")} rows={[
+            <CountBars label={tr("Bills by the furthest step reached", "Proyectos por el paso más avanzado")} rows={[
               { key: 0, name: tr("Introduced", "Presentados"), value: made.introduced }, { key: 1, name: tr("Passed at least one chamber", "Aprobados por al menos una cámara"), value: made.one },
               { key: 2, name: tr("Passed both chambers", "Aprobados por ambas cámaras"), value: made.both }, { key: 3, name: tr("Became law", "Se convirtieron en ley"), value: made.law }].map((r) => ({ ...r, on: r.key > 0 && step === r.key, to: link("step", step === r.key ? null : r.key) }))} />
             <p className="fine">{step ? <Link to={base} preventScrollReset>{tr("Show every bill", "Mostrar todos los proyectos")}</Link> : tr("Furthest along first", "Primero los que más avanzaron")}{" · "}{tr("A bill folded into a larger law counts as not enacted.", "Un proyecto incorporado a una ley más grande cuenta como no promulgado.")}</p>

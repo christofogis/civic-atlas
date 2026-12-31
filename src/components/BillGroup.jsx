@@ -57,8 +57,9 @@ export function usePassageVotes(bills) {
 // and the title goes under it (#79). Without an AI line the official title stays first.
 export const wordy = (name) => /^(to |a bill to |a joint resolution |providing for )/i.test(name ?? "") && name.length > 60;
 
+// `meta`: words put before the bill number on the last line (a date, a law number).
 // `compact`: the name (or the plain line, when the title is legal text) and the number, nothing else.
-export function BillRow({ b, votes, plain, to, compact = false }) {
+export function BillRow({ b, votes, plain, to, compact = false, meta }) {
   const href = to ?? `/bill/${b.congress}/${b.bill_type}/${b.number}`;
   const name = billName(b), lead = plain?.get(`${b.congress}-${String(b.bill_type).toLowerCase()}-${b.number}`);
   const tally = ["house", "senate"].filter((c) => votes?.[c]).map((c) => `${tr(...CH[c])} ${votes[c].yea_total}–${votes[c].nay_total}`).join(" · ");
@@ -68,7 +69,7 @@ export function BillRow({ b, votes, plain, to, compact = false }) {
         ? <><span className="bg-name"><PlainLead map={plain} bill={b} to={href} /></span>{!compact && <span className="bg-official" lang="en">{name}</span>}</>
         : <><Link to={href} className="bg-name" lang="en">{name}</Link>{lead && !compact && <span className="bg-lead"><PlainLead map={plain} bill={b} /></span>}</>}
       <TextReplaced bill={b} />
-      <span className="bg-meta">{billLabel(b)}{tally ? ` · ${tally}` : ""}</span>
+      <span className="bg-meta">{meta && <>{meta} · </>}{billLabel(b)}{tally ? ` · ${tally}` : ""}</span>
     </li>
   );
 }

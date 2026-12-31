@@ -1,113 +1,95 @@
-import { NotesList, Ref } from "../components/Notes.jsx";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { NotesList, Ref } from "../components/Notes.jsx";
 import { db } from "../lib/db.js";
 import { ordinal, date } from "../lib/format.js";
 import { areaFromSlug, areaName } from "../lib/policyAreas.js";
+import { topicName, topicInSentence } from "../lib/topicNames.js";
+import { sortLaws, splitPassed } from "../lib/topicBills.js";
 import { congressOn, congressYears } from "../../lib/congress.js";
-import { KindLabel, VoteMeaning } from "../components/Explain.jsx";
+import { congressEnds } from "../../lib/whatNext.js";
+import { useAmended } from "../lib/earlierText.js";
+import { isNaming } from "../../lib/lawKind.js";
 import { tr } from "../lib/lang.js";
-import Clamp from "../components/Clamp.jsx";
-import { PlainLead } from "../components/PlainSummary.jsx";
+import { useLang } from "../lib/i18n.jsx";
 import { usePlainSummaries } from "../lib/plainSummaries.js";
-import { voteUrl } from "../lib/voteUrl.js";
-import SectionCard, { Empty } from "../components/SectionCard.jsx";
-import BillLink from "../components/BillLink.jsx";
-import MemberLink from "../components/MemberLink.jsx";
-import VoteList from "../components/VoteList.jsx";
-import { billsPath, parentCommitteePath } from "../lib/paths.js";
-import { billName } from "../../lib/billTitles.js";
-import { BillHead, bsClass } from "../components/BillStatusPill.jsx";
 import { useBillStatuses, statusKey } from "../lib/useBillStatuses.js";
+import { billsPath, areaPath } from "../lib/paths.js";
+import SectionCard, { Empty } from "../components/SectionCard.jsx";
+import { BillRow, usePassageVotes } from "../components/BillGroup.jsx";
+import CountBars from "../components/CountBars.jsx";
+import TopicVotes from "../components/TopicVotes.jsx";
+import TopicMore, { passedWords } from "../components/TopicMore.jsx";
 
 const CURRENT = congressOn();
-const BILL = "congress,bill_type,number,title,short_title,name,latest_action_date,latest_action_text,became_law_date,law_number,passed_house_date,passed_senate_date";
+const BILL = "congress,bill_type,number,title,short_title,name,passed_house_date,passed_senate_date,presented_date,vetoed_date,became_law_date,law_number,summary_text_replaced";
+const SHOW = 5;
+const key = (b) => `${b.congress}-${b.bill_type}-${b.number}`;
 
-// One subject across a Congress: what became law, what passed a chamber, the bills most
-// organizations lobbied on, and recent roll-call votes. Lists only; no ranking of members.
+// One subject across a Congress, answer first: what became law, what passed one chamber and not the other,
+// how the reader's own members voted on passage, then everything else folded. Lists follow fixed rules
+// (src/lib/topicBills.js; Methods #topics), the same for every topic; no ranking of members.
 export default function Topic() {
   const { slug } = useParams();
+  const { lang } = useLang();
   const [params, setParams] = useSearchParams();
   const congress = Number(params.get("congress")) || CURRENT;
   const area = areaFromSlug(slug);
   const [state, setState] = useState({ status: "loading" });
-  const plain = usePlainSummaries([...(state.laws ?? []), ...(state.passed ?? []), ...(state.lobbied ?? [])]);
-  const stats = useBillStatuses([...(state.laws ?? []), ...(state.passed ?? []), ...(state.lobbied ?? [])]);
+  // The Congress before, for comparison (coverage starts with the 118th).
+  const prev = congress - 1 >= 118 ? congress - 1 : null;
 
   useEffect(() => {
-    if (!area) { setState({ status: "missing" }); return; }
+    if (!area) return undefined;
+    let live = true;
     setState({ status: "loading" });
     const base = () => db.from("bills").select(BILL).eq("congress", congress).eq("policy_area", area);
+    const stats = (c) => db.from("topic_stats").select("bills,passed_any,laws").eq("congress", c).eq("policy_area", area).maybeSingle();
     Promise.all([
-      db.from("topic_stats").select("*").eq("congress", congress).eq("policy_area", area).maybeSingle(),
-      base().not("became_law_date", "is", null).order("became_law_date", { ascending: false }).limit(100),
-      base().is("became_law_date", null).or("passed_house_date.not.is.null,passed_senate_date.not.is.null")
-        .order("latest_action_date", { ascending: false }).limit(50),
-      db.from("bill_list_lobbied").select("congress,bill_type,number,title,short_title,name,lobbying_clients")
-        .eq("congress", congress).eq("policy_area", area).order("lobbying_clients", { ascending: false }).limit(10),
-      db.from("vote_list").select("*").eq("congress", congress).eq("policy_area", area).order("voted_at", { ascending: false }).limit(25),
-    ]).then(([stats, laws, passed, lobbied, votes]) => {
-      const err = [stats, laws, passed, lobbied, votes].find((r) => r.error);
-      setState(err ? { status: "error" } : { status: "done", stats: stats.data, laws: laws.data, passed: passed.data, lobbied: lobbied.data, votes: votes.data });
-    });
-  }, [area, congress]);
+      stats(congress), prev ? stats(prev) : { data: null },
+      base().not("became_law_date", "is", null).limit(1000),
+      base().is("became_law_date", null).or("passed_house_date.not.is.null,passed_senate_date.not.is.null").limit(1000),
+    ]).then(([now, before, laws, passed]) => {
+      if (!live) return;
+      setState([now, laws, passed].some((r) => r.error) ? { status: "error" }
+        : { status: "done", stats: now.data, before: before.data, laws: sortLaws(laws.data), ...splitPassed(passed.data) });
+    }, () => live && setState({ status: "error" }));
+    return () => { live = false; };
+  }, [area, congress]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (area) document.title = `${topicName(area)} · ${tr("Topics", "Temas")} · Civic Atlas`; }, [area, lang]);
 
-  if (state.status === "missing") return <main className="page"><h1>{tr("Topic not found", "Tema no encontrado")}</h1><p><Link to="/topics">{tr("All topics", "Todos los temas")}</Link></p></main>;
-  if (state.status === "error") return <main className="page"><p className="notice">{tr("Couldn't load this topic right now.", "No se pudo cargar este tema en este momento.")}</p></main>;
-  const link = (b) => <BillLink b={b} />;
-  const s = state.stats;
+  if (!area) return <main className="page"><h1>{tr("Topic not found", "Tema no encontrado")}</h1><p><Link to="/topics">{tr("All topics", "Todos los temas")}</Link></p></main>;
+  const topic = topicInSentence(area), ord = ordinal(congress), inSession = congress === CURRENT;
+  const n = state.laws?.length ?? 0;
+  const src = <Ref id="src" text={tr("Sources: GovInfo Bill Status (Library of Congress); House Clerk and Senate.gov roll calls; LDA.gov.", "Fuentes: GovInfo Bill Status (Biblioteca del Congreso); votaciones del Secretario de la Cámara y de Senate.gov; LDA.gov.")} />;
 
   return (
-    <main className="page wide">
-      <p className="fine"><Link to="/topics">{tr("Topics", "Temas")}</Link></p>
-      <h1>{areaName(area)}<Ref id="src" text={<>{tr("Sources: GovInfo Bill Status (Library of Congress); House Clerk and Senate.gov roll calls; LDA.gov.", "Fuentes: GovInfo Bill Status (Biblioteca del Congreso); votaciones del Secretario de la Cámara y de Senate.gov; LDA.gov.")}</>} /></h1>
-      <div className="filters">
+    <main className="page wide topic-page">
+      <p className="tp-crumb"><Link to="/topics">{tr("Topics", "Temas")}</Link> › {topicName(area)}</p>
+      <h1>{state.status !== "done" ? topicName(area)
+        : n === 0 ? tr(`No laws on ${topic} in the ${ord} Congress${inSession ? " yet" : ""}`, `${inSession ? "Todavía no hay" : "No hubo"} leyes sobre ${topic} en el ${ord} Congreso`)
+        : tr(`${n} ${n === 1 ? "law" : "laws"} on ${topic} in the ${ord} Congress`, `${n} ${n === 1 ? "ley" : "leyes"} sobre ${topic} en el ${ord} Congreso`)}{src}</h1>
+      <div className="tp-bar">
+        <p className="fine">{tr("Official subject: ", "Tema oficial: ")}{areaName(area)} · <Link to="/methods#topics">{tr("How bills get a topic", "Cómo se asigna un tema")}</Link></p>
         <label>{tr("Congress", "Congreso")}{" "}
           <select value={congress} onChange={(e) => setParams({ congress: e.target.value })}>
             {Array.from({ length: CURRENT - 117 }, (_, i) => CURRENT - i).map((c) => <option key={c} value={c}>{ordinal(c)} ({congressYears(c)})</option>)}
           </select>
         </label>
       </div>
-      {state.status === "loading" ? <p>{tr("Loading…", "Cargando…")}</p> : (
+      {state.status === "loading" && <p>{tr("Loading…", "Cargando…")}</p>}
+      {state.status === "error" && <p className="notice">{tr("Couldn't load this topic right now.", "No se pudo cargar este tema en este momento.")}</p>}
+      {state.status === "done" && (
         <>
-          <p className="lede">
-            {s ? tr(`In the ${ordinal(congress)} Congress, ${s.bills.toLocaleString()} bills and resolutions on this topic were introduced; ${s.passed_any.toLocaleString()} passed at least one chamber and ${s.laws.toLocaleString()} became law.`,
-                `En el ${ordinal(congress)} Congreso se presentaron ${s.bills.toLocaleString()} proyectos y resoluciones sobre este tema; ${s.passed_any.toLocaleString()} se aprobaron en al menos una cámara y ${s.laws.toLocaleString()} se convirtieron en ley.`)
-              : tr(`No bills on this topic in the ${ordinal(congress)} Congress yet.`, `Todavía no hay proyectos sobre este tema en el ${ordinal(congress)} Congreso.`)}
-          </p>
-          <p><Link to={billsPath({ congress, issue: area })}>{tr("Browse every bill on this topic →", "Ver todos los proyectos sobre este tema →")}</Link></p>
-
-          <SectionCard title={tr("Became law", "Se convirtieron en ley")}>
-            {state.laws.length === 0 ? <Empty>{tr("No bills on this topic have become law yet.", "No hay proyectos sobre este tema que se hayan convertido en ley todavía.")}</Empty> : (
-              <ul className="bare items">{state.laws.map((b) => <li key={b.number + b.bill_type} className={`item${bsClass(stats.get(statusKey(b)))}`}><BillHead status={stats.get(statusKey(b))}><span className="item-head">{link(b)} <span className="fine">· {b.law_number ?? tr("law number not yet assigned", "número de ley aún no asignado")}, {date(b.became_law_date)}</span></span><Clamp lines={2}>{billName(b)}</Clamp></BillHead><PlainLead map={plain} bill={b} /></li>)}</ul>
-            )}
-          </SectionCard>
-
-          <SectionCard title={tr("Passed one chamber or more, not yet law", "Aprobados por una o más cámaras, todavía no son ley")}>
-            {state.passed.length === 0 ? <Empty>{tr("No bills on this topic at this stage.", "No hay proyectos sobre este tema en esta etapa.")}</Empty> : (
-              <ul className="plain">{state.passed.map((b) => (
-                <li key={b.number + b.bill_type} className={`item${bsClass(stats.get(statusKey(b)))}`}><BillHead status={stats.get(statusKey(b))}>{link(b)} <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
-                  <PlainLead map={plain} bill={b} />
-                  <div className="fine">{[b.passed_house_date && tr(`Passed House ${date(b.passed_house_date)}`, `Aprobado por la Cámara el ${date(b.passed_house_date)}`), b.passed_senate_date && tr(`Passed Senate ${date(b.passed_senate_date)}`, `Aprobado por el Senado el ${date(b.passed_senate_date)}`)].filter(Boolean).join(" · ")}</div></li>
-              ))}</ul>
-            )}
-            {state.passed.length === 50 && <p className="fine">{tr("Showing the 50 with the most recent action.", "Se muestran los 50 con la acción más reciente.")}</p>}
-          </SectionCard>
-
-          <SectionCard title={tr("Bills the most organizations lobbied on", "Proyectos con más organizaciones haciendo cabildeo")}>
-            {state.lobbied.length === 0 ? <Empty>{tr("No lobbying reports name bills on this topic yet.", "No hay informes de cabildeo que mencionen proyectos sobre este tema todavía.")}</Empty> : (
-              <ul className="bare items">{state.lobbied.map((b) => <li key={b.number + b.bill_type} className="item"><span className="item-head">{link(b)} <span className="fine">· {b.lobbying_clients.toLocaleString()} {tr("organizations", "organizaciones")}</span></span><Clamp lines={2}>{billName(b)}</Clamp><PlainLead map={plain} bill={b} /></li>)}</ul>
-            )}
-            <p className="fine">{tr("From LD-2 lobbying reports that name the bill. A listing doesn't say whether the organization supported or opposed it. The Senate Office of Public Records can't vouch for data or analyses derived from these reports after they're retrieved.", "De informes de cabildeo LD-2 que mencionan el proyecto. La mención no dice si la organización lo apoyaba o se oponía. La Oficina de Registros Públicos del Senado no puede garantizar los datos ni los análisis derivados de estos informes después de obtenerlos.")}</p>
-          </SectionCard>
-
-          <SectionCard title={tr("Recent roll-call votes", "Votaciones nominales recientes")}>
-            {state.votes.length === 0 ? <Empty>{tr("No roll-call votes on record on this topic.", "No hay votaciones nominales registradas sobre este tema.")}</Empty> : (
-              <VoteList votes={state.votes} />
-            )}
-          </SectionCard>
-
-          <TopicRelated area={area} congress={congress} />
+          {n === 0 && state.before?.laws > 0 && <p className="notice">{tr(`The ${ordinal(prev)} Congress made ${state.before.laws} ${state.before.laws === 1 ? "law" : "laws"} on this topic.`, `El ${ordinal(prev)} Congreso hizo ${state.before.laws} ${state.before.laws === 1 ? "ley" : "leyes"} sobre este tema.`)} <Link to={areaPath(area, prev)}>{tr("See them", "Verlas")}</Link></p>}
+          <div className="tp-cols">
+            <Laws key={`l${congress}${area}`} laws={state.laws} inSession={inSession} />
+            <Funnel state={state} n={n} area={area} congress={congress} prev={prev} />
+          </div>
+          {state.both.length > 0 && <Both bills={state.both} />}
+          <OneChamber key={`o${congress}${area}`} bills={state.one} congress={congress} inSession={inSession} />
+          <TopicVotes area={area} congress={congress} />
+          <TopicMore area={area} congress={congress} resolutions={state.resolutions} />
         </>
       )}
       <NotesList />
@@ -115,54 +97,99 @@ export default function Topic() {
   );
 }
 
-const SAMPLE = 300;
+// "the Senate changed its text Dec 15, 2026": why a bill can sit under a topic its present name doesn't suggest
+// (the Library of Congress gives the topic early on; H.R. 6703 was a health bill before it was America the Beautiful).
+function textChange(b, amended) {
+  const x = amended?.get(key(b));
+  if (!x) return null;
+  const ch = (x.senate ?? "") > (x.house ?? "") ? "senate" : "house";
+  return ch === "senate" ? tr(`the Senate changed its text ${date(x.senate)}`, `el Senado cambió su texto el ${date(x.senate)}`) : tr(`the House changed its text ${date(x.house)}`, `la Cámara cambió su texto el ${date(x.house)}`);
+}
+function ShowAll({ total, onClick }) {
+  return <button type="button" className="button-secondary" onClick={onClick}>{tr(`Show all ${total}`, `Mostrar los ${total}`)}</button>;
+}
+const AiNote = ({ plain }) => plain.size > 0 && <p className="fine">{tr("Lines marked AI are plain-language summaries of the official summary.", "Las líneas marcadas IA son resúmenes en lenguaje sencillo del resumen oficial.")}</p>;
 
-// Which committees the bills on this topic were referred to, and who sponsored them, counted over
-// the SAMPLE bills on the topic with the most recent action (a count over every bill would mean
-// reading thousands of rows in the browser). Ordered by count, then alphabetically; same for everyone.
-function TopicRelated({ area, congress }) {
-  const [data, setData] = useState(null);
-  useEffect(() => {
-    let live = true;
-    (async () => {
-      const [cb, bl] = await Promise.all([
-        db.from("committee_bills").select("committee_id").eq("congress", congress).eq("policy_area", area).order("latest_action_date", { ascending: false, nullsFirst: false }).limit(SAMPLE),
-        db.from("bill_list").select("sponsor_bioguide_id,sponsor_name,sponsor_party,sponsor_chamber,sponsor_state,sponsor_district").eq("congress", congress).eq("policy_area", area).not("sponsor_bioguide_id", "is", null)
-          .order("latest_action_date", { ascending: false, nullsFirst: false }).limit(SAMPLE),
-      ]);
-      const tally = (rows, key) => rows.reduce((m, r) => m.set(r[key], (m.get(r[key]) ?? 0) + 1), new Map());
-      const byCommittee = tally((cb.data ?? []).map((r) => ({ id: r.committee_id.slice(0, 4) })), "id");
-      const ids = [...byCommittee.keys()];
-      const names = ids.length ? (await db.from("committees").select("committee_id,name").in("committee_id", ids)).data ?? [] : [];
-      const nameOf = new Map(names.map((c) => [c.committee_id, c.name]));
-      const committees = [...byCommittee].filter(([id]) => nameOf.has(id)).map(([id, n]) => ({ id, name: nameOf.get(id), n }))
-        .sort((a, z) => z.n - a.n || a.name.localeCompare(z.name)).slice(0, 6);
-      const bySponsor = tally(bl.data ?? [], "sponsor_bioguide_id");
-      const person = new Map((bl.data ?? []).map((r) => [r.sponsor_bioguide_id, r]));
-      const sponsors = [...bySponsor].map(([id, n]) => ({ p: person.get(id), n }))
-        .sort((a, z) => z.n - a.n || a.p.sponsor_name.localeCompare(z.p.sponsor_name)).slice(0, 6);
-      if (live) setData({ committees, sponsors, sampled: Math.min(SAMPLE, bl.data?.length ?? 0) });
-    })().catch(() => live && setData({ committees: [], sponsors: [], sampled: 0 }));
-    return () => { live = false; };
-  }, [area, congress]);
-  if (!data || (!data.committees.length && !data.sponsors.length)) return null;
+function Laws({ laws, inSession }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? laws : laws.slice(0, SHOW);
+  const plain = usePlainSummaries(shown), votes = usePassageVotes(shown), amended = useAmended();
+  const naming = laws.filter(isNaming).length;
+  const meta = (b) => [tr(`Became law ${date(b.became_law_date)}`, `Ley desde el ${date(b.became_law_date)}`), b.law_number ?? tr("law number not yet assigned", "número de ley aún no asignado"),
+    votes && !votes.get(key(b)) && tr("no recorded vote on passing it", "sin votación registrada para aprobarla"), textChange(b, amended)].filter(Boolean).join(" · ");
   return (
-    <SectionCard title={tr("Related", "Relacionado")} sub={tr(`Counted over the ${SAMPLE} bills on this topic with the most recent action. Ordered by count, then alphabetically.`, `Contado entre los ${SAMPLE} proyectos de este tema con la acción más reciente. Ordenado por cantidad y luego alfabéticamente.`)}>
-      {data.committees.length > 0 && (
+    <SectionCard id="laws" title={tr("Became law", "Se convirtieron en ley")}
+      sub={laws.length > 1 && (naming > 0 && naming < laws.length ? tr(`Newest first. The ${naming} that only name something or make a coin or medal come last.`, `De la más reciente a la más antigua. Al final, ${naming} que solo dan un nombre o crean una moneda o medalla.`)
+        : tr("Newest first.", "De la más reciente a la más antigua."))}>
+      {laws.length === 0 ? <Empty>{inSession ? tr("No bills on this topic have become law yet.", "No hay proyectos sobre este tema que se hayan convertido en ley todavía.") : tr("No bills on this topic became law.", "Ningún proyecto sobre este tema se convirtió en ley.")}</Empty>
+        : <ul className="bg-list">{shown.map((b) => <BillRow key={key(b)} b={b} plain={plain} votes={votes && votes.get(key(b))} meta={meta(b)} />)}</ul>}
+      {laws.length > shown.length && <ShowAll total={laws.length} onClick={() => setAll(true)} />}
+      <AiNote plain={plain} />
+    </SectionCard>
+  );
+}
+
+function Funnel({ state, n, area, congress, prev }) {
+  const s = state.stats;
+  if (!s) return null;
+  // The laws and passed counts come from the same rows as the lists on this page.
+  const passed = n + state.both.length + state.one.length + state.resolutions.length;
+  const at = (reached) => billsPath({ congress, issue: area, range: "congress", reached });
+  const b = state.before;
+  return (
+    <SectionCard className="tp-funnel" title={tr(`${n} of ${s.bills.toLocaleString()} became law`, `${n} de ${s.bills.toLocaleString()} se convirtieron en ley`)}>
+      <CountBars label={tr("Bills on this topic by the furthest step reached", "Proyectos sobre este tema por el paso más avanzado")} rows={[
+        { key: "i", name: tr("Bills and resolutions introduced", "Proyectos y resoluciones presentados"), value: s.bills, to: at() },
+        { key: "p", name: tr("Passed at least one chamber", "Aprobados por al menos una cámara"), value: passed, to: at("chamber") },
+        { key: "l", name: tr("Became law", "Se convirtieron en ley"), value: n, to: at("law") }]} />
+      {b && <p className="tp-prev"><Link to={areaPath(area, prev)}>{tr(`The ${ordinal(prev)} Congress (${congressYears(prev)})`, `El ${ordinal(prev)} Congreso (${congressYears(prev)})`)}</Link>{tr(`: ${b.laws} of ${b.bills.toLocaleString()} became law.`, `: ${b.laws} de ${b.bills.toLocaleString()} se convirtieron en ley.`)}</p>}
+      <p className="fine">{tr("A bill folded into a larger law isn't counted as a law here. The larger law counts under its own topic.", "Un proyecto incorporado a una ley mayor no se cuenta aquí como ley. La ley mayor cuenta en su propio tema.")}</p>
+    </SectionCard>
+  );
+}
+
+// Passed the House and the Senate without becoming law: with the President, vetoed, or in two versions.
+function Both({ bills }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? bills : bills.slice(0, SHOW);
+  const plain = usePlainSummaries(shown), votes = usePassageVotes(shown), status = useBillStatuses(shown), amended = useAmended();
+  const meta = (b) => [step(b), textChange(b, amended)].filter(Boolean).join(" · ");
+  const step = (b) => (b.vetoed_date
+    ? status.get(statusKey(b)) === "law" ? tr(`Vetoed ${date(b.vetoed_date)}; both chambers then overrode the veto`, `Vetado el ${date(b.vetoed_date)}; luego ambas cámaras anularon el veto`) : tr(`Vetoed ${date(b.vetoed_date)}`, `Vetado el ${date(b.vetoed_date)}`)
+    : b.presented_date ? tr(`Sent to the President ${date(b.presented_date)}`, `Enviado al Presidente el ${date(b.presented_date)}`) : passedWords(b));
+  return (
+    <SectionCard id="both" title={tr(`${bills.length} passed both chambers, not recorded as law`, `${bills.length} aprobados por ambas cámaras, sin registro como ley`)}
+      sub={tr("Each line says the last step on record: passed, sent to the President, or vetoed.", "Cada línea dice el último paso registrado: aprobado, enviado al Presidente o vetado.")}>
+      <ul className="bg-list">{shown.map((b) => <BillRow key={key(b)} b={b} plain={plain} votes={votes && votes.get(key(b))} meta={meta(b)} />)}</ul>
+      {bills.length > shown.length && <ShowAll total={bills.length} onClick={() => setAll(true)} />}
+    </SectionCard>
+  );
+}
+
+const SIDES = { all: () => true, house: (b) => b.passed_house_date, senate: (b) => b.passed_senate_date };
+function OneChamber({ bills, congress, inSession }) {
+  const [side, setSide] = useState("all");
+  const [all, setAll] = useState(false);
+  const list = useMemo(() => bills.filter(SIDES[side]), [bills, side]);
+  const shown = all ? list : list.slice(0, SHOW);
+  const plain = usePlainSummaries(shown), votes = usePassageVotes(shown);
+  const count = (k) => bills.filter(SIDES[k]).length, n = bills.length;
+  const label = { all: tr("All", "Todos"), house: tr("Passed the House only", "Solo la Cámara"), senate: tr("Passed the Senate only", "Solo el Senado") };
+  return (
+    <SectionCard id="passed" title={n === 0 ? tr("Passed one chamber, not the other", "Aprobados por una cámara, no por la otra") : tr(`${n} passed one chamber, not the other`, `${n} ${n === 1 ? "aprobado" : "aprobados"} por una cámara, no por la otra`)}
+      sub={n > 0 && (inSession ? tr(`Newest first. Any not passed by both chambers when this Congress ends, at noon on ${date(congressEnds(congress))}, expire.`, `Del más reciente al más antiguo. Los que no aprueben ambas cámaras antes del mediodía del ${date(congressEnds(congress))}, cuando termina este Congreso, caducan.`)
+        : tr("Newest first. They expired when this Congress ended.", "Del más reciente al más antiguo. Caducaron cuando terminó este Congreso."))}>
+      {n === 0 ? <Empty>{tr("No bills on this topic at this stage.", "No hay proyectos sobre este tema en esta etapa.")}</Empty> : (
         <>
-          <h3 className="small">{tr("Committees these bills were referred to", "Comités a los que se remitieron estos proyectos")}</h3>
-          <ul className="plain columns">{data.committees.map((c) => <li key={c.id}><Link to={parentCommitteePath(c.id)}>{c.name}</Link> <span className="fine">· {c.n}</span></li>)}</ul>
+          {count("house") > 0 && count("senate") > 0 && (
+            <div className="tp-sides" role="group" aria-label={tr("Show", "Mostrar")}>
+              {Object.keys(SIDES).map((k) => <button key={k} type="button" aria-pressed={side === k} onClick={() => { setSide(k); setAll(false); }}>{label[k]} <strong>{count(k)}</strong></button>)}
+            </div>
+          )}
+          <ul className="bg-list">{shown.map((b) => <BillRow key={key(b)} b={b} plain={plain} votes={votes && votes.get(key(b))} meta={passedWords(b)} />)}</ul>
+          {list.length > shown.length && <ShowAll total={list.length} onClick={() => setAll(true)} />}
         </>
       )}
-      {data.sponsors.length > 0 && (
-        <>
-          <h3 className="small">{tr("Sponsors of these bills", "Patrocinadores de estos proyectos")}</h3>
-          <ul className="plain columns">{data.sponsors.map(({ p, n }) => (
-            <li key={p.sponsor_bioguide_id}><MemberLink p={{ bioguide_id: p.sponsor_bioguide_id, name: p.sponsor_name, party: p.sponsor_party, chamber: p.sponsor_chamber, state: p.sponsor_state, district: p.sponsor_district }} withTag /> <span className="fine">· {n}</span></li>
-          ))}</ul>
-        </>
-      )}
-      <p><Link to="/issues">{tr("Pick the issues you care about", "Elija los temas que le importan")} →</Link></p>
     </SectionCard>
   );
 }
