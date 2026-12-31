@@ -353,6 +353,25 @@ export default function Methods() {
         the Speaker or motions about chamber procedure, are grouped as "Other votes".
       </p>
 
+      <h2 id="topics">Topics</h2>
+      <p>
+        The <a href="/topics">Topics page</a> gives each Library of Congress policy area an everyday name. The official name
+        is on the topic's own page and in the comparison table. Topics are listed alphabetically by the name shown; the
+        reader can switch to most laws first. A tile's bar is its share of all the laws that Congress made.
+        The law named on it is the newest one; if several became law that day, the first alphabetically. Laws that only
+        name something, or make a coin or medal (see <a href="#bill-groups">the rule</a>), are counted but named only when
+        there is no other. The Congress page's subject chart leaves those laws out, so its numbers can be lower. A bill the
+        Library hasn't given a policy area yet isn't in any topic.
+      </p>
+      <p>
+        A topic's own page lists its laws, newest first. "Passed one chamber, not the other" counts bills and joint
+        resolutions with a passage date in only one chamber; the same idea may have become law inside another bill, which
+        this list doesn't show. Simple and concurrent resolutions, which can't become law, are listed apart. The votes are
+        the roll calls on final passage (see <a href="#final-votes">which count</a>), including ones that failed. Votes on
+        <a href="#earlier-text">an earlier text</a> are left out and counted in a note. When the House agreed to the Senate's
+        text through a resolution, that vote is listed under the bill's topic.
+      </p>
+
       <h2 id="issues">Issues you care about</h2>
       <p>
         The issues page uses everyday names, such as "Jobs and pay", for the Library of Congress policy areas

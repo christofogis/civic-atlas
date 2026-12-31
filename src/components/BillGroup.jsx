@@ -56,7 +56,8 @@ export function usePassageVotes(bills) {
 // Official titles that start "To designate…", "Providing for…" say little at a glance; the AI line leads there.
 const wordy = (name) => /^(to |a bill to |a joint resolution |providing for )/i.test(name ?? "") && name.length > 60;
 
-export function BillRow({ b, votes, plain, to }) {
+// `meta`: words put before the bill number on the last line (a date, a law number).
+export function BillRow({ b, votes, plain, to, meta }) {
   const name = billName(b), lead = plain?.get(`${b.congress}-${String(b.bill_type).toLowerCase()}-${b.number}`);
   const tally = ["house", "senate"].filter((c) => votes?.[c]).map((c) => `${tr(...CH[c])} ${votes[c].yea_total}–${votes[c].nay_total}`).join(" · ");
   return (
@@ -64,7 +65,7 @@ export function BillRow({ b, votes, plain, to }) {
       <Link to={to ?? `/bill/${b.congress}/${b.bill_type}/${b.number}`} className={`bg-name${wordy(name) ? " wordy" : ""}`} lang="en">{name}</Link>
       {lead && <span className="bg-lead"><PlainLead map={plain} bill={b} /></span>}
       <TextReplaced bill={b} />
-      <span className="bg-meta">{billLabel(b)}{tally ? ` · ${tally}` : ""}</span>
+      <span className="bg-meta">{meta && <>{meta} · </>}{billLabel(b)}{tally ? ` · ${tally}` : ""}</span>
     </li>
   );
 }

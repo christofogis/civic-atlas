@@ -23,8 +23,9 @@ import { PositionChip, Topic, WhatVoted, Outcome } from "./VoteLine.jsx";
 // Tapping line 1 opens: what a Yes vote was for (a fixed template, src/lib/voteMeaning.js), the clerk's
 // wording and result with the official link, anything the page adds (`detail`), and how every member voted.
 // Same layout for every vote, party and chamber.
+//   below(v) -> a block under line 1 that stays in view (e.g. how the reader's own members voted).
 //   positionOf(v) -> the member's recorded position word; position(v) -> a node, for lists that show something else.
-export default function VoteList({ votes, positionOf, position, positionLabel, extra, detail, showMine = true, topicFrom }) {
+export default function VoteList({ votes, positionOf, position, positionLabel, extra, detail, showMine = true, topicFrom, below }) {
   const [open, setOpen] = useState(null);
   const amendment = useAmendmentDetails(votes);
   const { lang } = useLang();
@@ -46,6 +47,7 @@ export default function VoteList({ votes, positionOf, position, positionLabel, e
               <Outcome v={v} />
               <span className="vr-caret" aria-hidden="true" />
             </button>
+            {below?.(v)}
             {!topicFrom && <TextChangedLine v={v} />}
             {amendmentParts(amendment(v.vote_id)) && (
               <div className="vote-extra fine">{tr("Amendment details as printed by the clerk: ", "Detalles de la enmienda tal como los imprime el secretario: ")}<span lang="en">{amendmentParts(amendment(v.vote_id)).join(" · ")}</span></div>
