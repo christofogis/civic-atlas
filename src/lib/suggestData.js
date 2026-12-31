@@ -105,9 +105,14 @@ export async function fetchBills(q, signal) {
 export async function searchBillTitles(q, { congress = null, limit = 30, signal, trim = 0 } = {}) {
   const tsq = prefixTsquery(q, { trim });
   if (!tsq) return [];
-  let call = db.rpc("search_bill_titles", { p_tsquery: tsq, p_acronym: acronymQuery(q), p_congress: congress, p_limit: limit });
-  if (signal) call = call.abortSignal(signal);
-  const { data, error } = await call;
+  const ask = () => {
+    const call = db.rpc("search_bill_titles", { p_tsquery: tsq, p_acronym: acronymQuery(q), p_congress: congress, p_limit: limit });
+    return signal ? call.abortSignal(signal) : call;
+  };
+  let { data, error } = await ask();
+  // A common word ("health") can pass the 3-second limit when the index isn't in memory; the same request
+  // right after usually takes under a second. One more try, only for that error.
+  if (error?.code === "57014" && !signal?.aborted) ({ data, error } = await ask());
   if (error) {
     if (error.code === "PGRST202" || error.code === "42883") return null;
     throw error;

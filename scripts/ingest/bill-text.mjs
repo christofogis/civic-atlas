@@ -110,6 +110,10 @@ const run = async () => {
     const { data: flips, error } = await db.rpc("refresh_summary_text_replaced");
     if (error) throw new Error(`refresh summary flags: ${error.message}`);
     console.log(`bills whose summary flag changed: ${flips}`);
+    // Search by what a bill does: headings and published summaries (20261231000200).
+    const { data: docs, error: e2 } = await db.rpc("refresh_bill_search_docs");
+    if (e2) throw new Error(`refresh search words: ${e2.message}`);
+    console.log(`search entries changed: ${docs}`);
   }
   // Many failures means GovInfo itself is down: fail the run so it shows in ingest_runs.
   if (failed.length > 20) throw new Error(`${failed.length} files failed after retries, e.g. ${failed[0]}`);
