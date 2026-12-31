@@ -32,7 +32,6 @@ const DAY = 86_400_000;
 const ET = "America/New_York";
 const etYmd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: ET }).format(new Date(d));
 const etTime = etClockOf;
-const shortDate = (ymd) => { const [y, m, d] = ymd.split("-"); return `${+m}/${+d}/${y.slice(2)}`; };
 const CH = { house: ["House", "Cámara"], senate: ["Senate", "Senado"] };
 const BACK = 10, AHEAD = 14;
 
@@ -120,15 +119,15 @@ async function load() {
 
   for (const b of vetoR.data ?? []) {
     add({ key: `veto-${b.bill_type}${b.number}`, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
-      event: tr(`Vetoed ${shortDate(b.vetoed_date)}`, `Vetado ${shortDate(b.vetoed_date)}`),
+      event: tr("Vetoed", "Vetado"),
       detail: tr("It goes back to Congress. It becomes law only if two-thirds of the House and of the Senate vote to override.", "Vuelve al Congreso. Solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const b of lawR.data ?? []) {
     add({ key: `law-${b.bill_type}${b.number}`, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
-      event: { signed: tr(`Signed into law ${shortDate(b.became_law_date)}`, `Firmado como ley ${shortDate(b.became_law_date)}`),
-        unsigned: tr(`Became law without signature ${shortDate(b.became_law_date)}`, `Se convirtió en ley sin firma ${shortDate(b.became_law_date)}`),
-        override: tr(`Became law over a veto ${shortDate(b.became_law_date)}`, `Se convirtió en ley pese al veto ${shortDate(b.became_law_date)}`) }[lawHow(b)],
+      event: { signed: tr("Signed into law", "Firmado como ley"),
+        unsigned: tr("Became law without signature", "Se convirtió en ley sin firma"),
+        override: tr("Became law over a veto", "Se convirtió en ley pese al veto") }[lawHow(b)],
       detail: b.law_number ? tr(`Public Law ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`) : tr("The public law number is added once assigned.", "El número de ley pública se agrega cuando se asigna."),
       to: billTo(b.congress, b.bill_type, b.number) });
   }
@@ -140,7 +139,7 @@ async function load() {
     if (!n) continue;
     b.wh = true;
     add({ key: `wh-${b.bill_type}${b.number}`, status: eventStatus(n.action === "signed" ? "law" : "vetoed"), day: n.action_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
-      event: n.action === "signed" ? tr(`Signed into law ${shortDate(n.action_date)}`, `Firmado como ley ${shortDate(n.action_date)}`) : tr(`Vetoed ${shortDate(n.action_date)}`, `Vetado ${shortDate(n.action_date)}`),
+      event: n.action === "signed" ? tr("Signed into law", "Firmado como ley") : tr("Vetoed", "Vetado"),
       detail: tr("According to the White House; Congress.gov hasn't posted it yet.", "Según la Casa Blanca; Congress.gov aún no lo ha publicado."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
@@ -148,7 +147,7 @@ async function load() {
     if (b.wh) continue;
     const due = signDeadline(b.presented_date);
     if (b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, status: eventStatus("sent"), day: b.presented_date, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
-      event: tr(`Sent to the President ${shortDate(b.presented_date)}`, `Enviado al Presidente ${shortDate(b.presented_date)}`),
+      event: tr("Sent to the President", "Enviado al Presidente"),
       detail: tr(`The President has until ${date(due)} to sign or veto it.`, `El Presidente tiene hasta el ${date(due)} para firmarlo o vetarlo.`),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
     if (due >= today && due <= until) add({ key: `due-${b.bill_type}${b.number}`, day: due, ahead: true, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
