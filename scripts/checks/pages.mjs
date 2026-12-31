@@ -7,6 +7,8 @@ export const PAGES = [
   ["/member/P000145#votes", ["Voting record", "Recent roll-call votes"]],
   ["/member/P000145#record", ["Record by date", "Main events", "Every roll call"]],
   ["/member/P000145/votes", ["Final votes"]],
+  ["/member/P000145/congress/119", ["How they voted on what became law", "What happened to the bills they introduced", "Voted Yes"]],
+  ["/member/N000147/congress/119?lang=es", ["Los delegados no pueden votar"]],
   ["/bill/119/hr/1", ["Became law", "What it does", "Where it stands", "Cosponsors", "Votes", "Lobbying", "Text versions", "reported lobbying on it"]],
   ["/bill/119/hr/1#parts", ["Every part of the bill", "Find the parts that mention a word"]],
   ["/bill/119/hr/1#votes", ["Roll-call votes"]],

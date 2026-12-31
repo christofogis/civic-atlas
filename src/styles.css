@@ -2878,7 +2878,7 @@ a.kd-src { display: inline-block; min-height: 24px; line-height: 24px; font-size
 .home-timeline .tl-item .bg-row { padding: 6px 0; }
 .home-timeline .tl-item .bg-name { font-weight: 500; }
 .home-timeline .key-dates li { padding: 6px 0; }
-.home-timeline .kd-what { font-size: 0.9375rem; line-height: 1.4; }
+.home-timeline .kd-what { display: inline-block; min-height: 24px; padding: 2px 0; font-size: 0.9375rem; line-height: 1.4; }
 .hm-pos .vr-result { display: inline; } .hm-pos .vr-need { display: inline; margin-left: 6px; }
 .hm-replaced { font-size: 0.875rem; line-height: 1.4; }
 .cb.cb-plain { grid-template-columns: 1fr; }
