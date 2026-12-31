@@ -363,11 +363,11 @@ export default function Member() {
   const [pickedCycle, setPickedCycle] = useState(null);
   const { hash, key } = useLocation();
   const navigate = useNavigate();
-  // "Record by date" starts open: it is the quickest way to see what the member did.
-  const [open, setOpen] = useState(() => new Set(["record"]));
+  // Every section starts closed: the latest votes are already open above, and "Record by date" repeated them.
+  const [open, setOpen] = useState(() => new Set());
   // Records for sections that have been opened: { votes: {...} | "loading" | "error", ... }
   const [more, setMore] = useState({});
-  useEffect(() => { setMore({}); setOpen(new Set(["record"])); }, [bioguide]);
+  useEffect(() => { setMore({}); setOpen(new Set()); }, [bioguide]);
   useEffect(() => {
     if (state.status !== "done") return;
     for (const id of open) {

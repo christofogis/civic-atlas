@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import LookupResults from "../components/LookupResults.jsx";
 import { savedDistricts, forgetDistricts } from "../lib/savedDistricts.js";
 import AddressLookup from "../components/AddressLookup.jsx";
@@ -9,9 +9,8 @@ import { myRepresentatives, forgetRepresentatives } from "../lib/myReps.js";
 import HomePersonal from "../components/HomePersonal.jsx";
 import MoreWays, { Line } from "../components/HomeDashboard.jsx";
 import Timeline from "../components/home/Timeline.jsx";
-import KeyDates from "../components/home/KeyDates.jsx";
-import { weekdayDate } from "../lib/format.js";
-import { Explain } from "../components/Explain.jsx";
+import SearchSuggest from "../components/SearchSuggest.jsx";
+import { SITE_PAGES } from "../components/Layout.jsx";
 
 // The hook (this week's bill, asked before told) brings the selection rule and the bill-stage code; loaded after the page so the
 // first download stays the same size. The placeholder keeps its space so nothing below jumps.
@@ -44,65 +43,53 @@ export default function Home() {
     requestAnimationFrame(() => { window.scrollTo({ top: 0 }); document.getElementById("address")?.focus(); });
   };
   const lookupForm = (
-    <AddressLookup key={formKey} label={mine.size > 0 ? t("Look up another address", "Buscar otra dirección") : undefined}
+    <AddressLookup key={formKey} label={mine.size > 0 ? t("Look up another address", "Buscar otra dirección") : t("Your address, to see your officials and how they voted", "Su dirección, para ver a sus funcionarios y cómo votaron")}
       initialAddress={typeof handed === "string" ? handed.slice(0, 200) : ""} onResult={onResult} onStatus={setStatus} />
   );
 
   const weekly = <Suspense fallback={<section className="weekly-card" aria-hidden="true" />}><HomeWeeklyBill /></Suspense>;
-  const hook = weekly;
-  const promise = (
-    <p className="home-promise">
-      {t("See everyone elected to represent you, with their records from official sources.", "Vea a todos los elegidos para representarle, con su historial según fuentes oficiales.")}
-    </p>
-  );
-  const firstVoter = (
-    <p className="first-voter-link">
-      <Link to="/first-time-voter" className="button-secondary big">{t("First time voting? Three steps to get ready", "¿Va a votar por primera vez? Tres pasos para prepararse")}</Link>
-    </p>
-  );
-
-  // The home page (Chris, Dec 17): who represents you first (the essence of the site), then the
-  // current-events timeline (CLAUDE.md, Mission), then everything else.
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  // Direction (Chris, Dec 30, 2026: the site needs one; four independent reviews agreed on it): "heard
+  // about something? see what it does, how yours voted, and what comes next." Home answers that in order:
+  // the reader's own officials, then what just happened and what comes next. One promise, two ways in
+  // (an address, or the name of the thing), nothing else above the news.
   const notesSlotRef = useRef(null);
-  const head = (
-    <header className="today-head">
-      <p className="today-date">{weekdayDate(today)}</p>
-      <h2 className="today-h">{t("What's happening in Congress", "Qué está pasando en el Congreso")}</h2>
-      <p className="home-promise">{t("What just happened, what can happen next, and when. From the official record, updated every hour.", "Lo que acaba de pasar, lo que puede pasar ahora y cuándo. Del registro oficial, actualizado cada hora.")}</p>
-      <p className="bill-types-note"><Explain id="bill-types">{t("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
-    </header>
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
+  const find = (
+    <form className="home-find" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) navigate(`/search?q=${encodeURIComponent(q.trim())}`); }}>
+      <label htmlFor="home-find-q">{t("Heard about something? Find the record", "¿Oyó hablar de algo? Busque el registro")}</label>
+      <div className="row">
+        <SearchSuggest id="home-find-q" value={q} onValueChange={setQ} pages={SITE_PAGES} ariaLabel={t("Search bills, votes, people and topics", "Buscar proyectos, votaciones, personas y temas")}
+          placeholder={t("A bill, a name or a topic", "Un proyecto, un nombre o un tema")} />
+        <button type="submit" className="button-secondary">{t("Search", "Buscar")}</button>
+      </div>
+    </form>
   );
-  const board = <Timeline />;
 
   return (
     <main className="page full home home-wide">
-      <div className="home-top">
       <div className="home-top-main">
       {returning ? (
         <>
-          <h1 className="visually-hidden">{t("Civic Atlas: your officials and what's happening in Congress", "Civic Atlas: sus funcionarios y lo que pasa en el Congreso")}</h1>
+          <h1 className="visually-hidden">{t("Civic Atlas: what government just did and how your officials voted", "Civic Atlas: lo que acaba de hacer el gobierno y cómo votaron sus funcionarios")}</h1>
           <HomePersonal saved={saved} onForget={forget} part="top" />
           <details className="other-address" open={status !== "idle" || undefined}>
             <summary>{t("Look up another address", "Buscar otra dirección")}</summary>
             {lookupForm}
           </details>
+          {find}
         </>
       ) : (
         <section className="home-lookup" aria-labelledby="lookup-h">
-          <h1 id="lookup-h">{t("Who represents you?", "¿Quién le representa?")}</h1>
-          {promise}
-          {lookupForm}
-          {firstVoter}
+          <h1 id="lookup-h">{t("See what government just did and how your officials voted", "Vea qué acaba de hacer el gobierno y cómo votaron sus funcionarios")}</h1>
+          <p className="home-promise">{t("What it does, who voted for it, and what can happen next. Straight from the official record.", "Qué hace, quién votó a favor y qué puede pasar ahora. Directamente del registro oficial.")}</p>
+          <div className="home-ways">{lookupForm}{find}</div>
         </section>
       )}
       </div>
-      <KeyDates />
-      </div>
       {status === "done" && result && <LookupResults result={result} sectionRef={resultsRef} notesSlot={notesSlotRef} />}
-      {head}
-      {board}
-      {hook}
+      <Timeline mine={mine} />
+      {weekly}
       {status !== "done" && <MoreWays first={returning ? <Line to="/your-week" title={t("Your week", "Su semana")}>{t("What's coming up for your officials.", "Lo que viene para sus funcionarios.")}</Line> : undefined} />}
       <div ref={notesSlotRef} className="home-notes" />
     </main>

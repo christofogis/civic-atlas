@@ -106,6 +106,11 @@ export default function Votes() {
             <option value="senate">{tr("Senate", "Senado")}</option>
           </select>
         </label>
+        {narrowed && <button type="button" className="link" onClick={() => { setText(""); setParams({}, { replace: true }); }}>{tr("Clear filters", "Quitar filtros")}</button>}
+      </div>
+      <details className="filters-fold" open={Boolean(f.congress || f.from || f.to || f.outcome || f.area) || undefined}>
+        <summary>{tr("More filters: Congress, dates, result, policy area", "Más filtros: Congreso, fechas, resultado, área de política")}</summary>
+        <div className="filters">
         <label>{tr("Congress", "Congreso")}{" "}
           <select value={f.congress} onChange={(e) => setFilter("congress", e.target.value)}>
             <option value="">{tr("All", "Todos")}</option>
@@ -131,10 +136,10 @@ export default function Votes() {
             {POLICY_AREAS.map((a) => <option key={a} value={a}>{areaName(a)}</option>)}
           </select>
         </label>
-        {narrowed && <button type="button" className="link" onClick={() => { setText(""); setParams({}, { replace: true }); }}>{tr("Clear filters", "Quitar filtros")}</button>}
-      </div>
-      <p className="fine">{tr("Dates are the day of the vote in Washington. Policy area is the Library of Congress's term for the bill a vote was on, so votes on nominations and other items with no bill have none. Result groups the clerk's words (Passed, Agreed to, Confirmed; Failed, Rejected).", "Las fechas son el día de la votación en Washington. El área de política es el término de la Biblioteca del Congreso para el proyecto votado, así que las votaciones sobre nominaciones y otros asuntos sin proyecto no tienen área. El resultado agrupa las palabras del secretario (Passed, Agreed to, Confirmed; Failed, Rejected).")}{" "}
+        </div>
+        <p className="fine">{tr("Dates are the day of the vote in Washington. Policy area is the Library of Congress's term for the bill a vote was on, so votes on nominations and other items with no bill have none. Result groups the clerk's words (Passed, Agreed to, Confirmed; Failed, Rejected).", "Las fechas son el día de la votación en Washington. El área de política es el término de la Biblioteca del Congreso para el proyecto votado, así que las votaciones sobre nominaciones y otros asuntos sin proyecto no tienen área. El resultado agrupa las palabras del secretario (Passed, Agreed to, Confirmed; Failed, Rejected).")}{" "}
         <Link to="/methods#votes-search">{tr("How this search works", "Cómo funciona esta búsqueda")}</Link></p>
+      </details>
 
       {state.status === "done" && state.direct && (f.outcome || f.area) && (
         <p className="notice">{tr("The result and policy-area filters aren't available right now, so they are not applied to the list below.", "Los filtros de resultado y área de política no están disponibles en este momento, así que no se aplican a la lista de abajo.")}</p>

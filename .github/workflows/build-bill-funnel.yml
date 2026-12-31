@@ -5,6 +5,7 @@ name: Build bill funnel
 on:
   schedule:
     - cron: "11 14 * * *"   # 6:11am Pacific (7:11am in winter)
+    - cron: "41 2 * * *"    # and in the evening, after the second bills job
   workflow_dispatch:
 
 permissions:
@@ -26,9 +27,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/data/bill-funnel.mjs
+      # What each Congress did (/congress/<n>), same source and schedule.
+      - run: node scripts/data/congress-summary.mjs
       - name: Commit
         run: |
           git config user.name "civic-atlas bot"
           git config user.email "christofogis@users.noreply.github.com"
-          git add public/data/bill-funnel.json
+          git add public/data/bill-funnel.json public/data/congress
           git diff --cached --quiet || (git commit -m "Bill funnel counts rebuilt from the bills table" && git pull --rebase -q && git push)

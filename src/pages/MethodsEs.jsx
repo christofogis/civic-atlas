@@ -169,6 +169,33 @@ export default function MethodsEs() {
         El copatrocinio refleja apoyo a la presentación de un proyecto, no cómo vota el miembro después.
       </p>
 
+      <h2 id="bill-groups">Cómo se agrupan las listas largas de proyectos</h2>
+      <p>
+        Hay días en que se firman o se envían al Presidente decenas de proyectos a la vez. Los agrupamos con una regla fija,
+        igual para todo proyecto, patrocinador y partido. Primero van los aprobados con votación registrada en al menos una
+        cámara; después, los aprobados sin ella (a viva voz, o porque nadie se opuso). Al final van los proyectos cuyo título
+        oficial en inglés empieza con "To designate", "To name" o "To redesignate", crea una moneda conmemorativa, otorga una
+        Medalla de Oro del Congreso o nombra a un miembro ciudadano de la junta del Smithsonian. Dentro de cada grupo el orden
+        es alfabético. Los grupos dicen cómo se aprobó un proyecto y qué dice su título. No dicen cuánto importa. Algunos
+        proyectos que dan nombres tienen otros títulos y quedan en los dos primeros grupos.
+      </p>
+      <p>
+        A veces el texto de un proyecto se reemplaza al final y pasa a tratar de otra cosa. Cuando el resumen oficial describe
+        el texto presentado o el del comité, y una versión posterior tiene más del doble de palabras y más de 200 adicionales,
+        retiramos nuestro resumen por IA hasta que el resumen oficial se actualice, y decimos que el texto se reemplazó.
+      </p>
+
+      <h2 id="congress-summary">Qué hizo un Congreso</h2>
+      <p>
+        La <a href="/congress/119?lang=es">página del Congreso</a> cuenta proyectos de ley y resoluciones conjuntas, los que
+        pueden convertirse en ley. No incluye las resoluciones simples ni concurrentes, así que sus totales son menores que los
+        de la página de Proyectos. "Votación registrada" significa que la Secretaría de la Cámara o el Senado publicó la
+        posición de cada miembro al aprobar el proyecto, aceptar los cambios de la otra cámara o anular un veto. Los temas son
+        el área única que el Servicio de Investigación del Congreso asigna a cada proyecto. El tiempo hasta ser ley se cuenta
+        desde que se presentó ese número de proyecto. Los conteos se rehacen dos veces al día, y durante dos meses después de
+        que termina un Congreso.
+      </p>
+
       <h2 id="missed-votes">Votaciones no emitidas</h2>
       <p>
         La página <a href="/missed-votes?lang=es">Votaciones no emitidas</a> muestra a cada miembro de una cámara que

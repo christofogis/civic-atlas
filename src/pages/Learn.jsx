@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../lib/i18n.jsx";
 import { LEARN_TOPICS } from "../lib/learnTopics.js";
+import RecordPictures from "../components/home/RecordPictures.jsx";
 
 // /learn: how government works, in short explainers. Each explains one idea in plain language,
 // then shows it with real, current records from this site, and the site's data pages link back
@@ -22,6 +23,10 @@ export default function Learn() {
           </li>
         ))}
       </ol>
+      <section aria-labelledby="pictures-h">
+        <h2 id="pictures-h">{t("The record in pictures", "El registro en imágenes")}</h2>
+        <RecordPictures row />
+      </section>
       <section className="learn-ref" aria-labelledby="learn-ref-h">
         <h2 id="learn-ref-h">{t("Reference", "Consulta")}</h2>
         <ul className="plain">

@@ -98,7 +98,7 @@ export default function Vote() {
     <main className="page wide vote-page">
       <p className="fine"><Link to="/votes">{tr("All roll call votes", "Todas las votaciones nominales")}</Link> · {ordinal(v.congress)} {tr("Congress", "Congreso")}, {tr(`session ${v.session}`, `sesión ${v.session}`)}</p>
       <h1>{(bill && billName(bill)) || shortQuestion(v) || title}</h1>
-      <p className="lede"><strong>{outcomeLine(v, lang).text}</strong> · {title} · {when}</p>
+      <p className="lede"><strong>{outcomeLine(v, lang).text}{outcomeLine(v, lang).need && ` (${outcomeLine(v, lang).need})`}</strong> · {title} · {when}</p>
       <PlainLead map={plain} bill={voteBill(v)} />
       <VoteMeaning v={v} showFallback />
       {bill && <BillNow bill={bill} votes={state.billVotes} />}

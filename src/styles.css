@@ -1887,9 +1887,9 @@ dl.rows dd { margin: 0; }
 .member-main, .member-side, .member-layout .folds { display: contents; }
 :is(.member-main, .member-side) > .section, .member-layout .fold-hint { margin: 0; }
 @media (max-width: 1199px) {
-.member-layout .glance { order: 1; }
+.member-layout .member-jump { order: 1; }
 .member-layout .latest-votes { order: 2; }
-.member-layout .member-jump { order: 3; }
+.member-layout .glance { order: 3; }
 .member-layout .your-say { order: 4; }
 .member-layout .fold-hint { order: 5; margin-top: 8px; }
 .member-layout :is(#record) { order: 6; } .member-layout #contact { order: 7; } .member-layout #votes { order: 8; } .member-layout #bills { order: 9; }
@@ -2243,7 +2243,6 @@ main.page.full.home { max-width: 46rem; }
 .your-say .ys-next { margin: 8px 0 0; font-size: 0.95rem; }
 .ys-more { margin-top: 8px; }
 .ys-more > summary { cursor: pointer; color: var(--accent); padding: 6px 0; font-size: 0.95rem; }
-.member-layout .your-say { order: 0; }
 
 /* No text under 14px on these pages (generated from the rules that set smaller sizes). */
 body:has(.member-page, .mv-page, .votes-page, .vote-page) :is(
@@ -2471,18 +2470,17 @@ a.today-row:hover, a.today-row:focus-visible { background: color-mix(in srgb, va
 .branch-mark { width: 14px; height: 4px; border-radius: 2px; background: var(--branch); flex: none; }
 .branch-of { font-weight: 500; color: var(--muted); }
 .today-row > .branch-tag, .vote-row > .branch-tag { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
+/* On phones the row has named areas; a row with a branch line needs its own, or the tag prints over the topic. */
+@container (max-width: 560px) {
+  .vote-row.has-branch:not(.has-pos) { grid-template-areas: "branch caret" "topic topic" "result result"; }
+  .vote-row.has-branch.has-pos { grid-template-areas: "branch branch branch" "pos result caret" "topic topic topic"; }
+  .vote-row.has-branch > .branch-tag { grid-area: branch; }
+}
 .desk-link > .branch-tag, .desk-body > .branch-tag { margin-bottom: 2px; }
 
-/* Home timeline (src/components/home/Timeline.jsx): Today, Coming up, Earlier; on wide screens three
-   columns in time order (Earlier | Today | Coming up). */
-.timeline { display: grid; gap: 18px; margin: 0 0 28px; }
-@media (min-width: 1000px) {
-  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "past today ahead" "src src src"; align-items: start; }
-  .tl-past { grid-area: past; } .tl-today { grid-area: today; } .tl-ahead { grid-area: ahead; } .tl-source { grid-area: src; }
-}
+/* Home timeline cards and entries (src/components/home/Timeline.jsx); the layout is under "Home (Dec 30". */
 .tl-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 .tl-group > h2 { margin: 0 0 4px; font-size: 1.2rem; }
-.tl-today { border-top: 3px solid var(--accent); }
 .tl-dayname { margin: 12px 0 2px; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
 .tl-list { list-style: none; margin: 0; padding: 0; }
 .tl-item + .tl-item { border-top: 1px solid var(--border); }
@@ -2648,24 +2646,54 @@ tr.bs-item > td:first-child { border-left: 3px solid var(--bs); }
   :root:not([data-theme="light"]) :is(.tl-item, .bill-row, .bs-item, .desk-item, .desk-day):is(.bs-law, .bs-adopted, .bs-moving, .bs-stopped) { --accent: #4cc38a; }
 }
 
-/* Home top: the lookup (or your officials) and Key dates. Desktop: the timeline's three-column grid, the lookup
-   spanning two, Key dates in the third. Phone: one column, lookup first. */
-.home .home-top { display: block; }
-.home .key-dates { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 24px; }
-.home .key-dates h2 { font-size: 1.125rem; margin: 0 0 8px; }
-.home .key-dates li { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; border-top: 1px solid var(--border); max-width: none; }
-.home .key-dates li:first-child { border-top: 0; padding-top: 0; }
-.home .kd-date { font-size: 0.875rem; font-weight: 700; color: var(--muted); }
-.home .kd-what { font-size: 1rem; font-weight: 600; }
-.home .kd-src, .home .kd-rule { font-size: 0.8125rem; color: var(--muted); }
-.home a.kd-src { display: inline-block; min-height: 24px; line-height: 24px; }
-.home .kd-rule { margin: 8px 0 0; }
+/* Home (Dec 30, 2026): one card with the promise and two ways in, then what just happened (wide) beside
+   what comes next, with the later dates set by law under it. Phone: one column in that order. */
+.home .home-lookup { padding: 20px; margin: 0 0 20px; }
+.home .home-lookup > :is(p, h1) { max-width: none; }
+.home .home-lookup h1 { text-wrap: balance; }
+.home-ways { display: grid; gap: 16px; margin-top: 14px; }
+.home-find label { display: block; font-weight: 600; margin-bottom: 8px; }
+.home-find .row { display: flex; gap: 8px; }
+.home-find .row > :first-child { flex: 1; min-width: 0; }
+.home-find input { width: 100%; min-height: 50px; padding: 10px 14px; font-size: 1rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); }
+.home .home-find button { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.home-top-main > .home-find { margin: 0 0 24px; max-width: 40rem; }
+.home-timeline { display: grid; gap: 18px; margin: 0 0 28px; }
+.tl-group.tl-past { border-top: 3px solid var(--accent); }
+.tl-meets { font-size: 0.875rem; color: var(--muted); margin: 4px 0 0; }
+.tl-mine { font-size: 0.875rem; font-weight: 600; }
+.tl-all { margin: 14px 0 4px; }
+.key-dates { border-top: 1px solid var(--border-strong); margin-top: 14px; padding-top: 12px; }
+.key-dates h3 { font-size: 1rem; margin: 0 0 6px; }
+.key-dates ul { padding: 0; margin: 0; list-style: none; }
+.key-dates li { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; max-width: none; }
+.kd-date { font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.kd-what { font-weight: 600; }
+a.kd-src { display: inline-block; min-height: 24px; line-height: 24px; font-size: 0.8125rem; color: var(--muted); }
 @media (min-width: 1000px) {
-  .home .home-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
-  .home .home-top-main { grid-column: span 2; min-width: 0; }
-  .home .home-top-main > :is(.home-lookup, .home-personal) { margin-bottom: 24px; }
+  .home-ways { grid-template-columns: 3fr 2fr; gap: 28px; align-items: start; }
+  .home-timeline { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-areas: "past ahead" "src src"; align-items: start; }
+  .tl-past { grid-area: past; } .tl-ahead { grid-area: ahead; } .tl-source { grid-area: src; }
 }
-.home .key-dates ul { padding-left: 0; margin: 0; list-style: none; }
+
+/* A list of bills that share one event (src/components/BillGroup.jsx): name, what it does, number and tally. */
+.bg-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.bg-row { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; max-width: none; overflow-wrap: anywhere; }
+.bg-row + .bg-row { border-top: 1px solid var(--border); }
+.bg-name { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.bg-name.wordy { font-weight: 500; font-size: 0.875rem; }
+.bg-lead, .bg-lead .plain-lead { display: block; font-size: 1rem; line-height: 1.4; color: var(--text); margin: 0; }
+.bg-meta, .bg-counts { font-size: 0.875rem; color: var(--muted); }
+.bg-counts { margin: 4px 0 0; }
+.bg-head { font-weight: 700; font-size: 1rem; margin: 16px 0 0; }
+
+/* What one Congress did. */
+.cg-cols > .section { margin: 0 0 14px; break-inside: avoid; }
+.cg-bars .rp-bar.on { background: var(--accent-soft); font-weight: 700; }
+@media (min-width: 62rem) { .cg-cols { columns: 2; column-gap: 14px; } }
+.vr-need { display: block; font-size: 0.875rem; color: var(--muted); }
+.text-replaced q { quotes: "“" "”"; }
+
 .states-index .states-grid { columns: 3 12rem; column-gap: 24px; }
 .states-index .states-grid li { break-inside: avoid; margin: 0 0 6px; }
 .state-hub .state-seats ul { columns: 2 16rem; column-gap: 24px; }

@@ -105,6 +105,12 @@ const run = async () => {
   await flush();
   console.log(`versions read: ${checked}, comparisons: ${compared}, not yet published: ${missing}, failed after retries: ${failed.length}${DRY ? " (dry run: nothing written)" : ""}`);
   for (const f of failed.slice(0, 10)) console.log(`  ${f}`);
+  if (!DRY) {
+    // Withhold AI summaries written for text that a later version replaced (#100).
+    const { data: flips, error } = await db.rpc("refresh_summary_text_replaced");
+    if (error) throw new Error(`refresh summary flags: ${error.message}`);
+    console.log(`bills whose summary flag changed: ${flips}`);
+  }
   // Many failures means GovInfo itself is down: fail the run so it shows in ingest_runs.
   if (failed.length > 20) throw new Error(`${failed.length} files failed after retries, e.g. ${failed[0]}`);
   return { rows_inserted: compared, rows_updated: 0 };

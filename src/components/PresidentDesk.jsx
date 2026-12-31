@@ -1,3 +1,4 @@
+import BillGroup from "./BillGroup.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
@@ -13,7 +14,7 @@ import BillStatusPill from "./BillStatusPill.jsx";
 
 const DAY = 86_400_000;
 const ymd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
-const COLS = "congress,bill_type,number,title,short_title,name,presented_date,vetoed_date,became_law_date,law_number,latest_action_date,latest_action_text";
+const COLS = "congress,bill_type,number,title,short_title,name,presented_date,vetoed_date,became_law_date,law_number,latest_action_date,latest_action_text,summary_text_replaced";
 
 // Top of /week: bills at the President's desk (with the sign-by date), recent vetoes and what comes
 // next, and new laws. Same rules as a bill's "What happens next" (lib/whatNext.js). Newest first.
@@ -103,7 +104,9 @@ export default function PresidentDesk({ title, limit = 4 }) {
   // Bills waiting on the President, by the day they were sent: the shared facts (how many, the deadline)
   // once, then one short line per bill, alphabetical, with a find box for long days (#57). Vetoes and
   // new laws keep a card each.
-  const cards = rows.items.filter((x) => x.kind !== "desk" && x.kind !== "wh");
+  const cards = rows.items.filter((x) => !["desk", "wh", "law"].includes(x.kind));
+  // New laws, one block per day (81 were signed on Dec 30, 2026), grouped like every other list of bills.
+  const lawDays = [...rows.items.filter((x) => x.kind === "law").reduce((m, x) => m.set(x.day, [...(m.get(x.day) ?? []), x]), new Map())];
   const whDays = [...rows.items.filter((x) => x.kind === "wh").reduce((m, x) => { const k = `${x.b.wh.action}|${x.day}`; return m.set(k, [...(m.get(k) ?? []), x]); }, new Map())];
   const byDay = [...rows.items.filter((x) => x.kind === "desk").reduce((m, x) => m.set(x.day, [...(m.get(x.day) ?? []), x]), new Map())];
   const first = cards.slice(0, limit), more = cards.slice(limit);
@@ -115,8 +118,9 @@ export default function PresidentDesk({ title, limit = 4 }) {
       {rows.failed ? <p className="notice">{tr("Couldn't load this right now.", "No se pudo cargar en este momento.")}</p>
         : <>
           {whDays.map(([k, xs]) => <WhDay key={k} items={xs} />)}
-          {byDay.map(([day, xs]) => <DeskDay key={day} day={day} items={xs} today={rows.today} />)}
+          {lawDays.map(([day, xs]) => <LawDay key={day} day={day} items={xs} />)}
           {first.length > 0 && <ul className="desk-list">{first.map(item)}</ul>}
+          {byDay.map(([day, xs], i) => <DeskDay key={day} day={day} items={xs} today={rows.today} rule={i === 0} />)}
         </>}
       {more.length > 0 && (
         <details className="fold fold-inline">
@@ -128,13 +132,21 @@ export default function PresidentDesk({ title, limit = 4 }) {
   );
 }
 
-const SHOW = 6;
+const SHOW = 4;
+function LawDay({ day, items }) {
+  const n = items.length;
+  return (
+    <div className="desk-day bs-law">
+      <span className="bs-top"><BranchTag body="president" /><BillStatusPill status="law" /></span>
+      <p className="desk-day-lead">{tr(`${n} ${n === 1 ? "bill" : "bills"} became law on ${date(day)}.`, n === 1 ? `1 proyecto se convirtió en ley el ${date(day)}.` : `${n} proyectos se convirtieron en ley el ${date(day)}.`)}</p>
+      <BillGroup bills={items.map((x) => x.b)} shown={SHOW} />
+    </div>
+  );
+}
 // Bills the White House says it signed or vetoed on one day, before Congress.gov has posted it (#90).
 function WhDay({ items }) {
   const { action, action_date: day } = items[0].b.wh, n = items.length;
   const urls = [...new Set(items.map((x) => x.b.wh.url))];
-  const sorted = [...items].sort((a, z) => billName(a.b).localeCompare(billName(z.b)));
-  const row = (x) => <li key={`${x.b.bill_type}${x.b.number}`}><Link to={`${billPath(x.b)}#what-next`}>{billLabel(x.b)}</Link> · <span lang="en">{billName(x.b)}</span></li>;
   const signed = action === "signed";
   return (
     <div className={`desk-day ${signed ? "bs-law" : "bs-stopped"}`}>
@@ -144,12 +156,11 @@ function WhDay({ items }) {
         : tr(`${n} ${n === 1 ? "bill" : "bills"} vetoed on ${date(day)}, according to the White House.`, `${n} ${n === 1 ? "proyecto vetado" : "proyectos vetados"} el ${date(day)}, según la Casa Blanca.`)}</p>
       <p className="fine">{tr("Congress.gov hasn't posted this yet; it usually follows within days. ", "Congress.gov aún no lo ha publicado; suele hacerlo en pocos días. ")}
         {urls.map((u, i) => <span key={u}>{i > 0 && " · "}<a href={u} rel="noopener">{tr("White House notice", "Aviso de la Casa Blanca")}{urls.length > 1 ? ` ${i + 1}` : ""}</a></span>)}</p>
-      <ul className="desk-lines">{sorted.slice(0, SHOW).map(row)}</ul>
-      {n > SHOW && <details className="tl-more"><summary>{tr(`All ${n}`, `Los ${n}`)}</summary><ul className="desk-lines">{sorted.slice(SHOW).map(row)}</ul></details>}
+      <BillGroup bills={items.map((x) => x.b)} shown={SHOW} to={(b) => `${billPath(b)}#what-next`} />
     </div>
   );
 }
-function DeskDay({ day, items, today }) {
+function DeskDay({ day, items, today, rule }) {
   const [q, setQ] = useState("");
   const due = items[0].due, n = items.length;
   const sorted = [...items].sort((a, z) => billName(a.b).localeCompare(billName(z.b)));
@@ -158,21 +169,18 @@ function DeskDay({ day, items, today }) {
   const row = (x) => <li key={`${x.b.bill_type}${x.b.number}`}><Link to={`${billPath(x.b)}#what-next`}>{billLabel(x.b)}</Link> · <span lang="en">{billName(x.b)}</span></li>;
   return (
     <div className="desk-day bs-moving">
-      <span className="bs-top"><BranchTag body="president" /><BillStatusPill status="moving" /></span>
+      <span className="bs-top"><BranchTag body="president" />{due >= today && <BillStatusPill status="moving" />}</span>
       <p className="desk-day-lead">{due >= today
         ? tr(`${n} ${n === 1 ? "bill" : "bills"} sent to the President on ${date(day)}. Sign or veto by ${date(due)}.`, `${n} ${n === 1 ? "proyecto enviado" : "proyectos enviados"} al Presidente el ${date(day)}. Firmar o vetar antes del ${date(due)}.`)
         : tr(`${n} ${n === 1 ? "bill" : "bills"} sent to the President on ${date(day)}; the deadline was ${date(due)}. Outcomes not in our record yet.`, `${n} ${n === 1 ? "proyecto enviado" : "proyectos enviados"} al Presidente el ${date(day)}; el plazo venció el ${date(due)}. Los resultados aún no están en nuestro registro.`)}</p>
-      <p className="fine">{tr("10 days, not counting Sundays. If the President does neither, a bill becomes law without a signature, unless Congress has adjourned. ", "10 días, sin contar los domingos. Si el Presidente no hace ninguna de las dos cosas, el proyecto se convierte en ley sin firma, salvo que el Congreso haya levantado sus sesiones. ")}<Link to={`${billPath(items[0].b)}#what-next`}>{tr("What happens next", "Qué pasa ahora")} ›</Link></p>
+      {rule && <p className="fine">{tr("10 days, not counting Sundays. If the President does neither, a bill becomes law without a signature, unless Congress has adjourned. ", "10 días, sin contar los domingos. Si el Presidente no hace ninguna de las dos cosas, el proyecto se convierte en ley sin firma, salvo que el Congreso haya levantado sus sesiones. ")}<Link to={`${billPath(items[0].b)}#what-next`}>{tr("What happens next", "Qué pasa ahora")} ›</Link></p>}
       {n > SHOW && (
         <label className="desk-find">{tr("Find a bill on the desk", "Buscar un proyecto en el escritorio")}
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Number or words in the title", "Número o palabras del título")} />
         </label>
       )}
       {needle ? (hits.length ? <ul className="desk-lines">{hits.map(row)}</ul> : <p className="fine">{tr("No bill on this list matches.", "Ningún proyecto de esta lista coincide.")}</p>)
-        : <>
-          <ul className="desk-lines">{sorted.slice(0, SHOW).map(row)}</ul>
-          {n > SHOW && <details className="tl-more"><summary>{tr(`All ${n}`, `Los ${n}`)}</summary><ul className="desk-lines">{sorted.slice(SHOW).map(row)}</ul></details>}
-        </>}
+        : <BillGroup bills={items.map((x) => x.b)} shown={2} to={(b) => `${billPath(b)}#what-next`} />}
     </div>
   );
 }

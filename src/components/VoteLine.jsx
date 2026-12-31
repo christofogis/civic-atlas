@@ -43,5 +43,5 @@ export function WhatVoted({ v }) {
 export function Outcome({ v }) {
   const { lang } = useLang();
   const o = outcomeLine(v, lang);
-  return <span className="vr-result"><strong lang={o.translated ? undefined : "en"}>{o.word}</strong>{o.tally && <> <span className="vr-tally">{o.tally}</span></>}</span>;
+  return <span className="vr-result"><strong lang={o.translated ? undefined : "en"}>{o.word}</strong>{o.tally && <> <span className="vr-tally">{o.tally}</span></>}{o.need && <span className="vr-need">{o.need}</span>}</span>;
 }

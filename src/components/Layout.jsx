@@ -13,7 +13,8 @@ import { LINK } from "../lib/linkText.js";
 
 // Site header on every page: name, main sections, and a search box for members and bills.
 const TITLES = {
-  "/": ["Who represents you?", "¿Quién le representa?"],
+  "/": ["What government just did and how your officials voted", "Qué acaba de hacer el gobierno y cómo votaron sus funcionarios"],
+  "/congress": ["What Congress did", "Qué hizo el Congreso"], "/missed-votes": ["Missed votes", "Votaciones no emitidas"], "/states": ["States", "Estados"], "/votes": ["Votes", "Votaciones"],
   "/search": ["Search", "Buscar"], "/members": ["Members of Congress", "Miembros del Congreso"],
   "/bills": ["Bills", "Proyectos de ley"], "/compare": ["Compare two members", "Comparar dos miembros"],
   "/week": ["This week in Congress", "Esta semana en el Congreso"], "/bill-of-the-week": ["This week's bill", "El proyecto de la semana"], "/glossary": ["Glossary", "Glosario"],
@@ -33,41 +34,37 @@ const TITLES = {
   "/account": ["Your account", "Su cuenta"], "/unsubscribe": ["Unsubscribe", "Cancelar suscripción"],
 };
 
-// The menu: the three things most visitors come for, then everything else in a few groups that open
-// and close. The group holding the current page starts open.
+// The menu (Dec 30, 2026, from an independent navigation review): five items named for what a reader wants,
+// not for our datasets. "What's new" is the home page; the other four are groups. Pages about the site
+// itself are in the footer. Every page keeps its address. The group holding the current page starts open.
 const MENU_GROUPS = [
-  { id: "congress", title: ["Congress", "Congreso"], also: ["/member/", "/bill/", "/vote/", "/committee/", "/hearing/", "/hearings", "/topic/", "/bill-of-the-week/"], sections: [
+  { id: "yours", title: ["Your officials", "Sus funcionarios"], also: ["/state/", "/local/", "/officials"], sections: [
+    { title: ["Yours", "Los suyos"], links: [
+      ["/your-week", "Your week", "Su semana"], ["/my-government", "Everyone who represents you", "Todos los que le representan"], ["/map", "District map", "Mapa de distritos"]] },
+    { title: ["State and local", "Estatal y local"], links: [
+      ["/states", "By state", "Por estado"], ["/state/ca", "California", "California"], ["/state/ca/new-laws", "New California laws", "Nuevas leyes de California"],
+      ["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] }] },
+  { id: "records", title: ["Look it up", "Consultar"], also: ["/member/", "/bill/", "/vote/", "/committee/", "/hearing/", "/topic/", "/bill-of-the-week/", "/court/", "/money/", "/congress/"], sections: [
+    { title: ["Decisions", "Decisiones"], links: [
+      ["/week", "All updates", "Todas las novedades"], ["/bills", "Bills", "Proyectos de ley"], ["/votes", "Votes", "Votaciones"], ["/court", "Supreme Court rulings", "Fallos de la Corte Suprema"], ["/nominations", "Nominations", "Nominaciones"],
+      ["/hearings", "Hearings", "Audiencias"], ["/topics", "Topics", "Temas"], ["/congress/119", "What the 119th Congress did", "Qué hizo el 119.º Congreso"]] },
     { title: ["People", "Personas"], links: [
-      ["/members", "Members", "Miembros"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
-      ["/compare", "Compare two members", "Comparar dos miembros"], ["/approval", "Approval polls", "Encuestas de aprobación"], ["/map", "District map", "Mapa de distritos"]] },
-    { title: ["Bills and hearings", "Proyectos y audiencias"], links: [
-      ["/bills", "Bills", "Proyectos de ley"], ["/votes", "All roll call votes", "Todas las votaciones nominales"], ["/missed-votes", "Missed votes", "Votaciones no emitidas"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/topics", "Topics", "Temas"],
-      ["/hearings", "Hearings and meetings", "Audiencias y reuniones"], ["/nominations", "Nominations", "Nominaciones"]] }] },
-  { id: "money", title: ["Money", "Dinero"], also: ["/money/"], sections: [
-    { links: [
-      ["/money", "Campaign money", "Dinero de campaña"], ["/money/compare", "Compare a group with an employer or PAC", "Comparar un grupo con un empleador o PAC"],
-      ["/trades", "Stock trades by members", "Compraventa de acciones de los miembros"]] }] },
-  { id: "court", title: ["Supreme Court", "Corte Suprema"], also: ["/court/"], sections: [
-    { links: [["/court", "Rulings and the justices", "Fallos y magistrados"]] }] },
+      ["/members", "Members of Congress", "Miembros del Congreso"], ["/leadership", "Leadership", "Liderazgo"], ["/committees", "Committees", "Comités"],
+      ["/compare", "Compare two members", "Comparar dos miembros"], ["/missed-votes", "Missed votes", "Votaciones no emitidas"], ["/approval", "Approval polls", "Encuestas de aprobación"]] },
+    { title: ["Money", "Dinero"], links: [
+      ["/money", "Campaign money", "Dinero de campaña"], ["/trades", "Members' stock trades", "Compraventa de acciones"], ["/budget", "Federal budget", "Presupuesto federal"]] }] },
   { id: "elections", title: ["Elections", "Elecciones"], sections: [
     { links: [
-      ["/first-time-voter", "First time voting? How to register", "¿Primera vez? Cómo inscribirse"],
-      ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/on-the-ballot", "On the ballot", "En la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
-      ["/measures", "2028 ballot measures (CA)", "Medidas en la boleta 2028 (CA)"]] }] },
-  { id: "local", title: ["State and local", "Estatal y local"], also: ["/local/", "/state/", "/states"], sections: [
-    { links: [["/states", "By state", "Por estado"], ["/state/ca", "California", "California"], ["/state/ca/new-laws", "New California laws", "Nuevas leyes de California"],
-      ["/local/ca-orange", "Orange County, CA (pilot)", "Condado de Orange, CA (piloto)"]] }] },
+      ["/my-ballot", "Your 2028 ballot", "Su boleta de 2028"], ["/first-time-voter", "First time voting?", "¿Primera vez que vota?"],
+      ["/on-the-ballot", "Seats on the ballot", "Cargos en la boleta"], ["/elections", "2028 candidates", "Candidatos 2028"],
+      ["/measures", "California measures", "Medidas de California"]] }] },
   { id: "learn", title: ["Learn", "Aprender"], also: ["/learn/"], sections: [
     { title: ["How it works", "Cómo funciona"], links: [
       ["/learn", "Start here", "Empiece aquí"], ["/who-does-what", "Who does what", "Quién hace qué"], ["/government", "Three branches", "Los tres poderes"],
-      ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"], ["/budget", "Federal budget", "Presupuesto federal"]] },
+      ["/constitution", "The Constitution", "La Constitución"], ["/electoral-college", "The Electoral College", "El Colegio Electoral"]] },
     { title: ["Tools", "Herramientas"], links: [
-      ["/glossary", "Glossary", "Glosario"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
+      ["/glossary", "Glossary", "Glosario"], ["/bill-of-the-week", "This week's bill", "El proyecto de la semana"], ["/issues", "Your issues", "Sus temas"], ["/quiz", "Quiz: do you vote like them?", "Cuestionario: ¿vota como ellos?"],
       ["/story", "Look up a news story", "Buscar una noticia"]] }] },
-  { id: "about", title: ["About this site", "Sobre este sitio"], short: ["About", "Acerca"], sections: [
-    { links: [
-      ["/methods", "How this site works", "Cómo funciona este sitio"], ["/corrections", "Corrections", "Correcciones"],
-      ["/status", "Site status", "Estado del sitio"]] }] },
 ].map((g) => ({ ...g, links: g.sections.flatMap((x) => x.links) }));
 
 // A group's links, under a short plain heading when the group has more than one section.
@@ -82,9 +79,10 @@ function MenuSections({ g, t }) {
 
 // Site pages the search box can suggest by title: the menu's links, the three at its top, and the Learn explainers.
 export const SITE_PAGES = [
-  { to: "/", title: ["Find your officials", "Sus funcionarios"] }, { to: "/your-week", title: ["Your week", "Su semana"] },
-  { to: "/week", title: ["This week in Congress", "Esta semana en el Congreso"] },
+  { to: "/", title: ["What's new", "Novedades"] },
   ...MENU_GROUPS.flatMap((g) => g.links.map(([to, en, es]) => ({ to, title: [en, es] }))),
+  { to: "/money/compare", title: ["Compare a group with an employer or PAC", "Comparar un grupo con un empleador o PAC"] },
+  { to: "/methods", title: ["How this site works", "Cómo funciona este sitio"] }, { to: "/corrections", title: ["Corrections", "Correcciones"] }, { to: "/status", title: ["Site status", "Estado del sitio"] },
   ...LEARN_TOPICS.map((x) => ({ to: `/learn/${x.slug}`, title: x.title })),
 ];
 
@@ -134,19 +132,17 @@ function TopNav({ pathname, search }) {
   }
   return (
     <nav className="top-nav" aria-label={t("Main", "Principal")} ref={root}>
-      <NavLink to="/" end>{t("Your officials", "Sus funcionarios")}</NavLink>
-      <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
-      <NavLink to="/week" title={t("This week in Congress", "Esta semana en el Congreso")}>{t("This week", "Esta semana")}</NavLink>
+      <NavLink to="/" end>{t("What's new", "Novedades")}</NavLink>
       {MENU_GROUPS.map((g) => {
         const isOpen = open === g.id;
         return (
           <div key={g.id} className="top-group">
             <button type="button" ref={(el) => { buttons.current[g.id] = el; }} className={`top-button${groupHoldsPath(g, pathname) ? " current" : ""}`}
               aria-expanded={isOpen} aria-controls={`topnav-${g.id}`} onClick={() => setOpen(isOpen ? null : g.id)} onKeyDown={(e) => onButtonKey(e, g)}>
-              {t(...(g.short ?? g.title))}
+              {t(...g.title)}
             </button>
             {isOpen && (
-              <div id={`topnav-${g.id}`} className={`top-panel${g.sections.length > 1 ? " cols" : ""}${MENU_GROUPS.indexOf(g) >= 4 ? " right" : ""}`} onKeyDown={(e) => onPanelKey(e, g)}>
+              <div id={`topnav-${g.id}`} className={`top-panel${g.sections.length > 1 ? " cols" : ""}${g.id === "learn" ? " right" : ""}`} onKeyDown={(e) => onPanelKey(e, g)}>
                 <MenuSections g={g} t={t} />
               </div>
             )}
@@ -244,11 +240,9 @@ export default function Layout() {
           )}
           <div id="site-menu" className={`site-menu${menuOpen ? " open" : ""}`} ref={menuRef}>
           <nav aria-label={t("Main", "Principal")}>
-            <NavLink to="/" end>{t("Find your officials", "Sus funcionarios")}</NavLink>
+            <NavLink to="/" end>{t("What's new", "Novedades")}</NavLink>
             {/* For a visitor who has already looked up an address on this device: their officials, one tap away. */}
             {savedDistricts() && <NavLink to={`/officials?${savedDistricts()}`}>{t(...LINK.officials)}</NavLink>}
-            <NavLink to="/your-week">{t("Your week", "Su semana")}</NavLink>
-            <NavLink to="/week">{t("This week in Congress", "Esta semana en el Congreso")}</NavLink>
             {MENU_GROUPS.map((g) => (
               <details key={g.id} className="menu-group" open={[...g.links.map(([to]) => to), ...(g.also ?? [])].some((to) => location.pathname.startsWith(to)) || undefined}>
                 <summary>{t(...g.title)}</summary>

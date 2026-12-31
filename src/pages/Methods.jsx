@@ -176,6 +176,32 @@ export default function Methods() {
         support for introducing a bill, not how a member later votes on it.
       </p>
 
+      <h2 id="bill-groups">How long lists of bills are grouped</h2>
+      <p>
+        On some days dozens of bills are signed or sent to the President at once. We group them by a fixed rule, the same
+        for every bill, sponsor and party. First come bills that passed with a recorded vote in at least one chamber, then
+        bills that passed without one (by voice vote, or because no one objected). Last come bills whose title starts
+        "To designate", "To name" or "To redesignate", mints a commemorative coin, awards a Congressional Gold Medal, or
+        appoints a citizen member of the Smithsonian's board. Inside each group the order is alphabetical. The groups say
+        how a bill passed and what its title says. They don't say how much it matters. A few naming bills have other
+        titles and stay in the first two groups.
+      </p>
+      <p>
+        Sometimes a bill's text is replaced late, and it becomes a bill about something else. When the official summary
+        describes the introduced or reported text, and a later version has more than twice as many words and over 200
+        more, we withhold our AI summary until the official summary catches up, and say the text was replaced.
+      </p>
+
+      <h2 id="congress-summary">What a Congress did</h2>
+      <p>
+        The <a href="/congress/119">Congress page</a> counts bills and joint resolutions, the kinds that can become law.
+        Simple and concurrent resolutions are left out, so its totals are lower than the count on the Bills page. "Recorded
+        vote" means the House Clerk or the Senate published each member's position on passing the bill, accepting the other
+        chamber's changes, or overriding a veto. Subjects are the one policy area the Congressional Research Service gives
+        each bill. Time to become law runs from the day that bill number was introduced. The counts are rebuilt twice a day,
+        and for two months after a Congress ends.
+      </p>
+
       <h2 id="missed-votes">Missed votes</h2>
       <p>
         The <a href="/missed-votes">Missed votes</a> page lists every member of a chamber who served in the current

@@ -71,3 +71,9 @@ test("counts: roll calls, final votes, missed", () => {
   ];
   assert.deepEqual(voteCounts(rows, isFinal), { rollCalls: 4, finalVotes: 2, missed: 1 });
 });
+
+test("a vote that failed with more yes than no says what it needed (#63)", () => {
+  assert.equal(outcomeLine({ chamber: "house", question: "On Motion to Suspend the Rules and Pass", result: "Failed", yea_total: 217, nay_total: 206 }, "en").need, "needed two-thirds");
+  assert.equal(outcomeLine({ chamber: "senate", question: "On the Cloture Motion", required: "3/5", result: "Cloture Motion Rejected", yea_total: 56, nay_total: 42 }, "en").need, "needed 60");
+  assert.equal(outcomeLine({ chamber: "house", question: "On Passage", result: "Failed", yea_total: 200, nay_total: 215 }, "en").need, null);
+});

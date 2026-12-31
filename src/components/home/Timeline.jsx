@@ -22,6 +22,11 @@ import BillStatusPill from "../BillStatusPill.jsx";
 import { etClockOf, clockText, etSuffix } from "../../lib/etClock.js";
 import { sortKey } from "../../lib/timelineOrder.js";
 import { textChanged } from "../../../lib/textChanged.js";
+import { positionPlain } from "../../lib/votePlain.js";
+import { usePlainSummaries } from "../../lib/plainSummaries.js";
+import { PlainLead } from "../PlainSummary.jsx";
+import BillGroup from "../BillGroup.jsx";
+import TextReplaced from "../TextReplaced.jsx";
 
 // One timeline for every branch: what happened in the last ten days, today, and what's scheduled for the
 // next two weeks. Each entry: branch line, the bill or case, a bold line saying what happened, and a
@@ -47,10 +52,10 @@ const restates = (q, title, b) => /^(Pass|Confirm|Adopt|Agree to)\b/i.test(q) &&
 
 const billTo = (c, t, n) => `/bill/${c}/${t}/${n}`;
 
-async function load() {
+async function load(mine) {
   const today = etYmd(Date.now());
   const from = etYmd(Date.now() - BACK * DAY), until = etYmd(Date.now() + AHEAD * DAY);
-  const COLS = "congress,bill_type,number,title,short_title,name,presented_date,vetoed_date,became_law_date,law_number,latest_action_text";
+  const COLS = "congress,bill_type,number,title,short_title,name,presented_date,vetoed_date,became_law_date,law_number,latest_action_text,summary_text_replaced";
   const [votesR, deskR, vetoR, lawR, courtR, upR, floorR] = await Promise.all([
     db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number,amendment_ref")
       .gte("voted_at", `${from}T00:00:00Z`).order("voted_at", { ascending: false }).limit(300),
@@ -61,6 +66,7 @@ async function load() {
     db.from("upcoming_events").select("event_id,kind,event_date,event_time,chamber,title,category,bill_refs").gte("event_date", today).lte("event_date", until).limit(500),
     db.from("house_floor_days").select("legislative_day,finished,next_convenes").order("legislative_day", { ascending: false }).limit(1),
   ]);
+  const lawDates = await fetch("/data/key-dates.json").then((x) => (x.ok ? x.json() : null)).catch(() => null);
   const events = [];
   const add = (e) => events.push(e);
 
@@ -71,7 +77,7 @@ async function load() {
   const nums = [...new Set(votes.filter((v) => v.bill_number).map((v) => v.bill_number))];
   const names = new Map();
   if (nums.length) {
-    const { data } = await db.from("bills").select("congress,bill_type,number,title,short_title,name").in("number", nums);
+    const { data } = await db.from("bills").select("congress,bill_type,number,title,short_title,name,summary_text_replaced").in("number", nums);
     for (const b of data ?? []) names.set(`${b.congress}-${b.bill_type}-${b.number}`, b);
   }
 
@@ -98,6 +104,7 @@ async function load() {
       event = tr(`${o.word} in the ${ch[0]}${o.tally ? ` ${o.tally}` : ""}`, `${o.word} en ${ch[1] === "Cámara" ? "la Cámara" : "el Senado"}${o.tally ? ` ${o.tally}` : ""}`);
       const q = shortQuestion(v);
       // No "Question:" line when it only restates the title (pass the bill shown, confirm the nominee shown).
+      if (o.need) event += `; ${o.need}`;
       detail = group ? tr("See who was confirmed, and how each senator voted.", "Vea a quiénes se confirmó y cómo votó cada senador.")
         : q && restates(q, title, b) ? null : q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
     }
@@ -114,21 +121,21 @@ async function load() {
     if (changed) detail = `${detail ? `${detail} ` : ""}${changed.chamber === "house" ? tr("The House changed this bill's text; the title may be from an earlier version.", "La Cámara cambió el texto de este proyecto; el título puede ser de una versión anterior.") : tr("The Senate changed this bill's text; the title may be from an earlier version.", "El Senado cambió el texto de este proyecto; el título puede ser de una versión anterior.")}`;
     const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
-    add({ key: v.vote_id, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
+    add({ key: v.vote_id, vote: v, b: changed ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {
-    add({ key: `veto-${b.bill_type}${b.number}`, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `veto-${b.bill_type}${b.number}`, b, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Vetoed", "Vetado"),
       detail: tr("It goes back to Congress. It becomes law only if two-thirds of the House and of the Senate vote to override.", "Vuelve al Congreso. Solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const b of lawR.data ?? []) {
-    add({ key: `law-${b.bill_type}${b.number}`, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `law-${b.bill_type}${b.number}`, b, status: "law", day: b.became_law_date, body: b.vetoed_date ? "congress" : "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: { signed: tr("Signed into law", "Firmado como ley"),
         unsigned: tr("Became law without signature", "Se convirtió en ley sin firma"),
         override: tr("Became law over a veto", "Se convirtió en ley pese al veto") }[lawHow(b)],
-      detail: b.law_number ? tr(`Public Law ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`) : tr("The public law number is added once assigned.", "El número de ley pública se agrega cuando se asigna."),
+      detail: /private/i.test(b.law_number ?? "") ? b.law_number : b.law_number ? tr(`Public Law ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`, `Ley Pública ${b.law_number.replace(/^(Public Law|P\.?L\.?)\s*/i, "")}.`) : null,
       to: billTo(b.congress, b.bill_type, b.number) });
   }
   // White House notices (#90): signed or vetoed per the White House, not yet on Congress.gov.
@@ -138,7 +145,7 @@ async function load() {
     const n = wh.find((x) => x.congress === b.congress && x.bill_type === b.bill_type && x.number === b.number);
     if (!n) continue;
     b.wh = true;
-    add({ key: `wh-${b.bill_type}${b.number}`, status: eventStatus(n.action === "signed" ? "law" : "vetoed"), day: n.action_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    add({ key: `wh-${b.bill_type}${b.number}`, b, status: eventStatus(n.action === "signed" ? "law" : "vetoed"), day: n.action_date, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: n.action === "signed" ? tr("Signed into law", "Firmado como ley") : tr("Vetoed", "Vetado"),
       detail: tr("According to the White House; Congress.gov hasn't posted it yet.", "Según la Casa Blanca; Congress.gov aún no lo ha publicado."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
@@ -146,11 +153,12 @@ async function load() {
   for (const b of deskBills) {
     if (b.wh) continue;
     const due = signDeadline(b.presented_date);
-    if (b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, status: eventStatus("sent"), day: b.presented_date, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
-      event: tr("Sent to the President", "Enviado al Presidente"),
-      detail: tr(`The President has until ${date(due)} to sign or veto it.`, `El Presidente tiene hasta el ${date(due)} para firmarlo o vetarlo.`),
+    // While the deadline is ahead the bill is listed there, once; after it, say the outcome isn't posted.
+    if (due < today && b.presented_date >= from) add({ key: `sent-${b.bill_type}${b.number}`, b, status: null, day: due, body: "congress", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+      event: tr("Deadline to sign or veto passed", "Venció el plazo para firmar o vetar"),
+      detail: tr("The outcome isn't in the public record yet.", "El resultado aún no está en el registro público."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
-    if (due >= today && due <= until) add({ key: `due-${b.bill_type}${b.number}`, day: due, ahead: true, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
+    if (due >= today && due <= until) add({ key: `due-${b.bill_type}${b.number}`, b, day: due, ahead: true, body: "president", title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Last day to sign or veto", "Último día para firmar o vetar"),
       detail: tr("If the President does neither, it becomes law without a signature (unless Congress has adjourned).", "Si el Presidente no hace ninguna de las dos cosas, se convierte en ley sin firma (salvo que el Congreso haya levantado sus sesiones)."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
@@ -164,12 +172,12 @@ async function load() {
   // What's scheduled.
   const up = upR.data ?? [];
   for (const e of up.filter((x) => x.kind === "convene")) {
-    add({ key: e.event_id, day: e.event_date, ahead: true, time: e.event_time ? clockText(e.event_time) : null, clock: Boolean(e.event_time), body: "senate",
+    add({ key: e.event_id, meets: true, day: e.event_date, ahead: true, time: e.event_time ? clockText(e.event_time) : null, clock: Boolean(e.event_time), body: "senate",
       event: tr("Senate meets", "Sesiona el Senado"), detail: e.title && !/^(senate\s+)?(convenes?|meets)\b/i.test(e.title) ? e.title : tr("Floor session.", "Sesión en el pleno."), detailLang: "en", to: "/week#coming-up" });
   }
   const floorDay = floorR.data?.[0];
   if (floorDay?.finished && floorDay.next_convenes && new Date(floorDay.next_convenes) > new Date()) {
-    add({ key: "house-next", day: etYmd(floorDay.next_convenes), ahead: true, time: etTime(floorDay.next_convenes), clock: true, body: "house",
+    add({ key: "house-next", meets: true, day: etYmd(floorDay.next_convenes), ahead: true, time: etTime(floorDay.next_convenes), clock: true, body: "house",
       event: tr("House meets", "Sesiona la Cámara"), detail: tr("As announced when the House adjourned.", "Según se anunció al levantar la sesión."), to: "/week#coming-up" });
   }
   const floor = up.filter((x) => x.kind === "floor");
@@ -195,11 +203,20 @@ async function load() {
       to: "/learn/congress-day-to-day" });
   }
 
-  const grouped = groupSame(events);
-  const past = grouped.filter((e) => e.day < today).sort((a, z) => sortKey(z) - sortKey(a));
-  const now = grouped.filter((e) => e.day === today).sort((a, z) => sortKey(a) - sortKey(z));
-  const ahead = grouped.filter((e) => e.day > today).sort((a, z) => sortKey(a) - sortKey(z));
-  return { today, past, now, ahead };
+  // How the reader's own members voted, for the votes listed (from their last lookup on this device).
+  const voteIds = events.filter((e) => e.vote).map((e) => e.vote.vote_id);
+  if (mine?.size && voteIds.length) {
+    const { data } = await db.from("vote_position_details").select("vote_id,bioguide_id,last_name,position").in("vote_id", voteIds).in("bioguide_id", [...mine]);
+    for (const e of events) if (e.vote) e.mine = (data ?? []).filter((x) => x.vote_id === e.vote.vote_id).sort((a, z) => a.last_name.localeCompare(z.last_name));
+  }
+  const meets = events.filter((e) => e.meets).sort((a, z) => sortKey(a) - sortKey(z));
+  const grouped = groupSame(events.filter((e) => !e.meets));
+  const past = grouped.filter((e) => !e.ahead && e.day <= today).sort((a, z) => sortKey(z) - sortKey(a));
+  const ahead = grouped.filter((e) => e.ahead && e.day >= today).sort((a, z) => sortKey(a) - sortKey(z));
+  // Dates the Constitution or a law sets (public/data/key-dates.json), after those already listed.
+  const taken = new Set(ahead.filter((e) => e.key === "congress-ends").map((e) => e.day));
+  const later = (lawDates?.dates ?? []).filter((x) => x.date >= today && !taken.has(x.date)).sort((a, z) => a.date.localeCompare(z.date)).slice(0, 3);
+  return { today, past, ahead, meets, later };
 }
 
 // Entries that share a day, branch, event and detail (106 bills sent to the President the same day,
@@ -224,40 +241,40 @@ function groupSame(events) {
   return out;
 }
 
-const SHOWN = 4;
 function GroupEntry({ e }) {
-  const list = (ms) => <ul className="tl-members">{ms.map((m) => <li key={m.key}><Link to={m.to} lang={m.titleLang}>{m.title}</Link></li>)}</ul>;
+  const bills = e.members.map((m) => m.b).filter(Boolean);
+  const to = new Map(e.members.filter((m) => m.b).map((m) => [m.b, m.to]));
   return (
     <li className={`tl-item tl-grouped${e.status ? ` bs-${e.status}` : ""}`}>
       <div className="tl-link">
         <span className="tl-top"><BranchTag body={e.body} compact /><BillStatusPill status={e.status} /></span>
         <span className="tl-event">{e.event}: {tr(`${e.members.length} bills`, `${e.members.length} proyectos`)}</span>
         {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
-        {list(e.members.slice(0, SHOWN))}
-        {e.members.length > SHOWN && (
-          <details className="tl-more"><summary>{tr(`and ${e.members.length - SHOWN} more`, `y ${e.members.length - SHOWN} más`)}</summary>{list(e.members.slice(SHOWN))}</details>
-        )}
+        <BillGroup bills={bills} shown={e.ahead ? 0 : 3} to={(b) => to.get(b)} />
       </div>
     </li>
   );
 }
 
-function Entry({ e }) {
+function Entry({ e, plain }) {
   if (e.members) return <GroupEntry e={e} />;
   return (
     <li className={`tl-item${e.status ? ` bs-${e.status}` : ""}`}>
       <Link to={e.to} className="tl-link">
         <span className="tl-top"><BranchTag body={e.body} compact />{e.time && <span className="tl-time">{e.time}{e.clock && /\d:\d\d/.test(e.time) ? etSuffix() : ""}</span>}<BillStatusPill status={e.status} /></span>
-        {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
         <span className="tl-event">{e.event}</span>
+        {e.title && <span className="tl-title" lang={e.titleLang}>{e.title}</span>}
+        {e.b && <span className="bg-lead"><PlainLead map={plain} bill={e.b} linked={false} /></span>}
+        <TextReplaced bill={e.b} />
         {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
+        {e.mine?.length > 0 && <span className="tl-mine">{tr("Your members: ", "Sus miembros: ")}{e.mine.map((p) => `${p.last_name}, ${positionPlain(p.position)}`).join(" · ")}</span>}
       </Link>
     </li>
   );
 }
 
-// A group (Today, Earlier, Coming up), with day headings; the first `show` entries, the rest under More.
-function Group({ id, title, note, items, show, empty }) {
+// One column, with day headings; the first `show` entries, the rest one tap away.
+function Column({ id, title, items, show, empty, plain, today, before = null, after = null }) {
   const days = (list) => {
     const out = [];
     for (const e of list) {
@@ -268,14 +285,14 @@ function Group({ id, title, note, items, show, empty }) {
   };
   const render = (list) => days(list).map((d) => (
     <div key={d.day} className="tl-day">
-      {id !== "today" && <h3 className="tl-dayname">{weekdayDate(d.day, "short")}</h3>}
-      <ul className="tl-list">{d.items.map((e) => <Entry key={e.key} e={e} />)}</ul>
+      <h3 className="tl-dayname">{d.day === today ? tr("Today", "Hoy") : weekdayDate(d.day, "short")}</h3>
+      <ul className="tl-list">{d.items.map((e) => <Entry key={e.key} e={e} plain={plain} />)}</ul>
     </div>
   ));
   return (
     <section className={`tl-group tl-${id}`} aria-labelledby={`tl-${id}-h`}>
       <h2 id={`tl-${id}-h`}>{title}</h2>
-      {note && <p className="fine">{note}</p>}
+      {before}
       {!items.length ? <p className="fine">{empty}</p> : render(items.slice(0, show))}
       {items.length > show && (
         <details className="fold fold-inline">
@@ -283,24 +300,46 @@ function Group({ id, title, note, items, show, empty }) {
           {render(items.slice(show))}
         </details>
       )}
+      {after}
     </section>
   );
 }
 
-export default function Timeline() {
+const SHOW = 4;
+export default function Timeline({ mine }) {
   const [s, setS] = useState(null);
-  useEffect(() => { load().then(setS, () => setS({ failed: true })); }, []);
-  if (!s) return <section className="timeline" aria-busy="true"><h2>{tr("Today", "Hoy")}</h2><p className="fine">{tr("Loading…", "Cargando…")}</p></section>;
+  const who = [...(mine ?? [])].sort().join(",");
+  useEffect(() => { let live = true; load(mine).then((x) => live && setS(x), () => live && setS({ failed: true })); return () => { live = false; }; }, [who]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plain = usePlainSummaries([...(s?.past ?? []), ...(s?.ahead ?? [])].filter((e) => !e.members && e.b).map((e) => e.b));
+  if (!s) return <section className="home-timeline" aria-busy="true"><div className="tl-group"><h2>{tr("What just happened", "Lo que acaba de pasar")}</h2><p className="fine">{tr("Loading…", "Cargando…")}</p></div></section>;
   if (s.failed) return <p className="notice">{tr("Couldn't load what's happening right now. Try again shortly.", "No se pudo cargar lo que está pasando. Inténtelo de nuevo en un momento.")}</p>;
+  const meetLine = s.meets.length > 0 && (
+    <p className="tl-meets"><strong>{tr("Next in session", "Próximas sesiones")}:</strong> {s.meets.filter((e, i) => s.meets.findIndex((x) => x.body === e.body) === i).map((e, i) => (
+      <span key={e.key}>{i > 0 && " · "}{CH[e.body] ? tr(...CH[e.body]) : ""}, {e.day === s.today ? tr("today", "hoy") : weekdayDate(e.day, "short")}{e.time ? ` ${e.time}${e.clock ? etSuffix() : ""}` : ""}</span>
+    ))}</p>
+  );
+  const laterList = s.later.length > 0 && (
+    <div className="key-dates">
+      <h3>{tr("Later dates set by law", "Fechas posteriores fijadas por ley")}</h3>
+      <ul className="plain">
+        {s.later.map((x) => (
+          <li key={x.date + x.en}>
+            <span className="kd-date">{date(x.date)}{x.time_en ? `, ${tr(x.time_en, x.time_es)}` : ""}</span>
+            <Link to={x.to} className="kd-what">{tr(x.en, x.es)}</Link>
+            <a className="kd-src" href={x.url} rel="noopener">{tr(x.source_en, x.source_es)}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   return (
-    <div className="timeline">
-      <Group id="today" title={tr(`Today · ${weekdayDate(s.today, "short")}`, `Hoy · ${weekdayDate(s.today, "short")}`)} items={s.now} show={8}
-        empty={tr("Nothing recorded yet today. Votes load every hour; the House floor every 15 minutes.", "Aún no hay nada registrado hoy. Las votaciones se cargan cada hora; el pleno de la Cámara cada 15 minutos.")} />
-      <Group id="ahead" title={tr("Coming up", "Próximamente")} note={tr("Posted schedules for the next two weeks; they can change.", "Agendas publicadas para las próximas dos semanas; pueden cambiar.")} items={s.ahead} show={6}
+    <div className="home-timeline">
+      <Column id="past" title={tr("What just happened", "Lo que acaba de pasar")} items={s.past} show={SHOW} plain={plain} today={s.today}
+        empty={tr("Nothing in the last ten days.", "Nada en los últimos diez días.")}
+        after={<p className="tl-all"><Link to="/week" className="button-secondary">{tr("See all updates", "Ver todas las novedades")}</Link></p>} />
+      <Column id="ahead" title={tr("What comes next", "Lo que sigue")} items={s.ahead} show={SHOW} plain={plain} today={s.today} before={meetLine} after={laterList || null}
         empty={tr("Nothing posted for the next two weeks yet.", "Aún no hay nada publicado para las próximas dos semanas.")} />
-      <Group id="past" title={tr("Earlier", "Antes")} note={tr(`The last ${BACK} days.`, `Los últimos ${BACK} días.`)} items={s.past} show={8}
-        empty={tr("Nothing in the last ten days.", "Nada en los últimos diez días.")} />
-      <p className="fine tl-source">{tr("From the House and Senate clerks, Congress.gov and the Supreme Court. Final votes only; every vote is under ", "De las secretarías de la Cámara y el Senado, Congress.gov y la Corte Suprema. Solo votaciones finales; todas están en ")}<Link to="/votes">{tr("Votes", "Votaciones")}</Link>.</p>
+      <p className="fine tl-source">{tr("The last ten days and the next two weeks, from the House and Senate clerks, Congress.gov, the White House and the Supreme Court. Final votes only; every vote is under ", "Los últimos diez días y las próximas dos semanas. Fuentes: secretarías de la Cámara y el Senado, Congress.gov, la Casa Blanca y la Corte Suprema. Solo votaciones finales; todas están en ")}<Link to="/votes">{tr("Votes", "Votaciones")}</Link>. {tr("Schedules can change.", "Las agendas pueden cambiar.")}</p>
     </div>
   );
 }

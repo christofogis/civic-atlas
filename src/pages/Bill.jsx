@@ -21,6 +21,7 @@ import { NotesList, NotesProvider, Ref } from "../components/Notes.jsx";
 import { votePath } from "../lib/votePaths.js";
 import { outcomeLine } from "../lib/votePlain.js";
 import StatusBar from "../components/StatusBar.jsx";
+import TextReplaced from "../components/TextReplaced.jsx";
 import TextChangedNote from "../components/TextChangedNote.jsx";
 import SummaryVersion from "../components/SummaryVersion.jsx";
 import { whatNext } from "../../lib/whatNext.js";
@@ -202,6 +203,7 @@ export default function Bill() {
         {akaShown.length > 0 && <p className="note aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{akaShown.join("; ")}</span>{" "}
           (<a href={`${b.source_url}/titles`}>{tr("all titles at Congress.gov", "todos los títulos en Congress.gov")}</a>)</p>}
         <TextChangedNote bill={b} votes={votes} />
+        <TextReplaced bill={b} as="p" className="notice" />
         {heading !== b.title && <p className="lede"><Clamp lines={3}><span className="note">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
         {/* Answer first: what the bill does, in one line (the published AI plain lead, labeled, or the
             CRS summary when there is none), with the simpler version one tap away. */}

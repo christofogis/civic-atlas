@@ -52,3 +52,7 @@ test("keepNewer never lets an older bulk file erase a milestone or move the late
   assert.equal(out.latest_action_text, "Override vote");
   assert.deepEqual(keepNewer({ latest_action_date: "2026-12-18", latest_action_text: "x" }, stored).latest_action_text, "x");
 });
+
+test("a private law counts as enactment whatever its action code", () => {
+  assert.equal(billProgress([a("2026-03-26", "41000", "Became Private Law No: 119-1.")]).became_law_date, "2026-03-26");
+});

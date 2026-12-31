@@ -79,7 +79,15 @@ export function outcomeLine(v, lang = getLang()) {
   if (res === "passed") word = nomination ? (es ? "Confirmado" : "Confirmed") : (es ? "Aprobado" : "Passed");
   else if (res === "failed") word = nomination ? (es ? "No confirmado" : "Not confirmed") : (es ? "Rechazado" : "Failed");
   else word = resultWord(v ?? {});
-  return { word, tally, text: `${word}${tally ? ` ${tally}` : ""}`.trim(), translated: res != null };
+  // More yes than no, yet it failed (#63): say what it needed. The threshold is the Senate's stated one, or
+  // the House's rule for the question asked (suspending the rules and overriding a veto need two-thirds).
+  let need = null;
+  if (res === "failed" && Number(v?.yea_total) > Number(v?.nay_total)) {
+    const q = String(v?.question ?? ""), t = `${v?.required ?? ""} ${v?.result ?? ""}`;
+    if (/2\/3/.test(t) || /Suspend the Rules|Objections of the President/i.test(q)) need = es ? "se necesitaban dos tercios" : "needed two-thirds";
+    else if (/3\/5/.test(t)) need = es ? "se necesitaban 60" : "needed 60";
+  }
+  return { word, tally, need, text: `${word}${tally ? ` ${tally}` : ""}`.trim(), translated: res != null };
 }
 
 // The English words of the Clerk's result, for "en inglés: ..." on Spanish pages.

@@ -1,5 +1,5 @@
+import BillGroup from "../components/BillGroup.jsx";
 import { floorWeekLive } from "../../lib/floorWeek.js";
-import { lawHow, LAW_HOW } from "../../lib/lawHow.js";
 import { congressOn } from "../../lib/congress.js";
 import LinkedText from "../components/LinkedText.jsx";
 import { NotesList, Ref } from "../components/Notes.jsx";
@@ -80,8 +80,10 @@ export default function Week() {
       if (!last.length) { setState({ status: "done", votes: [], myCommittees: new Set() }); return; }
       const end = new Date(last[0].voted_at);
       const start = new Date(end.getTime() - 6 * DAY);
-      const from = iso(start), to = iso(end);
-      const cols = "congress,bill_type,number,title,short_title,name,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date,latest_action_text";
+      const from = iso(start);
+      // Through today: laws are signed after the chambers go home (Dec 30, 2026: 81 in one day).
+      const to = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      const cols = "congress,bill_type,number,title,short_title,name,sponsor_bioguide_id,passed_house_date,passed_senate_date,became_law_date,law_number,vetoed_date,latest_action_text,summary_text_replaced";
       const [votes, laws, passed, vetoed] = await Promise.all([
         db.from("votes").select("vote_id,chamber,voted_at,question,description,document_name,result,required,amendment_ref,yea_total,nay_total,source_url,bill_congress,bill_type,bill_number")
           .gte("voted_at", `${from}T00:00:00Z`).order("voted_at", { ascending: false }).limit(500),
@@ -178,8 +180,8 @@ export default function Week() {
         </>}
       </SectionCard>
 
-      <SectionCard id="last-week" title={happened ? tr(`Last week with votes: ${span(state.from, state.to)}`, `Última semana con votaciones: ${span(state.from, state.to)}`) : tr("Last week with votes", "Última semana con votaciones")}
-        sub={tr("The most recent seven days with a roll-call vote in either chamber.", "Los siete días más recientes con una votación nominal en cualquiera de las cámaras.")}>
+      <SectionCard id="last-week" title={happened ? tr(`Since the last week with votes: ${span(state.from, state.to)}`, `Desde la última semana con votaciones: ${span(state.from, state.to)}`) : tr("Last week with votes", "Última semana con votaciones")}
+        sub={tr("From the start of the most recent week with a roll-call vote, through today.", "Desde el comienzo de la semana más reciente con una votación nominal hasta hoy.")}>
         {loading ? <p className="fine">{wait}</p> : !happened ? <Empty>{tr("No votes on record yet.", "No hay votos registrados todavía.")}</Empty> : <>
           <Stats>
             <Stat n={laws.length} href="#laws" label={tr(s(laws.length, "became law", "became law"), s(laws.length, "se convirtió en ley", "se convirtieron en ley"))} />
@@ -189,15 +191,8 @@ export default function Week() {
 
           <div id="laws" className="list-group">
             <h3 className="list-group-head">{tr("Became law", "Se convirtieron en ley")} <span className="fold-count">{laws.length}</span></h3>
-            {laws.length === 0 ? <Empty>{tr("No bills became law that week.", "No hay proyectos que se convirtieran en ley esa semana.")}</Empty> : (
-              <ul className="dots">{laws.map((b) => (
-                <li key={`${b.bill_type}${b.number}`} className={bsClass(stats.get(statusKey(b))).trim() || undefined}>
-                  <BillHead status={stats.get(statusKey(b))}>{billLink(b)} <Clamp lines={2}>{billName(b)}</Clamp></BillHead>
-                  <span className="fine item-meta">{b.law_number ?? tr("Law number not yet assigned", "Número de ley aún no asignado")} · {tr(LAW_HOW[lawHow(b)].en, LAW_HOW[lawHow(b)].es)} {date(b.became_law_date)}</span>
-                  {sponsorOf(b)}
-                  <PlainLead map={plain} bill={b} />
-                </li>
-              ))}</ul>
+            {laws.length === 0 ? <Empty>{tr("No bills became law in these days.", "No hay proyectos que se convirtieran en ley en estos días.")}</Empty> : (
+              <BillGroup bills={laws} shown={0} />
             )}
             {vetoed.length > 0 && <p className="fine">{tr("Vetoed", "Vetados")}: {vetoed.map((b, i) => <span key={b.number}>{i ? "; " : ""}{billLink(b)} <span lang="en">{billName(b)}</span> ({date(b.vetoed_date)})</span>)}</p>}
           </div>
