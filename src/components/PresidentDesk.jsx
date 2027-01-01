@@ -1,4 +1,4 @@
-import { ifUnsigned, outlastsCongress } from "../lib/deskText.js";
+import { ifUnsigned, outlastsCongress, vetoOutcome } from "../lib/deskText.js";
 import BillGroup from "./BillGroup.jsx";
 import { useLastChecked, checkedAt } from "../lib/lastChecked.js";
 import { useEffect, useState } from "react";
@@ -71,6 +71,8 @@ export default function PresidentDesk({ title, limit = 4 }) {
           return tr(`Vetoed ${date(b.vetoed_date)}. Both chambers overrode the veto (House ${h.yea}–${h.nay} on ${date(h.date)}, Senate ${sn.yea}–${sn.nay} on ${date(sn.date)}), so it becomes law without the President's signature.`,
             `Vetado el ${date(b.vetoed_date)}. Ambas cámaras anularon el veto (Cámara ${h.yea}–${h.nay} el ${date(h.date)}, Senado ${sn.yea}–${sn.nay} el ${date(sn.date)}), así que se convierte en ley sin la firma del Presidente.`);
         }
+        const ended = vetoOutcome(b, done, rows.today);
+        if (ended) return `${tr(`Vetoed ${date(b.vetoed_date)}.`, `Vetado el ${date(b.vetoed_date)}.`)} ${ended}`;
         if (done.length === 1) { const d = done[0], other = d.chamber === "house" ? "senate" : "house";
           return tr(`Vetoed ${date(b.vetoed_date)}. The ${CH[d.chamber][0]} voted ${d.yea}–${d.nay} to override on ${date(d.date)}; the ${CH[other][0]} votes next.`,
             `Vetado el ${date(b.vetoed_date)}. ${CH[d.chamber][1][0].toUpperCase()}${CH[d.chamber][1].slice(1)} votó ${d.yea}–${d.nay} para anular el veto el ${date(d.date)}; ahora vota ${CH[other][1]}.`); }

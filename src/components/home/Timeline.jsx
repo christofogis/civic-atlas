@@ -27,7 +27,7 @@ import { usePlainSummaries } from "../../lib/plainSummaries.js";
 import { PlainLead } from "../PlainSummary.jsx";
 import BillGroup, { wordy } from "../BillGroup.jsx";
 import { loadAmended, changedAfter } from "../../lib/earlierText.js";
-import { outlastsCongress } from "../../lib/deskText.js";
+import { outlastsCongress, vetoOutcome } from "../../lib/deskText.js";
 import { useLastChecked, checkedAt } from "../../lib/lastChecked.js";
 import TextReplaced from "../TextReplaced.jsx";
 
@@ -141,9 +141,10 @@ async function load(mine) {
   }
 
   for (const b of vetoR.data ?? []) {
+    const overrides = overrideVotes(votes.filter((v) => v.bill_congress === b.congress && v.bill_type === b.bill_type && v.bill_number === b.number));
     add({ key: `veto-${b.bill_type}${b.number}`, step: "vetoed", many: GROUP.vetoed, b, day: b.vetoed_date, body: "president", status: eventStatus("vetoed"), title: `${billLabel(b)} · ${billName(b)}`, titleLang: "en",
       event: tr("Vetoed", "Vetado"),
-      detail: tr("A vetoed bill becomes law only if two-thirds of the House and of the Senate vote to override.", "Un proyecto vetado solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
+      detail: vetoOutcome(b, overrides, today) ?? tr("A vetoed bill becomes law only if two-thirds of the House and of the Senate vote to override.", "Un proyecto vetado solo se convierte en ley si dos tercios de la Cámara y del Senado votan para anular el veto."),
       to: `${billTo(b.congress, b.bill_type, b.number)}#what-next` });
   }
   for (const b of lawR.data ?? []) {
