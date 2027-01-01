@@ -4,6 +4,7 @@ import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { plainKey, voteBill } from "../lib/plainSummaries.js";
 import { shortQuestion } from "../lib/voteMeaning.js";
 import { isFinal } from "../lib/voteKind.js";
+import { groupQuestion } from "../../lib/groupQuestion.js";
 import { positionPlain, positionKind, outcomeLine, clerkWordNote } from "../lib/votePlain.js";
 
 // The pieces of a vote row's first line: the member's position in plain words, a plain topic, the outcome
@@ -37,11 +38,20 @@ export function Topic({ v, plain, topicFrom, linked = false }) {
 }
 
 // What the question was, for votes that are not final passage: "End debate on whether to take up H.R. 2913".
-export function WhatVoted({ v }) {
-  if (isFinal(v)) return null;
+// Left out where the topic already is the question: a vote with no bill, or a list led by the question.
+export function WhatVoted({ v, topicFrom }) {
+  if (isFinal(v) || topicFrom || !v.bill_type) return null;
   const q = shortQuestion(v);
   if (!q) return null;
   return <span className="vr-what" lang="en">{tr("Question", "Pregunta")}: {q}</span>;
+}
+
+// The clerk's question as printed, for lists. A group nomination vote's long list of numbers is cut after the
+// first and the rest counted (lib/groupQuestion.js); the vote page prints every one.
+export function ClerkQuestion({ v }) {
+  const g = groupQuestion(v.question);
+  if (!g) return <span lang="en">{v.question}</span>;
+  return <><span lang="en">{g.head}</span> {tr(`and ${g.more} more nominations`, `y ${g.more} nominaciones más`)}</>;
 }
 
 // "Passed 51–43" / "Failed 45–50"; Spanish "Aprobado 51–43".

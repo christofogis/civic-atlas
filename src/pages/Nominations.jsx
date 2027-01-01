@@ -118,8 +118,8 @@ export default function Nominations() {
                     </td>
                     <td className="nom-conf">{n.confirmation_result
                       ? <><strong className="nom-result">{conf ?? n.confirmation_result}</strong> <span className="nom-date">{date(n.confirmation_at)}</span>
-                        {n.group && <div className="nom-date">{tr(`In one vote on ${n.group} nominations`, `En una sola votación sobre ${n.group} nominaciones`)}</div>}
-                        {n.confirmation_url && <> · <a className="fine" href={n.confirmation_url}>{tr("Record", "Registro")}</a></>}</>
+                        {n.confirmation_url && <> · <a className="fine" href={n.confirmation_url}>{tr("Record", "Registro")}</a></>}
+                        {n.group && <div className="nom-date">{tr(`In one vote on ${n.group} nominations`, `En una sola votación sobre ${n.group} nominaciones`)}</div>}</>
                       : <span className="nom-date">{tr("No confirmation vote yet", "Todavía sin votación de confirmación")}</span>}
                       <div><button className="link fine" aria-expanded={open === rowKey} onClick={() => setOpen(open === rowKey ? null : rowKey)}>
                         {open === rowKey ? tr("Hide how senators voted", "Ocultar cómo votaron") : tr("How senators voted", "Cómo votaron los senadores")}

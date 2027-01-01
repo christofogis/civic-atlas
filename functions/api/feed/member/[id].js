@@ -3,6 +3,7 @@
 import { rss } from "../../../../lib/feeds.js";
 import { rest, cached } from "../../../../lib/rest.js";
 import { billName } from "../../../../lib/billTitles.js";
+import { questionLine } from "../../../../lib/groupQuestion.js";
 
 const LABEL = { hr: "H.R.", s: "S.", hres: "H.Res.", sres: "S.Res.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res." };
 
@@ -22,7 +23,7 @@ export async function onRequestGet(context) {
     const items = [
       ...votes.map((v) => ({
         guid: `vote-${v.vote_id}`, date: v.voted_at,
-        title: `${v.position}: ${v.question}`,
+        title: `${v.position}: ${questionLine(v.question)}`,
         description: `${v.bill_title ? `${v.bill_title}. ` : ""}Result: ${v.result}.`,
         link: v.bill_type ? `${origin}/bill/${v.bill_congress}/${v.bill_type}/${v.bill_number}` : v.source_url,
       })),

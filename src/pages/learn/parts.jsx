@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useLang } from "../../lib/i18n.jsx";
 import { billLabel, date } from "../../lib/format.js";
 import { voteUrl } from "../../lib/voteUrl.js";
+import { ClerkQuestion } from "../../components/VoteLine.jsx";
 
 // Building blocks shared by the Learn explainers (src/pages/learn/topics.jsx).
 
@@ -82,7 +83,7 @@ export function VoteBlock({ v }) {
         <strong>{v.chamber === "house" ? t("House", "Cámara") : t("Senate", "Senado")}</strong>, {date(v.voted_at)}
         {bill && <> · <BillLink b={bill} /></>}
       </p>
-      <p><span lang="en">{v.question}</span>{v.description && v.description !== v.question && <> · <span lang="en" className="fine-plain">{v.description}</span></>}</p>
+      <p><ClerkQuestion v={v} />{v.description && v.description !== v.question && <> · <span lang="en" className="fine-plain">{v.description}</span></>}</p>
       <p>
         {t("Result: ", "Resultado: ")}<strong lang="en">{v.result}</strong> · {t(`Yea ${v.yea_total}, Nay ${v.nay_total}`, `Sí (Yea) ${v.yea_total}, No (Nay) ${v.nay_total}`)}
         {v.source_url && <> · <a href={voteUrl(v.source_url)} rel="noopener">{v.chamber === "house" ? t("House Clerk record", "Registro del Secretario de la Cámara") : t("Senate record", "Registro del Senado")}</a></>}

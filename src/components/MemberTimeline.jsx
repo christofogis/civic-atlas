@@ -4,7 +4,7 @@ import { db } from "../lib/db.js";
 import { date, easternDay } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import { voteKind } from "../lib/voteKind.js";
-import { PositionChip, Topic, WhatVoted, Outcome } from "./VoteLine.jsx";
+import { PositionChip, Topic, WhatVoted, ClerkQuestion, Outcome } from "./VoteLine.jsx";
 import { clerkWordNote } from "../lib/votePlain.js";
 import { useLang } from "../lib/i18n.jsx";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
@@ -63,7 +63,7 @@ function Entry({ e, plain }) {
           <span className="tl-l1"><PositionChip position={v.position} /><Topic v={v} plain={plain} linked /><Outcome v={v} /><WhatVoted v={v} /></span>
           <TextChangedLine v={v} as="span" className="fine" />
           <span className="fine">
-            <span lang="en">{v.question}</span>
+            <ClerkQuestion v={v} />
             {v.bill_type && v.bill_number && v.bill_congress && <>{" · "}<BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
             {" · "}{clerkWordNote(v.position, lang)}
             {" · "}<Link to={votePath(v)}>{tr("Vote page", "Página de la votación")}</Link> · <a href={voteUrl(v.source_url)} rel="noopener">{tr("Roll call", "Votación")}</a>

@@ -5,7 +5,7 @@ import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
 import { date, ordinal } from "../lib/format.js";
 import { usePlainSummaries, voteBill } from "../lib/plainSummaries.js";
-import { Topic, WhatVoted, Outcome } from "../components/VoteLine.jsx";
+import { Topic, WhatVoted, ClerkQuestion, Outcome } from "../components/VoteLine.jsx";
 import { POLICY_AREAS, areaName } from "../lib/policyAreas.js";
 import { congressesSince118 } from "../lib/suggest.js";
 import { congressOn } from "../../lib/congress.js";
@@ -162,7 +162,7 @@ export default function Votes() {
                   </Link>
                   <TextChangedLine v={v} />
                   <div className="vote-extra fine">
-                    {date(v.voted_at)} · {chamberName(v.chamber)} · <span lang="en">{v.question}</span>
+                    {date(v.voted_at)} · {chamberName(v.chamber)} · <ClerkQuestion v={v} />
                     {v.bill_type && <> · <BillLink b={{ congress: v.bill_congress, bill_type: v.bill_type, number: v.bill_number }} /></>}
                     {!v.bill_type && v.description && <> · <span lang="en">{v.description}</span></>}
                     {v.policy_area && <> · {areaName(v.policy_area)}</>}
