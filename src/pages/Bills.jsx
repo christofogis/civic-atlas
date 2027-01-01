@@ -12,7 +12,7 @@ import { ordinal, date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
 import Clamp from "../components/Clamp.jsx";
 import { billTrack, trackShort } from "../../lib/billTrack.js";
-import { STAGES, STAGE_KEYS, REACHED, stageByKey, applyStage, rangeDates, RANGES, billStage } from "../../lib/billStages.js";
+import { STAGES, STAGE_KEYS, REACHED, stageByKey, stagesTotal, applyStage, rangeDates, RANGES, billStage } from "../../lib/billStages.js";
 import { PlainLead } from "../components/PlainSummary.jsx";
 import { usePlainSummaries, plainFilter, plainKey } from "../lib/plainSummaries.js";
 import { Empty } from "../components/SectionCard.jsx";
@@ -227,7 +227,7 @@ export default function Bills() {
     setGroups((prev) => Object.fromEntries(shownStages.map((k) => [k, { ...(prev[k] ?? { rows: [], count: null }), status: "loading" }])));
     Promise.all(shownStages.map((k) => {
       const closed = k === "introduced" && !f.stage && !openIntro;
-      return stageRows(f, k, 0, closed ? 0 : FIRST).then((r) => [k, { ...r, status: "done" }], () => [k, { rows: [], count: 0, status: "error" }]);
+      return stageRows(f, k, 0, closed ? 0 : FIRST).then((r) => [k, { ...r, status: "done" }], () => [k, { rows: [], count: null, status: "error" }]);
     })).then(async (pairs) => {
       const rows = await decorate(pairs.flatMap(([, v]) => v.rows));
       const byKey = new Map(rows.map((r) => [keyOf(r), r]));
@@ -270,20 +270,20 @@ export default function Bills() {
     return tr(`latest action ${from ? `from ${date(from)}` : ""}${to ? ` through ${date(to)}` : " to today"}`,
       `última acción ${from ? `desde el ${date(from)}` : ""}${to ? ` hasta el ${date(to)}` : " hasta hoy"}`);
   })();
-  const total = shownStages.reduce((n, k) => n + (groups[k]?.count ?? 0), 0);
+  const total = stagesTotal(groups, shownStages);   // null while loading or when a group failed: no number is shown
+  const failedStages = shownStages.filter((k) => groups[k]?.status === "error");
   const loading = mode === "stages" ? shownStages.some((k) => groups[k]?.status === "loading") : flat.status === "loading";
 
   const group = (k) => {
     const s = stageByKey(k), st = groups[k];
-    if (!st || (st.count === 0 && !f.stage) || st.count == null) return null;
+    if (!st || st.count == null || (st.count === 0 && !f.stage)) return null;   // a failed group has no count; the notice names it
     const list = (
       <>
         {s.note && <p className="fine stage-note">{tr(s.note.en, s.note.es)}</p>}
-        {st.status === "error" ? <p className="notice">{tr("Couldn't load this group right now.", "No se pudo cargar este grupo en este momento.")}</p>
-          : st.count === 0 ? <Empty>{tr("No bills at this stage in these dates.", "Ningún proyecto en esta etapa en estas fechas.")}</Empty>
+        {st.count === 0 ? <Empty>{tr("No bills at this stage in these dates.", "Ningún proyecto en esta etapa en estas fechas.")}</Empty>
           : <ul className="bill-rows">{st.rows.map((b) => <BillRow key={keyOf(b)} b={b} plain={plain} />)}</ul>}
         {st.rows.length > 0 && st.rows.length < st.count && (
-          <p><button type="button" className="link" disabled={st.status === "more"} onClick={() => more(k)}>
+          <p><button type="button" className="link" disabled={st.status === "more" || loading} onClick={() => more(k)}>
             {tr(`Show more (${(st.count - st.rows.length).toLocaleString()} more)`, `Mostrar más (${(st.count - st.rows.length).toLocaleString()} más)`)}</button></p>
         )}
       </>
@@ -380,8 +380,8 @@ export default function Bills() {
 
       {mode === "stages" && (
         <>
-          <p className="fine bill-scope">{tr(`${total.toLocaleString()} ${f.kind ? "bills and joint resolutions" : "bills and resolutions"} with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
-            `${total.toLocaleString()} ${f.kind ? "proyectos de ley y resoluciones conjuntas" : "proyectos y resoluciones"} con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
+          <p className="fine bill-scope">{tr(`${total == null ? (f.kind ? "Bills and joint resolutions" : "Bills and resolutions") : `${total.toLocaleString()} ${f.kind ? "bills and joint resolutions" : "bills and resolutions"}`} with ${rangeText.startsWith("latest") ? rangeText : `action in ${rangeText}`}${f.reached ? `, ${({ chamber: "that passed at least one chamber", both: "that passed both chambers or went further", law: "that became law" })[f.reached]}` : ""}, furthest along first.`,
+            `${total == null ? (f.kind ? "Proyectos de ley y resoluciones conjuntas" : "Proyectos y resoluciones") : `${total.toLocaleString()} ${f.kind ? "proyectos de ley y resoluciones conjuntas" : "proyectos y resoluciones"}`} con ${rangeText.startsWith("última") ? rangeText : `acción en ${rangeText}`}${f.reached ? `, ${({ chamber: "aprobados por al menos una cámara", both: "aprobados por ambas cámaras o más", law: "que se convirtieron en ley" })[f.reached]}` : ""}, primero los más avanzados.`)}
             {f.reached && <> <button type="button" className="link" onClick={() => set({ reached: "" })}>{tr("Show all stages", "Ver todas las etapas")}</button></>}
             {f.kind && <> <button type="button" className="link" onClick={() => set({ kind: "" })}>{tr("Include other resolutions", "Incluir otras resoluciones")}</button></>}</p>
           <p className="bill-types-note"><Explain id="bill-types">{tr("What do H.R., S. and H.J.Res. mean?", "¿Qué significan H.R., S. y H.J.Res.?")}</Explain></p>
@@ -392,8 +392,8 @@ export default function Bills() {
           ) : !loading && total === 0 && shownStages.every((k) => groups[k]?.status === "done") ? (
             <Empty>{tr("No bills match. Try a longer date range.", "Ningún proyecto coincide. Pruebe un rango de fechas más largo.")}</Empty>
           ) : null}
-          {shownStages.some((k) => groups[k]?.status === "error") && <p className="notice">{tr("Some groups couldn't load right now.", "Algunos grupos no se pudieron cargar en este momento.")}</p>}
-          {loading && total === 0 && <p>{tr("Loading…", "Cargando…")}</p>}
+          {failedStages.length > 0 && <p className="notice">{tr(`Couldn't load right now: ${failedStages.map((k) => stageByKey(k).en).join(", ")}. No total is shown.`, `No se pudo cargar en este momento: ${failedStages.map((k) => stageByKey(k).es).join(", ")}. No se muestra el total.`)}</p>}
+          {loading && allRows.length === 0 && <p>{tr("Loading…", "Cargando…")}</p>}
           <div className={loading ? "dim" : undefined}>{shownStages.map(group)}</div>
         </>
       )}

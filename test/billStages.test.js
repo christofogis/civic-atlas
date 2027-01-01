@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { STAGE_KEYS, billStage, compareByStage, applyStage, rangeDates } from "../lib/billStages.js";
+import { STAGE_KEYS, billStage, compareByStage, applyStage, rangeDates, stagesTotal } from "../lib/billStages.js";
 
 const b = (number, dates, latest) => ({ congress: 119, bill_type: "hr", number, latest_action_date: latest, ...dates });
 
@@ -52,4 +52,13 @@ test("date ranges", () => {
   assert.deepEqual(rangeDates("7d", { today: "2026-03-03" }), { from: "2026-02-24", to: null });
   assert.deepEqual(rangeDates("congress", { today: "2026-12-02" }), { from: null, to: null });
   assert.deepEqual(rangeDates("custom", { today: "2026-12-02", from: "2026-01-01", to: "bad" }), { from: "2026-01-01", to: null });
+});
+
+test("no total unless every stage has loaded (#108)", () => {
+  const done = (count) => ({ status: "done", count, rows: [] });
+  assert.equal(stagesTotal({ law: done(272), introduced: done(18487) }, ["law", "introduced"]), 18759);
+  assert.equal(stagesTotal({ law: done(272), introduced: { status: "error", count: 0, rows: [] } }, ["law", "introduced"]), null);
+  assert.equal(stagesTotal({ law: done(272), introduced: { status: "loading", count: 5, rows: [] } }, ["law", "introduced"]), null);
+  assert.equal(stagesTotal({}, ["law"]), null);
+  assert.equal(stagesTotal({ law: { ...done(3), status: "more" } }, ["law"]), 3);
 });
