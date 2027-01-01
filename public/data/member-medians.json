@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-31T21:02:50.147Z",
- "asOf": "2026-12-31",
+ "builtAt": "2027-01-01T21:27:49.912Z",
+ "asOf": "2027-01-01",
  "minDaysInCongress": 180,
  "bills": [
   {
@@ -21,7 +21,7 @@
    "congress": 119,
    "chamber": "house",
    "members": 439,
-   "introduced": 27,
+   "introduced": 28,
    "became_law": 0
   },
   {
@@ -35,12 +35,12 @@
  "serving": {
   "house": {
    "members": 431,
-   "service_days": 2919,
+   "service_days": 2920,
    "trades_since_2025": 0
   },
   "senate": {
    "members": 100,
-   "service_days": 5112,
+   "service_days": 5113,
    "trades_since_2025": 0
   }
  }
