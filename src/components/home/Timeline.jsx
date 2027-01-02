@@ -15,7 +15,7 @@ import { shortQuestion } from "../../lib/voteMeaning.js";
 import { billName } from "../../../lib/billTitles.js";
 import { casePath, uniqueDecisions } from "../../lib/court.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../../lib/whatNext.js";
-import { congressOn } from "../../../lib/congress.js";
+import { congressAt } from "../../../lib/congressBand.js";
 import BranchTag from "../BranchTag.jsx";
 import { eventStatus } from "../../../lib/billStatus.js";
 import BillStatusPill from "../BillStatusPill.jsx";
@@ -213,7 +213,8 @@ async function load(mine) {
       event: tr(`${hs.length} committee ${hs.length === 1 ? "hearing or meeting" : "hearings and meetings"}`, `${hs.length} ${hs.length === 1 ? "audiencia o reunión" : "audiencias y reuniones"} de comités`),
       detail: hs.slice(0, 2).map((x) => x.title).join(" · ") + (hs.length > 2 ? " …" : ""), detailLang: "en", to: "/hearings" });
   }
-  const c = congressOn(today), ends = congressEnds(c);
+  // By the clock, not the date: the change of Congress stays listed until noon on Jan 3 itself.
+  const c = congressAt(new Date()), ends = congressEnds(c);
   if (ends >= today && ends <= etYmd(Date.now() + 30 * DAY)) {
     add({ key: "congress-ends", day: ends, ahead: true, time: tr("Noon", "Mediodía"), body: "congress",
       event: tr(`The ${ordinal(c)} Congress ends; the ${ordinal(c + 1)} begins`, `Termina el ${ordinal(c)} Congreso; comienza el ${ordinal(c + 1)}`),
@@ -233,6 +234,8 @@ async function load(mine) {
   const ahead = grouped.filter((e) => e.ahead && e.day >= today).sort((a, z) => sortKey(a) - sortKey(z));
   // Dates the Constitution or a law sets (public/data/key-dates.json), after those already listed.
   const taken = new Set(ahead.filter((e) => e.key === "congress-ends").map((e) => e.day));
+  // Once this Congress has begun, its own start date is no longer ahead, even for the rest of that day.
+  taken.add(congressEnds(c - 1));
   const later = (lawDates?.dates ?? []).filter((x) => x.date >= today && !taken.has(x.date)).sort((a, z) => a.date.localeCompare(z.date)).slice(0, 3);
   return { today, past, ahead, meets, later };
 }
