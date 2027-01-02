@@ -273,6 +273,12 @@ export function shortQuestion(v, lang = getLang()) {
   return clause.charAt(0).toUpperCase() + clause.slice(1);
 }
 
+// The language shortQuestion() comes back in: the page's, or English when it falls back to the Clerk's own words.
+export function questionLang(v, lang = getLang()) {
+  const m = voteMeaning(v, lang);
+  return m.fallback || !m.yes ? "en" : lang;
+}
+
 // The result as the record words it, without the Senate's trailing tally ("Bill Passed (62-33)" -> "Bill Passed").
 export const resultWord = (v) => String(v.result ?? "").replace(/\s*\(.*$/, "").trim();
 export { count as voteTally };

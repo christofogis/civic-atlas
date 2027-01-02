@@ -157,7 +157,7 @@ function WhereBox({ result, shared }) {
     <div className="where-box">
       <p className="where-h">{shared ? t("These districts", "Estos distritos") : t("Showing officials for", "Funcionarios de")}</p>
       {m?.address && <p className="where-addr" lang="en">{m.address}</p>}
-      {m?.by_location && place && <p className="where-addr" lang="en">{t(`Near your location: ${place}`, `Cerca de su ubicación: ${place}`)}</p>}
+      {m?.by_location && place && <p className="where-addr">{t(`Near your location: ${place}`, `Cerca de su ubicación: ${place}`)}</p>}
       {m && !m.by_location && m.address && m.county && <p className="fine" lang="en">{m.county}</p>}
       {rough && <p className="fine">{roughText}</p>}
       <ul className="where-list fine">

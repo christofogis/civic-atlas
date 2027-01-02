@@ -388,7 +388,7 @@ export default function Bill() {
         {akaShown.length > 0 && <p className="note aka">{tr("Also known as: ", "También conocido como: ")}<span lang="en">{akaShown.join("; ")}</span>{" "}
           (<a href={`${b.source_url}/titles`}>{tr("all titles at Congress.gov", "todos los títulos en Congress.gov")}</a>)</p>}
         <TextChangedNote bill={b} votes={votes} />
-        {heading !== b.title && <p className="lede"><Clamp lines={3}><span className="note">{tr("Official title: ", "Título oficial: ")}</span>{b.title}</Clamp></p>}
+        {heading !== b.title && <p className="lede"><Clamp lines={3} lang={null}><span className="note">{tr("Official title: ", "Título oficial: ")}</span><span lang="en">{b.title}</span></Clamp></p>}
 
         <dl className="facts">
           {sponsor && <><dt>{tr("Sponsor", "Patrocinador")}</dt><dd>{person(sponsor)} <Link to={memberBillPath(sponsor.bioguide_id, b)} className="note">{tr("their record on this bill", "su registro sobre este proyecto")}</Link></dd></>}

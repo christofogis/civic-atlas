@@ -69,7 +69,7 @@ function Opinion({ op, sum, roster }) {
           <span key={j.justice}>{i > 0 && ", "}<Link to={justicePath(j.justice)}>{justiceTitle(roster.get(j.justice), j.justice)}</Link>{j.limit && <span className="fine" lang="en"> ({j.limit})</span>}</span>
         ))}</>}.
       </p>
-      <p className="fine" lang="en">{tr("Heading as printed: ", "Encabezado tal como se imprimió: ")}“{op.heading}” · {tr(`${op.word_count.toLocaleString()} words`, `${op.word_count.toLocaleString("es-US")} palabras`)}</p>
+      <p className="fine">{tr("Heading as printed: ", "Encabezado tal como se imprimió: ")}“<span lang="en">{op.heading}</span>” · {tr(`${op.word_count.toLocaleString()} words`, `${op.word_count.toLocaleString("es-US")} palabras`)}</p>
       {sum && (
         <div className="parts-ai">
           <p lang={es ? "es" : "en"}>{es ? sum.summary_es : sum.summary_en}</p>
@@ -109,7 +109,7 @@ export default function CourtCase() {
   return (
     <main className="page court-case">
       <p className="fine"><Link to="/court">{tr("Supreme Court rulings", "Fallos de la Corte Suprema")}</Link> · <Link to={`/court?term=${c.term}`}>{termLabel(c.term)}</Link></p>
-      <h1 lang="en">{c.case_name}<Ref id="src" text={tr("Source: the Supreme Court's opinion list and the opinion PDF (supremecourt.gov). The case name, dates, syllabus and the line naming who wrote and who joined are the Court's own text.",
+      <h1><span lang="en">{c.case_name}</span><Ref id="src" text={tr("Source: the Supreme Court's opinion list and the opinion PDF (supremecourt.gov). The case name, dates, syllabus and the line naming who wrote and who joined are the Court's own text.",
         "Fuente: la lista de opiniones de la Corte Suprema y el PDF de la opinión (supremecourt.gov). El nombre del caso, las fechas, el syllabus y la línea que nombra quién escribió y quién se unió son texto de la propia Corte.")} /></h1>
       <p className="fine">
         {tr("No.", "Núm.")} {c.docket}{c.citation && <> · {c.citation}</>}

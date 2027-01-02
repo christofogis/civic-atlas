@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { date } from "../lib/format.js";
-import { tr } from "../lib/lang.js";
+import { getLang, tr } from "../lib/lang.js";
 import { Ref } from "./Notes.jsx";
 import BoardActions from "./BoardActions.jsx";
 import SupervisorTallies from "./SupervisorTallies.jsx";
@@ -95,7 +95,7 @@ export default function CountyAgenda({ district }) {
                   <span className="item-no">{i.number}</span>
                   <div>
                     {i.status && <><span className="status-flag">{i.status}</span> </>}{i.department && i.text.startsWith(`${i.department} - `) ? <><strong>{i.department}</strong>{i.text.slice(i.department.length)}</> : i.text}
-                    <div className="fine">
+                    <div className="fine" lang={getLang()}>
                       {districtsLabel(i.districts)}
                       {i.files_url && <>{i.districts ? " · " : ""}<a href={i.files_url} rel="noopener">{tr("Staff report and documents", "Informe y documentos")}</a></>}
                     </div>

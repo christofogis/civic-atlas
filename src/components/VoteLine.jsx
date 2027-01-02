@@ -2,7 +2,7 @@ import { PlainLead } from "./PlainSummary.jsx";
 import { useLang, tr } from "../lib/i18n.jsx";
 import { useAmended, changedAfter } from "../lib/earlierText.js";
 import { plainKey, voteBill } from "../lib/plainSummaries.js";
-import { shortQuestion } from "../lib/voteMeaning.js";
+import { shortQuestion, questionLang } from "../lib/voteMeaning.js";
 import { isFinal } from "../lib/voteKind.js";
 import { groupQuestion } from "../../lib/groupQuestion.js";
 import { positionPlain, positionKind, outcomeLine, clerkWordNote } from "../lib/votePlain.js";
@@ -29,12 +29,14 @@ export function Topic({ v, plain, topicFrom, linked = false }) {
   // On an earlier text: the bill's current name and summary would be about something written later, so the
   // row shows the clerk's own words for what was voted on.
   const later = changedAfter(v, useAmended());
-  if (later && !topicFrom) return <span lang="en">{(v.chamber === "house" && v.description) || shortQuestion(v) || v.question}</span>;
+  const printed = v.chamber === "house" && v.description;
+  if (later && !topicFrom) return <span lang={printed ? "en" : questionLang(v)}>{printed || shortQuestion(v) || v.question}</span>;
   const hasPlain = !topicFrom && bill && plain?.get(plainKey(bill.congress, bill.bill_type, bill.number));
   if (hasPlain) return <PlainLead map={plain} bill={bill} linked={linked} />;
   if (!topicFrom && v.bill_title) return <span lang="en">{v.bill_title}</span>;
   const q = shortQuestion(v);
-  return <span lang="en">{q || v.question}</span>;
+  // Our wording is in the page's language; only the Clerk's own words are marked as English.
+  return <span lang={questionLang(v)}>{q || v.question}</span>;
 }
 
 // What the question was, for votes that are not final passage: "End debate on whether to take up H.R. 2913".
@@ -43,7 +45,7 @@ export function WhatVoted({ v, topicFrom }) {
   if (isFinal(v) || topicFrom || !v.bill_type) return null;
   const q = shortQuestion(v);
   if (!q) return null;
-  return <span className="vr-what" lang="en">{tr("Question", "Pregunta")}: {q}</span>;
+  return <span className="vr-what">{tr("Question", "Pregunta")}: <span lang={questionLang(v)}>{q}</span></span>;
 }
 
 // The clerk's question as printed, for lists. A group nomination vote's long list of numbers is cut after the

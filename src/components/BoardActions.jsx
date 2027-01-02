@@ -1,5 +1,5 @@
 import { date } from "../lib/format.js";
-import { tr } from "../lib/lang.js";
+import { getLang, tr } from "../lib/lang.js";
 import { Disclosure } from "./Fold.jsx";
 
 // What the Board of Supervisors did on each item at one meeting, from the Clerk's summary action
@@ -34,9 +34,9 @@ export default function BoardActions({ meeting }) {
                   <div key={k} className="board-action">
                     <div>{sentenceCase(a.motion, names)}</div>
                     {Object.entries(a.votes).map(([kind, who]) => (
-                      <div key={kind} className="fine"><span className="vote-kind">{tr(...(VOTE_LABEL[kind] ?? [kind, kind]))}:</span> {who.join(", ")}</div>
+                      <div key={kind} className="fine"><span className="vote-kind" lang={getLang()}>{tr(...(VOTE_LABEL[kind] ?? [kind, kind]))}:</span> {who.join(", ")}</div>
                     ))}
-                    {a.vote_in_text && <div className="fine">{tr("The minutes describe this vote in the sentence above, without vote lines, so it isn't in the supervisors' counts.", "El acta describe esta votación en la oración anterior, sin líneas de votación, así que no está en los conteos de los supervisores.")}</div>}
+                    {a.vote_in_text && <div className="fine" lang={getLang()}>{tr("The minutes describe this vote in the sentence above, without vote lines, so it isn't in the supervisors' counts.", "El acta describe esta votación en la oración anterior, sin líneas de votación, así que no está en los conteos de los supervisores.")}</div>}
                     {(a.notes ?? []).map((n) => <div key={n} className="fine">{n}</div>)}
                   </div>
                 ))}

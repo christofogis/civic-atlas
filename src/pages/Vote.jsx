@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
 import { date, ordinal, billLabel } from "../lib/format.js";
-import { shortQuestion, voteTally } from "../lib/voteMeaning.js";
+import { questionLang, shortQuestion, voteTally } from "../lib/voteMeaning.js";
 import { outcomeLine } from "../lib/votePlain.js";
 import { billTrack, trackSentence } from "../../lib/billTrack.js";
 import { memberPath } from "../lib/paths.js";
@@ -94,13 +94,15 @@ export default function Vote() {
   const later = changedAfter(v, amended);
   const time = timeET(v.voted_at);
   const tally = voteTally(v);
+  // The bill's name or the Clerk's description, as printed (English); otherwise our wording of the question.
+  const printed = later ? v.chamber === "house" && v.description : bill && billName(bill);
   const title = `${chamberName(v.chamber)} ${tr("roll call vote", "votación nominal")} ${v.roll_number}`;
   const when = `${date(v.voted_at)}${time ? `, ${time}` : ""}`;
   const dem = sides && (sides.d_yes > sides.d_no ? "yes" : "no");
   return (
     <main className="page wide vote-page">
       <p className="fine"><Link to="/votes">{tr("All roll call votes", "Todas las votaciones nominales")}</Link> · {ordinal(v.congress)} {tr("Congress", "Congreso")}, {tr(`session ${v.session}`, `sesión ${v.session}`)}</p>
-      <h1>{(later ? v.chamber === "house" && v.description : bill && billName(bill)) || shortQuestion(v) || title}</h1>
+      <h1><span lang={printed ? "en" : shortQuestion(v) ? questionLang(v) : undefined}>{printed || shortQuestion(v) || title}</span></h1>
       <p className="lede"><strong>{outcomeLine(v, lang).text}{outcomeLine(v, lang).need && ` (${outcomeLine(v, lang).need})`}</strong> · {title} · {when}</p>
       {!later && <PlainLead map={plain} bill={voteBill(v)} />}
       {later && <TextChangedLine v={v} as="p" className="notice" />}

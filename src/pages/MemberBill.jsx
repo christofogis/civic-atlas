@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { db } from "../lib/db.js";
-import { tr } from "../lib/lang.js";
+import { getLang, tr } from "../lib/lang.js";
 import { date, billLabel, ordinal } from "../lib/format.js";
 import { memberPath, memberVotesPath, billPath, committeePath } from "../lib/paths.js";
 import { parseMemberBillParams, votePath } from "../lib/votePaths.js";
@@ -119,7 +119,7 @@ export default function MemberBill() {
       <p className="fine"><Link to={memberPath(member.bioguide_id)}>{member.name}</Link> · <Link to={memberVotesPath(member.bioguide_id)}>{tr("All votes", "Todos los votos")}</Link> · <Link to={billPath(bill)}>{label}</Link></p>
       <h1>{tr(`Everything ${member.name} did on ${label}`, `Todo lo que hizo ${member.name} sobre ${label}`)}</h1>
       <p className="lede" lang="en">{billName(bill)}{" "}
-        <span className="fine">({ordinal(bill.congress)} {tr("Congress", "Congreso")})</span></p>
+        <span className="fine" lang={getLang()}>({ordinal(bill.congress)} {tr("Congress", "Congreso")})</span></p>
       <p className="fine">
         {tr("A dated list of this member's recorded actions on this bill and the bill's own committee dates, oldest first. The same list is built for every member from the same records; rows of the member's own are marked with a filled dot. Nothing here is summarized or compared.",
           "Una lista con fechas de los actos registrados de este miembro sobre este proyecto y las fechas del propio proyecto en comités, de la más antigua a la más reciente. La misma lista se arma para todos los miembros con los mismos registros; las filas del propio miembro llevan un punto relleno. Nada aquí se resume ni se compara.")}{" "}

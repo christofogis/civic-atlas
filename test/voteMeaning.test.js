@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { voteMeaning, meaningKind, outcome, parseMeasure } from "../src/lib/voteMeaning.js";
+import { voteMeaning, meaningKind, outcome, parseMeasure, questionLang } from "../src/lib/voteMeaning.js";
 
 const en = (v) => voteMeaning(v, "en").text;
 const es = (v) => voteMeaning(v, "es").text;
@@ -148,4 +148,9 @@ test("a vote in a row: short question, result word and tally once", () => {
   assert.equal(resultWord(senate), "Bill Passed");
   assert.equal(voteTally(senate), "51–50");
   assert.equal(shortQuestion({ chamber: "house", question: "Something unrecognized" }, "en"), "Something unrecognized");
+});
+
+test("questionLang: our Spanish wording is Spanish, the Clerk's own words are English", () => {
+  assert.equal(questionLang({ chamber: "senate", question: "On Passage of the Bill H.R. 11270", result: "Bill Passed" }, "es"), "es");
+  assert.equal(questionLang({ chamber: "senate", question: "On the Point of Order S.J.Res. 124", result: "Point of Order Sustained (51-46)" }, "es"), "en");
 });

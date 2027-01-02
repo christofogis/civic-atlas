@@ -11,7 +11,7 @@ const failedStep = (v) => Boolean(v.bill_number) && /^On (Cloture on the Motion 
   && /^Failed|Rejected|Not Agreed/i.test(v.result ?? "");
 import { votePath } from "../../lib/votePaths.js";
 import { outcomeLine } from "../../lib/votePlain.js";
-import { shortQuestion } from "../../lib/voteMeaning.js";
+import { shortQuestion, questionLang } from "../../lib/voteMeaning.js";
 import { billName } from "../../../lib/billTitles.js";
 import { casePath, uniqueDecisions } from "../../lib/court.js";
 import { signDeadline, congressEnds, overrideVotes } from "../../../lib/whatNext.js";
@@ -103,7 +103,12 @@ async function load(mine) {
     const early = changedAfter(v, amended);
     const title = early ? `${billLabel(b ?? { bill_type: v.bill_type, number: v.bill_number })} · ${(v.chamber === "house" && v.description) || shortQuestion(v) || v.question}` : b ? `${billLabel(b)} · ${billName(b)}` : group ? tr(`${group} nominations in one vote`, `${group} nominaciones en una sola votación`)
       : nomineeLine(v.description) || (v.description || shortQuestion(v) || v.question);
-    let event, detail;
+    // Which language each line is in, so a screen reader reads it with the right voice: the clerk's words are
+    // English, our plain wording of the question is in the page's language.
+    const clerkTitle = early ? v.chamber === "house" && v.description : b || nomineeLine(v.description) || v.description;
+    const titleLang = group && !b && !early ? undefined : clerkTitle ? "en" : questionLang(v);
+    const ask = `${tr("Question", "Pregunta")}: `;
+    let event, detail, detailLang, label;
     if (ov) {
       event = ov.passed ? tr(`Veto overridden ${ov.yea}–${ov.nay}`, `Veto anulado ${ov.yea}–${ov.nay}`) : tr(`Override fell short ${ov.yea}–${ov.nay}`, `No se anuló el veto ${ov.yea}–${ov.nay}`);
       detail = tr(`The ${ch[0]} needed two-thirds of those voting: ${ov.needed} of ${ov.yea + ov.nay}.`, `${ch[1] === "Cámara" ? "La Cámara" : "El Senado"} necesitaba dos tercios de los votantes: ${ov.needed} de ${ov.yea + ov.nay}.`);
@@ -112,14 +117,15 @@ async function load(mine) {
       const what = /^On Cloture on the Motion to Proceed/i.test(q) ? ["start debate", "iniciar el debate"] : /^On the Cloture Motion/i.test(q) ? ["end debate", "cerrar el debate"] : ["take it up", "considerarlo"];
       const need = /3\/5/.test(v.required ?? "") ? tr("; three-fifths of senators needed", "; se necesitaban tres quintos de los senadores") : "";
       event = tr(`${ch[0]} vote to ${what[0]} failed${o.tally ? ` ${o.tally}` : ""}`, `Falló la votación ${ch[1] === "Cámara" ? "de la Cámara" : "del Senado"} para ${what[1]}${o.tally ? ` ${o.tally}` : ""}`) + need;
-      detail = `${tr("Question", "Pregunta")}: ${v.question}`;
+      label = ask; detail = v.question; detailLang = "en";
     } else {
       event = tr(`${o.word} in the ${ch[0]}${o.tally ? ` ${o.tally}` : ""}`, `${o.word} en ${ch[1] === "Cámara" ? "la Cámara" : "el Senado"}${o.tally ? ` ${o.tally}` : ""}`);
       const q = shortQuestion(v);
       // No "Question:" line when it only restates the title (pass the bill shown, confirm the nominee shown).
       if (o.need) event += `; ${o.need}`;
       detail = group ? tr("See who was confirmed, and how each senator voted.", "Vea a quiénes se confirmó y cómo votó cada senador.")
-        : q && restates(q, title, b) ? null : q ? `${tr("Question", "Pregunta")}: ${q}` : v.question;
+        : q && restates(q, title, b) ? null : q || v.question;
+      if (!group) { detailLang = q ? questionLang(v) : "en"; if (q && detail) label = ask; }
     }
     // The override that completes the pair (both chambers) is the step that makes the bill law.
     const otherPassed = ov && votes.some((x) => x !== v && x.bill_number === v.bill_number && x.bill_type === v.bill_type && x.chamber !== v.chamber
@@ -137,7 +143,7 @@ async function load(mine) {
     const st = !v.bill_number || failedStep(v) ? null : ov ? (ov.passed && otherPassed ? "law" : eventStatus(ov.passed ? "overridden" : "sustained"))
       : /^(Passed|Agreed|Motion Agreed)/i.test(v.result ?? "") ? (["hres", "sres"].includes(String(v.bill_type).toLowerCase()) ? "adopted" : eventStatus("passed")) : /^(Failed|Rejected|Not Agreed)/i.test(v.result ?? "") ? eventStatus("failed") : null;
     const step = st === "law" ? "law" : ov ? "override" : failedStep(v) ? "other" : ["hr", "s", "hjres", "sjres"].includes(String(v.bill_type).toLowerCase()) && !early ? "billVote" : "vote";
-    add({ key: v.vote_id, step, vote: v, rep, b: changed || early ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang: group ? undefined : "en", event, detail, detailLang: group ? undefined : "en", to: votePath(v), status: st });
+    add({ key: v.vote_id, step, vote: v, rep, b: changed || early ? null : b, at: v.voted_at, day: etYmd(v.voted_at), time: etTime(v.voted_at), clock: true, body: v.chamber, title, titleLang, event, label, detail, detailLang, to: votePath(v), status: st });
   }
 
   for (const b of vetoR.data ?? []) {
@@ -190,8 +196,9 @@ async function load(mine) {
   // What's scheduled.
   const up = upR.data ?? [];
   for (const e of up.filter((x) => x.kind === "convene")) {
+    const own = e.title && !/^(senate\s+)?(convenes?|meets)\b/i.test(e.title);
     add({ key: e.event_id, meets: true, day: e.event_date, ahead: true, time: e.event_time ? clockText(e.event_time) : null, clock: Boolean(e.event_time), body: "senate",
-      event: tr("Senate meets", "Sesiona el Senado"), detail: e.title && !/^(senate\s+)?(convenes?|meets)\b/i.test(e.title) ? e.title : tr("Floor session.", "Sesión en el pleno."), detailLang: "en", to: "/week#coming-up" });
+      event: tr("Senate meets", "Sesiona el Senado"), detail: own ? e.title : tr("Floor session.", "Sesión en el pleno."), detailLang: own ? "en" : undefined, to: "/week#coming-up" });
   }
   const floorDay = floorR.data?.[0];
   if (floorDay?.finished && floorDay.next_convenes && new Date(floorDay.next_convenes) > new Date()) {
@@ -262,6 +269,9 @@ function groupSame(events) {
   return out;
 }
 
+// The detail line: "Question:" in the page's language, then the question in its own.
+const Detail = ({ e }) => <>{e.label}<span lang={e.detailLang}>{e.detail}</span></>;
+
 const eventText = (e) => (e.members ? e.many?.(e.members.length) ?? `${e.event}: ${tr(`${e.members.length} bills`, `${e.members.length} proyectos`)}` : e.event);
 
 // Branch and time on the left, wrapping among themselves; the status pill keeps the right end (#77).
@@ -287,7 +297,7 @@ function About({ e, plain }) {
     <>
       {lead && wordy(billName(e.b)) ? <>{lead}{title}</> : <>{title}{lead}</>}
       <TextReplaced bill={e.b ?? e.rep} />
-      {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
+      {e.detail && <span className="tl-detail"><Detail e={e} /></span>}
       {e.mine?.length > 0 && <span className="tl-mine">{tr("Your members: ", "Sus miembros: ")}{e.mine.map((p) => `${p.last_name}, ${positionPlain(p.position)}`).join(" · ")}</span>}
     </>
   );
@@ -302,7 +312,7 @@ function Lead({ e, plain, today }) {
       {e.members ? (
         <>
           <h3>{eventText(e)}</h3>
-          {e.detail && <p className="tl-detail" lang={e.detailLang}>{e.detail}</p>}
+          {e.detail && <p className="tl-detail"><Detail e={e} /></p>}
           <GroupBills e={e} shown={3} bar />
         </>
       ) : (
@@ -319,7 +329,7 @@ function Entry({ e, plain }) {
       <div className="tl-link">
         <Top e={e} />
         <span className="tl-event">{eventText(e)}</span>
-        {e.detail && <span className="tl-detail" lang={e.detailLang}>{e.detail}</span>}
+        {e.detail && <span className="tl-detail"><Detail e={e} /></span>}
         <GroupBills e={e} shown={!e.ahead && e.members.length <= 3 ? 3 : 0} compact={e.members.length <= 3} />
       </div>
     </li>

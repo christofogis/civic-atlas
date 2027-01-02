@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { date } from "../lib/format.js";
-import { tr } from "../lib/lang.js";
+import { getLang, tr } from "../lib/lang.js";
 import { Ref } from "./Notes.jsx";
 import { Disclosure } from "./Fold.jsx";
 import { Empty } from "./SectionCard.jsx";
@@ -34,7 +34,7 @@ function Meeting({ m }) {
                       {i.title}
                       <div className="fine">
                         {i.file && <>{i.file}</>}
-                        {i.attachments.slice(0, 3).map((a) => <span key={a.url}>{" · "}<a href={a.url} rel="noopener">{a.name || tr("Document", "Documento")}</a></span>)}
+                        {i.attachments.slice(0, 3).map((a) => <span key={a.url}>{" · "}<a href={a.url} rel="noopener">{a.name || <span lang={getLang()}>{tr("Document", "Documento")}</span>}</a></span>)}
                       </div>
                     </div>
                   </li>
