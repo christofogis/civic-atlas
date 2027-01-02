@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { date, shortCommittee, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import { clockText } from "../lib/etClock.js";
 import { LINK } from "../lib/linkText.js";
 import { comparePath, committeePath, hearingPath, membersPath } from "../lib/paths.js";
 import { useHearingIds } from "../lib/useHearingIds.js";
@@ -44,7 +45,7 @@ export default function MemberRelated({ bioguide, state, committeeIds }) {
           <ul className="plain">
             {events.map((e) => (
               <li key={e.event_id}>
-                <strong>{date(e.event_date)}</strong>{e.event_time && <> {e.event_time}</>} · <Link to={committeePath(e.committee_id)}>{shortCommittee(e.committee_name)}</Link>
+                <strong>{date(e.event_date)}</strong>{e.event_time && <> {tr(e.event_time, clockText(e.event_time))}</>} · <Link to={committeePath(e.committee_id)}>{shortCommittee(e.committee_name)}</Link>
                 {": "}<span className="clamp2">{hearingIds.get(e.event_id) ? <Link to={hearingPath(hearingIds.get(e.event_id))}>{e.title}</Link> : <a href={e.source_url}>{e.title}</a>}</span>
                 {e.status && e.status !== "Scheduled" && <strong> ({e.status})</strong>}
               </li>

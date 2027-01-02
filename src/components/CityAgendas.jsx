@@ -4,6 +4,7 @@ import { getLang, tr } from "../lib/lang.js";
 import { Ref } from "./Notes.jsx";
 import { Disclosure } from "./Fold.jsx";
 import { Empty } from "./SectionCard.jsx";
+import { clockText } from "../lib/etClock.js";
 
 // City council meetings coming up, for the Orange County cities that publish agendas through
 // Legistar's, CivicClerk's or PrimeGov's public data feed or portal: date, time, place, the agenda, and each item as the city titled it
@@ -16,7 +17,7 @@ function Meeting({ m }) {
   const groups = [...new Set(m.items.map((i) => i.heading ?? ""))];
   return (
     <li>
-      <strong>{date(m.date)}</strong>{m.time && <>, {m.time}</>}{m.location && <span className="fine"> · {m.location}</span>}
+      <strong>{date(m.date)}</strong>{m.time && <>, {clockText(m.time)}</>}{m.location && <span className="fine"> · {m.location}</span>}
       <div className="fine">
         {m.agenda_url ? <a href={m.agenda_url} rel="noopener">{tr("Agenda (PDF)", "Agenda (PDF)")}</a> : tr("Agenda not posted yet", "La agenda aún no se ha publicado")}
         {m.meeting_url && <> · <a href={m.meeting_url} rel="noopener">{tr("Meeting page", "Página de la reunión")}</a></>}

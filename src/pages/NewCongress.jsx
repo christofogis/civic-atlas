@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
+import { esClock } from "../lib/etClock.js";
 import { STATE_NAMES, stateName, date } from "../lib/format.js";
 import { PartyBadge } from "../components/PartyTag.jsx";
 import SectionCard, { Empty } from "../components/SectionCard.jsx";
@@ -235,7 +236,7 @@ function FirstDay({ begun }) {
     <SectionCard id="first-day" title={tr("What happens on January 3", "Qué ocurre el 3 de enero")}
       sub={tr("Times are Eastern. After noon, the order is set but the clock isn't.", "Hora del Este. Después del mediodía, el orden está fijado, pero no la hora.")}>
       <ol className="nc-day">
-        <Step when="11:45 a.m." title={tr("The old Senate meets one last time", "El Senado saliente se reúne por última vez")}>
+        <Step when={esClock("11:45 a.m.")} title={tr("The old Senate meets one last time", "El Senado saliente se reúne por última vez")}>
           {tr("It holds a brief session with no business, then adjourns for good.", "Celebra una sesión breve sin asuntos y luego levanta sus sesiones definitivamente.")} <Src href={URLS.gallery}>{tr("Senate press gallery", "Galería de prensa del Senado")}</Src></Step>
         <Step when={tr("Noon", "Mediodía")} title={tr("Old terms end and new terms begin", "Terminan los mandatos anteriores y comienzan los nuevos")}>
           {tr("The Constitution sets the hour. Both chambers meet.", "La Constitución fija la hora. Ambas cámaras se reúnen.")} <Src href={URLS.am20}>{tr("20th Amendment", "Enmienda XX")}</Src></Step>

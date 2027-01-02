@@ -1,5 +1,6 @@
 import { date } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import { esClock } from "../lib/etClock.js";
 import { listedDates, ruleDates } from "../../lib/localMeetings.js";
 import { Ref, useHasNote } from "./Notes.jsx";
 import SectionCard, { Empty } from "./SectionCard.jsx";
@@ -10,7 +11,7 @@ import SectionCard, { Empty } from "./SectionCard.jsx";
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const clock = (hhmm) => {
   const [h, m] = hhmm.split(":").map(Number);
-  return tr(`${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "a.m." : "p.m."}`, `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "a. m." : "p. m."}`);
+  return esClock(`${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "a.m." : "p.m."}`);
 };
 const weekday = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(tr("en-US", "es-US"), { weekday: "long" });
 

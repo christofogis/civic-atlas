@@ -17,12 +17,13 @@ const count = (x) => (x == null ? "—" : (Math.round(x * 10) / 10).toLocaleStri
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const span = (d) => {
   const { years: y, months: m } = yearsMonths(d);
-  return tr(`${y} yr ${m} mo`, `${y} a ${m} m`);
+  // Spanish spells the units out: "5 a 11 m" reads as "5 to 11 m", because "a" is also the word for "to".
+  return tr(`${y} yr ${m} mo`, spanLong(d));
 };
 // The same, for a tile: the numbers large, the units small.
 const spanTile = (d) => {
   const { years: y, months: m } = yearsMonths(d);
-  return <>{y}<small>{tr(" yr ", " a ")}</small>{m}<small>{tr(" mo", " m")}</small></>;
+  return <>{y}<small>{tr(" yr ", y === 1 ? " año " : " años ")}</small>{m}<small>{tr(" mo", m === 1 ? " mes" : " meses")}</small></>;
 };
 const spanLong = (d) => {
   const { years: y, months: m } = yearsMonths(d);

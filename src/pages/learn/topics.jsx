@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../../lib/i18n.jsx";
+import { clockText } from "../../lib/etClock.js";
 import { date, partyName } from "../../lib/format.js";
 import { Explain } from "../../components/Explain.jsx";
 import { PartyBadge } from "../../components/PartyTag.jsx";
@@ -460,7 +461,7 @@ function StateLocal() {
       <Live>
         <Example title={t("Next Orange County Board of Supervisors meeting", "Próxima reunión de la Junta de Supervisores del Condado de Orange")} rule={["The next meeting the Clerk of the Board has posted.", "La próxima reunión que ha publicado la Secretaría de la Junta."]}>
           {oc == null ? <Pending data={null} /> : !next ? <p className="empty">{t("No upcoming meeting posted.", "No hay una próxima reunión publicada.")}</p> : (
-            <p><span lang="en">{next.title}</span>, {date(next.date)}{next.time && <> · {next.time}</>}
+            <p><span lang="en">{next.title}</span>, {date(next.date)}{next.time && <> · {t(next.time, clockText(next.time))}</>}
               {next.agenda_url && <> · <Src href={next.agenda_url}>{t("Agenda (PDF)", "Agenda (PDF)")}</Src></>}</p>
           )}
           <p><Link to="/local/ca-orange">{t("Orange County officials and meetings", "Funcionarios y reuniones del Condado de Orange")}</Link></p>

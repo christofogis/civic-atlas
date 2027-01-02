@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { dateRange, dayMonth, shortCommittee, weekdayDate } from "../lib/format.js";
 import { tr, locale } from "../lib/lang.js";
+import { clockOf } from "../lib/etClock.js";
 import { meetingHeading } from "../../lib/meetings.js";
 import { itemsLabel } from "../lib/meetingLabels.js";
 import ComingUp from "./ComingUp.jsx";
@@ -27,7 +28,7 @@ const todayEt = () => et(new Date().toISOString()).day;
 const addDays = (day, n) => { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const mondayOf = (day) => { const d = new Date(`${day}T12:00:00Z`); return addDays(day, -((d.getUTCDay() + 6) % 7)); };
 const dayLabel = (day, opts) => new Date(`${day}T12:00:00Z`).toLocaleDateString(locale(), { timeZone: "UTC", ...opts });
-const timeLabel = (min) => new Date(Date.UTC(2000, 0, 1, Math.floor(min / 60), min % 60)).toLocaleTimeString(locale(), { timeZone: "UTC", hour: "numeric", minute: "2-digit" });
+const timeLabel = (min) => clockOf(Date.UTC(2000, 0, 1, Math.floor(min / 60), min % 60), "UTC");
 
 const VIEW_KEY = "civic-atlas:calendar-view";
 

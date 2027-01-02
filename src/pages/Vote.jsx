@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { db } from "../lib/db.js";
 import { tr } from "../lib/lang.js";
+import { esClock } from "../lib/etClock.js";
 import { date, ordinal, billLabel } from "../lib/format.js";
 import { questionLang, shortQuestion, voteTally } from "../lib/voteMeaning.js";
 import { outcomeLine } from "../lib/votePlain.js";
@@ -35,7 +36,7 @@ function timeET(ts) {
   const d = new Date(ts);
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: false }).formatToParts(d).map((p) => [p.type, p.value]));
   if (parts.hour === "12" && parts.minute === "00") return null;
-  return new Intl.DateTimeFormat(tr("en-US", "es-US"), { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d);
+  return esClock(new Intl.DateTimeFormat(tr("en-US", "es-US"), { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d));
 }
 
 const chamberName = (c) => (c === "senate" ? tr("Senate", "Senado") : tr("House", "Cámara"));

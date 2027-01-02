@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { date, stateName } from "../lib/format.js";
 import { tr } from "../lib/lang.js";
+import { esClock } from "../lib/etClock.js";
 import { savedDistricts } from "../lib/savedDistricts.js";
 import { rest } from "../../lib/rest.js";
 import { clock, weekIcs, weekItems } from "../../lib/yourWeek.js";
@@ -18,7 +19,7 @@ import LookupInline from "../components/LookupInline.jsx";
 // the last seven days. Built from the districts remembered on this device; never an address.
 // Every visitor gets the same template: the same kinds of items, worded the same way.
 
-const showTime = (t) => { const c = clock(t); if (!c) return ""; const [h, m] = c; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "a.m." : "p.m."}`; };
+const showTime = (t) => { const c = clock(t); if (!c) return ""; const [h, m] = c; return esClock(`${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "a.m." : "p.m."}`); };
 
 export default function YourWeek() {
   // Districts from the link (shareable, bookmarkable) or else from this device's last lookup.

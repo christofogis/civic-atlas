@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { date } from "../lib/format.js";
 import Clamp from "./Clamp.jsx";
-import { tr, locale } from "../lib/lang.js";
+import { tr } from "../lib/lang.js";
+import { etClockOf } from "../lib/etClock.js";
 import { meetingHeading } from "../../lib/meetings.js";
 import { itemsLabel } from "../lib/meetingLabels.js";
 
 export const meetingTime = (m) => m.meeting_at
-  ? `${date(m.meeting_at)}, ${new Date(m.meeting_at).toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })} ${tr("ET", "(hora del Este)")}`
+  ? `${date(m.meeting_at)}, ${etClockOf(m.meeting_at)} ${tr("ET", "(hora del Este)")}`
   : tr("Date not set", "Fecha por definir");
 
 // Committee meetings as a list linking to their pages.
